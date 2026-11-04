@@ -1,4 +1,4 @@
-"""AstrBot adapter for explicit text commands and scoped P2 conversation state."""
+"""AstrBot adapter for scoped memory, personality, emotion and relationships."""
 
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ class NianQingPlugin(Star):
         self.store = Storage(path / "nianqing.sqlite3")
         self.service = ChatService(self.settings, self.store)
         await self.service.start()
-        self.logger.info("NianQing P2 initialized; autonomous actions are not implemented.")
+        self.logger.info("NianQing P3 v0.3.0 initialized; autonomous actions are not implemented.")
 
     @filter.command("念晴", alias={"nianqing"})
     async def chat(self, event: AstrMessageEvent, question: GreedyStr):
@@ -61,6 +61,7 @@ class NianQingPlugin(Star):
                         self.settings.system_prompt(),
                         dialogue.persona_prompt,
                         dialogue.memory_prompt,
+                        dialogue.social_prompt,
                     )
                 ),
                 contexts=[
@@ -71,7 +72,35 @@ class NianQingPlugin(Star):
                 ],
             )
             if response.role != "assistant" or response.tools_call_name:
-                raise ValueError("P2 only supports assistant text, not tool calls")
+                raise ValueError("NianQing only supports assistant text, not tool calls")
+            return response.completion_text
+
+        async def analyze(prompt: str) -> str:
+            nonlocal provider_id
+            if not provider_id:
+                provider_id = await self.context.get_current_chat_provider_id(
+                    event.unified_msg_origin
+                )
+            response = await self.context.llm_generate(
+                chat_provider_id=provider_id,
+                prompt=prompt,
+                system_prompt=(
+                    "[NIANQING_SOCIAL_APPRAISAL]\n"
+                    "只分析 JSON 中 statement 的真实用户陈述，输出严格 JSON，不要 Markdown。"
+                    '格式：{"kind":"friendly","emotion":"warmth","intensity":0.3,'
+                    '"importance":0.2,"confidence":0.8,"evidence":"谢谢你"}。'
+                    "kind 只能是 neutral、friendly、understanding、help、preference_disagreement、"
+                    "important_disagreement、disrespect、trust_breach、apology、repair_action、unanswered；"
+                    "emotion 只能是 calm、joy、warmth、sadness、anger、worry。"
+                    "intensity、importance、confidence 必须为 0 到 1 的数字；"
+                    "evidence 必须逐字来自 statement。不要把引语、假设、否认或未回复当作恶意证据。"
+                    "不得输出关系数值变化、actor、scope、身份、关系类型、授权或工具调用。"
+                    "没有可靠事件依据时使用 neutral，不得虚构经历。"
+                ),
+                contexts=[],
+            )
+            if response.role != "assistant" or response.tools_call_name:
+                raise ValueError("Social appraisal must return assistant JSON without tools")
             return response.completion_text
 
         async def extract(prompt: str) -> str:
@@ -130,6 +159,11 @@ class NianQingPlugin(Star):
                 prompt=str(question),
                 generate_contextual=generate,
                 extract=extract if self.settings.automatic_extraction else None,
+                analyze=(
+                    analyze
+                    if self.settings.affect_enabled and self.settings.llm_social_analysis
+                    else None
+                ),
             )
         except Exception:
             # Do not print raw exceptions: even transport errors can embed secret values.

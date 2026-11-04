@@ -3,6 +3,7 @@
 import copy
 import json
 import sqlite3
+from datetime import timedelta
 
 import pytest
 
@@ -49,6 +50,26 @@ def recall_response(call):
             return "你喜欢喝乌龙茶。"
         return "当前没有可靠的饮品记忆。"
     return "本地测试回复。"
+
+
+async def official_pipeline(runtime):
+    from astrbot.core.pipeline.context import PipelineContext
+    from astrbot.core.pipeline.process_stage.stage import ProcessStage
+    from astrbot.core.pipeline.respond.stage import RespondStage
+    from astrbot.core.pipeline.scheduler import PipelineScheduler
+    from astrbot.core.pipeline.waking_check.stage import WakingCheckStage
+
+    config = copy.deepcopy(dict(runtime.context.get_config()))
+    config["wake_prefix"] = ["/"]
+    config["provider_settings"]["enable"] = True
+    config["platform_settings"]["segmented_reply"]["enable"] = False
+    context = PipelineContext(config, runtime.manager, "integration")
+    scheduler = PipelineScheduler(context)
+    # Exercise all command-to-delivery stages. Access/rate/content checks are separate.
+    scheduler.stages = [WakingCheckStage(), ProcessStage(), RespondStage()]
+    for stage in scheduler.stages:
+        await stage.initialize(context)
+    return scheduler
 
 
 async def test_official_loader_reads_schema_and_initializes(loaded_plugin):
@@ -162,23 +183,8 @@ async def test_disabled_plugin_does_not_call_model(loaded_plugin):
 @pytest.mark.parametrize("group", ["", "20002"], ids=["private", "group"])
 async def test_real_waking_process_and_respond_stages_deliver_once(loaded_plugin, group):
     """Regression: stop_event before yield silently prevents RespondStage delivery."""
-    from astrbot.core.pipeline.context import PipelineContext
-    from astrbot.core.pipeline.process_stage.stage import ProcessStage
-    from astrbot.core.pipeline.respond.stage import RespondStage
-    from astrbot.core.pipeline.scheduler import PipelineScheduler
-    from astrbot.core.pipeline.waking_check.stage import WakingCheckStage
-
     runtime = loaded_plugin.runtime
-    config = copy.deepcopy(dict(runtime.context.get_config()))
-    config["wake_prefix"] = ["/"]
-    config["provider_settings"]["enable"] = True
-    config["platform_settings"]["segmented_reply"]["enable"] = False
-    context = PipelineContext(config, runtime.manager, "integration")
-    scheduler = PipelineScheduler(context)
-    # Exercise all command-to-delivery stages. Access/rate/content checks are separate.
-    scheduler.stages = [WakingCheckStage(), ProcessStage(), RespondStage()]
-    for stage in scheduler.stages:
-        await stage.initialize(context)
+    scheduler = await official_pipeline(runtime)
 
     event = runtime.event("/念晴 真实 管线", group=group, message_id=f"pipeline-{group}")
     event.is_at_or_wake_command = False
@@ -499,3 +505,308 @@ async def test_p2_extraction_failure_keeps_reply_and_conservative_rule_memory(
     with sqlite3.connect(plugin.store.path) as conn:
         assert "secret-token" not in str(conn.execute("SELECT * FROM audit").fetchall())
         assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+
+
+async def test_p3_all_dialogue_layers_reach_official_provider_and_change_reply(loaded_plugin):
+    """The answer depends on actual framework inputs, including the current event."""
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p3-combined-dialogue",
+            "character_name": "星舟",
+            "core_values": "求真",
+            "context_turns": 2,
+        }
+    )
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    statements = (
+        "我读了一篇天文文章",
+        "我参观了天文馆",
+        "我观察了月亮",
+        "我喜欢喝乌龙茶",
+    )
+    for number, statement in enumerate(statements):
+        event = runtime.event(f"念晴 {statement}", message_id=f"p3-combined-{number}")
+        await runtime.dispatch(event)
+    actor, scope = dialogue_keys(event)
+    evidence = [row["id"] for row in await plugin.service.memory.list(actor, scope)]
+    assert await plugin.service.persona.change(
+        "evolving", "interests", ["长期天文研究"], evidence[:3], owner=actor, scope=scope
+    )
+    assert await plugin.service.persona.change(
+        "short_term", "focus", ["今晚的月相"], evidence[:1], owner=actor, scope=scope
+    )
+
+    def combined_response(call):
+        required = (
+            "星舟",
+            "求真",
+            "长期天文研究",
+            "今晚的月相",
+            "乌龙茶",
+            "社交与情绪提示",
+            "温暖与亲近感",
+            "彼此仍在了解",
+        )
+        if all(token in call["system_prompt"] for token in required) and call["contexts"]:
+            return "谢谢你的肯定。记得你喜欢乌龙茶，我们可以温和地接着聊今晚的月相。"
+        return "对话状态没有完整到达模型。"
+
+    provider.responder = combined_response
+    scheduler = await official_pipeline(runtime)
+    reply_event = runtime.event("/念晴 谢谢你，我们接着聊", message_id="p3-combined-reply")
+    reply_event.is_at_or_wake_command = False
+    await scheduler.execute(reply_event)
+    assert reply_event.sent_texts == [
+        "谢谢你的肯定。记得你喜欢乌龙茶，我们可以温和地接着聊今晚的月相。"
+    ]
+    assert len(provider.calls[-1]["contexts"]) <= 4
+    state = await plugin.service.social.relationship(actor, scope)
+    assert state.first_impression
+    assert state.familiarity > 0
+    history = await plugin.service.social.history(actor, scope)
+    assert history[-1].kind == "friendly"
+    canonical = next(
+        row
+        for row in await plugin.service.memory.list(actor, scope)
+        if row["id"] == history[-1].memory_id
+    )
+    assert canonical["evidence"] == "谢谢你"
+
+
+async def test_p3_affect_and_relationship_survive_reload_without_duplicate_or_offline_events(
+    loaded_plugin,
+):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p3-persistent-event"})
+    event = runtime.event(
+        "念晴 我故意欺骗了你，把秘密告诉了别人", message_id="p3-persistent-breach"
+    )
+    await runtime.dispatch(event)
+    actor, scope = dialogue_keys(event)
+    history = await plugin.service.social.history(actor, scope)
+    before = await plugin.service.social.relationship(actor)
+    emotion = await plugin.service.social.emotion(owner=actor, scope=scope)
+    assert history[-1].kind == "trust_breach"
+    assert emotion.emotion == "sadness" and emotion.intensity > 0
+    assert before.trust < 50 and before.trust_ceiling < 100
+    assert before.repair_difficulty > 1
+
+    plugin = await runtime.load({"data_path": "p3-persistent-event"})
+    assert (await plugin.service.social.relationship(actor)).model_dump() == before.model_dump()
+    recovered = await plugin.service.social.emotion(owner=actor, scope=scope)
+    assert recovered.emotion == "sadness"
+    assert recovered.intensity == pytest.approx(emotion.intensity, rel=0.001)
+    assert await runtime.dispatch(event) == []
+    assert [row.model_dump() for row in await plugin.service.social.history(actor, scope)] == [
+        row.model_dump() for row in history
+    ]
+    assert (await plugin.service.social.relationship(actor)).model_dump() == before.model_dump()
+
+    later = await plugin.service.social.emotion(
+        now=emotion.last_event_at + timedelta(days=3), owner=actor, scope=scope
+    )
+    assert 0 < later.intensity < recovered.intensity
+    assert later.event_ids == emotion.event_ids
+    assert [row.model_dump() for row in await plugin.service.social.history(actor, scope)] == [
+        row.model_dump() for row in history
+    ]
+
+
+async def test_p3_global_identity_and_independent_relationships_keep_private_events_scoped(
+    loaded_plugin,
+):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p3-social-privacy"})
+    provider = runtime.providers.providers["session-model"]
+    private = runtime.event(
+        "念晴 我故意泄露了你的秘密档案 K9-private-proof", message_id="p3-private-breach"
+    )
+    await runtime.dispatch(private)
+    actor, private_scope = dialogue_keys(private)
+    global_before = await plugin.service.social.relationship(actor)
+    private_history = await plugin.service.social.history(actor, private_scope)
+    for group in ("20301", "20302"):
+        event = runtime.event(
+            "念晴 继续聊公开的读书活动", group=group, message_id=f"p3-social-{group}"
+        )
+        group_actor, group_scope = dialogue_keys(event)
+        assert group_actor == actor
+        await runtime.dispatch(event)
+        call = provider.calls[-1]
+        assert "K9-private-proof" not in str(call)
+        assert "重要信任经历仍影响交往意愿" not in call["system_prompt"]
+        scoped = await plugin.service.social.relationship(group_actor, group_scope)
+        assert scoped.trust == 50
+        assert all(row.event_id != private_history[-1].event_id for row in scoped.history)
+        assert (await plugin.service.social.relationship(group_actor)).trust == global_before.trust
+
+    other = runtime.event(
+        "念晴 谢谢你", sender="10302", group="20301", message_id="p3-independent-contact"
+    )
+    await runtime.dispatch(other)
+    other_actor, other_scope = dialogue_keys(other)
+    other_relation = await plugin.service.social.relationship(other_actor, other_scope)
+    assert other_actor != actor
+    assert other_relation.trust >= 50
+    assert other_relation.affection > global_before.affection
+    assert (await plugin.service.social.relationship(actor)).trust == global_before.trust
+
+
+async def test_p3_preference_difference_and_unanswered_message_do_not_punish_relationship(
+    loaded_plugin,
+):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p3-ordinary-disagreement"})
+    first = runtime.event("念晴 谢谢你", message_id="p3-preference-initial")
+    await runtime.dispatch(first)
+    actor, scope = dialogue_keys(first)
+    before = await plugin.service.social.relationship(actor, scope)
+    for number, statement in enumerate(("我的偏好和你不同", "我今天没回复消息")):
+        await runtime.dispatch(
+            runtime.event(f"念晴 {statement}", message_id=f"p3-ordinary-{number}")
+        )
+    after = await plugin.service.social.relationship(actor, scope)
+    assert after.trust == before.trust
+    assert after.affection == before.affection
+    assert after.trust_ceiling == before.trust_ceiling
+    assert after.trend != "strained"
+    assert (
+        "不纠缠、不愧疚施压、不报复"
+        in (runtime.providers.providers["session-model"].calls[-1]["system_prompt"])
+    )
+
+
+async def test_p3_apology_and_actual_repair_differ_and_fact_correction_retracts_judgement(
+    loaded_plugin,
+):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p3-correct-social-fact"})
+    original = runtime.event("念晴 我故意欺骗了你，泄露了资料", message_id="p3-correct-breach")
+    await runtime.dispatch(original)
+    actor, scope = dialogue_keys(original)
+    breached = await plugin.service.social.relationship(actor, scope)
+    history = await plugin.service.social.history(actor, scope)
+    breach_memory = history[-1].memory_id
+    assert breach_memory
+    await runtime.dispatch(runtime.event("念晴 对不起", message_id="p3-correct-apology"))
+    apology = await plugin.service.social.relationship(actor, scope)
+    assert breached.trust < apology.trust < 50
+    assert apology.trust_ceiling == breached.trust_ceiling
+    await runtime.dispatch(
+        runtime.event("念晴 我已经撤下泄露的资料", message_id="p3-correct-repair")
+    )
+    repaired = await plugin.service.social.relationship(actor, scope)
+    assert repaired.trust > apology.trust
+    assert repaired.trust_ceiling < 100
+    assert repaired.trend == "repairing"
+    await runtime.dispatch(
+        runtime.event(
+            f"念晴 记忆 纠正 {breach_memory} 当时的信息有误，并没有发生欺骗或泄露",
+            message_id="p3-correct-evidence",
+        )
+    )
+    corrected = await plugin.service.social.relationship(actor, scope)
+    assert corrected.trust >= 50
+    assert corrected.trust_ceiling == 100
+    assert corrected.repair_difficulty == 1
+    assert all(item.kind != "trust_breach" for item in corrected.history)
+    await runtime.dispatch(runtime.event("念晴 澄清后继续聊", message_id="p3-correct-after-recall"))
+    call = runtime.providers.providers["session-model"].calls[-1]
+    assert "重要信任经历仍影响交往意愿" not in call["system_prompt"]
+    assert "我故意欺骗了你" not in str(call.get("contexts"))
+
+
+async def test_p3_opt_in_analysis_uses_same_official_provider_and_bounded_schema(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p3-provider-analysis",
+            "provider_id": "configured-model",
+            "llm_social_analysis": True,
+            "automatic_extraction": False,
+        }
+    )
+    provider = runtime.providers.providers["configured-model"]
+
+    def appraisal(call):
+        statement = json.loads(call["prompt"])["statement"]
+        return {
+            "kind": "friendly",
+            "emotion": "warmth",
+            "intensity": 0.9,
+            "importance": 0.9,
+            "confidence": 0.9,
+            "evidence": statement,
+        }
+
+    provider.appraiser = appraisal
+    event = runtime.event("念晴 感谢你一直耐心倾听", message_id="p3-analysis-success")
+    assert await runtime.dispatch(event) == ["configured-model: 感谢你一直耐心倾听"]
+    assert len(provider.calls) == len(provider.appraisal_calls) == 1
+    assert provider.extraction_calls == []
+    assert runtime.providers.providers["session-model"].calls == []
+    assert runtime.providers.selections == []
+    assert provider.appraisal_calls[0]["contexts"] == []
+    assert json.loads(provider.appraisal_calls[0]["prompt"]) == {"statement": "感谢你一直耐心倾听"}
+    actor, scope = dialogue_keys(event)
+    applied = (await plugin.service.social.history(actor, scope))[-1]
+    assert applied.kind == "friendly"
+    assert applied.intensity <= 0.35 and applied.importance <= 0.4
+    assert "温暖与亲近感" in provider.calls[-1]["system_prompt"]
+
+
+@pytest.mark.parametrize(
+    "failure", ["exception", "schema", "invented-evidence", "tool-call", "wrong-role"]
+)
+async def test_p3_bad_model_appraisal_keeps_reply_and_committed_state(loaded_plugin, failure):
+    from astrbot.core.provider.entities import LLMResponse
+
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {"data_path": f"p3-analysis-failure-{failure}", "llm_social_analysis": True}
+    )
+    provider = runtime.providers.providers["session-model"]
+    prior = runtime.event("念晴 谢谢你，我喜欢喝乌龙茶", message_id=f"p3-analysis-seed-{failure}")
+    await runtime.dispatch(prior)
+    actor, scope = dialogue_keys(prior)
+    before = await plugin.service.social.relationship(actor, scope)
+    memories = await plugin.service.memory.list(actor, scope)
+    provider.appraisal_calls.clear()
+    valid = {
+        "kind": "friendly",
+        "emotion": "warmth",
+        "intensity": 0.3,
+        "importance": 0.2,
+        "confidence": 0.8,
+        "evidence": "感谢你一直耐心倾听",
+    }
+    if failure == "exception":
+        provider.appraisal_failure = RuntimeError("appraisal unavailable secret-token")
+    elif failure == "schema":
+        provider.appraiser = lambda call: {**valid, "trust_delta": -100, "actor": "forged"}
+    elif failure == "invented-evidence":
+        provider.appraiser = lambda call: {**valid, "evidence": "用户泄露了私密资料"}
+    elif failure == "tool-call":
+        provider.appraiser = lambda call: LLMResponse(
+            role="assistant", completion_text=json.dumps(valid), tools_call_name=["modify_trust"]
+        )
+    else:
+        provider.appraiser = lambda call: LLMResponse(
+            role="tool", completion_text=json.dumps(valid)
+        )
+    assert await runtime.dispatch(
+        runtime.event("念晴 感谢你一直耐心倾听", message_id=f"p3-analysis-bad-{failure}")
+    ) == ["session-model: 感谢你一直耐心倾听"]
+    assert len(provider.appraisal_calls) == 1
+    after = await plugin.service.social.relationship(actor, scope)
+    assert after.trust == before.trust
+    assert after.affection == before.affection
+    assert after.trust_ceiling == before.trust_ceiling
+    assert after.history[: len(before.history)] == before.history
+    assert after.history[-1].kind == "neutral"
+    assert await plugin.service.memory.list(actor, scope) == memories
+    with sqlite3.connect(plugin.store.path) as connection:
+        assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+        assert "secret-token" not in str(connection.execute("SELECT * FROM audit").fetchall())

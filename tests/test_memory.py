@@ -430,7 +430,7 @@ async def test_v1_database_migrates_in_place_without_losing_prior_events(tmp_pat
         assert table(service.store, "events")[0]["id"] == "old-event"
         assert not await service.store.claim("old-event", "private:1", "qq:1", service.run_id)
         with sqlite3.connect(path) as conn:
-            assert conn.execute("PRAGMA user_version").fetchone()[0] == 2
+            assert conn.execute("PRAGMA user_version").fetchone()[0] == Storage.SCHEMA_VERSION
             assert conn.execute("SELECT count(*) FROM memory_fts").fetchone()[0] == 0
             assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert (await service.persona.get()).core.name == "念晴"

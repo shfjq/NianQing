@@ -55,9 +55,12 @@ async def astrbot_runtime(tmp_path_factory):
             self.provider_id = provider_id
             self.calls = []
             self.extraction_calls = []
+            self.appraisal_calls = []
             self.failure = None
             self.extraction_failure = None
+            self.appraisal_failure = None
             self.extractor = None
+            self.appraiser = None
             self.responder = None
 
         def get_current_key(self):
@@ -74,6 +77,27 @@ async def astrbot_runtime(tmp_path_factory):
 
         async def text_chat(self, prompt=None, **kwargs):
             call = {"prompt": prompt, **kwargs}
+            if "[NIANQING_SOCIAL_APPRAISAL]" in (kwargs.get("system_prompt") or ""):
+                self.appraisal_calls.append(call)
+                if self.appraisal_failure is not None:
+                    raise self.appraisal_failure
+                result = (
+                    self.appraiser(call)
+                    if self.appraiser is not None
+                    else {
+                        "kind": "neutral",
+                        "emotion": "calm",
+                        "intensity": 0.0,
+                        "importance": 0.0,
+                        "confidence": 0.8,
+                        "evidence": json.loads(prompt)["statement"],
+                    }
+                )
+                if isinstance(result, LLMResponse):
+                    return result
+                return LLMResponse(
+                    role="assistant", completion_text=json.dumps(result, ensure_ascii=False)
+                )
             if "[NIANQING_MEMORY_EXTRACTION]" in (kwargs.get("system_prompt") or ""):
                 self.extraction_calls.append(call)
                 if self.extraction_failure is not None:
@@ -216,9 +240,12 @@ async def loaded_plugin(astrbot_runtime):
     for provider in astrbot_runtime.providers.providers.values():
         provider.calls.clear()
         provider.extraction_calls.clear()
+        provider.appraisal_calls.clear()
         provider.failure = None
         provider.extraction_failure = None
+        provider.appraisal_failure = None
         provider.extractor = None
+        provider.appraiser = None
         provider.responder = None
     astrbot_runtime.providers.selections.clear()
     plugin = await astrbot_runtime.load({})

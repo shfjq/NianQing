@@ -1,11 +1,14 @@
 """P2 scoped dialogue, validated extraction and explicit memory administration."""
 
 import asyncio
+import hashlib
 import json
+import re
 from collections.abc import Awaitable, Callable
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .appraisal import Appraisal, ambiguous, rule_appraise, validate_proposal
 from .config import Settings
 from .memory import (
     DialogueContext,
@@ -16,7 +19,8 @@ from .memory import (
     rule_extract,
 )
 from .persona import PersonaService
-from .storage import Storage
+from .social import SocialService
+from .storage import Storage, utc_now
 
 
 class Reply(BaseModel):
@@ -40,6 +44,7 @@ class ChatService:
         self._closing = False
         self.memory = MemoryStore(store)
         self.persona = PersonaService(store)
+        self.social = SocialService(store)
 
     async def start(self) -> None:
         if self.run_id is not None:
@@ -58,6 +63,7 @@ class ChatService:
         generate: Callable[[], Awaitable[str]] | None = None,
         generate_contextual: Callable[[DialogueContext], Awaitable[str]] | None = None,
         extract: Callable[[str], Awaitable[str]] | None = None,
+        analyze: Callable[[str], Awaitable[str]] | None = None,
     ) -> str | None:
         async with self._lock:
             if self.run_id is None or self._closing:
@@ -86,6 +92,38 @@ class ChatService:
                     self.settings.context_max_chars,
                 )
                 context.persona_prompt = await self.persona.render(owner=actor, scope=scope)
+                appraisal = Appraisal()
+                analysis_outcome = "rules"
+                if self.settings.affect_enabled:
+                    appraisal = rule_appraise(prompt)
+                    if (
+                        self.settings.llm_social_analysis
+                        and analyze is not None
+                        and appraisal.kind == "neutral"
+                        and not ambiguous(prompt)
+                        and re.search(
+                            r"感谢|帮助|理解|尊重|分歧|冲突|误解|道歉|信任|辱骂|原则|欺骗", prompt
+                        )
+                    ):
+                        try:
+                            async with asyncio.timeout(
+                                min(10, self.settings.model_timeout_seconds)
+                            ):
+                                appraisal = validate_proposal(
+                                    await analyze(
+                                        json.dumps({"statement": prompt}, ensure_ascii=False)
+                                    ),
+                                    prompt,
+                                    appraisal,
+                                )
+                            analysis_outcome = "validated_or_conservative_fallback"
+                        except asyncio.CancelledError:
+                            raise
+                        except Exception:
+                            analysis_outcome = "analysis_failed_rules_preserved"
+                    context.social_prompt = await self.social.preview(
+                        actor, scope, appraisal, event_id
+                    )
                 async with asyncio.timeout(self.settings.model_timeout_seconds):
                     if generate_contextual is not None:
                         reply = Reply(text=await generate_contextual(context)).text
@@ -117,7 +155,7 @@ class ChatService:
                                         {**d.model_dump(), "content": d.evidence}
                                     )
                                     for d in extracted.memories
-                                    if d.evidence in prompt
+                                    if d.evidence in prompt and not d.key.startswith("social:")
                                 ]
                                 by_slot = {(d.kind, d.key): d for d in drafts}
                                 seen_evidence = {d.evidence for d in drafts}
@@ -134,6 +172,46 @@ class ChatService:
                         except Exception:
                             # Bad extraction must not discard a valid reply or existing memories.
                             pass
+                source_key = "social:" + hashlib.sha256(event_id.encode()).hexdigest()
+                if self.settings.affect_enabled and appraisal.kind not in {"neutral", "unanswered"}:
+                    # One canonical quote supports the social interpretation; no copied facts.
+                    drafts = [
+                        d
+                        for d in drafts
+                        if not (
+                            d.evidence in appraisal.evidence or appraisal.evidence in d.evidence
+                        )
+                    ]
+                    drafts.append(
+                        MemoryDraft(
+                            kind="recent_event",
+                            key=source_key,
+                            content=appraisal.evidence,
+                            evidence=appraisal.evidence,
+                            confidence=appraisal.confidence,
+                        )
+                    )
+
+                def commit_social(conn):
+                    if not self.settings.affect_enabled:
+                        return
+                    source = conn.execute(
+                        "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                        (actor, scope, source_key),
+                    ).fetchone()
+                    self.social.apply(
+                        conn,
+                        event_id,
+                        actor,
+                        scope,
+                        appraisal,
+                        memory_id=source[0] if source else None,
+                    )
+                    conn.execute(
+                        "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
+                        (utc_now(), "social_analysis", event_id, analysis_outcome),
+                    )
+
                 committed = await self.memory.commit_turn(
                     actor,
                     scope,
@@ -144,6 +222,7 @@ class ChatService:
                     context.epoch,
                     self.settings.context_turns,
                     self.settings.context_max_chars,
+                    on_commit=commit_social,
                 )
                 if not committed:
                     await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
@@ -162,6 +241,16 @@ class ChatService:
             return reply
 
     async def _management(self, actor: str, scope: str, event_id: str, prompt: str) -> str | None:
+        if prompt.strip() in {"情绪 查看", "关系 查看", "关系 状态"}:
+            return await self.social.render(actor, scope)
+        if prompt.strip() == "关系 历史":
+            history = await self.social.history(actor, scope)
+            return (
+                "\n".join(
+                    f"{item.event_id} [{item.kind}] {item.occurred_at}" for item in history[-20:]
+                )
+                or "当前场景还没有可查看的关系事件。"
+            )
         if prompt.strip() in {"人格 查看", "人格 状态"}:
             return await self.persona.render(owner=actor, scope=scope)
         if not (prompt.strip() == "记忆" or prompt.startswith("记忆 ")):

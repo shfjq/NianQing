@@ -22,6 +22,8 @@ class Settings(BaseModel):
     context_turns: int = Field(default=6, ge=0, le=20)
     context_max_chars: int = Field(default=8000, ge=200, le=40000)
     recall_limit: int = Field(default=6, ge=1, le=20)
+    affect_enabled: bool = True
+    llm_social_analysis: bool = False
 
     @field_validator("character_name")
     @classmethod

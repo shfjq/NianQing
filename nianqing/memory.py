@@ -56,6 +56,7 @@ class DialogueContext:
     history: list[dict] = field(default_factory=list)
     memory_prompt: str = ""
     persona_prompt: str = ""
+    social_prompt: str = ""
     epoch: int = 0
     memories: list[dict] = field(default_factory=list)
 
@@ -145,8 +146,28 @@ class MemoryStore:
     @staticmethod
     def _purge(conn, ids: list[str]) -> None:
         if ids:
+            MemoryStore._withdraw_social(conn, ids)
             PersonaService.purge_evidence(conn, ids)
             conn.executemany("DELETE FROM memories WHERE id=?", [(i,) for i in ids])
+
+    @staticmethod
+    def _withdraw_social(conn, ids: list[str], revision_event: str | None = None) -> None:
+        if not ids:
+            return
+        marks = ",".join("?" for _ in ids)
+        sources = [
+            row[0]
+            for row in conn.execute(f"SELECT source_event FROM memories WHERE id IN ({marks})", ids)
+        ]
+        conn.execute(
+            f"UPDATE social_events SET active=0,revision_event=? WHERE memory_id IN ({marks})",
+            [revision_event, *ids],
+        )
+        for source in sources:
+            conn.execute(
+                "UPDATE relationship_consents SET active=0 WHERE user_event=? OR character_event=?",
+                (source, source),
+            )
 
     @staticmethod
     def _visible(conn, owner: str, scope: str, memory_id: str):
@@ -241,7 +262,9 @@ class MemoryStore:
     async def prepare(self, owner, scope, prompt, limit=6, turns=6, chars=8000) -> DialogueContext:
         return await asyncio.to_thread(self._prepare, owner, scope, prompt, limit, turns, chars)
 
-    def _commit_turn(self, owner, scope, event_id, prompt, response, drafts, epoch, turns, chars):
+    def _commit_turn(
+        self, owner, scope, event_id, prompt, response, drafts, epoch, turns, chars, on_commit=None
+    ):
         conn = self.store._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
@@ -272,6 +295,9 @@ class MemoryStore:
                     "SELECT id FROM memories WHERE owner=? AND scope IN (?,?) AND content=?",
                     (owner, scope, SHARED, draft.content),
                 ).fetchone()
+                if draft.kind == "recent_event" and draft.key.startswith("social:"):
+                    # Repeated words in distinct real events are separate experiences.
+                    identical = None
                 if identical and old is None:
                     continue
                 if old and old["content"] == draft.content:
@@ -283,6 +309,7 @@ class MemoryStore:
                     affected = self._dependent_ids(conn, [old["id"]])
                     self._purge(conn, [i for i in affected if i != old["id"]])
                     PersonaService.purge_evidence(conn, [old["id"]])
+                    self._withdraw_social(conn, [old["id"]], event_id)
                     self._invalidate(conn, owner)
                     conn.execute(
                         "UPDATE memories SET content=?,evidence=?,source_event=?,confidence=?,epistemic='reported',occurred_at=?,updated_at=?,tokens=? WHERE id=?",
@@ -333,6 +360,8 @@ class MemoryStore:
                     retained.append(row["event_id"])
                 else:
                     conn.execute("DELETE FROM dialogue WHERE event_id=?", (row["event_id"],))
+            if on_commit is not None:
+                on_commit(conn)
             conn.commit()
             return True
         except BaseException:
@@ -342,10 +371,30 @@ class MemoryStore:
             conn.close()
 
     async def commit_turn(
-        self, owner, scope, event_id, prompt, response, drafts, epoch, turns=6, chars=8000
+        self,
+        owner,
+        scope,
+        event_id,
+        prompt,
+        response,
+        drafts,
+        epoch,
+        turns=6,
+        chars=8000,
+        on_commit=None,
     ):
         return await asyncio.to_thread(
-            self._commit_turn, owner, scope, event_id, prompt, response, drafts, epoch, turns, chars
+            self._commit_turn,
+            owner,
+            scope,
+            event_id,
+            prompt,
+            response,
+            drafts,
+            epoch,
+            turns,
+            chars,
+            on_commit,
         )
 
     def _delete(self, owner, scope, memory_id):
@@ -396,6 +445,7 @@ class MemoryStore:
                 raise ValueError("Correction must reference a real source event")
             self._purge(conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id])
             PersonaService.purge_evidence(conn, [memory_id])
+            self._withdraw_social(conn, [memory_id], source_event)
             self._invalidate(conn, owner)
             conn.execute(
                 "UPDATE memories SET content=?,evidence=?,source_event=?,confidence=0.85,epistemic='reported',occurred_at=?,updated_at=?,tokens=? WHERE id=?",

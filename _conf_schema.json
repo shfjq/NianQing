@@ -80,5 +80,17 @@
     "type": "int",
     "default": 6,
     "hint": "1—20；只检索当前人物和授权场景。"
+  },
+  "affect_enabled": {
+    "description": "启用持续情绪与关系",
+    "type": "bool",
+    "default": true,
+    "hint": "由同一真实事件账本派生；私聊/各群的回复投影独立过滤。关闭不清空已有状态。"
+  },
+  "llm_social_analysis": {
+    "description": "可选模型辅助社交分析",
+    "type": "bool",
+    "default": false,
+    "hint": "默认使用保守规则。开启后每轮最多额外一次当前Provider调用；结构校验失败回退，不允许模型直接改关系数值或建立特殊关系。"
   }
 }

@@ -13,7 +13,7 @@ def utc_now() -> str:
 
 
 class Storage:
-    SCHEMA_VERSION = 2
+    SCHEMA_VERSION = 3
 
     def __init__(self, path: Path):
         self.path = path
@@ -67,6 +67,15 @@ class Storage:
                 ):
                     conn.execute(statement)
                 conn.execute("PRAGMA user_version=2")
+            if version < 3:
+                for statement in (
+                    "CREATE TABLE social_events (id TEXT PRIMARY KEY,event_id TEXT UNIQUE NOT NULL REFERENCES events(id),actor TEXT NOT NULL,scope TEXT NOT NULL,kind TEXT NOT NULL,emotion TEXT NOT NULL,intensity REAL NOT NULL,importance REAL NOT NULL,confidence REAL NOT NULL,occurred_at TEXT NOT NULL,memory_id TEXT REFERENCES memories(id) ON DELETE CASCADE,active INTEGER NOT NULL DEFAULT 1,revision_event TEXT REFERENCES events(id))",
+                    "CREATE INDEX social_actor_time ON social_events(actor,occurred_at)",
+                    "CREATE INDEX social_memory ON social_events(memory_id)",
+                    "CREATE TABLE relationship_consents (actor TEXT PRIMARY KEY,scope TEXT NOT NULL,user_event TEXT REFERENCES events(id),character_event TEXT REFERENCES events(id),exclusive INTEGER NOT NULL DEFAULT 0,active INTEGER NOT NULL DEFAULT 0,ended_event TEXT REFERENCES events(id))",
+                ):
+                    conn.execute(statement)
+                conn.execute("PRAGMA user_version=3")
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:
