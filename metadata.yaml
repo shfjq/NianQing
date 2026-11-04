@@ -1,0 +1,9 @@
+name: astrbot_plugin_nianqing
+display_name: 念晴
+desc: 念晴角色系统，当前为 P1 基础文本交互与持久化版本。
+version: v0.1.0
+author: shfjq
+repo: https://github.com/shfjq/NianQing
+astrbot_version: '>=4.29.4,<4.30.0'
+support_platforms:
+  - aiocqhttp

@@ -1,0 +1,48 @@
+{
+  "enabled": {
+    "description": "启用念晴基础文本命令",
+    "type": "bool",
+    "default": true
+  },
+  "character_name": {
+    "description": "角色名称",
+    "type": "string",
+    "default": "念晴",
+    "hint": "插件名不限制角色名，1—80字。"
+  },
+  "character_background": {
+    "description": "角色背景",
+    "type": "text",
+    "default": "一个诚实、友善的 AI 角色。",
+    "hint": "P1 仅作为配置提示词；结构化人格在 P2 实现。"
+  },
+  "character_traits": {
+    "description": "角色性格",
+    "type": "text",
+    "default": "有自己的判断，尊重事实与他人的边界。"
+  },
+  "provider_id": {
+    "description": "AstrBot 聊天 Provider ID",
+    "type": "string",
+    "default": "",
+    "hint": "留空使用会话 Provider。DeepSeek 密钥仅在 AstrBot 模型配置中填写，不要填在这里。"
+  },
+  "data_path": {
+    "description": "持久数据目录",
+    "type": "string",
+    "default": "",
+    "hint": "留空使用 AstrBot data/plugin_data/astrbot_plugin_nianqing；相对路径以该目录为基准。迁移前关闭插件并备份。"
+  },
+  "model_timeout_seconds": {
+    "description": "模型超时秒数",
+    "type": "int",
+    "default": 45,
+    "hint": "1—180；失败不会自动重试或重放旧消息。"
+  },
+  "max_input_chars": {
+    "description": "单条输入字数上限",
+    "type": "int",
+    "default": 4000,
+    "hint": "1—20000；超限不会调用模型。"
+  }
+}
