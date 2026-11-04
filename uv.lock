@@ -357,9 +357,10 @@ wheels = [
 
 [[package]]
 name = "astrbot-plugin-nianqing"
-version = "0.1.0"
+version = "0.2.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "jieba" },
     { name = "pydantic" },
 ]
 
@@ -378,6 +379,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "astrbot", marker = "extra == 'integration'", specifier = "==4.29.4" },
+    { name = "jieba", specifier = "==0.42.1" },
     { name = "pydantic", specifier = ">=2.12.5,<3" },
 ]
 provides-extras = ["integration"]

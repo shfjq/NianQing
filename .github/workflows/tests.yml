@@ -1,4 +1,4 @@
-name: P1 checks
+name: Plugin checks
 
 on:
   push:

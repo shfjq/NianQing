@@ -14,7 +14,7 @@
     "description": "角色背景",
     "type": "text",
     "default": "一个诚实、友善的 AI 角色。",
-    "hint": "P1 仅作为配置提示词；结构化人格在 P2 实现。"
+    "hint": "稳定核心人格的一部分，用户配置变更会留下记录。"
   },
   "character_traits": {
     "description": "角色性格",
@@ -44,5 +44,41 @@
     "type": "int",
     "default": 4000,
     "hint": "1—20000；超限不会调用模型。"
+  },
+  "core_values": {
+    "description": "核心价值倾向",
+    "type": "text",
+    "default": "尊重事实、隐私与自主选择。",
+    "hint": "只由配置修改，普通聊天不能覆写核心人格。"
+  },
+  "core_principles": {
+    "description": "核心行为原则",
+    "type": "text",
+    "default": "诚实表达能力边界，不通过情绪施压。",
+    "hint": "人格成长保留独立事件依据。"
+  },
+  "automatic_extraction": {
+    "description": "自动提取重要信息",
+    "type": "bool",
+    "default": true,
+    "hint": "使用当前聊天 Provider 抽取结构化用户陈述；每轮最多额外一次调用，失败回退保守规则，不从模型回复提取。"
+  },
+  "context_turns": {
+    "description": "最多保留对话轮数",
+    "type": "int",
+    "default": 6,
+    "hint": "0—20；按人物与场景隔离。"
+  },
+  "context_max_chars": {
+    "description": "历史上下文总字数上限",
+    "type": "int",
+    "default": 8000,
+    "hint": "200—40000；与轮数限制同时生效。"
+  },
+  "recall_limit": {
+    "description": "单轮最多召回记忆数",
+    "type": "int",
+    "default": 6,
+    "hint": "1—20；只检索当前人物和授权场景。"
   }
 }

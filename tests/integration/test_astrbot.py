@@ -9,6 +9,48 @@ import pytest
 pytestmark = [pytest.mark.integration, pytest.mark.asyncio(loop_scope="module")]
 
 
+def dialogue_keys(event):
+    actor = json.dumps(
+        [event.get_platform_name(), event.get_self_id(), event.get_sender_id()], ensure_ascii=False
+    )
+    scope = json.dumps(
+        [event.get_platform_id(), event.get_self_id(), event.unified_msg_origin], ensure_ascii=False
+    )
+    return actor, scope
+
+
+def extraction_rows(call):
+    """A deterministic, instrumented extractor at the external model boundary."""
+    statement = json.loads(call["prompt"])["statement"]
+    candidates = (
+        ("我喜欢喝乌龙茶", "fact", "preference:饮品", "用户喜欢喝乌龙茶"),
+        ("我现在喜欢喝咖啡", "fact", "preference:饮品", "用户现在喜欢喝咖啡"),
+        ("我的爱好是木工", "person", "hobby:木工", "用户的爱好是木工"),
+        ("我家的门禁是734291", "fact", "home:access_code", "用户家的门禁是734291"),
+        ("我读了一篇天文文章", "recent_event", "event:article", "用户读了天文文章"),
+        ("我参观了天文馆", "recent_event", "event:planetarium", "用户参观了天文馆"),
+        ("我观察了月亮", "recent_event", "event:moon", "用户观察了月亮"),
+    )
+    return {
+        "memories": [
+            {"kind": kind, "key": key, "content": content, "evidence": quote, "confidence": 0.8}
+            for quote, kind, key, content in candidates
+            if quote in statement
+        ]
+    }
+
+
+def recall_response(call):
+    """Only return a remembered fact when it actually reaches the model input."""
+    if call["prompt"] == "你还记得我喜欢喝什么吗":
+        if "咖啡" in call["system_prompt"]:
+            return "你现在喜欢喝咖啡。"
+        if "乌龙茶" in call["system_prompt"]:
+            return "你喜欢喝乌龙茶。"
+        return "当前没有可靠的饮品记忆。"
+    return "本地测试回复。"
+
+
 async def test_official_loader_reads_schema_and_initializes(loaded_plugin):
     runtime, plugin = loaded_plugin.runtime, loaded_plugin.plugin
     assert runtime.version == "4.29.4"
@@ -150,3 +192,310 @@ async def test_real_waking_process_and_respond_stages_deliver_once(loaded_plugin
     await scheduler.execute(duplicate)
     assert duplicate.sent_texts == []
     assert len(runtime.providers.providers["session-model"].calls) == 1
+
+
+async def test_p2_automatic_preference_reaches_reply_and_survives_real_reload(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p2-preference"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    provider.responder = recall_response
+    introduced = runtime.event("念晴 我喜欢喝乌龙茶", message_id="p2-preference-introduced")
+    await runtime.dispatch(introduced)
+    actor, scope = dialogue_keys(introduced)
+    memories = await plugin.service.memory.list(actor, scope)
+    assert any("乌龙茶" in item["content"] for item in memories)
+    assert provider.extraction_calls
+
+    recalled = await runtime.dispatch(
+        runtime.event("念晴 你还记得我喜欢喝什么吗", message_id="p2-preference-recall")
+    )
+    assert recalled == ["你喜欢喝乌龙茶。"]
+    assert "乌龙茶" in provider.calls[-1]["system_prompt"]
+    assert provider.calls[-1]["contexts"], "finite multi-turn context must reach the real API"
+
+    await runtime.load({"data_path": "p2-preference"})
+    after_restart = await runtime.dispatch(
+        runtime.event("念晴 你还记得我喜欢喝什么吗", message_id="p2-preference-restarted")
+    )
+    assert after_restart == ["你喜欢喝乌龙茶。"]
+
+
+async def test_p2_correction_replaces_fact_and_removes_stale_context(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p2-correction"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    provider.responder = recall_response
+    introduced = runtime.event("念晴 我喜欢喝乌龙茶", message_id="p2-correction-original")
+    await runtime.dispatch(introduced)
+    actor, scope = dialogue_keys(introduced)
+    memory_id = next(
+        item["id"]
+        for item in await plugin.service.memory.list(actor, scope)
+        if "乌龙茶" in item["content"]
+    )
+    await runtime.dispatch(
+        runtime.event(
+            f"念晴 记忆 纠正 {memory_id} 用户现在喜欢喝咖啡", message_id="p2-correction-update"
+        )
+    )
+    answer = await runtime.dispatch(
+        runtime.event("念晴 你还记得我喜欢喝什么吗", message_id="p2-correction-recall")
+    )
+    assert answer == ["你现在喜欢喝咖啡。"]
+    assert "乌龙茶" not in str(provider.calls[-1])
+    current = await plugin.service.memory.list(actor, scope)
+    assert any("咖啡" in item["content"] for item in current)
+    assert all("乌龙茶" not in item["content"] for item in current)
+
+
+async def test_p2_deleting_source_removes_derived_summary_and_context(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p2-forgetting"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    provider.responder = recall_response
+    introduced = runtime.event(
+        "念晴 我喜欢喝乌龙茶。我的爱好是木工", message_id="p2-forgetting-original"
+    )
+    await runtime.dispatch(introduced)
+    actor, scope = dialogue_keys(introduced)
+    memories = await plugin.service.memory.list(actor, scope)
+    tea_id = next(item["id"] for item in memories if "乌龙茶" in item["content"])
+    craft_id = next(item["id"] for item in memories if "木工" in item["content"])
+    await runtime.dispatch(
+        runtime.event(f"念晴 记忆 总结 {tea_id} {craft_id}", message_id="p2-forgetting-summary")
+    )
+    summaries = await plugin.service.memory.list(actor, scope)
+    assert any(item["kind"] == "summary" and "乌龙茶" in item["content"] for item in summaries)
+    await runtime.dispatch(
+        runtime.event(f"念晴 记忆 删除 {tea_id}", message_id="p2-forgetting-delete")
+    )
+    assert all(
+        "乌龙茶" not in item["content"] for item in await plugin.service.memory.list(actor, scope)
+    )
+    answer = await runtime.dispatch(
+        runtime.event("念晴 你还记得我喜欢喝什么吗", message_id="p2-forgetting-recall")
+    )
+    assert answer == ["当前没有可靠的饮品记忆。"]
+    assert "乌龙茶" not in str(provider.calls[-1])
+    await runtime.load({"data_path": "p2-forgetting"})
+    await runtime.dispatch(
+        runtime.event("念晴 你还记得我喜欢喝什么吗", message_id="p2-forgetting-after-reload")
+    )
+    assert "乌龙茶" not in str(provider.calls[-1])
+
+
+async def test_p2_identity_is_shared_but_private_memory_is_not(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p2-private-boundary"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    introduced = runtime.event("念晴 我家的门禁是734291", message_id="p2-secret-private")
+    await runtime.dispatch(introduced)
+    actor, private_scope = dialogue_keys(introduced)
+    memory = next(
+        item
+        for item in await plugin.service.memory.list(actor, private_scope)
+        if "734291" in item["content"]
+    )
+    for group in ("20011", "20012"):
+        question = runtime.event(
+            "念晴 你知道我家的门禁吗", group=group, message_id=f"p2-secret-{group}"
+        )
+        group_actor, group_scope = dialogue_keys(question)
+        assert group_actor == actor
+        assert group_scope != private_scope
+        await runtime.dispatch(question)
+        assert "734291" not in str(provider.calls[-1])
+        assert await plugin.service.memory.list(group_actor, group_scope) == []
+
+    # A group command cannot grant itself access to an ID from a private scope.
+    await runtime.dispatch(
+        runtime.event(
+            f"念晴 记忆 共享 {memory['id']}", group="20011", message_id="p2-secret-denied"
+        )
+    )
+    assert await plugin.service.memory.list(actor, dialogue_keys(question)[1]) == []
+
+
+async def test_p2_sharing_requires_explicit_owner_command(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p2-explicit-sharing"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    introduced = runtime.event("念晴 我的爱好是木工", message_id="p2-share-original")
+    await runtime.dispatch(introduced)
+    actor, scope = dialogue_keys(introduced)
+    memory = next(
+        item for item in await plugin.service.memory.list(actor, scope) if "木工" in item["content"]
+    )
+    await runtime.dispatch(
+        runtime.event(f"念晴 记忆 共享 {memory['id']}", message_id="p2-share-authorized")
+    )
+    group_event = runtime.event("念晴 你记得我的爱好吗", group="20021", message_id="p2-share-group")
+    await runtime.dispatch(group_event)
+    assert "木工" in provider.calls[-1]["system_prompt"]
+    other_user = runtime.event(
+        "念晴 你记得我的爱好吗", sender="10002", group="20021", message_id="p2-share-other-user"
+    )
+    await runtime.dispatch(other_user)
+    assert "木工" not in str(provider.calls[-1])
+
+
+async def test_p2_persona_configuration_and_evidence_layers_reach_model_after_reload(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    config = {
+        "data_path": "p2-persona",
+        "character_name": "星舟",
+        "character_background": "天文观测爱好者",
+        "character_traits": "简洁且重证据",
+        "core_values": "求真",
+        "core_principles": "不捏造资料",
+    }
+    plugin = await runtime.load(config)
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    provider.responder = lambda call: (
+        "我是星舟，我重视求真。"
+        if "星舟" in call["system_prompt"] and "求真" in call["system_prompt"]
+        else "人格未注入。"
+    )
+    facts = ("我读了一篇天文文章", "我参观了天文馆", "我观察了月亮")
+    for number, statement in enumerate(facts):
+        event = runtime.event(f"念晴 {statement}", message_id=f"p2-persona-evidence-{number}")
+        assert await runtime.dispatch(event) == ["我是星舟，我重视求真。"]
+    actor, scope = dialogue_keys(event)
+    evidence = [item["id"] for item in await plugin.service.memory.list(actor, scope)]
+    assert len(evidence) >= 3
+    assert await plugin.service.persona.change(
+        "evolving", "interests", ["长期天文研究"], evidence[:3], owner=actor, scope=scope
+    )
+    assert await plugin.service.persona.change(
+        "short_term", "focus", ["今晚的月相"], evidence[:1], owner=actor, scope=scope
+    )
+    before = await plugin.service.persona.get()
+    assert before.core.name == "星舟"
+    await runtime.dispatch(runtime.event("念晴 你最近在关注什么", message_id="p2-persona-active"))
+    assert "长期天文研究" in provider.calls[-1]["system_prompt"]
+    assert "今晚的月相" in provider.calls[-1]["system_prompt"]
+    await runtime.dispatch(
+        runtime.event(
+            "念晴 你最近在关注什么", group="20041", message_id="p2-persona-private-boundary"
+        )
+    )
+    assert "长期天文研究" not in provider.calls[-1]["system_prompt"]
+    assert "今晚的月相" not in provider.calls[-1]["system_prompt"]
+    plugin = await runtime.load(config)
+    assert (await plugin.service.persona.get()).model_dump() == before.model_dump()
+    await runtime.dispatch(runtime.event("念晴 重启后继续聊", message_id="p2-persona-restarted"))
+    assert "长期天文研究" in provider.calls[-1]["system_prompt"]
+    await runtime.dispatch(
+        runtime.event(f"念晴 记忆 删除 {evidence[0]}", message_id="p2-persona-forget-evidence")
+    )
+    await runtime.dispatch(
+        runtime.event("念晴 删除依据后继续聊", message_id="p2-persona-after-forget")
+    )
+    assert "长期天文研究" not in provider.calls[-1]["system_prompt"]
+    assert "今晚的月相" not in provider.calls[-1]["system_prompt"]
+
+
+async def test_p2_finite_history_uses_official_messages_and_does_not_mix_users(loaded_plugin):
+    from astrbot.core.agent.message import Message
+
+    runtime = loaded_plugin.runtime
+    await runtime.load(
+        {"data_path": "p2-finite-history", "context_turns": 2, "context_max_chars": 2000}
+    )
+    provider = runtime.providers.providers["session-model"]
+    for number in range(4):
+        await runtime.dispatch(
+            runtime.event(
+                f"念晴 context-turn-{number}", group="20031", message_id=f"p2-context-{number}"
+            )
+        )
+    history = provider.calls[-1]["contexts"]
+    assert history
+    assert all(isinstance(item, Message) for item in history)
+    assert len(history) <= 4
+    assert "context-turn-0" not in str(history)
+    assert "context-turn-2" in str(history)
+    assert sum(len(item.content) for item in history) <= 2000
+    await runtime.dispatch(
+        runtime.event(
+            "念晴 another-user", sender="10002", group="20031", message_id="p2-context-other"
+        )
+    )
+    assert provider.calls[-1]["contexts"] == []
+    await runtime.dispatch(
+        runtime.event("念晴 another-group", group="20032", message_id="p2-context-another-group")
+    )
+    assert provider.calls[-1]["contexts"] == []
+
+
+async def test_p2_unavailable_model_preserves_committed_memories(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p2-model-outage"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    event = runtime.event("念晴 我喜欢喝乌龙茶", message_id="p2-outage-original")
+    await runtime.dispatch(event)
+    actor, scope = dialogue_keys(event)
+    before = await plugin.service.memory.list(actor, scope)
+    assert before
+    provider.failure = RuntimeError("local model unavailable secret-token")
+    answer = await runtime.dispatch(
+        runtime.event("念晴 我现在喜欢喝咖啡", message_id="p2-outage-failed")
+    )
+    assert "secret-token" not in str(answer)
+    assert await plugin.service.memory.list(actor, scope) == before
+    with sqlite3.connect(plugin.store.path) as conn:
+        assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+    provider.failure = None
+    provider.responder = recall_response
+    assert await runtime.dispatch(
+        runtime.event("念晴 你还记得我喜欢喝什么吗", message_id="p2-outage-restored")
+    ) == ["你喜欢喝乌龙茶。"]
+
+
+async def test_p2_natural_correction_replaces_the_same_fact_slot(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p2-natural-correction"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    provider.responder = recall_response
+    first = runtime.event("念晴 我喜欢喝乌龙茶", message_id="p2-natural-original")
+    await runtime.dispatch(first)
+    await runtime.dispatch(runtime.event("念晴 我现在喜欢喝咖啡", message_id="p2-natural-updated"))
+    assert await runtime.dispatch(
+        runtime.event("念晴 你还记得我喜欢喝什么吗", message_id="p2-natural-recalled")
+    ) == ["你现在喜欢喝咖啡。"]
+    actor, scope = dialogue_keys(first)
+    current = await plugin.service.memory.list(actor, scope)
+    assert len([item for item in current if item["key"] == "preference:饮品"]) == 1
+    assert "乌龙茶" not in str(provider.calls[-1])
+
+
+@pytest.mark.parametrize(
+    "extraction_failure", [True, False], ids=["timeout-error", "invalid-output"]
+)
+async def test_p2_extraction_failure_keeps_reply_and_conservative_rule_memory(
+    loaded_plugin, extraction_failure
+):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": f"p2-extraction-failure-{extraction_failure}"})
+    provider = runtime.providers.providers["session-model"]
+    if extraction_failure:
+        provider.extraction_failure = RuntimeError("extractor test failure secret-token")
+    else:
+        provider.extractor = lambda call: "wrong-output-type"
+    event = runtime.event(
+        "念晴 我喜欢喝乌龙茶", message_id=f"p2-extraction-failure-{extraction_failure}"
+    )
+    assert await runtime.dispatch(event) == ["session-model: 我喜欢喝乌龙茶"]
+    actor, scope = dialogue_keys(event)
+    assert any("乌龙茶" in row["content"] for row in await plugin.service.memory.list(actor, scope))
+    with sqlite3.connect(plugin.store.path) as conn:
+        assert "secret-token" not in str(conn.execute("SELECT * FROM audit").fetchall())
+        assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"

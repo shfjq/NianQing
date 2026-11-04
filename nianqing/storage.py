@@ -13,7 +13,7 @@ def utc_now() -> str:
 
 
 class Storage:
-    SCHEMA_VERSION = 1
+    SCHEMA_VERSION = 2
 
     def __init__(self, path: Path):
         self.path = path
@@ -49,6 +49,24 @@ class Storage:
                 ):
                     conn.execute(statement)
                 conn.execute("PRAGMA user_version=1")
+            if version < 2:
+                for statement in (
+                    "CREATE TABLE persons (id TEXT PRIMARY KEY, created_at TEXT NOT NULL)",
+                    "CREATE TABLE memories (id TEXT PRIMARY KEY, owner TEXT NOT NULL REFERENCES persons(id), scope TEXT NOT NULL, origin_scope TEXT NOT NULL, kind TEXT NOT NULL, key TEXT NOT NULL, content TEXT NOT NULL, evidence TEXT NOT NULL, source_event TEXT NOT NULL REFERENCES events(id), confidence REAL NOT NULL, epistemic TEXT NOT NULL, occurred_at TEXT NOT NULL, updated_at TEXT NOT NULL, tokens TEXT NOT NULL, UNIQUE(owner,scope,kind,key))",
+                    "CREATE INDEX memories_owner_scope ON memories(owner,scope,updated_at)",
+                    "CREATE VIRTUAL TABLE memory_fts USING fts5(memory_id UNINDEXED,tokens,tokenize='unicode61')",
+                    "CREATE TRIGGER memory_insert AFTER INSERT ON memories BEGIN INSERT INTO memory_fts(memory_id,tokens) VALUES(new.id,new.tokens); END",
+                    "CREATE TRIGGER memory_delete AFTER DELETE ON memories BEGIN DELETE FROM memory_fts WHERE memory_id=old.id; END",
+                    "CREATE TRIGGER memory_update AFTER UPDATE ON memories BEGIN DELETE FROM memory_fts WHERE memory_id=old.id; INSERT INTO memory_fts(memory_id,tokens) VALUES(new.id,new.tokens); END",
+                    "CREATE TABLE memory_links (source_id TEXT NOT NULL REFERENCES memories(id) ON DELETE CASCADE, derived_id TEXT NOT NULL REFERENCES memories(id) ON DELETE CASCADE, PRIMARY KEY(source_id,derived_id))",
+                    "CREATE TABLE dialogue (event_id TEXT PRIMARY KEY REFERENCES events(id), owner TEXT NOT NULL, scope TEXT NOT NULL, prompt TEXT NOT NULL, response TEXT NOT NULL, at TEXT NOT NULL)",
+                    "CREATE INDEX dialogue_owner_scope ON dialogue(owner,scope,at)",
+                    "CREATE TABLE memory_epochs (owner TEXT PRIMARY KEY, revision INTEGER NOT NULL)",
+                    "CREATE TABLE persona (id INTEGER PRIMARY KEY CHECK(id=1), value TEXT NOT NULL)",
+                    "CREATE TABLE persona_history (id TEXT PRIMARY KEY,layer TEXT NOT NULL,field TEXT NOT NULL,at TEXT NOT NULL,evidence TEXT NOT NULL)",
+                ):
+                    conn.execute(statement)
+                conn.execute("PRAGMA user_version=2")
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:

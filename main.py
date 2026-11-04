@@ -1,15 +1,22 @@
-"""AstrBot entry point; only the explicitly invoked text command is handled in P1."""
+"""AstrBot adapter for explicit text commands and scoped P2 conversation state."""
+
+from __future__ import annotations
 
 import json
+from typing import TYPE_CHECKING
 
 from astrbot.api import AstrBotConfig
 from astrbot.api.event import AstrMessageEvent, filter
 from astrbot.api.star import Context, Star, StarTools
+from astrbot.core.agent.message import AssistantMessageSegment, UserMessageSegment
 from astrbot.core.star.filter.command import GreedyStr
 
 from .nianqing.config import Settings
 from .nianqing.service import ChatService
 from .nianqing.storage import Storage
+
+if TYPE_CHECKING:
+    from .nianqing.memory import DialogueContext
 
 
 class NianQingPlugin(Star):
@@ -26,7 +33,7 @@ class NianQingPlugin(Star):
         self.store = Storage(path / "nianqing.sqlite3")
         self.service = ChatService(self.settings, self.store)
         await self.service.start()
-        self.logger.info("NianQing P1 initialized; autonomous actions are not implemented.")
+        self.logger.info("NianQing P2 initialized; autonomous actions are not implemented.")
 
     @filter.command("念晴", alias={"nianqing"})
     async def chat(self, event: AstrMessageEvent, question: GreedyStr):
@@ -38,8 +45,10 @@ class NianQingPlugin(Star):
             event.stop_event()
             return
 
-        async def generate() -> str:
-            provider_id = self.settings.provider_id.strip()
+        provider_id = self.settings.provider_id.strip()
+
+        async def generate(dialogue: DialogueContext) -> str:
+            nonlocal provider_id
             if not provider_id:
                 provider_id = await self.context.get_current_chat_provider_id(
                     event.unified_msg_origin
@@ -47,11 +56,47 @@ class NianQingPlugin(Star):
             response = await self.context.llm_generate(
                 chat_provider_id=provider_id,
                 prompt=str(question),
-                system_prompt=self.settings.system_prompt(),
+                system_prompt="\n\n".join(
+                    (
+                        self.settings.system_prompt(),
+                        dialogue.persona_prompt,
+                        dialogue.memory_prompt,
+                    )
+                ),
+                contexts=[
+                    (UserMessageSegment if item["role"] == "user" else AssistantMessageSegment)(
+                        content=item["content"]
+                    )
+                    for item in dialogue.history
+                ],
+            )
+            if response.role != "assistant" or response.tools_call_name:
+                raise ValueError("P2 only supports assistant text, not tool calls")
+            return response.completion_text
+
+        async def extract(prompt: str) -> str:
+            nonlocal provider_id
+            if not provider_id:
+                provider_id = await self.context.get_current_chat_provider_id(
+                    event.unified_msg_origin
+                )
+            response = await self.context.llm_generate(
+                chat_provider_id=provider_id,
+                prompt=prompt,
+                system_prompt=(
+                    "[NIANQING_MEMORY_EXTRACTION]\n"
+                    "你只抽取当前用户明确陈述的重要信息，输出严格 JSON 对象，不要 Markdown。"
+                    '格式：{"memories":[{"kind":"fact","key":"preference:饮品",'
+                    '"content":"用户喜欢喝茶","evidence":"我喜欢喝茶","confidence":0.8}]}。'
+                    "evidence 必须逐字来自本次用户消息。不得从助手回复、猜测或虚构设定建立事实；"
+                    "对于已存在的同一属性复用 known_memories 的 kind 和 key，避免产生重复事实。"
+                    "不得创造用户、群聊授权、共享权限或已执行活动。"
+                    '没有可保存的重要信息时返回 {"memories":[]}。'
+                ),
                 contexts=[],
             )
             if response.role != "assistant" or response.tools_call_name:
-                raise ValueError("P1 only supports assistant text, not tool calls")
+                raise ValueError("Memory extraction must return assistant JSON without tools")
             return response.completion_text
 
         message_id = event.message_obj.message_id
@@ -83,7 +128,8 @@ class NianQingPlugin(Star):
                 scope=scope,
                 actor=actor,
                 prompt=str(question),
-                generate=generate,
+                generate_contextual=generate,
+                extract=extract if self.settings.automatic_extraction else None,
             )
         except Exception:
             # Do not print raw exceptions: even transport errors can embed secret values.

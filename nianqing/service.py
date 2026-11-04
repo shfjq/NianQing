@@ -1,11 +1,21 @@
-"""P1 text interaction. No autonomous actions, tools, or invented memories."""
+"""P2 scoped dialogue, validated extraction and explicit memory administration."""
 
 import asyncio
+import json
 from collections.abc import Awaitable, Callable
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .config import Settings
+from .memory import (
+    DialogueContext,
+    Extraction,
+    MemoryDraft,
+    MemoryStore,
+    ambiguous_statement,
+    rule_extract,
+)
+from .persona import PersonaService
 from .storage import Storage
 
 
@@ -28,11 +38,14 @@ class ChatService:
         self.run_id: str | None = None
         self._lock = asyncio.Lock()
         self._closing = False
+        self.memory = MemoryStore(store)
+        self.persona = PersonaService(store)
 
     async def start(self) -> None:
         if self.run_id is not None:
             raise RuntimeError("Service is already started")
         self.run_id = await self.store.initialize(self.settings.model_dump())
+        await self.persona.ensure(self.settings)
         self._closing = False
 
     async def respond(
@@ -42,7 +55,9 @@ class ChatService:
         scope: str,
         actor: str,
         prompt: str,
-        generate: Callable[[], Awaitable[str]],
+        generate: Callable[[], Awaitable[str]] | None = None,
+        generate_contextual: Callable[[DialogueContext], Awaitable[str]] | None = None,
+        extract: Callable[[str], Awaitable[str]] | None = None,
     ) -> str | None:
         async with self._lock:
             if self.run_id is None or self._closing:
@@ -50,7 +65,7 @@ class ChatService:
             if not self.settings.enabled:
                 return "念晴已停用，可在 AstrBot 插件配置中启用。"
             if not prompt.strip():
-                return "请使用 /念晴 想说的话。当前为 P1 基础交互版本。"
+                return "请使用 /念晴 想说的话，或 /念晴 记忆 查看、/念晴 人格 查看。"
             if len(prompt) > self.settings.max_input_chars:
                 return f"消息过长，请控制在 {self.settings.max_input_chars} 字以内。"
             if not event_id or not scope or not actor:
@@ -58,8 +73,81 @@ class ChatService:
             if not await self.store.claim(event_id, scope, actor, self.run_id):
                 return None
             try:
+                managed = await self._management(actor, scope, event_id, prompt)
+                if managed is not None:
+                    await self.store.finish(event_id, "generated", "management_result_generated")
+                    return managed
+                context = await self.memory.prepare(
+                    actor,
+                    scope,
+                    prompt,
+                    self.settings.recall_limit,
+                    self.settings.context_turns,
+                    self.settings.context_max_chars,
+                )
+                context.persona_prompt = await self.persona.render(owner=actor, scope=scope)
                 async with asyncio.timeout(self.settings.model_timeout_seconds):
-                    reply = Reply(text=await generate()).text
+                    if generate_contextual is not None:
+                        reply = Reply(text=await generate_contextual(context)).text
+                    elif generate is not None:
+                        reply = Reply(text=await generate()).text
+                    else:
+                        raise ValueError("No model adapter")
+                drafts = []
+                if self.settings.automatic_extraction:
+                    drafts = rule_extract(prompt)
+                    if extract is not None and not ambiguous_statement(prompt):
+                        try:
+                            payload = json.dumps(
+                                {"statement": prompt, "known_memories": context.memories},
+                                ensure_ascii=False,
+                            )
+                            async with asyncio.timeout(
+                                min(10, self.settings.model_timeout_seconds)
+                            ):
+                                raw = await extract(payload)
+                                if len(raw) > 20000:
+                                    raise ValueError("Extraction response too large")
+                                extracted = Extraction.model_validate_json(raw)
+                            # Store verbatim quoted evidence, never model-invented paraphrases.
+                            # Conservative ambiguity filtering also applies to model proposals.
+                            if not ambiguous_statement(prompt):
+                                proposed = [
+                                    MemoryDraft.model_validate(
+                                        {**d.model_dump(), "content": d.evidence}
+                                    )
+                                    for d in extracted.memories
+                                    if d.evidence in prompt
+                                ]
+                                by_slot = {(d.kind, d.key): d for d in drafts}
+                                seen_evidence = {d.evidence for d in drafts}
+                                for draft in proposed:
+                                    if not any(
+                                        draft.evidence in seen or seen in draft.evidence
+                                        for seen in seen_evidence
+                                    ):
+                                        by_slot[(draft.kind, draft.key)] = draft
+                                        seen_evidence.add(draft.evidence)
+                                drafts = list(by_slot.values())
+                        except asyncio.CancelledError:
+                            raise
+                        except Exception:
+                            # Bad extraction must not discard a valid reply or existing memories.
+                            pass
+                committed = await self.memory.commit_turn(
+                    actor,
+                    scope,
+                    event_id,
+                    prompt,
+                    reply,
+                    drafts,
+                    context.epoch,
+                    self.settings.context_turns,
+                    self.settings.context_max_chars,
+                )
+                if not committed:
+                    await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
+                    return "记忆权限或内容已变化，本次结果已撤回，请重新发送。"
             except asyncio.CancelledError:
                 await self.store.finish(event_id, "interrupted", "cancelled_no_replay")
                 raise
@@ -72,6 +160,56 @@ class ChatService:
                 return "本次模型调用未完成，请稍后发送一条新消息重试。"
             await self.store.finish(event_id, "generated", "text_generated_delivery_unconfirmed")
             return reply
+
+    async def _management(self, actor: str, scope: str, event_id: str, prompt: str) -> str | None:
+        if prompt.strip() in {"人格 查看", "人格 状态"}:
+            return await self.persona.render(owner=actor, scope=scope)
+        if not (prompt.strip() == "记忆" or prompt.startswith("记忆 ")):
+            return None
+        parts = prompt.split(maxsplit=3)
+        command = parts[1] if len(parts) > 1 else ""
+        try:
+            if command in {"列表", "查看"}:
+                memories = await self.memory.list(actor, scope)
+                return (
+                    "\n".join(
+                        f"{row['id']} [{row['kind']}/用户陈述] {row['content']}" for row in memories
+                    )
+                    or "当前场景没有可查看的记忆。"
+                )
+            if command == "删除" and len(parts) == 3:
+                deleted = await self.memory.delete(actor, scope, parts[2])
+                return (
+                    "已删除记忆及其派生内容，相关上下文已清理。"
+                    if deleted
+                    else "未找到当前场景有权操作的记忆。"
+                )
+            if command == "纠正" and len(parts) == 4:
+                corrected = await self.memory.correct(
+                    actor, scope, parts[2], parts[3], event_id, parts[3]
+                )
+                return (
+                    "已纠正记忆并清理旧摘要和上下文。"
+                    if corrected
+                    else "未找到当前场景有权操作的记忆。"
+                )
+            if command in {"共享", "取消共享"} and len(parts) == 3:
+                changed = await self.memory.share(
+                    actor, scope, parts[2], revoke=command == "取消共享"
+                )
+                if not changed:
+                    return "未找到当前场景有权操作的记忆。"
+                return (
+                    "已取消跨场景共享。"
+                    if command == "取消共享"
+                    else "已授权同一人物在其他场景使用此记忆。"
+                )
+            if command in {"总结", "合并"} and len(parts) >= 3:
+                summary_id = await self.memory.summarize(actor, scope, prompt.split()[2:])
+                return f"已生成带来源依赖的合并摘要：{summary_id}"
+        except (ValueError, TypeError):
+            return "操作未完成：请检查记忆 ID、权限和参数格式。"
+        return "记忆命令：列表；删除 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"
 
     async def close(self) -> None:
         self._closing = True

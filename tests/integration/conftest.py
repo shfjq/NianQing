@@ -54,7 +54,11 @@ async def astrbot_runtime(tmp_path_factory):
             super().__init__({"id": provider_id, "type": "nianqing_test"}, {})
             self.provider_id = provider_id
             self.calls = []
+            self.extraction_calls = []
             self.failure = None
+            self.extraction_failure = None
+            self.extractor = None
+            self.responder = None
 
         def get_current_key(self):
             return ""
@@ -69,10 +73,24 @@ async def astrbot_runtime(tmp_path_factory):
             return ["local-test"]
 
         async def text_chat(self, prompt=None, **kwargs):
-            self.calls.append({"prompt": prompt, **kwargs})
+            call = {"prompt": prompt, **kwargs}
+            if "[NIANQING_MEMORY_EXTRACTION]" in (kwargs.get("system_prompt") or ""):
+                self.extraction_calls.append(call)
+                if self.extraction_failure is not None:
+                    raise self.extraction_failure
+                result = self.extractor(call) if self.extractor is not None else {"memories": []}
+                return LLMResponse(
+                    role="assistant", completion_text=json.dumps(result, ensure_ascii=False)
+                )
+            self.calls.append(call)
             if self.failure is not None:
                 raise self.failure
-            return LLMResponse(role="assistant", completion_text=f"{self.provider_id}: {prompt}")
+            result = (
+                self.responder(call)
+                if self.responder is not None
+                else f"{self.provider_id}: {prompt}"
+            )
+            return LLMResponse(role="assistant", completion_text=result)
 
     class LocalProviderManager:
         def __init__(self):
@@ -197,7 +215,11 @@ async def astrbot_runtime(tmp_path_factory):
 async def loaded_plugin(astrbot_runtime):
     for provider in astrbot_runtime.providers.providers.values():
         provider.calls.clear()
+        provider.extraction_calls.clear()
         provider.failure = None
+        provider.extraction_failure = None
+        provider.extractor = None
+        provider.responder = None
     astrbot_runtime.providers.selections.clear()
     plugin = await astrbot_runtime.load({})
     return SimpleNamespace(runtime=astrbot_runtime, plugin=plugin)
