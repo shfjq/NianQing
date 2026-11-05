@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，P4 持续时间、四级目标与受控自主内部活动。
-version: v0.4.0
+desc: 念晴角色系统，P5 受权限与真实事件约束的 QQ 自主社交。
+version: v0.5.0
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

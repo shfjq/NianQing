@@ -97,7 +97,7 @@
     "description": "启用自主内部活动",
     "type": "bool",
     "default": true,
-    "hint": "仅内置已授权内部活动；不执行QQ主动消息或网络工具。"
+    "hint": "控制自主唤醒及执行；QQ外部操作还必须开启QQ总权限和各项独立权限。"
   },
   "activity_interval_minutes": {
     "description": "自主唤醒间隔分钟",
@@ -134,5 +134,210 @@
     "type": "string",
     "default": "Asia/Shanghai",
     "hint": "IANA时区名；重要时间与任务UTC存储。"
+  },
+  "qq": {
+    "description": "P5 QQ平台行为与自主权限",
+    "type": "object",
+    "items": {
+      "enabled": {
+        "description": "启用QQ自主社交总权限",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_private": {
+        "description": "允许主动私聊",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_group": {
+        "description": "允许群聊参与",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_poke": {
+        "description": "允许拍一拍",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_stranger_private": {
+        "description": "允许群成员临时私聊",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_friend_requests": {
+        "description": "允许主动好友申请（当前接口不可用）",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_accept_friend": {
+        "description": "允许接受好友申请",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_reject_friend": {
+        "description": "允许拒绝好友申请",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_delete_friend": {
+        "description": "允许自主删除好友",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_leave_group": {
+        "description": "允许自主退出群聊",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_signature": {
+        "description": "允许更新个性签名",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_qzone_read": {
+        "description": "允许读取QQ空间",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_qzone_like": {
+        "description": "允许空间点赞",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_qzone_comment": {
+        "description": "允许空间评论及回复",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "allow_qzone_post": {
+        "description": "允许发布空间动态",
+        "type": "bool",
+        "default": false,
+        "hint": "默认关闭；仅对预先授权的测试或部署启用。删除好友与退群无需逐次批准，仍校验保护名单、准确ID和真实事件依据。"
+      },
+      "poke_response": {
+        "description": "拍一拍回应方式 auto/poke/text/both/none",
+        "type": "string",
+        "default": "auto"
+      },
+      "start_hour": {
+        "description": "主动联系开始小时",
+        "type": "int",
+        "default": 9
+      },
+      "end_hour": {
+        "description": "主动联系结束小时",
+        "type": "int",
+        "default": 22
+      },
+      "private_daily_limit": {
+        "description": "每联系人每日主动私聊上限",
+        "type": "int",
+        "default": 1
+      },
+      "group_daily_limit": {
+        "description": "每群每日主动参与上限",
+        "type": "int",
+        "default": 3
+      },
+      "poke_daily_limit": {
+        "description": "每对象每日主动拍一拍上限",
+        "type": "int",
+        "default": 1
+      },
+      "operation_daily_limit": {
+        "description": "每日管理或公开变更上限",
+        "type": "int",
+        "default": 3
+      },
+      "unanswered_limit": {
+        "description": "连续主动联系未回应上限",
+        "type": "int",
+        "default": 2
+      },
+      "protected_friends": {
+        "description": "禁止删除的QQ号",
+        "type": "list",
+        "default": []
+      },
+      "protected_groups": {
+        "description": "禁止退出的群号",
+        "type": "list",
+        "default": []
+      },
+      "allowed_users": {
+        "description": "允许联系的QQ号（空列表不额外限制）",
+        "type": "list",
+        "default": []
+      },
+      "allowed_groups": {
+        "description": "允许参与的群号（空列表不额外限制）",
+        "type": "list",
+        "default": []
+      },
+      "per_contact": {
+        "description": "各联系人偏好配置",
+        "type": "dict",
+        "default": {},
+        "hint": "按准确数字ID映射 daily_limit、unanswered_limit、dnd、blocked、start_hour、end_hour；不复制关系状态。"
+      },
+      "per_group": {
+        "description": "各群行为配置",
+        "type": "dict",
+        "default": {},
+        "hint": "按准确数字ID映射 daily_limit、unanswered_limit、dnd、blocked、start_hour、end_hour；不复制关系状态。"
+      },
+      "qq_extensions": {
+        "description": "当前NapCat部署已支持的扩展API名",
+        "type": "list",
+        "default": []
+      }
+    },
+    "default": {
+      "enabled": false,
+      "allow_private": false,
+      "allow_group": false,
+      "allow_poke": false,
+      "allow_stranger_private": false,
+      "allow_friend_requests": false,
+      "allow_accept_friend": false,
+      "allow_reject_friend": false,
+      "allow_delete_friend": false,
+      "allow_leave_group": false,
+      "allow_signature": false,
+      "allow_qzone_read": false,
+      "allow_qzone_like": false,
+      "allow_qzone_comment": false,
+      "allow_qzone_post": false,
+      "poke_response": "auto",
+      "start_hour": 9,
+      "end_hour": 22,
+      "private_daily_limit": 1,
+      "group_daily_limit": 3,
+      "poke_daily_limit": 1,
+      "operation_daily_limit": 3,
+      "unanswered_limit": 2,
+      "protected_friends": [],
+      "protected_groups": [],
+      "allowed_users": [],
+      "allowed_groups": [],
+      "per_contact": {},
+      "per_group": {},
+      "qq_extensions": []
+    }
   }
 }

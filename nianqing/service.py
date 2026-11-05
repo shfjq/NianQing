@@ -20,6 +20,7 @@ from .memory import (
     rule_extract,
 )
 from .persona import PersonaService
+from .qq import QQSocialService
 from .social import SocialService
 from .storage import Storage, utc_now
 
@@ -48,6 +49,9 @@ class ChatService:
         self.social = SocialService(store)
         self.activity = ActivityEngine(settings, store, self.memory, self.persona, self.social)
         self.goals = self.activity.goals
+        self.qq = QQSocialService(
+            settings, store, self.memory, self.persona, self.social, self.activity
+        )
 
     async def start(self) -> None:
         if self.run_id is not None:
@@ -55,6 +59,7 @@ class ChatService:
         self.run_id = await self.store.initialize(self.settings.model_dump())
         await self.persona.ensure(self.settings)
         await self.activity.start(self.run_id)
+        await self.qq.start()
         self._closing = False
 
     async def respond(
@@ -254,6 +259,31 @@ class ChatService:
     async def _management(
         self, actor: str, scope: str, event_id: str, prompt: str, is_admin: bool = False
     ) -> str | None:
+        if prompt.strip() == "QQ 能力":
+            return (
+                "\n".join(
+                    f"{a.platform_id}/{a.self_id}: {json.dumps(a.capabilities(), ensure_ascii=False)}"
+                    for a in self.qq.adapters.values()
+                )
+                or "当前未连接可用 QQ 适配器。"
+            )
+        if prompt.strip() == "QQ 活动":
+            rows = await self.qq.ledger.db(
+                lambda conn: [
+                    dict(r)
+                    for r in conn.execute(
+                        "SELECT id,kind,status FROM qq_operations WHERE actor=? AND scope=? ORDER BY created_at DESC LIMIT 20",
+                        (actor, scope),
+                    )
+                ]
+            )
+            return (
+                "\n".join(f"{r['id']} [{r['kind']}/{r['status']}]" for r in rows)
+                or "当前场景暂无 QQ 操作。"
+            )
+        if prompt.strip().startswith("QQ 取消 "):
+            cancelled = await self.qq.cancel(prompt.strip().split(maxsplit=2)[2], actor, scope)
+            return "已取消后续执行。" if cancelled else "未找到有权取消的待执行操作。"
         if prompt.strip() == "目标 查看":
             goals = await self.goals.list(actor, scope, include_closed=True)
             return (

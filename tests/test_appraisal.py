@@ -167,6 +167,10 @@ async def test_schema2_upgrade_preserves_memory_persona_without_inventing_social
     # Reconstruct the actual pre-P3 schema; all P2 tables and data remain intact.
     with sqlite3.connect(path) as conn:
         for table in (
+            "qq_operations",
+            "qq_requests",
+            "qq_contacts",
+            "qq_inbound",
             "activity_decisions",
             "activity_triggers",
             "activity_budget",

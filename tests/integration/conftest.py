@@ -40,6 +40,7 @@ async def astrbot_runtime(tmp_path_factory):
     from astrbot.core.message.components import Plain
     from astrbot.core.platform import AstrBotMessage, AstrMessageEvent, MessageMember, MessageType
     from astrbot.core.platform.platform_metadata import PlatformMetadata
+    from astrbot.core.platform.sources.aiocqhttp.aiocqhttp_platform_adapter import AiocqhttpAdapter
     from astrbot.core.provider.entities import LLMResponse, ProviderMeta
     from astrbot.core.provider.provider import Provider
     from astrbot.core.star.context import Context
@@ -156,7 +157,7 @@ async def astrbot_runtime(tmp_path_factory):
         config=astrbot_config,
         db=db_helper,
         provider_manager=provider_manager,
-        platform_manager=SimpleNamespace(get_insts=lambda: []),
+        platform_manager=SimpleNamespace(platform_insts=[], get_insts=lambda: []),
         conversation_manager=None,
         message_history_manager=None,
         persona_manager=None,
@@ -176,10 +177,58 @@ async def astrbot_runtime(tmp_path_factory):
             await super().send(message)
             self.sent_texts.extend(component.text for component in message.chain)
 
+    class CapturingQQBot:
+        """Only the network boundary is replaced, after real OneBot event conversion."""
+
+        def __init__(self):
+            self.calls = []
+            self.responses = {}
+            self.failure = None
+
+        async def call_action(self, action, **parameters):
+            self.calls.append((action, parameters))
+            if self.failure is not None:
+                raise self.failure
+            if action in self.responses:
+                response = self.responses[action]
+                return response(parameters) if callable(response) else response
+            if action == "get_login_info":
+                return {"user_id": 99999}
+            if action in {"send_private_msg", "send_group_msg"}:
+                return {"message_id": len(self.calls)}
+            if action in {"get_friend_list", "get_group_list"}:
+                return []
+            return {}
+
+        async def send_private_msg(self, **parameters):
+            return await self.call_action("send_private_msg", **parameters)
+
+        async def send_group_msg(self, **parameters):
+            return await self.call_action("send_group_msg", **parameters)
+
+    qq_bot = CapturingQQBot()
+    qq_adapter = AiocqhttpAdapter(
+        {"id": "qq-test", "ws_reverse_host": "127.0.0.1", "ws_reverse_port": 0},
+        {},
+        asyncio.Queue(),
+    )
+    qq_adapter.bot = qq_bot
+
+    async def qq_event(payload):
+        from aiocqhttp import Event
+
+        raw = Event.from_payload({"self_id": 99999, "time": 1_794_000_000, **payload})
+        assert raw is not None
+        converted = await qq_adapter.convert_message(raw)
+        assert converted is not None
+        await qq_adapter.handle_msg(converted)
+        return await qq_adapter._event_queue.get()
+
     async def load(config=None):
         if config is not None:
             schema = json.loads((destination / "_conf_schema.json").read_text(encoding="utf-8"))
-            defaults = {key: value["default"] for key, value in schema.items()}
+            # AstrBot object nodes derive their defaults from nested items on load.
+            defaults = {key: value.get("default", {}) for key, value in schema.items()}
             defaults.update(config)
             config_path.parent.mkdir(parents=True, exist_ok=True)
             config_path.write_text(json.dumps(defaults, ensure_ascii=False), encoding="utf-8")
@@ -239,6 +288,9 @@ async def astrbot_runtime(tmp_path_factory):
         cron_manager=cron_manager,
         load=load,
         event=event,
+        qq_event=qq_event,
+        qq_bot=qq_bot,
+        qq_adapter=qq_adapter,
         dispatch=dispatch,
         star_map=star_map,
     )
@@ -260,6 +312,9 @@ async def astrbot_runtime(tmp_path_factory):
 
 @pytest_asyncio.fixture(loop_scope="module")
 async def loaded_plugin(astrbot_runtime):
+    astrbot_runtime.qq_bot.calls.clear()
+    astrbot_runtime.qq_bot.responses.clear()
+    astrbot_runtime.qq_bot.failure = None
     for provider in astrbot_runtime.providers.providers.values():
         provider.calls.clear()
         provider.extraction_calls.clear()

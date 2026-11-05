@@ -13,7 +13,7 @@ def utc_now() -> str:
 
 
 class Storage:
-    SCHEMA_VERSION = 4
+    SCHEMA_VERSION = 5
 
     def __init__(self, path: Path):
         self.path = path
@@ -91,6 +91,17 @@ class Storage:
                 ):
                     conn.execute(statement)
                 conn.execute("PRAGMA user_version=4")
+            if version < 5:
+                for statement in (
+                    "CREATE TABLE qq_contacts(platform_id TEXT NOT NULL,self_id TEXT NOT NULL,user_id TEXT NOT NULL,group_id TEXT NOT NULL DEFAULT '',actor TEXT NOT NULL,scope TEXT NOT NULL,known INTEGER NOT NULL DEFAULT 1,is_friend INTEGER NOT NULL DEFAULT 0,unanswered INTEGER NOT NULL DEFAULT 0,declined INTEGER NOT NULL DEFAULT 0,dnd INTEGER NOT NULL DEFAULT 0,blocked INTEGER NOT NULL DEFAULT 0,last_interaction_at TEXT,updated_at TEXT NOT NULL,PRIMARY KEY(platform_id,self_id,user_id,group_id))",
+                    "CREATE TABLE qq_inbound(event_id TEXT PRIMARY KEY,kind TEXT NOT NULL,at TEXT NOT NULL)",
+                    "CREATE TABLE qq_operations(id TEXT PRIMARY KEY,platform_id TEXT NOT NULL,self_id TEXT NOT NULL,user_id TEXT NOT NULL,group_id TEXT NOT NULL DEFAULT '',actor TEXT NOT NULL,scope TEXT NOT NULL,kind TEXT NOT NULL,status TEXT NOT NULL,payload TEXT NOT NULL,evidence TEXT NOT NULL,event_id TEXT,created_at TEXT NOT NULL,due_at TEXT NOT NULL,expires_at TEXT NOT NULL,started_at TEXT,finished_at TEXT,result TEXT NOT NULL,dedup_key TEXT NOT NULL UNIQUE)",
+                    "CREATE INDEX qq_operations_due ON qq_operations(status,due_at)",
+                    "CREATE INDEX qq_operations_target ON qq_operations(platform_id,self_id,user_id,group_id,started_at)",
+                    "CREATE TABLE qq_requests(platform_id TEXT NOT NULL,self_id TEXT NOT NULL,flag TEXT NOT NULL,user_id TEXT NOT NULL,actor TEXT NOT NULL,scope TEXT NOT NULL,event_id TEXT NOT NULL,status TEXT NOT NULL,received_at TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(platform_id,self_id,flag))",
+                ):
+                    conn.execute(statement)
+                conn.execute("PRAGMA user_version=5")
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:

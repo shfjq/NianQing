@@ -83,7 +83,7 @@ async def test_official_loader_reads_schema_and_initializes(loaded_plugin):
     assert plugin.service is not None
     assert plugin.store is not None
     assert list((runtime.root / "data" / "plugin_data").rglob("nianqing.sqlite3"))
-    saved_config = json.loads(runtime.config_path.read_text(encoding="utf-8"))
+    saved_config = json.loads(runtime.config_path.read_text(encoding="utf-8-sig"))
     assert saved_config["model_timeout_seconds"] == 45
 
 
@@ -1118,3 +1118,347 @@ async def test_p4_autonomous_interest_and_goal_affect_reply_and_survive_official
     saved = await reloaded.service.goals.list(actor, scope)
     assert [goal.model_dump() for goal in saved] == [goal.model_dump() for goal in goals]
     assert (await reloaded.service.persona.project(actor, scope)) == persona
+
+
+async def qq_message(runtime, text, *, sender=10001, group=None, message_id=9001, at_self=False):
+    segments = [{"type": "text", "data": {"text": text}}]
+    if at_self:
+        segments.insert(0, {"type": "at", "data": {"qq": "99999"}})
+    payload = {
+        "post_type": "message",
+        "message_type": "group" if group else "private",
+        "sub_type": "normal" if group else "friend",
+        "user_id": sender,
+        "sender": {"user_id": sender, "nickname": "QQ集成测试用户"},
+        "message_id": message_id,
+        "message": segments,
+        "raw_message": text,
+    }
+    if group:
+        payload["group_id"] = group
+    return await runtime.qq_event(payload)
+
+
+async def test_p5_disabled_filter_does_not_wake_unaddressed_group_messages(loaded_plugin):
+    from astrbot.core.star.star_handler import star_handlers_registry
+
+    runtime, plugin = loaded_plugin.runtime, loaded_plugin.plugin
+    event = await qq_message(runtime, "普通群讨论", group=20001)
+    handlers = star_handlers_registry.get_handlers_by_module_name(runtime.module_path)
+    handler = next(item for item in handlers if item.handler_name == "qq_input")
+    assert plugin.settings.qq.enabled is False
+    assert not all(
+        item.filter(event, runtime.context.get_config()) for item in handler.event_filters
+    )
+    assert runtime.qq_bot.calls == []
+
+
+async def test_p5_real_onebot_private_event_replies_without_command(loaded_plugin):
+    from astrbot.core.platform.sources.aiocqhttp.aiocqhttp_message_event import (
+        AiocqhttpMessageEvent,
+    )
+
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {"data_path": "p5-normal-private", "qq": {"enabled": True, "allow_private": True}}
+    )
+    event = await qq_message(runtime, "你好，我喜欢天文学", message_id=9002)
+    assert isinstance(event, AiocqhttpMessageEvent)
+    scheduler = await official_pipeline(runtime)
+    await scheduler.execute(event)
+    sends = [
+        parameters for action, parameters in runtime.qq_bot.calls if action == "send_private_msg"
+    ]
+    assert len(sends) == 1
+    assert sends[0]["user_id"] == 10001
+    assert any("你好，我喜欢天文学" in part["data"]["text"] for part in sends[0]["message"])
+    provider = runtime.providers.providers["session-model"]
+    assert len(provider.calls) == 1
+    assert (
+        "近期情绪" in provider.calls[-1]["system_prompt"]
+        or "情绪" in provider.calls[-1]["system_prompt"]
+    )
+    actor, scope = dialogue_keys(event)
+    assert await plugin.service.memory.list(actor, scope)
+
+
+async def test_p5_real_onebot_group_at_uses_current_scope_without_private_secret(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p5-real-at-private-isolation",
+            "qq": {"enabled": True, "allow_private": True, "allow_group": True},
+        }
+    )
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    pipeline = await official_pipeline(runtime)
+    private = await qq_message(runtime, "我家的门禁是734291", message_id=9003)
+    await pipeline.execute(private)
+    actor, private_scope = dialogue_keys(private)
+    assert "734291" in str(await plugin.service.memory.list(actor, private_scope))
+    group = await qq_message(runtime, "我们聊聊木工", group=20001, message_id=9004, at_self=True)
+    incoming = plugin._qq_inbound(group)
+    assert incoming.at_self is True and incoming.group_id == "20001"
+    await pipeline.execute(group)
+    same_actor, group_scope = dialogue_keys(group)
+    assert same_actor == actor and group_scope != private_scope
+    sends = [
+        parameters for action, parameters in runtime.qq_bot.calls if action == "send_group_msg"
+    ]
+    assert len(sends) == 1 and sends[0]["group_id"] == 20001
+    assert "734291" not in str(provider.calls[-1])
+
+
+async def test_p5_unaddressed_group_message_is_observed_without_immediate_reply(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {"data_path": "p5-group-observe", "qq": {"enabled": True, "allow_group": True}}
+    )
+    event = await qq_message(runtime, "我对天文学感兴趣，谢谢大家", group=20002, message_id=9005)
+    pipeline = await official_pipeline(runtime)
+    await pipeline.execute(event)
+    assert not [
+        call for call in runtime.qq_bot.calls if call[0] in {"send_private_msg", "send_group_msg"}
+    ]
+    assert runtime.providers.providers["session-model"].calls == []
+    actor, scope = dialogue_keys(event)
+    assert (await plugin.service.social.relationship(actor, scope)).first_impression is not None
+
+
+async def test_p5_enabled_command_is_not_also_processed_as_plain_qq_input(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    await runtime.load(
+        {"data_path": "p5-command-single", "qq": {"enabled": True, "allow_private": True}}
+    )
+    event = await qq_message(runtime, "/念晴 只回复一次", message_id=9006)
+    await (await official_pipeline(runtime)).execute(event)
+    assert len(runtime.providers.providers["session-model"].calls) == 1
+    assert len([call for call in runtime.qq_bot.calls if call[0] == "send_private_msg"]) == 1
+
+
+async def test_p5_same_onebot_message_is_not_replied_twice(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    await runtime.load(
+        {"data_path": "p5-inbound-dedup", "qq": {"enabled": True, "allow_private": True}}
+    )
+    pipeline = await official_pipeline(runtime)
+    for _ in range(2):
+        await pipeline.execute(await qq_message(runtime, "同一条平台消息", message_id=9007))
+    assert len(runtime.providers.providers["session-model"].calls) == 1
+    assert len([call for call in runtime.qq_bot.calls if call[0] == "send_private_msg"]) == 1
+
+
+async def test_p5_friend_request_uses_flag_instead_of_framework_random_uuid(loaded_plugin):
+    runtime, plugin = loaded_plugin.runtime, loaded_plugin.plugin
+    payload = {
+        "post_type": "request",
+        "request_type": "friend",
+        "user_id": 10002,
+        "flag": "stable-request-flag",
+        "comment": "我们在群里聊过天文",
+    }
+    first = await runtime.qq_event(payload)
+    second = await runtime.qq_event(payload)
+    assert first.message_obj.message_id != second.message_obj.message_id
+    incoming = plugin._qq_inbound(first)
+    duplicate = plugin._qq_inbound(second)
+    assert incoming.kind == "friend_request"
+    assert incoming.request_flag == "stable-request-flag"
+    assert incoming.text == payload["comment"]
+    assert incoming.event_id == duplicate.event_id
+
+
+async def test_p5_poke_normalization_has_stable_id_and_ignores_self_echo(loaded_plugin):
+    runtime, plugin = loaded_plugin.runtime, loaded_plugin.plugin
+    payload = {
+        "post_type": "notice",
+        "notice_type": "notify",
+        "sub_type": "poke",
+        "user_id": 10001,
+        "target_id": 99999,
+        "group_id": 20001,
+        "time": 1_794_000_000,
+    }
+    first = await runtime.qq_event(payload)
+    duplicate = await runtime.qq_event(payload)
+    assert first.message_obj.message_id != duplicate.message_obj.message_id
+    assert plugin._qq_inbound(first).kind == "poke"
+    assert plugin._qq_inbound(first).event_id == plugin._qq_inbound(duplicate).event_id
+    assert (
+        plugin._qq_inbound(
+            await runtime.qq_event({**payload, "user_id": 99999, "target_id": 10001})
+        )
+        is None
+    )
+    assert plugin._qq_inbound(await runtime.qq_event({**payload, "target_id": 10002})) is None
+
+
+async def test_p5_native_notice_request_route_is_permission_gated(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    await runtime.load({"data_path": "p5-native-notice-default-denied", "qq": {"enabled": True}})
+    pipeline = await official_pipeline(runtime)
+    payloads = [
+        {
+            "post_type": "notice",
+            "notice_type": "notify",
+            "sub_type": "poke",
+            "user_id": 10001,
+            "target_id": 99999,
+        },
+        {
+            "post_type": "request",
+            "request_type": "friend",
+            "user_id": 10002,
+            "flag": "native-route-request",
+            "comment": "你好",
+        },
+    ]
+    for payload in payloads:
+        await pipeline.execute(await runtime.qq_event(payload))
+    assert runtime.qq_bot.calls == []
+    assert runtime.providers.providers["session-model"].calls == []
+
+
+async def test_p5_social_tick_uses_the_existing_native_job(loaded_plugin):
+    from unittest.mock import AsyncMock
+
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p5-one-native-tick", "qq": {"enabled": True}})
+    original = plugin.service.qq.tick
+    original_wake = plugin.service.activity.wake
+    tick = AsyncMock(return_value={"status": "rest"})
+    wake = AsyncMock(return_value={"status": "rest"})
+    plugin.service.qq.tick = tick
+    plugin.service.activity.wake = wake
+    try:
+        await plugin._autonomy_tick()
+    finally:
+        plugin.service.qq.tick = original
+        plugin.service.activity.wake = original_wake
+    assert tick.await_count == 1 and wake.await_count == 0
+    assert (
+        len(
+            [
+                job
+                for job in runtime.cron_manager.scheduler.get_jobs()
+                if job.id == plugin._autonomy_job_id
+            ]
+        )
+        == 1
+    )
+
+
+async def test_p5_proactive_composition_uses_official_provider_without_tool_calls(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p5-official-social-composition",
+            "provider_id": "configured-model",
+            "qq": {"enabled": True},
+        }
+    )
+    provider = runtime.providers.providers["configured-model"]
+    provider.responder = lambda call: "最近我们聊到天文学，想继续交流吗？有空再聊就好。"
+    result = await plugin.service.qq.generate(
+        {"persona": {"core": {"name": "念晴"}}, "memories": [], "relationship": {"actor": "test"}}
+    )
+    assert result == "最近我们聊到天文学，想继续交流吗？有空再聊就好。"
+    assert len(provider.calls) == 1
+    assert "[NIANQING_QQ_SOCIAL]" in provider.calls[0]["system_prompt"]
+    assert provider.calls[0]["contexts"] == []
+    assert not provider.calls[0].get("func_tool")
+    assert runtime.providers.providers["session-model"].calls == []
+
+
+async def test_p5_platform_identity_uses_official_client_read_only_query(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    original = runtime.context.platform_manager.get_insts
+    runtime.context.platform_manager.get_insts = lambda: [runtime.qq_adapter]
+    try:
+        plugin = await runtime.load(
+            {"data_path": "p5-platform-registration", "qq": {"enabled": True}}
+        )
+        await plugin._register_qq_platforms()
+    finally:
+        runtime.context.platform_manager.get_insts = original
+    assert len(runtime.qq_bot.calls) == 2
+    assert all(action == "get_login_info" for action, _ in runtime.qq_bot.calls)
+
+
+async def test_p5_nonqq_platform_is_not_normalized_or_registered(loaded_plugin):
+    from astrbot.core.platform.platform_metadata import PlatformMetadata
+
+    runtime, plugin = loaded_plugin.runtime, loaded_plugin.plugin
+    event = runtime.event("普通文本", message_id="not-qq")
+    event.platform_meta = PlatformMetadata(
+        name="telegram", description="isolated", id="telegram-test"
+    )
+    assert plugin._qq_inbound(event) is None
+    plugin._register_qq_transport(event)
+    assert runtime.qq_bot.calls == []
+
+
+async def test_p5_registered_native_timer_sends_through_captured_official_qq_client(loaded_plugin):
+    from apscheduler.events import EVENT_JOB_EXECUTED
+
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p5-real-native-proactive-send",
+            "provider_id": "configured-model",
+            "qq": {"enabled": True, "allow_private": True},
+        }
+    )
+    # The clock controls the authorization window, while the actual native job fires below.
+    daytime = datetime.now(UTC).replace(hour=4, minute=0, second=0, microsecond=0)
+    plugin.service.activity.clock = lambda: daytime
+    runtime.qq_bot.responses["get_friend_list"] = [{"user_id": 10001}]
+    provider = runtime.providers.providers["configured-model"]
+    provider.responder = lambda call: "我们可以有空再继续聊上次的天文话题。"
+    await (await official_pipeline(runtime)).execute(
+        await qq_message(runtime, "/念晴 我喜欢天文学，谢谢你", message_id=9010)
+    )
+    runtime.qq_bot.calls.clear()
+    provider.calls.clear()
+    scheduler = runtime.cron_manager.scheduler
+    executed = asyncio.Event()
+
+    def done(event):
+        if event.job_id == plugin._autonomy_job_id:
+            executed.set()
+
+    scheduler.add_listener(done, EVENT_JOB_EXECUTED)
+    try:
+        scheduler.modify_job(plugin._autonomy_job_id, next_run_time=datetime.now(UTC))
+        await asyncio.wait_for(executed.wait(), timeout=10)
+    finally:
+        scheduler.remove_listener(done)
+    sends = [
+        parameters for action, parameters in runtime.qq_bot.calls if action == "send_private_msg"
+    ]
+    assert len(sends) == 1 and str(sends[0]["user_id"]) == "10001"
+    assert sends[0]["message"][0]["data"]["text"] == "我们可以有空再继续聊上次的天文话题。"
+    assert len(provider.calls) == 1
+    assert "[NIANQING_QQ_SOCIAL]" in provider.calls[0]["system_prompt"]
+    with sqlite3.connect(plugin.store.path) as connection:
+        assert connection.execute("SELECT status FROM qq_operations").fetchall() == [("sent",)]
+
+
+async def test_p5_explicit_command_keeps_single_social_event_when_normal_reply_permission_is_off(
+    loaded_plugin,
+):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p5-command-no-double-social-event",
+            "qq": {"enabled": True, "allow_private": False},
+        }
+    )
+    event = await qq_message(runtime, "/念晴 谢谢你理解我", message_id=9011)
+    await (await official_pipeline(runtime)).execute(event)
+    actor, scope = dialogue_keys(event)
+    history = await plugin.service.social.history(actor, scope)
+    assert len(history) == 1
+    assert not history[0].event_id.startswith("qq-observe:")
+    assert len([call for call in runtime.qq_bot.calls if call[0] == "send_private_msg"]) == 1

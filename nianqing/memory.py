@@ -13,6 +13,7 @@ import jieba
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .persona import PersonaService
+from .qq_ledger import QQLedger
 from .storage import Storage, utc_now
 
 jieba.setLogLevel(logging.WARNING)
@@ -154,6 +155,7 @@ class MemoryStore:
 
     @staticmethod
     def _purge_growth(conn, ids: list[str], allowed_scope: str | None = None) -> None:
+        QQLedger.purge(conn, ids, allowed_scope)
         forgotten = set(ids)
         affected = []
         for row in conn.execute("SELECT id,evidence,scope FROM goals"):

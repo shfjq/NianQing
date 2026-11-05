@@ -159,8 +159,24 @@ class ActivityEngine:
                 (now, json.dumps({"status": "cancelled", "reason": "emergency_stop"})),
             )
             conn.execute(
+                "UPDATE qq_requests SET status='unknown',updated_at=? WHERE status='processing'",
+                (now,),
+            )
+            conn.execute(
+                "UPDATE qq_operations SET status='unknown',finished_at=?,result=? WHERE status='running'",
+                (now, '{"status":"unknown","error":"emergency_stop_delivery_unconfirmed"}'),
+            )
+            conn.execute(
+                "UPDATE qq_operations SET status='cancelled',finished_at=?,result=? WHERE status='pending'",
+                (now, '{"status":"cancelled","error":"emergency_stop"}'),
+            )
+            conn.execute(
                 "INSERT INTO audit(at,category,outcome) VALUES(?,?,?)",
                 (now, "autonomy", "emergency_stop"),
+            )
+            conn.execute(
+                "INSERT INTO audit(at,category,outcome) VALUES(?,?,?)",
+                (now, "qq:decision", "halted_pending_operations_cancelled"),
             )
 
         await self._db(stop)
