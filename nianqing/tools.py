@@ -42,6 +42,7 @@ class ToolBinding:
     actor: str | None = None
     scope: str | None = None
     event_id: str | None = None
+    revision: int | None = None
 
 
 class ToolService:
@@ -54,21 +55,25 @@ class ToolService:
 
     def register(self, binding: ToolBinding):
         # Registration is a trusted integration API, never an LLM tool.
+        self._validate(binding)
+        if binding.name in self.bindings:
+            raise ValueError("Tool already registered")
+        self.bindings[binding.name] = binding
+
+    @staticmethod
+    def _validate(binding):
         if (
             not binding.name
             or len(binding.name) > 80
             or not all(c.isascii() and (c.isalnum() or c in "_-.:") for c in binding.name)
         ):
             raise ValueError("Invalid tool name")
-        if binding.name in self.bindings:
-            raise ValueError("Tool already registered")
         if (
             not issubclass(binding.inputs, BaseModel)
             or not binding.inputs.model_config.get("strict")
             or binding.inputs.model_config.get("extra") != "forbid"
         ):
             raise ValueError("Tool inputs must use strict Pydantic validation")
-        self.bindings[binding.name] = binding
 
     async def start(self):
         await self._db(
@@ -94,6 +99,12 @@ class ToolService:
             return "context_mismatch"
         if binding.event_id is not None and binding.event_id != event_id:
             return "context_mismatch"
+        if binding.revision is not None:
+            row = conn.execute(
+                "SELECT revision FROM memory_epochs WHERE owner=?", (actor,)
+            ).fetchone()
+            if (row[0] if row else 0) != binding.revision:
+                return "source_revision_changed"
         try:
             if not binding.available():
                 return "host_tool_unavailable"
@@ -112,9 +123,22 @@ class ToolService:
         return None
 
     async def invoke(
-        self, *, call_id: str, event_id: str, actor: str, scope: str, name: str, arguments: dict
+        self,
+        *,
+        call_id: str,
+        event_id: str,
+        actor: str,
+        scope: str,
+        name: str,
+        arguments: dict,
+        binding: ToolBinding | None = None,
     ):
-        binding = self.bindings.get(name)
+        if binding is not None:
+            self._validate(binding)
+            if binding.name != name:
+                raise ValueError("Binding name mismatch")
+        else:
+            binding = self.bindings.get(name)
         if not call_id or len(call_id) > 200:
             raise ValueError("A bounded stable call ID is required")
         try:

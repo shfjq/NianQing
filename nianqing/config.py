@@ -1,12 +1,33 @@
 """Validated plugin settings; credentials belong to AstrBot Providers."""
 
 from pathlib import Path
+from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .qq_policy import QQPolicy
 from .tools import ToolPolicy
+
+
+class VisionPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+
+    enabled: bool = False
+    mode: Literal["Local", "Cloud", "Auto"] = "Local"
+    local_provider_id: str = Field(default="", max_length=200)
+    cloud_provider_id: str = Field(default="", max_length=200)
+    cloud_authorized: bool = False
+    allow_cloud_fallback: bool = False
+    local_hosts: list[str] = Field(
+        default_factory=lambda: ["localhost", "127.0.0.1", "::1"], max_length=8
+    )
+    allowed_roots: list[str] = Field(default_factory=list, max_length=8)
+    max_images: int = Field(default=2, ge=1, le=4)
+    max_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=10 * 1024 * 1024)
+    max_pixels: int = Field(default=16_000_000, ge=100, le=32_000_000)
+    emote_manifest: str = Field(default="", max_length=1000)
+    emote_root: str = Field(default="", max_length=1000)
 
 
 class Settings(BaseModel):
@@ -37,6 +58,7 @@ class Settings(BaseModel):
     timezone: str = "Asia/Shanghai"
     qq: QQPolicy = Field(default_factory=QQPolicy)
     tools: ToolPolicy = Field(default_factory=ToolPolicy)
+    vision: VisionPolicy = Field(default_factory=VisionPolicy)
 
     @field_validator("timezone")
     @classmethod

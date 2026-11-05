@@ -59,6 +59,7 @@ class DialogueContext:
     persona_prompt: str = ""
     social_prompt: str = ""
     activity_prompt: str = ""
+    visual_prompt: str = ""
     epoch: int = 0
     memories: list[dict] = field(default_factory=list)
 

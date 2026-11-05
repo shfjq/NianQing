@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，P6.1 统一工具权限基础；多模态与搜索尚未接入。
-version: v0.6.0a1
+desc: 念晴角色系统，P6.2-A 安全图文理解与授权表情检索基础。
+version: v0.6.0a2
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

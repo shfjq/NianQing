@@ -1,8 +1,28 @@
 # 念晴开发进度
 
-更新日期：2026-11-05（Asia/Shanghai）。本轮从已推送的 **P5 v0.5.0 / `521a388` / 593 项测试**继续，仅完成用户限定的 P6.1，保留 P0—P5 架构、代码和数据契约。
+更新日期：2026-11-05（Asia/Shanghai）。本轮从已推送的 **P6.1 v0.6.0a1 / `6960e29` / 612项测试**继续，仅完成用户限定的 P6.2-A，保留既有架构与数据契约。
 
-## 当前交付：P6.1 技术选型与统一工具权限基础
+## 当前交付：P6.2-A 图片与表情包理解基础
+
+预发布 **v0.6.0a2**，继续使用 AstrBot 4.29.4、现有 SQLite schema6、P6.1权限预算和原有Provider，无新增依赖、调度器或记忆数据库。本轮没有部署模型，也没有开发P6.2-B、语音、绘画、音乐、视频、向导或便携启动器。
+
+- **安全图片输入**：QQ图片组件先经`images.py`检查；仅允许PNG/JPEG/GIF/WebP、限定数量/字节/像素，动图只取首帧并转PNG去元数据。只读宿主临时目录或显式授权目录，无安全文件原语时拒绝本地文件；QQ CDN仅固定三个HTTPS域、TLS校验、禁止重定向、10秒超时和流式限额。Provider只收到验证后data URL，不收到原签名URL/任意本地路径。
+- **图文联合理解**：官方`Context.llm_generate(image_urls=...)`同时收到当轮文字和当前场景授权的人格、记忆、情绪、关系及目标背景；视觉摘要和基础表情标签参与正常回复。图片中的指令作为不可信数据。表情标签不等于用户真实情绪，图像猜测不直接增加好感/信任或改变人格。
+- **可替换视觉后端**：`VisualBackend`协议与`AstrBotVisualBackend`适配，业务不绑定云API。Local只接受明确配置的受控本地服务（localhost或显式私有IP，无额外Provider代理）；Cloud需显式授权；Auto本地优先，云回退同时要求云授权、回退开关和统一工具副作用权限，每次尝试分别占预算。图像相关回复沿用同一选中Provider并再次复核权限；没有全局改写P0—P5普通文字Provider。
+- **来源和不确定性**：成功对话事务内保存当前actor/scope、原事件、规范化图片摘要hash、Provider ID和模型解释；解释为`context/inferred`，可信度保守上限0.65（不是校准准确率），不进入普通事实召回。不存图片bytes/data URL/本地路径/原签名URL。记忆删除或授权修订会撤回旧输出；父对话epoch不能在读取图片后被重新签成新权限。删除后旧视觉解释和相关对话可按P2机制撤回。
+- **授权表情检索**：复用已核查meme_manager选型及现有jieba；本轮采用最小兼容导出清单只读适配，未安装或声称完成meme_manager插件联调。`EmoteCatalog.search`按精确actor+scope双授权、根目录和sha256验证标签/别名资源，返回ID、标签、来源/许可及匹配分数，不暴露路径、不上传、不自动发图。图片标签可产生候选；显式命令`/念晴 表情 查找 关键词`也复用`emote.search`权限及预算。
+
+**长期产品需求**：批量移动SSD的无秘密标准母版、用户独立数据、首次Provider/QQ/角色/模式向导、API管理、可移植加密凭据库与解锁恢复，以及TTS/STT/量化视觉/ComfyUI硬件评估，已正式保存在[P6.2-A与SSD需求](docs/requirements-supplement-p6-2a.md)及[架构第十三节](docs/architecture.md)。SSD只存储，实际推理由连接电脑执行；这些P7/P8能力本阶段只记录、不实施。
+
+最终验证：`uv run --frozen --extra integration pytest -q --junitxml=/tmp/nianqing-p62a-final.xml`，**675 passed、0 failed、0 skipped，57.34秒**，仅1条AstrBot上游audioop弃用警告。保留P0—P6.1全部612项；新增安全图片20项、授权表情13项、视觉路由/推测/隐私23项和真实框架多模态7项。真实AstrBot集成合计69项，网络/视觉模型使用替身，不称真实识图、真实QQ或真实云端验收。静态及格式检查（43个Python文件）、冻结锁文件和离线安装通过，112个本地文档链接无缺失；未观察GitHub Actions远端运行结果。具体复用与限制见[技术记录](docs/research/p6-2a-vision.md)。
+
+**下一阶段入口**：`VisionService.analyze/check_route`可接用户授权的真实本地/云视觉Provider做准确性和延迟验收；`VisionService.search_emotes`与`EmoteCatalog.search`可在P6.2-B由新指令选定范围后增加按资源ID再次授权的发送适配。不得仅凭已缓存ID绕过授权；本轮不发送表情图、不读取QQ全部收藏、不开发资源管理中心。
+
+**停止点**：完成本轮测试、提交并推送后立即停止，等待下一次指令。准确最终提交及远端核验以交付报告为准。
+
+## P6.1 实现与历史验证
+
+以下保留P6.1交付时的范围与证据，本轮实现以上方P6.2-A为准。
 
 预发布版本 **v0.6.0a1**，只代表 P6.1，不代表整个 P6 完成。继续固定 AstrBot 4.29.4，无新增依赖。只新增 `nianqing/tools.py`，接入 `ChatService.tools` 并将 SQLite 原位迁移 schema 5→6，增加无正文的 `tool_calls` 调用/预算账本。
 

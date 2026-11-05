@@ -1,14 +1,39 @@
-# 安装、配置与 P6.1 基础验收
+# 安装、配置与 P6.2-A 基础验收
 
-目标：Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a1，单实例、单 QQ、单角色。此预发布仅包含P6.1基础，不表示整个P6完成。兼容声明 `>=4.29.4,<4.30.0` 不表示范围内全部版本逐一测过。实际测试结果见[阶段进度](../PROGRESS.md)。
+目标：Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a2，单实例、单 QQ、单角色。此预发布只到P6.2-A基础，不表示整个P6完成。兼容声明 `>=4.29.4,<4.30.0` 不表示范围内全部版本逐一测过。实际测试结果见[阶段进度](../PROGRESS.md)。
 
-P6.1启动事务将schema5升级到6，仅增加工具调用账本，保留原有数据。升级前停用插件并备份；回退旧代码使用升级前备份。`tools`配置默认：`enabled=false`、`allowed_names=[]`、`allowed_scopes=[]`、`allow_side_effects=false`、`daily_limit=8`、`request_limit=2`、`timeout_seconds=20`。本阶段没有业务工具注册，也不进行搜索、图片或语音调用；不要为测试本基础而启用真实账号或付费服务。工具预算独立于Provider及QQ费用，不是所有模型调用的总费用上限。下一阶段须用户另行指定能力，再通过受信注册和精确scope配置接入；完成P6.1后停止。
+## P6.2-A 图文与授权表情配置
+
+数据库仍为schema6，无新增迁移、依赖或模型下载。Pillow与aiohttp复用宿主依赖；QQ输入使用官方Image组件和多模态Provider接口。表情检索采用用户授权导出清单，meme_manager本轮未安装或真实联调，不要求Embedding或云同步。
+
+| `vision`字段 | 默认值与含义 |
+| --- | --- |
+| `enabled` | `false`，图文/表情基础开关 |
+| `mode` | `Local`；另支持`Cloud`、`Auto` |
+| `local_provider_id` | 空；宿主已配置的受控本地视觉Provider，`api_base`为localhost或明确私有IP，拒绝外部代理 |
+| `cloud_provider_id` | 空；已配置云端视觉Provider ID，不填写密钥 |
+| `cloud_authorized` | `false`；允许将本场景图文和授权聊天背景发送给该云Provider |
+| `allow_cloud_fallback` | `false`；Auto本地失败时另行允许云回退 |
+| `local_hosts` | localhost、127.0.0.1、::1；额外私有IP须显式列入 |
+| `allowed_roots` | 空；除宿主临时目录外允许读取图片的绝对目录 |
+| `max_images/max_bytes/max_pixels` | 2张、每张5MiB、1600万像素；动图仅首帧 |
+| `emote_manifest/emote_root` | 空；授权清单与资源根目录绝对路径 |
+
+还需启用P6.1的`tools.enabled`，将`vision.analyze`和需要时的`emote.search`列入`allowed_names`，并将当前真实scope列入`allowed_scopes`。scope延续JSON数组`[平台实例ID,机器人QQ,unified_msg_origin]`，授权表情清单同时要求精确actor（`[平台类型,机器人QQ,用户QQ]`）与scope。云调用另需`tools.allow_side_effects=true`。每次后端尝试独立消耗工具次数；Auto两次尝试加一次表情检索需要单事件额度至少3，否则后续检索会受限而不是绕过预算。
+
+图文消息的识图、回复使用同一选中Provider；普通P0—P5纯文字Provider本轮不全局改写。Local不可用不隐式回云；真实视觉能力、推理延迟和QQ端图片格式仍须授权环境验收。Provider ID不是凭据；API Key只由宿主管理，本轮未实现SSD可移植加密库。
+
+资源清单格式见[技术记录](research/p6-2a-vision.md)。`/念晴 表情 查找 关键词`只返回授权资源ID/标签，不发图或暴露路径；图文理解也可建议匹配资源。此匹配是标签/别名词法检索，不是已验证的向量检索。撤销清单后新检索立即生效。图片字节与签名URL不写角色库；模型推测存`context/inferred`、不进入普通事实召回，可在当前场景按原记忆命令查看/删除。
+
+本地文件读取依赖安全的`dir_fd/O_NOFOLLOW`原语，不支持的平台会封闭拒绝，不降级读文件；内联/受限网络图仍可用。Windows和SSD兼容、母版/首次向导/加密凭据/本地模型分级仅为[未来正式需求](requirements-supplement-p6-2a.md)，P7/P8另行实施。
+
+P6.1已将schema5升级到6，P6.2-A继续使用同一版本，保留原有数据。升级前停用插件并备份；回退旧代码使用升级前备份。`tools`默认仍为`enabled=false`、`allowed_names=[]`、`allowed_scopes=[]`、`allow_side_effects=false`、`daily_limit=8`、`request_limit=2`、`timeout_seconds=20`。P6.2-A仅按上节配置显式接入视觉和授权表情检索，不接搜索或语音。工具预算独立于普通聊天Provider及QQ费用，不是全部费用总上限。本轮提交后停止，后续能力等待新指令。
 
 ## 1. 安装与升级
 
 按 [AstrBot 官方文档](https://docs.astrbot.app/)准备宿主。QQ 接入复用 AstrBot `aiocqhttp` 和用户部署的 NapCat/OneBot；不提供登录凭据、独立后台或另一套模型客户端。保护宿主管理界面认证，不公开免密管理端口。
 
-P0—P4 已推送，P4 基线为 v0.4.0、`e527b4d`，329 项测试通过。P5 提交与远端同步以[阶段进度](../PROGRESS.md)和交付报告为准；验收本轮代码先核对 `metadata.yaml` 中的 v0.5.0，不用旧版本替代。
+P0—P6.1已推送，P6.1基线为v0.6.0a1、`6960e29`、612项测试通过。本轮同步状态以[阶段进度](../PROGRESS.md)和交付报告为准；验收先核对`metadata.yaml`中的v0.6.0a2，不用旧版本替代。
 
 目标目录不存在时，可从同一仓库安装已推送代码，在 AstrBot 根目录执行：
 
@@ -24,7 +49,7 @@ git clone https://github.com/shfjq/NianQing.git data/plugins/astrbot_plugin_nian
 python -m pip install -r data/plugins/astrbot_plugin_nianqing/requirements.txt
 ```
 
-容器/虚拟环境应在对应环境内执行。插件仍需要 Python SQLite 的 FTS5 和 jieba；若 FTS5 不可用，使用支持该扩展的 Python/SQLite 发行环境，不删除表或跳过索引来掩盖问题。加载后确认插件 v0.5.0 和初始化日志。复制完整 `nianqing/` 包时保留其 vendor 目录与 MIT 许可正文。
+容器/虚拟环境应在对应环境内执行。插件仍需要 Python SQLite 的 FTS5 和 jieba；若 FTS5 不可用，使用支持该扩展的 Python/SQLite 发行环境，不删除表或跳过索引来掩盖问题。加载后确认插件v0.6.0a2和初始化日志。复制完整`nianqing/`包时保留其vendor目录与MIT许可正文。
 
 P5 首次启动按事务将数据库升级到 schema 5，在现有文件中新增 QQ 路由/节制、入站去重、操作及好友申请四张表，保留 P0—P4 事件、记忆、人格、社会账本、目标、活动、索引及运行记录。QQ 表不保存另一套关系数值。升级前关闭并备份完整数据目录；未知高版本拒绝写入，不自行修改版本号或清库。升级后不能直接用 schema 4 旧代码写入新库，回退前使用升级前的独立备份并重新核对数据。
 

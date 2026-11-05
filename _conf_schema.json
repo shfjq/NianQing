@@ -389,5 +389,99 @@
       "request_limit": 2,
       "timeout_seconds": 20
     }
+  },
+  "vision": {
+    "type": "object",
+    "description": "P6.2-A视觉与授权表情基础（还需统一工具权限）",
+    "default": {
+      "enabled": false,
+      "mode": "Local",
+      "local_provider_id": "",
+      "cloud_provider_id": "",
+      "cloud_authorized": false,
+      "allow_cloud_fallback": false,
+      "local_hosts": [
+        "localhost",
+        "127.0.0.1",
+        "::1"
+      ],
+      "allowed_roots": [],
+      "max_images": 2,
+      "max_bytes": 5242880,
+      "max_pixels": 16000000,
+      "emote_manifest": "",
+      "emote_root": ""
+    },
+    "items": {
+      "enabled": {
+        "description": "启用P6.2-A图片与表情理解",
+        "type": "bool",
+        "default": false
+      },
+      "mode": {
+        "description": "视觉模式 Local / Cloud / Auto",
+        "type": "string",
+        "default": "Local"
+      },
+      "local_provider_id": {
+        "description": "受控本地视觉Provider ID",
+        "type": "string",
+        "default": ""
+      },
+      "cloud_provider_id": {
+        "description": "授权云端视觉Provider ID",
+        "type": "string",
+        "default": ""
+      },
+      "cloud_authorized": {
+        "description": "授权发送本场景图文给配置的云端视觉Provider",
+        "type": "bool",
+        "default": false
+      },
+      "allow_cloud_fallback": {
+        "description": "Auto本地不可用时允许云端回退",
+        "type": "bool",
+        "default": false
+      },
+      "local_hosts": {
+        "description": "受控本地服务地址白名单（localhost或私有IP）",
+        "type": "list",
+        "default": [
+          "localhost",
+          "127.0.0.1",
+          "::1"
+        ]
+      },
+      "allowed_roots": {
+        "description": "允许读取图片的本地目录（宿主临时目录外的显式授权）",
+        "type": "list",
+        "default": []
+      },
+      "max_images": {
+        "description": "每消息图片数上限",
+        "type": "int",
+        "default": 2
+      },
+      "max_bytes": {
+        "description": "每图片字节上限",
+        "type": "int",
+        "default": 5242880
+      },
+      "max_pixels": {
+        "description": "每图片像素上限",
+        "type": "int",
+        "default": 16000000
+      },
+      "emote_manifest": {
+        "description": "用户授权表情清单绝对路径",
+        "type": "string",
+        "default": ""
+      },
+      "emote_root": {
+        "description": "授权表情文件根目录",
+        "type": "string",
+        "default": ""
+      }
+    }
   }
 }

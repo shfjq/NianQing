@@ -24,6 +24,7 @@ from .qq import QQSocialService
 from .social import SocialService
 from .storage import Storage, utc_now
 from .tools import ToolService
+from .vision import VisionService, VisualUnavailable
 
 
 class Reply(BaseModel):
@@ -51,6 +52,7 @@ class ChatService:
         self.activity = ActivityEngine(settings, store, self.memory, self.persona, self.social)
         self.goals = self.activity.goals
         self.tools = ToolService(settings, store, self.activity)
+        self.vision = VisionService(settings, store, self.tools)
         self.qq = QQSocialService(
             settings, store, self.memory, self.persona, self.social, self.activity
         )
@@ -77,6 +79,7 @@ class ChatService:
         extract: Callable[[str], Awaitable[str]] | None = None,
         analyze: Callable[[str], Awaitable[str]] | None = None,
         is_admin: bool = False,
+        inspect_visual: Callable[[DialogueContext], Awaitable[dict]] | None = None,
     ) -> str | None:
         async with self._lock:
             if self.run_id is None or self._closing:
@@ -138,6 +141,9 @@ class ChatService:
                     context.social_prompt = await self.social.preview(
                         actor, scope, appraisal, event_id
                     )
+                visual = await inspect_visual(context) if inspect_visual is not None else None
+                if visual is not None:
+                    context.visual_prompt = self.vision.prompt(visual)
                 async with asyncio.timeout(self.settings.model_timeout_seconds):
                     if generate_contextual is not None:
                         reply = Reply(text=await generate_contextual(context)).text
@@ -207,6 +213,8 @@ class ChatService:
                     )
 
                 def commit_social(conn):
+                    if visual is not None:
+                        self.vision.persist(conn, visual)
                     if not self.settings.affect_enabled:
                         return
                     source = conn.execute(
@@ -244,6 +252,9 @@ class ChatService:
             except asyncio.CancelledError:
                 await self.store.finish(event_id, "interrupted", "cancelled_no_replay")
                 raise
+            except VisualUnavailable:
+                await self.store.finish(event_id, "failed", "visual_unavailable_no_facts_saved")
+                return "本次图片理解未完成或未获授权，未将图片推测保存为事实。"
             except Exception as exc:
                 # Provider errors can contain credentials or private text: never persist them.
                 outcome = (
@@ -262,6 +273,14 @@ class ChatService:
     async def _management(
         self, actor: str, scope: str, event_id: str, prompt: str, is_admin: bool = False
     ) -> str | None:
+        if prompt.strip().startswith("表情 查找 "):
+            matches = await self.vision.search_emotes(
+                prompt.strip().split(maxsplit=2)[2], actor=actor, scope=scope, event_id=event_id
+            )
+            return (
+                "\n".join(f"{m['id']}：{'、'.join(m['tags'])}" for m in matches)
+                or "当前没有已授权且匹配的表情资源，或检索权限/预算不可用。"
+            )
         if prompt.strip() == "QQ 能力":
             return (
                 "\n".join(

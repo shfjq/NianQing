@@ -10,17 +10,19 @@ from typing import TYPE_CHECKING
 
 from astrbot.api import AstrBotConfig
 from astrbot.api.event import AstrMessageEvent, filter
-from astrbot.api.message_components import At
+from astrbot.api.message_components import At, Image
 from astrbot.api.star import Context, Star, StarTools
 from astrbot.core.agent.message import AssistantMessageSegment, UserMessageSegment
 from astrbot.core.star.filter.command import GreedyStr
 
 from .nianqing.config import Settings
+from .nianqing.images import ImagePolicy, ImageRejected, bounded_qq_fetch, extract_images
 from .nianqing.qq import QQInbound
 from .nianqing.qq_adapter import QQAdapter
 from .nianqing.qq_policy import valid_qq_id
 from .nianqing.service import ChatService
 from .nianqing.storage import Storage
+from .nianqing.vision import AstrBotVisualBackend, VisualUnavailable
 
 if TYPE_CHECKING:
     from .nianqing.memory import DialogueContext
@@ -113,7 +115,9 @@ class NianQingPlugin(Star):
                     max_instances=1,
                     misfire_grace_time=60,
                 )
-        self.logger.info("NianQing P5 initialized with permission-gated QQ social state.")
+        self.logger.info(
+            "NianQing initialized with scoped dialogue and authorized multimodal state."
+        )
 
     async def _autonomy_tick(self):
         if self.service is None:
@@ -311,9 +315,70 @@ class NianQingPlugin(Star):
             return
 
         provider_id = self.settings.provider_id.strip()
+        has_images = event.get_platform_name() == "aiocqhttp" and any(
+            isinstance(c, Image) for c in event.message_obj.message
+        )
+        if has_images and not question.strip():
+            question = "[用户发送图片，无文字]"
+        visual = None
+
+        async def inspect_visual(dialogue):
+            nonlocal visual, provider_id
+            if not await self.service.vision.permitted(actor, scope, event_id):
+                raise VisualUnavailable("vision_not_authorized")
+            from astrbot.core.utils.astrbot_path import get_astrbot_temp_path
+
+            policy = self.settings.vision
+            try:
+                images = await extract_images(
+                    event.message_obj.message,
+                    [get_astrbot_temp_path(), *policy.allowed_roots],
+                    ImagePolicy(
+                        enabled=True,
+                        max_images=policy.max_images,
+                        max_bytes=policy.max_bytes,
+                        max_pixels=policy.max_pixels,
+                    ),
+                    fetcher=bounded_qq_fetch,
+                )
+            except ImageRejected as exc:
+                raise VisualUnavailable("image_rejected") from exc
+            visual = await self.service.vision.analyze(
+                AstrBotVisualBackend(self.context),
+                images,
+                question,
+                dialogue,
+                actor=actor,
+                scope=scope,
+                event_id=event_id,
+            )
+            visual["emotes"] = await self.service.vision.search_emotes(
+                " ".join([question, *visual["guess"].tags]),
+                actor=actor,
+                scope=scope,
+                event_id=event_id,
+            )
+            provider_id = visual["provider_id"]
+            return visual
 
         async def generate(dialogue: DialogueContext) -> str:
             nonlocal provider_id
+            if visual is not None and not await self.service.vision.check_route(
+                AstrBotVisualBackend(self.context),
+                **{
+                    k: visual[k]
+                    for k in (
+                        "provider_id",
+                        "local",
+                        "actor",
+                        "scope",
+                        "event_id",
+                        "revision",
+                        "run_id",
+                    )
+                },
+            ):
+                raise VisualUnavailable("visual_reply_permission_withdrawn")
             if not provider_id:
                 provider_id = await self.context.get_current_chat_provider_id(
                     event.unified_msg_origin
@@ -328,6 +393,7 @@ class NianQingPlugin(Star):
                         dialogue.memory_prompt,
                         dialogue.social_prompt,
                         dialogue.activity_prompt,
+                        dialogue.visual_prompt,
                     )
                 ),
                 contexts=[
@@ -339,6 +405,22 @@ class NianQingPlugin(Star):
             )
             if response.role != "assistant" or response.tools_call_name:
                 raise ValueError("NianQing only supports assistant text, not tool calls")
+            if visual is not None and not await self.service.vision.check_route(
+                AstrBotVisualBackend(self.context),
+                **{
+                    k: visual[k]
+                    for k in (
+                        "provider_id",
+                        "local",
+                        "actor",
+                        "scope",
+                        "event_id",
+                        "revision",
+                        "run_id",
+                    )
+                },
+            ):
+                raise VisualUnavailable("visual_reply_permission_withdrawn")
             return response.completion_text
 
         async def analyze(prompt: str) -> str:
@@ -424,13 +506,16 @@ class NianQingPlugin(Star):
                 actor=actor,
                 prompt=str(question),
                 generate_contextual=generate,
-                extract=extract if self.settings.automatic_extraction else None,
+                extract=extract if self.settings.automatic_extraction and not has_images else None,
                 analyze=(
                     analyze
-                    if self.settings.affect_enabled and self.settings.llm_social_analysis
+                    if self.settings.affect_enabled
+                    and self.settings.llm_social_analysis
+                    and not has_images
                     else None
                 ),
                 is_admin=event.is_admin(),
+                inspect_visual=inspect_visual if has_images else None,
             )
         except Exception:
             # Do not print raw exceptions: even transport errors can embed secret values.

@@ -56,6 +56,13 @@ async def astrbot_runtime(tmp_path_factory):
             super().__init__({"id": provider_id, "type": "nianqing_test"}, {})
             self.provider_id = provider_id
             self.calls = []
+            self.vision_calls = []
+            self.visualizer = None
+            self.provider_config["api_base"] = (
+                "http://127.0.0.1:11434/v1"
+                if provider_id == "session-model"
+                else "https://cloud-test.invalid/v1"
+            )
             self.extraction_calls = []
             self.appraisal_calls = []
             self.planning_calls = []
@@ -82,6 +89,23 @@ async def astrbot_runtime(tmp_path_factory):
 
         async def text_chat(self, prompt=None, **kwargs):
             call = {"prompt": prompt, **kwargs}
+            if "[NIANQING_VISION]" in (kwargs.get("system_prompt") or ""):
+                self.vision_calls.append(call)
+                if self.failure is not None:
+                    raise self.failure
+                result = (
+                    self.visualizer(call)
+                    if self.visualizer
+                    else {
+                        "summary": "图片可能是一张表达开心的猫咪表情，不能据此确定用户真实心情。",
+                        "emotion": "joy",
+                        "tags": ["猫咪", "开心"],
+                        "confidence": 0.9,
+                    }
+                )
+                return LLMResponse(
+                    role="assistant", completion_text=json.dumps(result, ensure_ascii=False)
+                )
             if "[NIANQING_ACTIVITY_PLAN]" in (kwargs.get("system_prompt") or ""):
                 self.planning_calls.append(call)
                 if self.planning_failure is not None:
@@ -317,6 +341,8 @@ async def loaded_plugin(astrbot_runtime):
     astrbot_runtime.qq_bot.failure = None
     for provider in astrbot_runtime.providers.providers.values():
         provider.calls.clear()
+        provider.vision_calls.clear()
+        provider.visualizer = None
         provider.extraction_calls.clear()
         provider.appraisal_calls.clear()
         provider.planning_calls.clear()
