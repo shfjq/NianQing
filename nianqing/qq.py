@@ -85,6 +85,16 @@ class QQSocialService:
             (route["platform_id"], route["self_id"], route["user_id"], route.get("group_id") or ""),
         ).fetchone()
         data = dict(contact) if contact else {}
+        boundary = conn.execute(
+            "SELECT MAX(declined),MAX(CASE WHEN group_id='' THEN dnd ELSE 0 END),MAX(CASE WHEN group_id='' THEN blocked ELSE 0 END) FROM qq_contacts WHERE platform_id=? AND self_id=? AND user_id=?",
+            (route["platform_id"], route["self_id"], route["user_id"]),
+        ).fetchone()
+        for key, value in zip(("declined", "dnd", "blocked"), boundary, strict=True):
+            data[key] = bool(data.get(key) or value)
+        preference = self.settings.qq.per_contact.get(route["user_id"])
+        if preference:
+            data["dnd"] = bool(data.get("dnd") or preference.dnd)
+            data["blocked"] = bool(data.get("blocked") or preference.blocked)
         return PolicyState(
             **counts,
             **{
@@ -163,7 +173,12 @@ class QQSocialService:
         if event.user_id == event.self_id:
             return {"reply": False, "reason": "self_echo"}
         data = event.model_dump()
-        data["declined"] = bool(
+        data["appropriate"] = (
+            event.kind == "message"
+            and (not event.group_id or event.at_self or explicit_reply)
+            and not ambiguous_statement(event.text)
+        )
+        data["declined"] = not ambiguous_statement(event.text) and bool(
             re.search(r"别再?联系|不要.*联系|别.*打扰|不要.*打扰|别再?拍|免打扰", event.text)
         )
         data["restore_contact"] = not ambiguous_statement(event.text) and bool(
@@ -171,6 +186,20 @@ class QQSocialService:
         )
         if not await self.ledger.inbound(data):
             return {"reply": False, "reason": "duplicate"}
+        if data["declined"] or data["restore_contact"]:
+            await self.ledger.db(
+                lambda conn: (
+                    conn.execute(
+                        "UPDATE qq_contacts SET declined=? WHERE platform_id=? AND self_id=? AND user_id=?",
+                        (
+                            int(not data["restore_contact"]),
+                            event.platform_id,
+                            event.self_id,
+                            event.user_id,
+                        ),
+                    ).rowcount
+                )
+            )
         if not self.settings.enabled or not self.settings.qq.enabled:
             return {"reply": False, "reason": "disabled"}
         contact = await self.ledger.contact(
@@ -219,6 +248,8 @@ class QQSocialService:
                 and event.user_id not in self.settings.qq.allowed_users
             )
         )
+        boundary = await self.ledger.db(lambda conn: self._state(conn, data))
+        refused = bool(refused or boundary.declined or boundary.dnd or boundary.blocked)
         reply = bool(
             not refused
             and (self.settings.qq.allow_group if event.group_id else self.settings.qq.allow_private)
@@ -619,6 +650,23 @@ class QQSocialService:
                     ).rowcount
                 )
             )
+            await self.ledger.db(
+                lambda conn: (
+                    conn.execute(
+                        "UPDATE qq_contacts SET blocked=1 WHERE platform_id=? AND self_id=? AND group_id=?",
+                        (row["platform_id"], row["self_id"], row["group_id"]),
+                    ).rowcount
+                )
+            )
+        if row["kind"] == "delete_friend" and result["status"] == "verified":
+            await self.ledger.db(
+                lambda conn: (
+                    conn.execute(
+                        "UPDATE qq_contacts SET is_friend=0 WHERE platform_id=? AND self_id=? AND user_id=?",
+                        (row["platform_id"], row["self_id"], row["user_id"]),
+                    ).rowcount
+                )
+            )
         return result
 
     async def _receipt(self, row, result, run_id):
@@ -660,6 +708,8 @@ class QQSocialService:
         await self.ledger.db(record)
 
     async def _candidate(self, route):
+        if route["blocked"]:
+            return None
         snapshot = await self.activity.context(route["actor"], route["scope"], "qq_social")
         relation, mood = snapshot["relationship"], snapshot["emotion"]
         severe = [
@@ -858,9 +908,6 @@ class QQSocialService:
                 if not decision.allowed:
                     await self.ledger.audit(kind, decision.reason)
                     continue
-                if not await self.activity._reserve():
-                    await self.ledger.audit("decision", "frequency_or_daily_budget")
-                    return {"status": "deferred"}
                 if (
                     await self.ledger.db(lambda conn, r=route: MemoryStore._epoch(conn, r["actor"]))
                     != snapshot["privacy_revision"]
@@ -868,6 +915,13 @@ class QQSocialService:
                     await self.ledger.audit(kind, "source_revision_changed")
                     return {"status": "denied"}
                 identifier = await self.enqueue(route, kind, payload=payload, evidence=evidence)
+                operation = await self.ledger.operation(identifier)
+                if operation is None or operation["status"] != "pending":
+                    await self.ledger.audit(kind, "terminal_candidate_skipped")
+                    continue
+                if not await self.activity._reserve():
+                    await self.ledger.audit("decision", "frequency_or_daily_budget")
+                    return {"status": "deferred"}
                 return await self.execute(identifier)
             own = await self._self_candidate()
             if own is not None:
