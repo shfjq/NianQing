@@ -183,7 +183,7 @@ async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pendin
     emotion = await runtime.chat.social.emotion(owner=route["actor"], scope=route["scope"])
     await runtime.chat.close()
     with sqlite3.connect(runtime.path) as conn:
-        for table in ("qq_operations", "qq_requests", "qq_contacts", "qq_inbound"):
+        for table in ("tool_calls", "qq_operations", "qq_requests", "qq_contacts", "qq_inbound"):
             conn.execute(f"DROP TABLE {table}")
         conn.execute("PRAGMA user_version=4")
     await runtime.start()
@@ -205,7 +205,7 @@ async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pendin
     )
     provider.assert_not_awaited()
     with sqlite3.connect(runtime.path) as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 5
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == Storage.SCHEMA_VERSION
         assert conn.execute("SELECT count(*) FROM qq_operations").fetchone()[0] == 0
     await runtime.chat.qq.observe(runtime.event("收到，我们稍后继续"))
     operation = await runtime.operation(

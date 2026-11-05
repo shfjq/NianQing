@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .qq_policy import QQPolicy
+from .tools import ToolPolicy
 
 
 class Settings(BaseModel):
@@ -35,6 +36,7 @@ class Settings(BaseModel):
     activity_max_runtime_seconds: int = Field(default=30, ge=1, le=120)
     timezone: str = "Asia/Shanghai"
     qq: QQPolicy = Field(default_factory=QQPolicy)
+    tools: ToolPolicy = Field(default_factory=ToolPolicy)
 
     @field_validator("timezone")
     @classmethod

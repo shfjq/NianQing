@@ -13,7 +13,7 @@ def utc_now() -> str:
 
 
 class Storage:
-    SCHEMA_VERSION = 5
+    SCHEMA_VERSION = 6
 
     def __init__(self, path: Path):
         self.path = path
@@ -102,6 +102,12 @@ class Storage:
                 ):
                     conn.execute(statement)
                 conn.execute("PRAGMA user_version=5")
+            if version < 6:
+                conn.execute(
+                    "CREATE TABLE tool_calls(id TEXT PRIMARY KEY,event_id TEXT NOT NULL REFERENCES events(id),actor TEXT NOT NULL,scope TEXT NOT NULL,name TEXT NOT NULL,run_id TEXT NOT NULL REFERENCES runs(id),status TEXT NOT NULL,created_at TEXT NOT NULL,finished_at TEXT,outcome TEXT NOT NULL)"
+                )
+                conn.execute("CREATE INDEX tool_calls_time ON tool_calls(created_at,event_id)")
+                conn.execute("PRAGMA user_version=6")
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:

@@ -339,5 +339,55 @@
       "per_group": {},
       "qq_extensions": []
     }
+  },
+  "tools": {
+    "type": "object",
+    "description": "P6.1统一工具权限基础（本阶段不自动注册或启用任何工具）",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "启用P6.1统一工具入口",
+        "default": false
+      },
+      "allowed_names": {
+        "type": "list",
+        "description": "允许的精确工具名",
+        "default": []
+      },
+      "allowed_scopes": {
+        "type": "list",
+        "description": "允许的精确会话scope",
+        "default": []
+      },
+      "allow_side_effects": {
+        "type": "bool",
+        "description": "允许工具产生副作用",
+        "default": false
+      },
+      "daily_limit": {
+        "type": "int",
+        "description": "统一工具每日尝试上限",
+        "default": 8
+      },
+      "request_limit": {
+        "type": "int",
+        "description": "每个真实事件最多调用数",
+        "default": 2
+      },
+      "timeout_seconds": {
+        "type": "int",
+        "description": "单次工具超时秒数",
+        "default": 20
+      }
+    },
+    "default": {
+      "enabled": false,
+      "allowed_names": [],
+      "allowed_scopes": [],
+      "allow_side_effects": false,
+      "daily_limit": 8,
+      "request_limit": 2,
+      "timeout_seconds": 20
+    }
   }
 }

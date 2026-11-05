@@ -1,10 +1,31 @@
 # 念晴开发进度
 
-更新日期：2026-11-05（Asia/Shanghai）。本轮从已推送的 **P4 v0.4.0 / `e527b4d` / 329 项测试**继续 P5，保留 P0—P4 架构、代码和数据契约，不重建项目、不清库。
+更新日期：2026-11-05（Asia/Shanghai）。本轮从已推送的 **P5 v0.5.0 / `521a388` / 593 项测试**继续，仅完成用户限定的 P6.1，保留 P0—P5 架构、代码和数据契约。
 
-## 当前交付：P5 QQ 自主社交与平台行为
+## 当前交付：P6.1 技术选型与统一工具权限基础
 
-当前插件 **v0.5.0**，Python 3.12、真实 AstrBot 4.29.4，原位迁移 schema 4→5。当前实现和自动化验证范围如下；真实 QQ/NapCat 与 DeepSeek 尚未验收，不能称完整上线。
+预发布版本 **v0.6.0a1**，只代表 P6.1，不代表整个 P6 完成。继续固定 AstrBot 4.29.4，无新增依赖。只新增 `nianqing/tools.py`，接入 `ChatService.tools` 并将 SQLite 原位迁移 schema 5→6，增加无正文的 `tool_calls` 调用/预算账本。
+
+- 使用显式受信注册的 `ToolBinding`、严格 Pydantic 输入和 `ToolResult`；没有自动注册任何实际业务工具。
+- 默认 `tools.enabled=false`，工具名和会话 scope 白名单均为空，副作用默认禁止。每次校验真实事件的 actor/scope、宿主工具启停、P4 当前运行与持久急停，模型不能创造授权。
+- 原生桥接使用宿主 `get_full_tool_set()` 的权限包装和官方 `FunctionToolExecutor`，不直接调用原 handler。保留宿主 member/admin 检查；不接后台、handoff 或 MCP，不自动激活任何工具。
+- SQLite 原子预留每日及单事件次数（默认8次/日、2次/事件），失败、超时与未知尝试计入额度；稳定调用ID去重、超时/取消/重启未知结果不自动重试，无新增调度器。
+- 执行前后复查权限、运行与记忆修订，撤权/来源删除后不返回旧结果；已发出的外部动作不能承诺撤销。官方工具可能自行发送消息，必须由受信适配器正确声明副作用，不能把普通函数默认当只读。
+- 结果 `returned` 仅表示取得输出，不等于真实外部操作成功或已核实知识；官方 `error:` 权限拒绝也不记成功。结果暂不写入记忆，审计不保存参数、正文、凭据、异常原文或隐藏推理。
+
+图片、表情、语音和搜索只沿用已有选型与宿主入口，简要复核见 [P6.1 调查](docs/research/p6-1-tools.md)。本轮没有安装候选插件、调用图片/语音/搜索服务、接入模型工具循环或自主学习，也没有真实 QQ/DeepSeek 操作。
+
+验证：`uv run --frozen --extra integration pytest -q --junitxml=/tmp/nianqing-p61-final.xml`，**612 passed、0 failed、0 skipped，50.55秒**。保留P0—P5全部593项，新增17项工具基础测试和2项真实AstrBot官方权限集成（集成总计62项）；仅1条上游audioop弃用警告。原生测试只执行本地测试函数，验证member可回传、admin对普通用户拒绝，不把它当外部服务验收。修复旧迁移测试对schema5的固定断言并正确重建历史表，未删原回归。
+
+Ruff静态/格式、36个Python文件、冻结锁文件及离线安装检查通过；98个本地文档链接无缺失，Git diff检查通过。没有重复调研既有候选或新增运行依赖，GitHub Actions及真实QQ/DeepSeek/多模态服务未验收。
+
+**下一阶段具体入口**：在用户新指令指定一种能力后，为其定义严格输入模型，经 `service.tools.register_native(context, event, name, inputs, side_effects=...)` 绑定一个当前真实事件的官方工具；通过 `service.tools.invoke(call_id=宿主稳定ID,event_id=真实事件ID,actor=...,scope=...,name=...,arguments=...)` 使用统一权限及预算。不得复用过期事件授权；多轮工具循环、原生内置搜索的专门适配、媒体结果和知识来源核实仍留下一阶段。
+
+**停止点**：P6.1 提交推送后立即停止。P6.2—P6.6、P7、P8 均未开发，不启动便携化工作。准确最终提交和推送核验由交付报告提供。
+
+## P5 实现与历史验证
+
+P5 交付版本 **v0.5.0**，Python 3.12、真实 AstrBot 4.29.4，原位迁移 schema 4→5。以下保留当时实现和自动化证据；真实 QQ/NapCat 与 DeepSeek 尚未验收，不能称完整上线。
 
 ### P5 实际实现与联动
 

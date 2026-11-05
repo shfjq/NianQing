@@ -11,6 +11,78 @@ import pytest
 pytestmark = [pytest.mark.integration, pytest.mark.asyncio(loop_scope="module")]
 
 
+@pytest.mark.parametrize("permission", ["member", "admin"])
+async def test_p61_native_gateway_preserves_official_tool_permission(
+    loaded_plugin, monkeypatch, permission
+):
+    from unittest.mock import AsyncMock
+
+    from astrbot.core import sp
+    from astrbot.core.agent.tool import FunctionTool
+    from astrbot.core.provider.func_tool_manager import FunctionToolManager
+    from pydantic import BaseModel, ConfigDict
+
+    class Inputs(BaseModel):
+        model_config = ConfigDict(strict=True, extra="forbid")
+        query: str
+
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p61-native-" + permission})
+    event = runtime.event("仅本地工具测试", message_id="p61-" + permission)
+    actor, scope = dialogue_keys(event)
+    event_id = json.dumps([scope, str(event.message_obj.message_id)])
+    await plugin.service.respond(
+        event_id=event_id,
+        actor=actor,
+        scope=scope,
+        prompt="你好",
+        generate=AsyncMock(return_value="你好"),
+    )
+    invoked = []
+
+    async def handler(received_event, query):
+        invoked.append(received_event)
+        return "local:" + query
+
+    name = "nianqing_p61_probe"
+    manager = FunctionToolManager()
+    manager.func_list.append(
+        FunctionTool(
+            name=name,
+            description="local test",
+            parameters={
+                "type": "object",
+                "properties": {"query": {"type": "string"}},
+                "required": ["query"],
+            },
+            handler=handler,
+        )
+    )
+    monkeypatch.setattr(plugin.context.provider_manager, "llm_tools", manager, raising=False)
+    previous = await sp.global_get("tool_permissions", {})
+    await sp.global_put("tool_permissions", {"_default": {name: permission}})
+    try:
+        policy = plugin.settings.tools
+        policy.enabled, policy.allowed_names, policy.allowed_scopes = True, [name], [scope]
+        plugin.service.tools.register_native(
+            plugin.context, event, name, Inputs, side_effects=False
+        )
+        result = await plugin.service.tools.invoke(
+            call_id="native-call",
+            event_id=event_id,
+            actor=actor,
+            scope=scope,
+            name=name,
+            arguments={"query": "probe"},
+        )
+        assert result.status == ("denied" if permission == "admin" else "returned")
+        assert len(invoked) == (0 if permission == "admin" else 1)
+        if permission == "member":
+            assert result.text == "local:probe" and invoked[0] is event
+    finally:
+        await sp.global_put("tool_permissions", previous)
+
+
 def dialogue_keys(event):
     actor = json.dumps(
         [event.get_platform_name(), event.get_self_id(), event.get_sender_id()], ensure_ascii=False

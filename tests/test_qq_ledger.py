@@ -60,7 +60,7 @@ async def counts(ledger, user_id="67890", group_id=None):
 async def test_migration_adds_metadata_without_replacing_core_tables(ledger):
     conn = ledger.store._connect()
     try:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 5
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == Storage.SCHEMA_VERSION
         tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         assert {
             "memories",
@@ -322,7 +322,7 @@ async def test_schema_four_database_migrates_in_place_and_preserves_old_run(ledg
     try:
         old_runs = [dict(r) for r in conn.execute("SELECT * FROM runs")]
         with conn:
-            for name in ("qq_operations", "qq_requests", "qq_contacts", "qq_inbound"):
+            for name in ("tool_calls", "qq_operations", "qq_requests", "qq_contacts", "qq_inbound"):
                 conn.execute(f"DROP TABLE {name}")
             conn.execute("PRAGMA user_version=4")
     finally:
@@ -334,7 +334,7 @@ async def test_schema_four_database_migrates_in_place_and_preserves_old_run(ledg
             assert (
                 dict(conn.execute("SELECT * FROM runs WHERE id=?", (row["id"],)).fetchone()) == row
             )
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 5
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == Storage.SCHEMA_VERSION
         assert conn.execute("PRAGMA foreign_key_check").fetchall() == []
     finally:
         conn.close()

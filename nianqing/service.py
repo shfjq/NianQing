@@ -23,6 +23,7 @@ from .persona import PersonaService
 from .qq import QQSocialService
 from .social import SocialService
 from .storage import Storage, utc_now
+from .tools import ToolService
 
 
 class Reply(BaseModel):
@@ -49,6 +50,7 @@ class ChatService:
         self.social = SocialService(store)
         self.activity = ActivityEngine(settings, store, self.memory, self.persona, self.social)
         self.goals = self.activity.goals
+        self.tools = ToolService(settings, store, self.activity)
         self.qq = QQSocialService(
             settings, store, self.memory, self.persona, self.social, self.activity
         )
@@ -60,6 +62,7 @@ class ChatService:
         await self.persona.ensure(self.settings)
         await self.activity.start(self.run_id)
         await self.qq.start()
+        await self.tools.start()
         self._closing = False
 
     async def respond(
