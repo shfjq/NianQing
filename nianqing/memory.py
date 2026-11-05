@@ -57,6 +57,7 @@ class DialogueContext:
     memory_prompt: str = ""
     persona_prompt: str = ""
     social_prompt: str = ""
+    activity_prompt: str = ""
     epoch: int = 0
     memories: list[dict] = field(default_factory=list)
 
@@ -146,9 +147,54 @@ class MemoryStore:
     @staticmethod
     def _purge(conn, ids: list[str]) -> None:
         if ids:
+            MemoryStore._purge_growth(conn, ids)
             MemoryStore._withdraw_social(conn, ids)
             PersonaService.purge_evidence(conn, ids)
             conn.executemany("DELETE FROM memories WHERE id=?", [(i,) for i in ids])
+
+    @staticmethod
+    def _purge_growth(conn, ids: list[str], allowed_scope: str | None = None) -> None:
+        forgotten = set(ids)
+        affected = []
+        for row in conn.execute("SELECT id,evidence,scope FROM goals"):
+            if forgotten.intersection(json.loads(row["evidence"])) and (
+                allowed_scope is None or row["scope"] != allowed_scope
+            ):
+                affected.append(row["id"])
+        if affected:
+            marks = ",".join("?" for _ in affected)
+            affected = [
+                r[0]
+                for r in conn.execute(
+                    f"WITH RECURSIVE children(id) AS (SELECT id FROM goals WHERE id IN ({marks}) UNION SELECT g.id FROM goals g JOIN children c ON g.parent_id=c.id) SELECT id FROM children",
+                    affected,
+                )
+            ]
+        activities = []
+        for row in conn.execute("SELECT id,goal_id,evidence,scope FROM activities"):
+            if row["goal_id"] in affected or (
+                forgotten.intersection(json.loads(row["evidence"]))
+                and (allowed_scope is None or row["scope"] != allowed_scope)
+            ):
+                activities.append(row["id"])
+        conn.executemany("DELETE FROM activities WHERE id=?", [(i,) for i in activities])
+        for row in conn.execute("SELECT id,evidence,scope FROM activity_decisions").fetchall():
+            if forgotten.intersection(json.loads(row["evidence"])) and (
+                allowed_scope is None or row["scope"] != allowed_scope
+            ):
+                conn.execute("DELETE FROM activity_decisions WHERE id=?", (row["id"],))
+        # Remove descendants first; deferred parent links cannot outlive their sources.
+        while affected:
+            leaves = [
+                i
+                for i in affected
+                if not conn.execute("SELECT 1 FROM goals WHERE parent_id=?", (i,)).fetchone()
+            ]
+            if not leaves:
+                raise RuntimeError("Invalid goal hierarchy")
+            conn.executemany("DELETE FROM goals WHERE id=?", [(i,) for i in leaves])
+            affected = [i for i in affected if i not in leaves]
+        conn.executemany("DELETE FROM activity_triggers WHERE memory_id=?", [(i,) for i in ids])
 
     @staticmethod
     def _withdraw_social(conn, ids: list[str], revision_event: str | None = None) -> None:
@@ -310,6 +356,7 @@ class MemoryStore:
                     self._purge(conn, [i for i in affected if i != old["id"]])
                     PersonaService.purge_evidence(conn, [old["id"]])
                     self._withdraw_social(conn, [old["id"]], event_id)
+                    self._purge_growth(conn, [old["id"]])
                     self._invalidate(conn, owner)
                     conn.execute(
                         "UPDATE memories SET content=?,evidence=?,source_event=?,confidence=?,epistemic='reported',occurred_at=?,updated_at=?,tokens=? WHERE id=?",
@@ -446,6 +493,7 @@ class MemoryStore:
             self._purge(conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id])
             PersonaService.purge_evidence(conn, [memory_id])
             self._withdraw_social(conn, [memory_id], source_event)
+            self._purge_growth(conn, [memory_id])
             self._invalidate(conn, owner)
             conn.execute(
                 "UPDATE memories SET content=?,evidence=?,source_event=?,confidence=0.85,epistemic='reported',occurred_at=?,updated_at=?,tokens=? WHERE id=?",
@@ -486,6 +534,8 @@ class MemoryStore:
                 return None
             target = memory["origin_scope"] if revoke else SHARED
             if target != memory["scope"]:
+                if revoke:
+                    self._purge_growth(conn, [memory_id], allowed_scope=target)
                 self._purge(
                     conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id]
                 )
@@ -515,13 +565,15 @@ class MemoryStore:
     async def share(self, owner, scope, memory_id, revoke=False):
         return await asyncio.to_thread(self._share, owner, scope, memory_id, revoke)
 
-    def _summarize(self, owner, scope, ids):
+    def _summarize(self, owner, scope, ids, guard=None):
         ids = list(dict.fromkeys(ids))
         if not 2 <= len(ids) <= 8:
             raise ValueError("Choose 2 to 8 distinct memory IDs")
         conn = self.store._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
             sources = [self._visible(conn, owner, scope, i) for i in ids]
             if any(
                 row is None or row["epistemic"] not in {"reported", "observed"} for row in sources
@@ -570,9 +622,9 @@ class MemoryStore:
         finally:
             conn.close()
 
-    async def summarize(self, owner, scope, ids):
+    async def summarize(self, owner, scope, ids, *, guard=None):
         """Merge source excerpts without inventing facts; dependencies are explicit."""
-        return await asyncio.to_thread(self._summarize, owner, scope, ids)
+        return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
 
     def _observe_interaction(self, owner, scope, event_id):
         conn = self.store._connect()

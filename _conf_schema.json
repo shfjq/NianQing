@@ -92,5 +92,47 @@
     "type": "bool",
     "default": false,
     "hint": "默认使用保守规则。开启后每轮最多额外一次当前Provider调用；结构校验失败回退，不允许模型直接改关系数值或建立特殊关系。"
+  },
+  "autonomy_enabled": {
+    "description": "启用自主内部活动",
+    "type": "bool",
+    "default": true,
+    "hint": "仅内置已授权内部活动；不执行QQ主动消息或网络工具。"
+  },
+  "activity_interval_minutes": {
+    "description": "自主唤醒间隔分钟",
+    "type": "int",
+    "default": 30,
+    "hint": "1—1440；共用AstrBot原生调度，错过唤醒不集中补跑。"
+  },
+  "activity_daily_limit": {
+    "description": "每日自主活动预算",
+    "type": "int",
+    "default": 12,
+    "hint": "1—100；单次唤醒最多执行一个活动。"
+  },
+  "activity_model_daily_limit": {
+    "description": "每日自主规划模型调用预算",
+    "type": "int",
+    "default": 4,
+    "hint": "0—50；跨重启保留预算，包含失败调用。"
+  },
+  "llm_activity_planning": {
+    "description": "可选模型自主规划",
+    "type": "bool",
+    "default": false,
+    "hint": "默认规则根据实际状态选活动；开启后用同Provider的结构化候选，不能绕过权限或预算。"
+  },
+  "activity_max_runtime_seconds": {
+    "description": "单次自主活动超时秒数",
+    "type": "int",
+    "default": 30,
+    "hint": "1—120，避免无限循环。"
+  },
+  "timezone": {
+    "description": "角色现实时间显示时区",
+    "type": "string",
+    "default": "Asia/Shanghai",
+    "hint": "IANA时区名；重要时间与任务UTC存储。"
   }
 }

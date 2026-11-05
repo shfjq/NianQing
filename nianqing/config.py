@@ -1,6 +1,7 @@
 """Validated plugin settings; credentials belong to AstrBot Providers."""
 
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -24,6 +25,22 @@ class Settings(BaseModel):
     recall_limit: int = Field(default=6, ge=1, le=20)
     affect_enabled: bool = True
     llm_social_analysis: bool = False
+    autonomy_enabled: bool = True
+    activity_interval_minutes: int = Field(default=30, ge=1, le=1440)
+    activity_daily_limit: int = Field(default=12, ge=1, le=100)
+    activity_model_daily_limit: int = Field(default=4, ge=0, le=50)
+    llm_activity_planning: bool = False
+    activity_max_runtime_seconds: int = Field(default=30, ge=1, le=120)
+    timezone: str = "Asia/Shanghai"
+
+    @field_validator("timezone")
+    @classmethod
+    def valid_timezone(cls, value: str) -> str:
+        try:
+            ZoneInfo(value)
+        except (ZoneInfoNotFoundError, ValueError):
+            raise ValueError("Unknown IANA timezone") from None
+        return value
 
     @field_validator("character_name")
     @classmethod

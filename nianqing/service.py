@@ -8,6 +8,7 @@ from collections.abc import Awaitable, Callable
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .activity import ActivityEngine
 from .appraisal import Appraisal, ambiguous, rule_appraise, validate_proposal
 from .config import Settings
 from .memory import (
@@ -45,12 +46,15 @@ class ChatService:
         self.memory = MemoryStore(store)
         self.persona = PersonaService(store)
         self.social = SocialService(store)
+        self.activity = ActivityEngine(settings, store, self.memory, self.persona, self.social)
+        self.goals = self.activity.goals
 
     async def start(self) -> None:
         if self.run_id is not None:
             raise RuntimeError("Service is already started")
         self.run_id = await self.store.initialize(self.settings.model_dump())
         await self.persona.ensure(self.settings)
+        await self.activity.start(self.run_id)
         self._closing = False
 
     async def respond(
@@ -64,6 +68,7 @@ class ChatService:
         generate_contextual: Callable[[DialogueContext], Awaitable[str]] | None = None,
         extract: Callable[[str], Awaitable[str]] | None = None,
         analyze: Callable[[str], Awaitable[str]] | None = None,
+        is_admin: bool = False,
     ) -> str | None:
         async with self._lock:
             if self.run_id is None or self._closing:
@@ -79,7 +84,7 @@ class ChatService:
             if not await self.store.claim(event_id, scope, actor, self.run_id):
                 return None
             try:
-                managed = await self._management(actor, scope, event_id, prompt)
+                managed = await self._management(actor, scope, event_id, prompt, is_admin)
                 if managed is not None:
                     await self.store.finish(event_id, "generated", "management_result_generated")
                     return managed
@@ -92,6 +97,7 @@ class ChatService:
                     self.settings.context_max_chars,
                 )
                 context.persona_prompt = await self.persona.render(owner=actor, scope=scope)
+                context.activity_prompt = await self.activity.render(actor, scope)
                 appraisal = Appraisal()
                 analysis_outcome = "rules"
                 if self.settings.affect_enabled:
@@ -238,9 +244,50 @@ class ChatService:
                 await self.store.finish(event_id, "failed", outcome)
                 return "本次模型调用未完成，请稍后发送一条新消息重试。"
             await self.store.finish(event_id, "generated", "text_generated_delivery_unconfirmed")
+            try:
+                await self.activity.observe_chat(event_id, actor, scope, prompt)
+            except Exception:
+                # A failed event trigger must not discard a valid persisted chat reply.
+                pass
             return reply
 
-    async def _management(self, actor: str, scope: str, event_id: str, prompt: str) -> str | None:
+    async def _management(
+        self, actor: str, scope: str, event_id: str, prompt: str, is_admin: bool = False
+    ) -> str | None:
+        if prompt.strip() == "目标 查看":
+            goals = await self.goals.list(actor, scope, include_closed=True)
+            return (
+                "\n".join(f"{g.id} [{g.level}/{g.status}] {g.title}" for g in goals)
+                or "当前场景没有目标。"
+            )
+        if prompt.strip() == "活动 查看":
+            rows = await self.activity._db(
+                lambda conn: [
+                    dict(r)
+                    for r in conn.execute(
+                        "SELECT id,kind,status FROM activities WHERE owner=? AND scope=? ORDER BY planned_at DESC LIMIT 20",
+                        (actor, scope),
+                    )
+                ]
+            )
+            return (
+                "\n".join(f"{r['id']} [{r['kind']}/{r['status']}]" for r in rows)
+                or "当前场景没有活动记录。"
+            )
+        if prompt.strip() in {"活动 唤醒", "活动 急停", "活动 恢复"}:
+            if is_admin is not True:
+                return "此操作需要 AstrBot 管理员权限。"
+            if prompt.strip() == "活动 急停":
+                await self.activity.halt()
+                return "自主活动已急停，重启后仍保持停止。"
+            if prompt.strip() == "活动 恢复":
+                await self.activity.resume()
+                return "已解除急停，仍遵守频率、权限和预算。"
+            result = await self.activity.wake(trigger="manual")
+            return f"自主唤醒结果：{result['status']}。"
+        if prompt.startswith("活动 取消 "):
+            cancelled = await self.activity.cancel(prompt.split(maxsplit=2)[2], actor, scope)
+            return "已取消活动。" if cancelled else "没有当前场景可取消的活动。"
         if prompt.strip() in {"情绪 查看", "关系 查看", "关系 状态"}:
             return await self.social.render(actor, scope)
         if prompt.strip() == "关系 历史":
@@ -302,6 +349,7 @@ class ChatService:
 
     async def close(self) -> None:
         self._closing = True
+        await self.activity.close()
         async with self._lock:
             if self.run_id is not None:
                 await self.store.stop(self.run_id)

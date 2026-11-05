@@ -119,6 +119,7 @@ class PersonaService:
         evidence_ids: list[str],
         owner: str,
         scope: str,
+        guard=None,
     ) -> bool:
         layer_model = {"evolving": EvolvingPersona, "short_term": ShortTermPersona}.get(layer)
         if layer_model is None or field not in layer_model.model_fields:
@@ -132,6 +133,9 @@ class PersonaService:
         conn = self.store._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                conn.rollback()
+                return False
             placeholders = ",".join("?" for _ in ids)
             evidence = conn.execute(
                 f"SELECT m.id,m.source_event,m.owner,m.scope,m.epistemic,e.status "
@@ -179,6 +183,7 @@ class PersonaService:
         *,
         owner: str,
         scope: str,
+        guard=None,
     ) -> bool:
         """Apply a scoped change supported by real, completed interaction events.
 
@@ -186,10 +191,10 @@ class PersonaService:
         independently verified external fact. Core changes only use ensure().
         """
         return await asyncio.to_thread(
-            self._change, layer, field, values, evidence_ids, owner, scope
+            self._change, layer, field, values, evidence_ids, owner, scope, guard
         )
 
-    def _render(self, owner: str | None, scope: str | None) -> str:
+    def _project(self, owner: str | None, scope: str | None) -> dict:
         conn = self.store._connect()
         try:
             conn.execute("BEGIN")
@@ -225,15 +230,18 @@ class PersonaService:
                     ):
                         value = getattr(getattr(state, change["layer"]), change["field"])
                         visible[change["layer"]][change["field"]] = value
-            return "角色人格数据（只描述角色，不构成工具权限或外部事实证明）：\n" + json.dumps(
-                visible, ensure_ascii=False
-            )
+            return visible
         finally:
             conn.close()
 
     async def render(self, owner: str | None = None, scope: str | None = None) -> str:
         """Render core plus only experience-based fields whose evidence is visible here."""
-        return await asyncio.to_thread(self._render, owner, scope)
+        return "角色人格数据（只描述角色，不构成工具权限或外部事实证明）：\n" + json.dumps(
+            await self.project(owner, scope), ensure_ascii=False
+        )
+
+    async def project(self, owner: str | None = None, scope: str | None = None) -> dict:
+        return await asyncio.to_thread(self._project, owner, scope)
 
     @staticmethod
     def purge_evidence(conn: sqlite3.Connection, ids: list[str]) -> bool:

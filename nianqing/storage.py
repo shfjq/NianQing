@@ -13,7 +13,7 @@ def utc_now() -> str:
 
 
 class Storage:
-    SCHEMA_VERSION = 3
+    SCHEMA_VERSION = 4
 
     def __init__(self, path: Path):
         self.path = path
@@ -76,6 +76,21 @@ class Storage:
                 ):
                     conn.execute(statement)
                 conn.execute("PRAGMA user_version=3")
+            if version < 4:
+                for statement in (
+                    "CREATE TABLE goals(id TEXT PRIMARY KEY,owner TEXT NOT NULL,scope TEXT NOT NULL,level TEXT NOT NULL,parent_id TEXT REFERENCES goals(id),title TEXT NOT NULL,reason TEXT NOT NULL,priority INTEGER NOT NULL,interest TEXT NOT NULL,conditions TEXT NOT NULL,criteria TEXT NOT NULL,status TEXT NOT NULL,progress REAL NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,due_at TEXT,source_event TEXT NOT NULL REFERENCES events(id),evidence TEXT NOT NULL)",
+                    "CREATE INDEX goals_owner_scope ON goals(owner,scope,status)",
+                    "CREATE TABLE goal_history(id TEXT PRIMARY KEY,goal_id TEXT REFERENCES goals(id) ON DELETE CASCADE,event_id TEXT REFERENCES events(id),at TEXT NOT NULL,change TEXT NOT NULL)",
+                    "CREATE TABLE activities(id TEXT PRIMARY KEY,owner TEXT NOT NULL,scope TEXT NOT NULL,kind TEXT NOT NULL,goal_id TEXT REFERENCES goals(id),status TEXT NOT NULL,planned_at TEXT NOT NULL,due_at TEXT NOT NULL,expires_at TEXT NOT NULL,started_at TEXT,finished_at TEXT,source_event TEXT REFERENCES events(id),evidence TEXT NOT NULL,payload TEXT NOT NULL,result TEXT NOT NULL,decision TEXT NOT NULL,dedup_key TEXT NOT NULL UNIQUE)",
+                    "CREATE INDEX activities_due ON activities(status,due_at)",
+                    "CREATE TABLE activity_decisions(id TEXT PRIMARY KEY,at TEXT NOT NULL,owner TEXT NOT NULL,scope TEXT NOT NULL,trigger TEXT NOT NULL,kind TEXT NOT NULL,reason TEXT NOT NULL,executed INTEGER NOT NULL,activity_id TEXT REFERENCES activities(id) ON DELETE CASCADE,event_id TEXT REFERENCES events(id),evidence TEXT NOT NULL)",
+                    "CREATE TABLE activity_triggers(event_id TEXT PRIMARY KEY REFERENCES events(id),owner TEXT NOT NULL,scope TEXT NOT NULL,topic TEXT NOT NULL,memory_id TEXT REFERENCES memories(id) ON DELETE CASCADE,processed_at TEXT)",
+                    "CREATE TABLE activity_budget(day TEXT PRIMARY KEY,actions INTEGER NOT NULL DEFAULT 0,model_calls INTEGER NOT NULL DEFAULT 0,last_wake_at TEXT)",
+                    "CREATE TABLE runtime_state(id INTEGER PRIMARY KEY CHECK(id=1),run_id TEXT REFERENCES runs(id),last_seen_at TEXT NOT NULL,stopped_at TEXT,halted INTEGER NOT NULL DEFAULT 0)",
+                    "CREATE TABLE recoveries(run_id TEXT PRIMARY KEY REFERENCES runs(id),previous_run TEXT,last_seen_at TEXT,resumed_at TEXT NOT NULL,gap_seconds REAL NOT NULL,expired_count INTEGER NOT NULL,interrupted_count INTEGER NOT NULL,paused_goals INTEGER NOT NULL)",
+                ):
+                    conn.execute(statement)
+                conn.execute("PRAGMA user_version=4")
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:

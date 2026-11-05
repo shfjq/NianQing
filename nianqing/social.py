@@ -33,6 +33,7 @@ EventKind = Literal[
     "apology",
     "repair_action",
     "unanswered",
+    "activity_success",
 ]
 Emotion = Literal["calm", "joy", "warmth", "sadness", "anger", "worry"]
 
@@ -205,6 +206,8 @@ def _bound(value: float) -> float:
 
 
 def _relationship(actor: str, events: list[SocialEvent], special: bool) -> RelationshipState:
+    # A real internal success can affect mood without inventing a new social interaction.
+    events = [event for event in events if event.kind != "activity_success"]
     familiarity, affection, intimacy, trust = 0.0, 50.0, 0.0, 50.0
     scar = total_scar = 0.0
     changes = []
@@ -307,6 +310,7 @@ class SocialService:
                 or memory["source_event"] != event_id
                 or memory["epistemic"] not in ("observed", "reported")
                 or memory["evidence"] != assessment.evidence
+                or (assessment.kind == "activity_success" and memory["epistemic"] != "observed")
             ):
                 raise ValueError("Social evidence must match its canonical real source")
         result = conn.execute(

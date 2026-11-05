@@ -465,7 +465,7 @@ async def test_different_bot_accounts_do_not_share_exclusive_partner_constraint(
 
 def test_schema_has_foreign_keys_and_no_second_persisted_emotion_state(ledger):
     with sqlite3.connect(ledger.store.path) as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 3
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == Storage.SCHEMA_VERSION
         names = {
             row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
         }

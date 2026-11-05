@@ -1,9 +1,10 @@
 """Compatibility tests against the pinned, installed AstrBot, never import stubs."""
 
+import asyncio
 import copy
 import json
 import sqlite3
-from datetime import timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -810,3 +811,310 @@ async def test_p3_bad_model_appraisal_keeps_reply_and_committed_state(loaded_plu
     with sqlite3.connect(plugin.store.path) as connection:
         assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert "secret-token" not in str(connection.execute("SELECT * FROM audit").fetchall())
+
+
+async def test_p4_native_scheduler_registration_reload_and_plugin_only_cleanup(loaded_plugin):
+    runtime, plugin = loaded_plugin.runtime, loaded_plugin.plugin
+    scheduler = runtime.cron_manager.scheduler
+    job = scheduler.get_job(plugin._autonomy_job_id)
+    assert plugin._autonomy_scheduler is scheduler
+    assert scheduler.running
+    assert job.coalesce is True
+    assert job.max_instances == 1
+    assert job.misfire_grace_time == 60
+    assert job.next_run_time > datetime.now(UTC)
+    sentinel = scheduler.add_job(
+        lambda: None,
+        "date",
+        run_date=datetime.now(UTC) + timedelta(days=1),
+        id="another-plugin:sentinel",
+    )
+    try:
+        reloaded = await runtime.load()
+        assert reloaded._autonomy_scheduler is scheduler
+        assert len([item for item in scheduler.get_jobs() if item.id == job.id]) == 1
+        assert scheduler.get_job(sentinel.id) is not None
+        await reloaded.terminate()
+        assert scheduler.get_job(job.id) is None
+        assert scheduler.get_job(sentinel.id) is not None
+        assert scheduler.running, "a plugin must not stop AstrBot's shared scheduler"
+    finally:
+        scheduler.remove_job(sentinel.id)
+
+
+async def test_p4_disabled_autonomy_does_not_register_a_timer(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"autonomy_enabled": False})
+    assert runtime.cron_manager.scheduler.get_job(plugin._autonomy_job_id) is None
+    assert plugin._autonomy_scheduler is None
+
+
+async def test_p4_missing_native_manager_does_not_claim_scheduler_start(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    original = runtime.context.cron_manager
+    runtime.context.cron_manager = None
+    try:
+        plugin = await runtime.load({"data_path": "p4-without-cron-manager"})
+        assert plugin.service is not None
+        assert plugin._autonomy_scheduler is None
+        assert original.scheduler.get_job(plugin._autonomy_job_id) is None
+    finally:
+        runtime.context.cron_manager = original
+
+
+async def test_p4_native_timer_executes_internal_activity_without_chat(loaded_plugin):
+    from apscheduler.events import EVENT_JOB_EXECUTED
+
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p4-real-timer"})
+    scheduler = runtime.cron_manager.scheduler
+    executed = asyncio.Event()
+    results = []
+    original_wake = plugin.service.activity.wake
+
+    async def capture_wake(**kwargs):
+        result = await original_wake(**kwargs)
+        results.append(result)
+        return result
+
+    def capture_scheduler_event(event):
+        if event.job_id == plugin._autonomy_job_id:
+            executed.set()
+
+    plugin.service.activity.wake = capture_wake
+    scheduler.add_listener(capture_scheduler_event, EVENT_JOB_EXECUTED)
+    try:
+        # Trigger the registered native job, rather than directly invoking the business method.
+        scheduler.modify_job(plugin._autonomy_job_id, next_run_time=datetime.now(UTC))
+        await asyncio.wait_for(executed.wait(), timeout=10)
+    finally:
+        scheduler.remove_listener(capture_scheduler_event)
+        plugin.service.activity.wake = original_wake
+    assert len(results) == 1
+    assert results[0]["status"] == "completed"
+    assert results[0]["activity_id"]
+    assert runtime.providers.providers["session-model"].calls == []
+    assert runtime.providers.providers["session-model"].planning_calls == []
+    with sqlite3.connect(plugin.store.path) as connection:
+        assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+        assert connection.execute("SELECT COUNT(*) FROM dialogue").fetchone()[0] == 0
+        assert connection.execute("SELECT COUNT(*) FROM audit").fetchone()[0] > 1
+
+
+@pytest.mark.parametrize("failure", ["exception", "schema", "tool-call", "wrong-role", "external"])
+async def test_p4_planner_uses_official_provider_and_rejects_unsafe_output(loaded_plugin, failure):
+    from astrbot.core.provider.entities import LLMResponse
+
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": f"p4-planner-{failure}",
+            "provider_id": "configured-model",
+            "llm_activity_planning": True,
+        }
+    )
+    provider = runtime.providers.providers["configured-model"]
+    proposal = {"kind": "review", "reason": "回顾已有真实经历"}
+    if failure == "exception":
+        provider.planning_failure = RuntimeError("planner unavailable secret-token")
+    elif failure == "schema":
+        provider.planner = lambda call: {**proposal, "trust_delta": 100, "actor": "forged"}
+    elif failure == "tool-call":
+        provider.planner = lambda call: LLMResponse(
+            role="assistant", completion_text=json.dumps(proposal), tools_call_name=["send_message"]
+        )
+    elif failure == "wrong-role":
+        provider.planner = lambda call: LLMResponse(
+            role="tool", completion_text=json.dumps(proposal)
+        )
+    else:
+        provider.planner = lambda call: {"kind": "send_message", "reason": "候选请求未经授权QQ操作"}
+    with sqlite3.connect(plugin.store.path) as connection:
+        before = {
+            table: connection.execute(f"SELECT * FROM {table}").fetchall()
+            for table in ("memories", "persona", "social_events", "dialogue")
+        }
+    await plugin.service.activity.wake(trigger="timer")
+    assert len(provider.planning_calls) == 1
+    assert provider.calls == provider.extraction_calls == provider.appraisal_calls == []
+    assert provider.planning_calls[0]["contexts"] == []
+    assert not provider.planning_calls[0].get("func_tool")
+    payload = json.loads(provider.planning_calls[0]["prompt"])
+    assert {
+        "persona",
+        "memories",
+        "emotion",
+        "relationship",
+        "goals",
+        "interests",
+        "time",
+    } <= payload.keys()
+    assert payload["time"]["timezone"]
+    with sqlite3.connect(plugin.store.path) as connection:
+        for table, rows in before.items():
+            assert connection.execute(f"SELECT * FROM {table}").fetchall() == rows
+        assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+        assert "secret-token" not in str(connection.execute("SELECT * FROM audit").fetchall())
+
+
+async def test_p4_autonomous_planning_selects_native_default_without_fake_session(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {"data_path": "p4-default-planning-provider", "llm_activity_planning": True}
+    )
+    provider = runtime.providers.providers["session-model"]
+    provider.planner = lambda call: {"kind": "review", "reason": "检查已有内部状态"}
+    result = await plugin.service.activity.wake(trigger="timer")
+    assert result["status"] == "completed"
+    assert len(provider.planning_calls) == 1
+    assert provider.calls == []
+    assert runtime.providers.selections == [None]
+    assert runtime.providers.providers["configured-model"].planning_calls == []
+
+
+async def test_p4_zero_model_budget_prevents_official_provider_calls(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p4-zero-model-budget",
+            "provider_id": "configured-model",
+            "llm_activity_planning": True,
+            "activity_model_daily_limit": 0,
+        }
+    )
+    await plugin.service.activity.wake(trigger="timer")
+    assert runtime.providers.providers["configured-model"].planning_calls == []
+    assert runtime.providers.providers["session-model"].planning_calls == []
+    with sqlite3.connect(plugin.store.path) as connection:
+        assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+
+
+async def test_p4_real_chat_state_reaches_the_official_activity_planner(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p4-linked-planning-inputs",
+            "provider_id": "configured-model",
+            "llm_activity_planning": True,
+        }
+    )
+    provider = runtime.providers.providers["configured-model"]
+    provider.planner = lambda call: {"kind": "review", "reason": "依据真实交流回顾当前兴趣"}
+    event = runtime.event("念晴 我喜欢天文学，谢谢你", message_id="p4-planning-seed")
+    await runtime.dispatch(event)
+    actor, scope = dialogue_keys(event)
+    event_id = json.dumps([scope, event.message_obj.message_id])
+    before = await plugin.service.social.relationship(actor, scope)
+    result = await plugin.service.activity.wake(trigger="event", event_id=event_id)
+    assert result["status"] == "completed"
+    assert len(provider.planning_calls) == 1
+    payload = json.loads(provider.planning_calls[0]["prompt"])
+    assert payload["persona"]["core"]["name"] == "念晴"
+    assert "天文学" in json.dumps(payload["memories"], ensure_ascii=False)
+    assert payload["emotion"]["emotion"] == "warmth"
+    assert payload["relationship"]["actor"] == actor
+    assert payload["relationship"]["affection"] > 50
+    assert "我喜欢天文学" in json.dumps(payload["history"], ensure_ascii=False)
+    assert provider.planning_calls[0]["contexts"] == []
+    after = await plugin.service.social.relationship(actor, scope)
+    assert after.affection == before.affection
+    assert after.trust == before.trust
+
+
+async def test_p4_private_events_are_excluded_from_group_activity_provider_inputs(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {
+            "data_path": "p4-planning-scope-boundary",
+            "provider_id": "configured-model",
+            "llm_activity_planning": True,
+        }
+    )
+    provider = runtime.providers.providers["configured-model"]
+    provider.extractor = extraction_rows
+    provider.planner = lambda call: {"kind": "review", "reason": "回顾当前群聊授权内容"}
+    private = runtime.event("念晴 我家的门禁是734291，谢谢你", message_id="p4-planning-private")
+    await runtime.dispatch(private)
+    actor, private_scope = dialogue_keys(private)
+    private_payload = await plugin.service.activity.context(actor, private_scope)
+    assert "734291" in json.dumps(private_payload, ensure_ascii=False)
+    group = runtime.event("念晴 我喜欢木工", group="p4-other-group", message_id="p4-planning-group")
+    await runtime.dispatch(group)
+    same_actor, group_scope = dialogue_keys(group)
+    assert same_actor == actor
+    event_id = json.dumps([group_scope, group.message_obj.message_id])
+    result = await plugin.service.activity.wake(trigger="event", event_id=event_id)
+    assert result["status"] == "completed"
+    assert len(provider.planning_calls) == 1
+    call = provider.planning_calls[0]
+    payload = json.loads(call["prompt"])
+    assert "734291" not in json.dumps(call, ensure_ascii=False, default=str)
+    assert "木工" in json.dumps(payload["memories"], ensure_ascii=False)
+    assert payload["emotion"]["emotion"] == "calm"
+    assert payload["relationship"]["affection"] == 50
+    assert payload["relationship"]["actor"] == actor
+
+
+async def test_p4_official_admin_flag_controls_persistent_emergency_stop(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "p4-official-admin-stop"})
+    denied = runtime.event("念晴 活动 急停", message_id="p4-stop-non-admin")
+    assert await runtime.dispatch(denied) == ["此操作需要 AstrBot 管理员权限。"]
+    with sqlite3.connect(plugin.store.path) as connection:
+        assert connection.execute("SELECT halted FROM runtime_state WHERE id=1").fetchone()[0] == 0
+    stop = runtime.event("念晴 活动 急停", message_id="p4-stop-admin")
+    stop.role = "admin"
+    assert stop.is_admin() is True
+    assert await runtime.dispatch(stop) == ["自主活动已急停，重启后仍保持停止。"]
+    stopped = await plugin.service.activity.wake(trigger="timer")
+    assert stopped["status"] == "deferred"
+    assert stopped["reason"] == "disabled_or_halted"
+    plugin = await runtime.load()
+    with sqlite3.connect(plugin.store.path) as connection:
+        assert connection.execute("SELECT halted FROM runtime_state WHERE id=1").fetchone()[0] == 1
+        assert connection.execute("SELECT COUNT(*) FROM activities").fetchone()[0] == 0
+    resume = runtime.event("念晴 活动 恢复", message_id="p4-resume-admin")
+    resume.role = "admin"
+    assert await runtime.dispatch(resume) == ["已解除急停，仍遵守频率、权限和预算。"]
+    assert (await plugin.service.activity.wake(trigger="timer"))["status"] == "completed"
+    assert runtime.providers.providers["session-model"].calls == []
+
+
+async def test_p4_autonomous_interest_and_goal_affect_reply_and_survive_official_reload(
+    loaded_plugin,
+):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load(
+        {"data_path": "p4-autonomous-goal-reply", "provider_id": "configured-model"}
+    )
+    provider = runtime.providers.providers["configured-model"]
+    event = runtime.event("念晴 我喜欢天文学", message_id="p4-autonomous-goal-seed")
+    await runtime.dispatch(event)
+    actor, scope = dialogue_keys(event)
+    core = (await plugin.service.persona.get()).core.model_dump()
+    result = await plugin.service.activity.wake(
+        trigger="event", event_id=json.dumps([scope, event.message_obj.message_id])
+    )
+    assert result["status"] == "completed"
+    goals = await plugin.service.goals.list(actor, scope)
+    assert len(goals) == 1
+    assert goals[0].level == "long_term"
+    assert goals[0].title == "持续研究天文学"
+    persona = await plugin.service.persona.project(actor, scope)
+    assert "天文学" in persona["short_term"]["temporary_interests"]
+    assert persona["core"] == core
+
+    def answer_with_goal(call):
+        if "持续研究天文学" in call["system_prompt"]:
+            return "我计划持续研究天文学，目前还没有执行网络学习。"
+        return "没有当前计划。"
+
+    provider.responder = answer_with_goal
+    assert await runtime.dispatch(
+        runtime.event("念晴 说说你接下来的计划", message_id="p4-goal-reply")
+    ) == ["我计划持续研究天文学，目前还没有执行网络学习。"]
+    assert "当前场景的真实内部目标" in provider.calls[-1]["system_prompt"]
+    reloaded = await runtime.load()
+    saved = await reloaded.service.goals.list(actor, scope)
+    assert [goal.model_dump() for goal in saved] == [goal.model_dump() for goal in goals]
+    assert (await reloaded.service.persona.project(actor, scope)) == persona

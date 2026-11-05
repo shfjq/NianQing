@@ -166,6 +166,17 @@ async def test_schema2_upgrade_preserves_memory_persona_without_inventing_social
     await chat.close()
     # Reconstruct the actual pre-P3 schema; all P2 tables and data remain intact.
     with sqlite3.connect(path) as conn:
+        for table in (
+            "activity_decisions",
+            "activity_triggers",
+            "activity_budget",
+            "recoveries",
+            "runtime_state",
+            "activities",
+            "goal_history",
+            "goals",
+        ):
+            conn.execute(f"DROP TABLE {table}")
         conn.execute("DROP TABLE relationship_consents")
         conn.execute("DROP TABLE social_events")
         conn.execute("PRAGMA user_version=2")

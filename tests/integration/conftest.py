@@ -36,6 +36,7 @@ async def astrbot_runtime(tmp_path_factory):
     # These imports must follow ASTRBOT_ROOT: AstrBot creates its global DB on import.
     import astrbot
     from astrbot.core import astrbot_config, db_helper, sp
+    from astrbot.core.cron import CronJobManager
     from astrbot.core.message.components import Plain
     from astrbot.core.platform import AstrBotMessage, AstrMessageEvent, MessageMember, MessageType
     from astrbot.core.platform.platform_metadata import PlatformMetadata
@@ -56,11 +57,14 @@ async def astrbot_runtime(tmp_path_factory):
             self.calls = []
             self.extraction_calls = []
             self.appraisal_calls = []
+            self.planning_calls = []
             self.failure = None
             self.extraction_failure = None
             self.appraisal_failure = None
+            self.planning_failure = None
             self.extractor = None
             self.appraiser = None
+            self.planner = None
             self.responder = None
 
         def get_current_key(self):
@@ -77,6 +81,20 @@ async def astrbot_runtime(tmp_path_factory):
 
         async def text_chat(self, prompt=None, **kwargs):
             call = {"prompt": prompt, **kwargs}
+            if "[NIANQING_ACTIVITY_PLAN]" in (kwargs.get("system_prompt") or ""):
+                self.planning_calls.append(call)
+                if self.planning_failure is not None:
+                    raise self.planning_failure
+                result = (
+                    self.planner(call)
+                    if self.planner is not None
+                    else {"kind": "rest", "reason": "当前无需额外活动"}
+                )
+                if isinstance(result, LLMResponse):
+                    return result
+                return LLMResponse(
+                    role="assistant", completion_text=json.dumps(result, ensure_ascii=False)
+                )
             if "[NIANQING_SOCIAL_APPRAISAL]" in (kwargs.get("system_prompt") or ""):
                 self.appraisal_calls.append(call)
                 if self.appraisal_failure is not None:
@@ -132,6 +150,7 @@ async def astrbot_runtime(tmp_path_factory):
 
     provider_manager = LocalProviderManager()
     await db_helper.initialize()
+    cron_manager = CronJobManager(db_helper)
     context = Context(
         event_queue=asyncio.Queue(),
         config=astrbot_config,
@@ -143,8 +162,10 @@ async def astrbot_runtime(tmp_path_factory):
         persona_manager=None,
         astrbot_config_mgr=None,
         knowledge_base_manager=None,
-        cron_manager=None,
+        cron_manager=cron_manager,
     )
+    # Exercise the actual manager-owned scheduler without starting platform or HTTP services.
+    await cron_manager.start(context)
     manager = PluginManager(context, astrbot_config)
     module_path = f"data.plugins.{plugin_name}.main"
     config_path = root / "data" / "config" / f"{plugin_name}_config.json"
@@ -215,6 +236,7 @@ async def astrbot_runtime(tmp_path_factory):
         providers=provider_manager,
         context=context,
         manager=manager,
+        cron_manager=cron_manager,
         load=load,
         event=event,
         dispatch=dispatch,
@@ -227,6 +249,7 @@ async def astrbot_runtime(tmp_path_factory):
         if metadata is not None:
             await manager._terminate_plugin(metadata)
             await manager._unbind_plugin(metadata.name, module_path)
+        await cron_manager.shutdown()
         await sp.close()
         await db_helper.engine.dispose()
         for module_name in list(sys.modules):
@@ -241,11 +264,14 @@ async def loaded_plugin(astrbot_runtime):
         provider.calls.clear()
         provider.extraction_calls.clear()
         provider.appraisal_calls.clear()
+        provider.planning_calls.clear()
         provider.failure = None
         provider.extraction_failure = None
         provider.appraisal_failure = None
+        provider.planning_failure = None
         provider.extractor = None
         provider.appraiser = None
+        provider.planner = None
         provider.responder = None
     astrbot_runtime.providers.selections.clear()
     plugin = await astrbot_runtime.load({})
