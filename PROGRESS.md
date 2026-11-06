@@ -1,8 +1,22 @@
 # 念晴开发进度
 
-更新日期：2026-11-06（Asia/Shanghai）。本轮基线P6.3-B2 v0.6.0a6、a067c7a、880项通过，启动工作区干净、远端一致。仅开发P6.3-B3；用户额度降至16%后立即停止扩展，只做必要测试、关键修复、文档及提交推送。
+更新日期：2026-11-06（Asia/Shanghai）。运行基线v0.6.0a7、schema6、bb9d81225c4c9c9841ea052d7945af25f5d09ab8；启动工作区干净、远端main一致。本轮最高优先为Memory V2 M0，只改必要文档，不实现M1—M4。
 
-## 当前保存：P6.3-B3 自主语音选择（v0.6.0a7）
+## 当前交付：Memory V2 M0 审查与兼容升级设计
+
+- 已逐项审查MemoryStore/Storage、人格/成长、社会事件、时间/目标、上下文、媒体/QQ/语音偏好写入及相关测试定义；保留已有FTS、去重、来源、共享/删除闭环、epoch、备份及恢复能力，不重复列为全新需求。
+- 真实不足：同槽内容原位覆盖且统一按纠错撤销依赖；occurred_at实际取处理事件时间；无不可变事实版本/有效期与六类冲突、类型化关联/因果约束、多维重排或分类自然遗忘。摘要目前拼接截断，不能宣称语义巩固。
+- 已交付[完整M0方案](docs/memory-v2/M0-review-and-upgrade-plan.md)：状态对照、七逻辑类映射、当前依赖图、时间/冲突模型、同库伴随结构、全writer兼容路线、M1—M4独立门槛及迁移/隐私/便携风险；[基准计划](docs/memory-v2/benchmarks.md)定义20组未来场景与指标。
+- 首先推荐M1兼容元数据/版本底座：保留ID及旧接口，追加而不修改1—6迁移；多处14列/2列位置INSERT不能直接加主表列。只种现存快照、未知过去时间保留未知；不自动恢复已覆盖历史，不重放旧社会事件，不把版本审计做成不可删除副本。
+- M0没有修改Python、数据库、迁移、配置、版本号或依赖；运行版本仍v0.6.0a7/schema6。V2结构、索引、排序、遗忘和新基准均尚未实现。
+
+本轮现有基线测试：`uv run --frozen --extra integration pytest -q tests/test_memory.py tests/test_core.py tests/test_persona.py tests/test_social.py tests/test_timeline.py tests/test_goals.py tests/test_activity_fences.py tests/test_qq_contact_boundaries.py tests/test_voice_choice.py --junitxml=/tmp/nianqing-memory-v2-m0-baseline.xml`，**240 passed、0 failed、0 skipped，10.50秒**；仅1条audioop弃用警告。迁移/备份测试仅用隔离临时数据库，不操作用户数据。未重跑全套913项或真实QQ/模型，未运行任何尚未实现的Memory V2基准；240和历史913都不能称V2已验收。
+
+文档检查：仅6个Markdown文件新增/修改；Python、配置、依赖、测试及schema1—6迁移原文均未变。183个本地文档链接无缺失，新文档代码围栏配对、Git diff检查通过。
+
+停止点：完成文档校验、提交并推送原GitHub main及远端核验后立即停止；必须等用户确认后才进入M1。具体提交及同步核验以交付报告为准。
+
+## P6.3-B3 历史交付：自主语音选择（v0.6.0a7）
 
 - 新增VoiceChoiceService，复用现有人格、P2记忆、P3情绪关系和P4快照，以保守规则选择文字/语音，不增加LLM调用、发送器、队列、调度或数据库。tts.auto_select默认false保留B1/B2行为；启用后文字为主，明确请求或积极偏好结合适合状态才选语音，群聊更保守。
 - 联系人偏好保存在原memories的单actor权威voice:preference行，支持明确拒绝、积极偏好及恢复。拒绝跨scope只读取枚举，不把私聊原句注入群；不同人独立、普通聊天不清除拒绝，原来源场景可按P2删除。偏好更新使旧修订失效，B2最后guard也遵守拒绝，不接受引用/假设/疑问或ASR推断授予新偏好。
@@ -90,7 +104,7 @@
 
 ## P6.2-A 实现与历史验证
 
-以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部P6.3-B3为准。
+以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部Memory V2 M0为准。
 
 预发布 **v0.6.0a2**，继续使用 AstrBot 4.29.4、现有 SQLite schema6、P6.1权限预算和原有Provider，无新增依赖、调度器或记忆数据库。本轮没有部署模型，也没有开发P6.2-B、语音、绘画、音乐、视频、向导或便携启动器。
 
