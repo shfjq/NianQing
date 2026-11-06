@@ -614,7 +614,8 @@
       "max_seconds": 60,
       "send_enabled": false,
       "send_interval_seconds": 60,
-      "send_ttl_seconds": 300
+      "send_ttl_seconds": 300,
+      "auto_select": false
     },
     "items": {
       "enabled": {
@@ -705,6 +706,11 @@
         "type": "int",
         "default": 300,
         "description": "生成音频允许交接发送的时效秒数（重启不补发）"
+      },
+      "auto_select": {
+        "type": "bool",
+        "default": false,
+        "description": "P6.3-B3自主选择文字/语音（文字为主，仍需全部生成/发送权限）"
       }
     }
   }

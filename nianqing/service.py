@@ -28,6 +28,7 @@ from .storage import Storage, utc_now
 from .tools import ToolService
 from .tts import TTSService
 from .vision import VisionService, VisualUnavailable
+from .voice_choice import VoiceChoiceService
 from .voice_send import VoiceSendService
 
 
@@ -64,6 +65,9 @@ class ChatService:
         )
         self.emote_sender = EmoteSendService(settings, self.tools, self.qq, self.activity)
         self.voice_sender = VoiceSendService(settings, self.tools, self.tts, self.qq, self.activity)
+        self.voice_choice = VoiceChoiceService(settings, store, self.memory, self.qq, self.activity)
+        self.qq.voice_choice = self.voice_choice
+        self.voice_sender.preference_check = self.voice_choice.allowed_in
 
     async def start(self) -> None:
         if self.run_id is not None:

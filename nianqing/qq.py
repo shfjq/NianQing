@@ -56,6 +56,8 @@ class QQSocialService:
         self.ledger = QQLedger(store, clock=lambda: activity.now())
         self.adapters: dict[tuple[str, str], QQAdapter] = {}
         self.generate = None
+        self.voice_choice = None
+        self.voice_dispatch = None
         self._lock = asyncio.Lock()
 
     def register(self, adapter):
@@ -186,6 +188,8 @@ class QQSocialService:
         )
         if not await self.ledger.inbound(data):
             return {"reply": False, "reason": "duplicate"}
+        if self.voice_choice is not None and event.kind == "message":
+            await self.voice_choice.observe_inbound(event)
         if data["declined"] or data["restore_contact"]:
             await self.ledger.db(
                 lambda conn: (
@@ -896,6 +900,18 @@ class QQSocialService:
                 if not await self.activity._reserve():
                     await self.ledger.audit("decision", "frequency_or_daily_budget")
                     return {"status": "deferred"}
+                row = pending[0]
+                if (
+                    self.settings.tts.auto_select
+                    and self.voice_dispatch is not None
+                    and row["kind"] in {"private_message", "group_message"}
+                ):
+                    snapshot = await self.activity.context(
+                        row["actor"], row["scope"], "pending_voice_choice"
+                    )
+                    # A current state snapshot cannot re-authorize an old queued draft.
+                    snapshot["privacy_revision"] = row["payload"].get("privacy_revision", -1)
+                    return await self.voice_dispatch(row, row["payload"], snapshot, row["id"])
                 return await self.execute(pending[0]["id"])
             for route in await self.ledger.targets():
                 if (route["platform_id"], route["self_id"]) not in self.adapters:
@@ -926,6 +942,12 @@ class QQSocialService:
                 if not await self.activity._reserve():
                     await self.ledger.audit("decision", "frequency_or_daily_budget")
                     return {"status": "deferred"}
+                if (
+                    self.settings.tts.auto_select
+                    and self.voice_dispatch is not None
+                    and kind in {"private_message", "group_message"}
+                ):
+                    return await self.voice_dispatch(route, payload, snapshot, identifier)
                 return await self.execute(identifier)
             own = await self._self_candidate()
             if own is not None:

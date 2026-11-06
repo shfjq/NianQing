@@ -35,6 +35,10 @@ class VoiceSendService:
         )
 
     def _policy(self, conn, route, result, proactive, *, reserved=False):
+        if getattr(self, "preference_check", None) is not None and not self.preference_check(
+            conn, route["actor"]
+        ):
+            return False
         if not self.settings.tts.send_enabled or not self.activity._run_guard(conn, result.run_id):
             return False
         # The source must be a real generated artifact, never an arbitrary file with

@@ -57,6 +57,7 @@ class TTSPolicy(BaseModel):
 
     enabled: bool = False
     chat_enabled: bool = False
+    auto_select: bool = False
     send_enabled: bool = False
     send_interval_seconds: int = Field(default=60, ge=1, le=3600)
     send_ttl_seconds: int = Field(default=300, ge=10, le=3600)

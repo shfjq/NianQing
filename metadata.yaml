@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，P6.3-B2 受控QQ语音发送与独立执行回执。
-version: v0.6.0a6
+desc: 念晴角色系统，P6.3-B3 状态驱动语音选择与联系人偏好。
+version: v0.6.0a7
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

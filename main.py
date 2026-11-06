@@ -105,6 +105,19 @@ class NianQingPlugin(Star):
         QQInputFilter.settings = self.settings
         SpeechCaptureFilter.settings = self.settings
         self.service.qq.generate = self._generate_social
+
+        async def dispatch_voice(route, payload, snapshot, identifier):
+            return await self.service.voice_choice.proactive(
+                AstrBotTTSBackend(self.context),
+                route,
+                payload,
+                snapshot,
+                identifier,
+                self.service.tts,
+                self.service.voice_sender,
+            )
+
+        self.service.qq.voice_dispatch = dispatch_voice
         await self._register_qq_platforms()
         if self.settings.llm_activity_planning:
 
@@ -259,7 +272,7 @@ class NianQingPlugin(Star):
             or (group_id is not None and not valid_qq_id(group_id))
         ):
             return None
-        raw = event.message_obj.raw_message
+        raw = getattr(event.message_obj, "raw_message", None)
         raw = raw if isinstance(raw, dict) else {}
         kind = "message"
         flag = ""
@@ -375,6 +388,7 @@ class NianQingPlugin(Star):
         visual = None
         speech = None
         tts_privacy_sources = ()
+        suppress_text = False
         speech_backend = AstrBotSpeechBackend(self.context)
 
         async def transcribe_input():
@@ -664,6 +678,27 @@ class NianQingPlugin(Star):
         try:
 
             async def synthesize_reply(text, revision):
+                nonlocal suppress_text
+                if self.settings.tts.auto_select:
+                    suppress_text = (
+                        True  # Permission/check failures cannot trigger a fallback write.
+                    )
+                incoming = self._qq_inbound(event, str(question))
+                if incoming is not None:
+                    if self.settings.tts.auto_select:
+                        decision = await self.service.voice_choice.decide(
+                            incoming.model_dump(),
+                            str(question),
+                            text,
+                        )
+                        event.set_extra("nianqing_voice_choice", decision)
+                        if decision.transport == "text":
+                            suppress_text = not await self.service.voice_choice.text_allowed(
+                                incoming.model_dump(), revision=revision
+                            )
+                            return
+                    elif not await self.service.voice_choice.allowed(actor):
+                        return
                 result = await self.service.tts.synthesize(
                     AstrBotTTSBackend(self.context),
                     text,
@@ -677,6 +712,14 @@ class NianQingPlugin(Star):
                 # Generation and QQ submission have separate results. Keep GENERAL_RESULT
                 # so AstrBot's global TTS decorator cannot generate/send a second voice.
                 event.set_extra("nianqing_tts_result", result)
+                if (
+                    self.settings.tts.auto_select
+                    and result.status != "generated"
+                    and incoming is not None
+                ):
+                    suppress_text = not await self.service.voice_choice.text_allowed(
+                        incoming.model_dump(), revision=revision
+                    )
                 if self.settings.tts.send_enabled and result.status == "generated":
                     incoming = self._qq_inbound(event, str(question))
                     if incoming is not None:
@@ -684,6 +727,13 @@ class NianQingPlugin(Star):
                             AstrBotTTSBackend(self.context), result, route=incoming.model_dump()
                         )
                         event.set_extra("nianqing_voice_send_result", sent)
+                        if self.settings.tts.auto_select:
+                            suppress_text = sent.status in {
+                                "returned",
+                                "unknown",
+                            } or not await self.service.voice_choice.text_allowed(
+                                incoming.model_dump(), revision=revision
+                            )
 
             answer = await self.service.respond(
                 event_id=event_id,
@@ -716,7 +766,7 @@ class NianQingPlugin(Star):
             # Do not print raw exceptions: even transport errors can embed secret values.
             self.logger.error("NianQing could not persist or process this message.")
             answer = "状态存储暂时不可用，本次处理未完成。"
-        if answer is not None:
+        if answer is not None and not suppress_text:
             if (
                 not has_audio
                 and self.settings.vision.auto_emotes

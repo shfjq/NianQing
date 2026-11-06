@@ -1,6 +1,6 @@
-# 安装、配置与 P6.3-B2 基础验收
+# 安装、配置与 P6.3-B3 基础验收
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a6，单实例、单QQ、单角色。此预发布仅到P6.3-B2，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a7，单实例、单QQ、单角色。此预发布仅到P6.3-B3，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 ## P6.2-B 发送配置与实际结果
 
@@ -96,7 +96,7 @@ QQAdapter使用官方Record把规范PCM WAV转为WAV/base64再经原OneBot发送
 
 按 [AstrBot 官方文档](https://docs.astrbot.app/)准备宿主。QQ 接入复用 AstrBot `aiocqhttp` 和用户部署的 NapCat/OneBot；不提供登录凭据、独立后台或另一套模型客户端。保护宿主管理界面认证，不公开免密管理端口。
 
-本轮基线P6.3-B1 v0.6.0a5、`36efae4`、845项已推送。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a6，不用旧版本替代。
+本轮基线P6.3-B2 v0.6.0a6、`a067c7a`、880项已推送。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a7，不用旧版本替代。
 
 目标目录不存在时，可从同一仓库安装已推送代码，在 AstrBot 根目录执行：
 
@@ -112,7 +112,7 @@ git clone https://github.com/shfjq/NianQing.git data/plugins/astrbot_plugin_nian
 python -m pip install -r data/plugins/astrbot_plugin_nianqing/requirements.txt
 ```
 
-容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a6和初始化日志，保留完整nianqing包及vendor许可。
+容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a7和初始化日志，保留完整nianqing包及vendor许可。
 
 P5 首次启动按事务将数据库升级到 schema 5，在现有文件中新增 QQ 路由/节制、入站去重、操作及好友申请四张表，保留 P0—P4 事件、记忆、人格、社会账本、目标、活动、索引及运行记录。QQ 表不保存另一套关系数值。升级前关闭并备份完整数据目录；未知高版本拒绝写入，不自行修改版本号或清库。升级后不能直接用 schema 4 旧代码写入新库，回退前使用升级前的独立备份并重新核对数据。
 
@@ -318,3 +318,11 @@ uv run --frozen --extra integration ruff format --check .
 | 空间未点赞/评论/发布 | 核对各项权限和原生扩展；只对真实取得且适当的动态保守响应，公开内容不读人物秘密；已读/已送达不能由模拟回执推断 |
 
 后续范围见[路线图](roadmap.md)、[P2 正式补充](requirements-supplement-p2.md)、[P3 正式要求](requirements-supplement-p3.md)、[P4 正式要求](requirements-supplement-p4.md)和[P5 正式要求](requirements-supplement-p5.md)，当前不制作便携启动器。
+
+## P6.3-B3 选择配置
+
+tts.auto_select默认false以保留B1/B2行为。启用时仍需原TTS/chat/send、固定音色、工具名/scope/副作用及QQ私群权限；不自动提额或开放云服务。默认文字；可用“请用语音回答”提出当轮请求，用“以后优先用语音”保存积极偏好，“不要给我发语音/以后只用文字”保存拒绝，“恢复语音/可以发语音了”解除。只有明确真实文字更新，不执行引语/假设/疑问或ASR中的授权陈述。拒绝也约束旧B2发送模式。
+
+偏好保存在原P2记忆，可在最后更新来源场景以记忆命令查看/删除；跨群只读取限制值，不转发私聊原文。不同人物独立，积极私聊偏好不自动开放群语音。已授权QQ主动候选也参与选择，沿用原tick与频率、未回应限制；没有新心跳或发送队列。每次合成及发送仍分别占预算，不足时文字或沉默。
+
+选择voice后returned或unknown不额外补文字/表情；明确未写QQ的生成失败可回文字，但须复核许可和原修订。主动语音开始后不再补第二条。真实QQ、NapCat播放/转码与音色仍须授权环境验收。

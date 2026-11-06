@@ -1,8 +1,23 @@
 # 念晴开发进度
 
-更新日期：2026-11-06（Asia/Shanghai）。从已推送的 **P6.3-B1 v0.6.0a5 / `36efae4` / 845项通过**继续，仅完成P6.3-B2。启动时工作区干净；远端main只读核验为`36efae4a1f45800946cd31d46a671a932ec7740d`。保留P0—P6.3-B1、schema6及数据/接口契约，没有重建项目。
+更新日期：2026-11-06（Asia/Shanghai）。本轮基线P6.3-B2 v0.6.0a6、a067c7a、880项通过，启动工作区干净、远端一致。仅开发P6.3-B3；用户额度降至16%后立即停止扩展，只做必要测试、关键修复、文档及提交推送。
 
-## 当前交付：P6.3-B2 受控QQ语音发送与执行链路
+## 当前保存：P6.3-B3 自主语音选择（v0.6.0a7）
+
+- 新增VoiceChoiceService，复用现有人格、P2记忆、P3情绪关系和P4快照，以保守规则选择文字/语音，不增加LLM调用、发送器、队列、调度或数据库。tts.auto_select默认false保留B1/B2行为；启用后文字为主，明确请求或积极偏好结合适合状态才选语音，群聊更保守。
+- 联系人偏好保存在原memories的单actor权威voice:preference行，支持明确拒绝、积极偏好及恢复。拒绝跨scope只读取枚举，不把私聊原句注入群；不同人独立、普通聊天不清除拒绝，原来源场景可按P2删除。偏好更新使旧修订失效，B2最后guard也遵守拒绝，不接受引用/假设/疑问或ASR推断授予新偏好。
+- 当前私群回复和原QQ tick的新主动/已有待发送候选均接入选择。语音成功/未知不附加文字或表情；生成未涉及QQ时可按权限及原隐私修订回文字，主动语音尝试后不再补第二条。旧草稿不能被新快照重新签授权。原Local/Cloud/Auto、固定音色、频率/预算、DND和急停不变。
+- 修复必要兼容问题：部分AstrBot事件缺少raw_message属性，新增入口现在安全取默认值，原B1十项回归恢复通过。首次全量为903通过/10失败，关键修复后重新运行全量，最终以以下结果为准。
+
+最终验证：`uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-p63b3-final.xml`，**913 passed、0 failed、0 skipped，89.53秒**；保留原880项，新增23项单元及10项真实AstrBot框架集成。Ruff静态/格式60个Python文件、配置默认值/Pydantic/schema、Python语法、165个本地文档链接及Git diff检查通过。schema仍6、无新依赖，仅1条宿主audioop弃用警告。
+
+真实边界：框架真实，QQ/TTS与聊天Provider为替身；没有真实QQ、付费API或模型下载，真实音色、NapCat转码、播放、投递和收听仍待授权验收。规则覆盖已测试的明确中文表达，不宣称开放式自然语言偏好理解；更复杂策略未开发。
+
+文档见[B3范围](docs/requirements-supplement-p6-3b3.md)、[复用与验收边界](docs/research/p6-3b3-choice.md)、[架构](docs/architecture.md)、[部署](docs/deployment.md)与[验收](docs/acceptance.md)。原SSD、P7/P8及后续需求保留。
+
+停止点：按用户紧急要求完成保存后立即停止，不新增测试/功能或启动其他阶段。提交及远端核验以交付报告的精确Git提交为准，不预填推送成功。下一次只在用户新指令下继续，真实QQ验收需另行提供明确授权环境。
+
+## P6.3-B2 历史交付：受控QQ语音发送与执行链路
 
 预发布 **v0.6.0a6**。新增VoiceSendService编排B1生成结果与原P5 QQAdapter/qq_operations；扩展原Adapter的record_path参数，使用AstrBot4.29.4官方Record解析后走原OneBot transport。没有新增QQ客户端、模型客户端、数据库、表、迁移或scheduler，原TTS Local/Cloud/Auto和固定音色授权不变。
 
@@ -75,7 +90,7 @@
 
 ## P6.2-A 实现与历史验证
 
-以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部P6.3-B2为准。
+以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部P6.3-B3为准。
 
 预发布 **v0.6.0a2**，继续使用 AstrBot 4.29.4、现有 SQLite schema6、P6.1权限预算和原有Provider，无新增依赖、调度器或记忆数据库。本轮没有部署模型，也没有开发P6.2-B、语音、绘画、音乐、视频、向导或便携启动器。
 
