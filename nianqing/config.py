@@ -33,6 +33,25 @@ class VisionPolicy(BaseModel):
     emote_send_interval_seconds: int = Field(default=60, ge=1, le=3600)
 
 
+class SpeechPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
+
+    enabled: bool = False
+    mode: Literal["Local", "Cloud", "Auto"] = "Local"
+    local_provider_id: str = Field(default="", max_length=200)
+    cloud_provider_id: str = Field(default="", max_length=200)
+    chat_provider_id: str = Field(default="", max_length=200)
+    cloud_authorized: bool = False
+    allow_cloud_fallback: bool = False
+    local_hosts: list[str] = Field(
+        default_factory=lambda: ["localhost", "127.0.0.1", "::1"], max_length=8
+    )
+    allowed_roots: list[str] = Field(default_factory=list, max_length=8)
+    max_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=10 * 1024 * 1024)
+    max_seconds: int = Field(default=60, ge=1, le=180)
+    max_text_chars: int = Field(default=2000, ge=1, le=3000)
+
+
 class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
 
@@ -62,6 +81,7 @@ class Settings(BaseModel):
     qq: QQPolicy = Field(default_factory=QQPolicy)
     tools: ToolPolicy = Field(default_factory=ToolPolicy)
     vision: VisionPolicy = Field(default_factory=VisionPolicy)
+    speech: SpeechPolicy = Field(default_factory=SpeechPolicy)
 
     @field_validator("timezone")
     @classmethod

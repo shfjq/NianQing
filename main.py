@@ -10,23 +10,62 @@ from typing import TYPE_CHECKING
 
 from astrbot.api import AstrBotConfig
 from astrbot.api.event import AstrMessageEvent, filter
-from astrbot.api.message_components import At, Image
+from astrbot.api.message_components import At, Image, Plain, Record, Reply
 from astrbot.api.star import Context, Star, StarTools
 from astrbot.core.agent.message import AssistantMessageSegment, UserMessageSegment
 from astrbot.core.star.filter.command import GreedyStr
 
+from .nianqing.audio import AudioPolicy, AudioRejected, bounded_qq_audio_fetch, extract_audio
 from .nianqing.config import Settings
 from .nianqing.images import ImagePolicy, ImageRejected, bounded_qq_fetch, extract_images
 from .nianqing.qq import QQInbound
 from .nianqing.qq_adapter import QQAdapter
 from .nianqing.qq_policy import valid_qq_id
 from .nianqing.service import ChatService
+from .nianqing.speech import AstrBotSpeechBackend, SpeechUnavailable
 from .nianqing.storage import Storage
 from .nianqing.tools import ToolResult
 from .nianqing.vision import AstrBotVisualBackend, VisualUnavailable
 
 if TYPE_CHECKING:
     from .nianqing.memory import DialogueContext
+
+
+def capture_speech(event):
+    """WakingCheck runs before host PreProcess's unconditional Record downloader.
+
+    Keep original direct records private to this plugin. Quoted audio is never
+    transcribed using the current sender's authorization. No global SDK patch.
+    """
+    if event.get_extra("nianqing_audio_captured", False):
+        return
+    records = []
+    for index, component in enumerate(event.message_obj.message):
+        if isinstance(component, Record):
+            records.append(component)
+            event.message_obj.message[index] = Plain("[语音消息]")
+        elif isinstance(component, Reply) and component.chain:
+            component.chain = [
+                Plain("[引用语音未处理]") if isinstance(item, Record) else item
+                for item in component.chain
+            ]
+    event.set_extra("nianqing_audio_records", records)
+    event.set_extra("nianqing_audio_captured", True)
+
+
+class SpeechCaptureFilter(filter.CustomFilter):
+    settings: Settings | None = None
+
+    def filter(self, event, cfg):
+        if (
+            self.settings is not None
+            and self.settings.enabled
+            and event.get_platform_name() == "aiocqhttp"
+        ):
+            text = event.get_message_str().lstrip("/").strip()
+            if text and text.split(maxsplit=1)[0] in {"念晴", "nianqing"}:
+                capture_speech(event)
+        return True
 
 
 class QQInputFilter(filter.CustomFilter):
@@ -40,7 +79,10 @@ class QQInputFilter(filter.CustomFilter):
         if event.get_platform_name() != "aiocqhttp":
             return False
         text = event.get_message_str().lstrip("/").strip()
-        return text.split(maxsplit=1)[0] not in {"念晴", "nianqing"} if text else True
+        accepted = text.split(maxsplit=1)[0] not in {"念晴", "nianqing"} if text else True
+        if accepted:
+            capture_speech(event)
+        return accepted
 
 
 class NianQingPlugin(Star):
@@ -60,6 +102,7 @@ class NianQingPlugin(Star):
         self.service = ChatService(self.settings, self.store)
         await self.service.start()
         QQInputFilter.settings = self.settings
+        SpeechCaptureFilter.settings = self.settings
         self.service.qq.generate = self._generate_social
         await self._register_qq_platforms()
         if self.settings.llm_activity_planning:
@@ -294,6 +337,7 @@ class NianQingPlugin(Star):
         event.stop_event()
 
     @filter.command("念晴", alias={"nianqing"})
+    @filter.custom_filter(SpeechCaptureFilter)
     async def chat(self, event: AstrMessageEvent, question: GreedyStr):
         if self.service is not None and self.settings.qq.enabled:
             self._register_qq_transport(event)
@@ -319,9 +363,52 @@ class NianQingPlugin(Star):
         has_images = event.get_platform_name() == "aiocqhttp" and any(
             isinstance(c, Image) for c in event.message_obj.message
         )
+        records = event.get_extra("nianqing_audio_records", []) or [
+            c for c in event.message_obj.message if isinstance(c, Record)
+        ]
+        has_audio = event.get_platform_name() == "aiocqhttp" and bool(records)
+        if has_audio and not question.strip():
+            question = "[用户发送语音，无文字]"
         if has_images and not question.strip():
             question = "[用户发送图片，无文字]"
         visual = None
+        speech = None
+        speech_backend = AstrBotSpeechBackend(self.context)
+
+        async def transcribe_input():
+            nonlocal speech, provider_id
+            if has_images:
+                raise SpeechUnavailable("speech_image_combination_deferred")
+            if not await self.service.speech.permitted(actor, scope, event_id):
+                raise SpeechUnavailable("speech_not_authorized")
+            from astrbot.core.utils.astrbot_path import get_astrbot_temp_path
+
+            revision = await self.service.tools._db(
+                lambda conn: self.service.memory._epoch(conn, actor)
+            )
+            policy = self.settings.speech
+            try:
+                async with asyncio.timeout(self.settings.tools.timeout_seconds):
+                    audio = await extract_audio(
+                        records,
+                        [get_astrbot_temp_path(), *policy.allowed_roots],
+                        AudioPolicy(
+                            enabled=True, max_bytes=policy.max_bytes, max_seconds=policy.max_seconds
+                        ),
+                        fetcher=bounded_qq_audio_fetch,
+                    )
+            except (AudioRejected, TimeoutError) as exc:
+                raise SpeechUnavailable("audio_rejected") from exc
+            speech = await self.service.speech.transcribe(
+                speech_backend,
+                audio,
+                actor=actor,
+                scope=scope,
+                event_id=event_id,
+                revision=revision,
+            )
+            provider_id = policy.chat_provider_id.strip() or provider_id
+            return speech
 
         async def inspect_visual(dialogue):
             nonlocal visual, provider_id
@@ -364,6 +451,8 @@ class NianQingPlugin(Star):
 
         async def generate(dialogue: DialogueContext) -> str:
             nonlocal provider_id
+            if dialogue.speech_sources and not has_images:
+                provider_id = self.settings.speech.chat_provider_id.strip() or provider_id
             if visual is not None and not await self.service.vision.check_route(
                 AstrBotVisualBackend(self.context),
                 **{
@@ -384,9 +473,22 @@ class NianQingPlugin(Star):
                 provider_id = await self.context.get_current_chat_provider_id(
                     event.unified_msg_origin
                 )
+            if speech is not None and not await self.service.speech.check_chat_route(
+                speech_backend, AstrBotVisualBackend(self.context), provider_id, speech
+            ):
+                raise SpeechUnavailable("speech_reply_route_denied")
+            if dialogue.speech_sources and not await self.service.speech.check_history_route(
+                AstrBotVisualBackend(self.context),
+                provider_id,
+                actor=actor,
+                scope=scope,
+                event_id=event_id,
+                revision=dialogue.epoch,
+            ):
+                raise SpeechUnavailable("speech_history_route_denied")
             response = await self.context.llm_generate(
                 chat_provider_id=provider_id,
-                prompt=str(question),
+                prompt=dialogue.input_prompt or str(question),
                 system_prompt="\n\n".join(
                     (
                         self.settings.system_prompt(),
@@ -395,6 +497,7 @@ class NianQingPlugin(Star):
                         dialogue.social_prompt,
                         dialogue.activity_prompt,
                         dialogue.visual_prompt,
+                        dialogue.speech_prompt,
                     )
                 ),
                 contexts=[
@@ -406,6 +509,19 @@ class NianQingPlugin(Star):
             )
             if response.role != "assistant" or response.tools_call_name:
                 raise ValueError("NianQing only supports assistant text, not tool calls")
+            if speech is not None and not await self.service.speech.check_chat_route(
+                speech_backend, AstrBotVisualBackend(self.context), provider_id, speech
+            ):
+                raise SpeechUnavailable("speech_reply_permission_withdrawn")
+            if dialogue.speech_sources and not await self.service.speech.check_history_route(
+                AstrBotVisualBackend(self.context),
+                provider_id,
+                actor=actor,
+                scope=scope,
+                event_id=event_id,
+                revision=dialogue.epoch,
+            ):
+                raise SpeechUnavailable("speech_history_permission_withdrawn")
             if visual is not None and not await self.service.vision.check_route(
                 AstrBotVisualBackend(self.context),
                 **{
@@ -542,25 +658,33 @@ class NianQingPlugin(Star):
                 actor=actor,
                 prompt=str(question),
                 generate_contextual=generate,
-                extract=extract if self.settings.automatic_extraction and not has_images else None,
+                extract=extract
+                if self.settings.automatic_extraction and not has_images and not has_audio
+                else None,
                 analyze=(
                     analyze
                     if self.settings.affect_enabled
                     and self.settings.llm_social_analysis
                     and not has_images
+                    and not has_audio
                     else None
                 ),
                 is_admin=event.is_admin(),
                 inspect_visual=inspect_visual if has_images else None,
                 send_emote=send_emote,
+                transcribe_input=transcribe_input if has_audio else None,
             )
         except Exception:
             # Do not print raw exceptions: even transport errors can embed secret values.
             self.logger.error("NianQing could not persist or process this message.")
             answer = "状态存储暂时不可用，本次处理未完成。"
         if answer is not None:
-            if self.settings.vision.auto_emotes and not str(question).startswith(
-                ("表情 ", "记忆 ", "人格 ", "活动 ", "QQ ", "目标 ")
+            if (
+                not has_audio
+                and self.settings.vision.auto_emotes
+                and not str(question).startswith(
+                    ("表情 ", "记忆 ", "人格 ", "活动 ", "QQ ", "目标 ")
+                )
             ):
                 try:
                     await send_emote(str(question), automatic=True)

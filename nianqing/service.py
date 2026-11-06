@@ -23,6 +23,7 @@ from .memory import (
 from .persona import PersonaService
 from .qq import QQSocialService
 from .social import SocialService
+from .speech import SpeechService, SpeechUnavailable
 from .storage import Storage, utc_now
 from .tools import ToolService
 from .vision import VisionService, VisualUnavailable
@@ -54,6 +55,7 @@ class ChatService:
         self.goals = self.activity.goals
         self.tools = ToolService(settings, store, self.activity)
         self.vision = VisionService(settings, store, self.tools)
+        self.speech = SpeechService(settings, store, self.tools)
         self.qq = QQSocialService(
             settings, store, self.memory, self.persona, self.social, self.activity
         )
@@ -83,6 +85,7 @@ class ChatService:
         is_admin: bool = False,
         inspect_visual: Callable[[DialogueContext], Awaitable[dict]] | None = None,
         send_emote: Callable[[str], Awaitable[object]] | None = None,
+        transcribe_input: Callable[[], Awaitable[dict]] | None = None,
     ) -> str | None:
         async with self._lock:
             if self.run_id is None or self._closing:
@@ -98,7 +101,14 @@ class ChatService:
             if not await self.store.claim(event_id, scope, actor, self.run_id):
                 return None
             try:
-                if prompt.strip().startswith("表情 发送 "):
+                speech = await transcribe_input() if transcribe_input is not None else None
+                input_prompt = prompt
+                if speech is not None:
+                    input_prompt = prompt + "\n[自动语音转写，可能有误]\n" + speech["text"]
+                    if len(input_prompt) > self.settings.max_input_chars:
+                        raise SpeechUnavailable("speech_combined_input_too_long")
+                    managed = None
+                elif prompt.strip().startswith("表情 发送 "):
                     result = (
                         await send_emote(prompt.strip().split(maxsplit=2)[2])
                         if send_emote
@@ -117,11 +127,17 @@ class ChatService:
                 context = await self.memory.prepare(
                     actor,
                     scope,
-                    prompt,
+                    input_prompt,
                     self.settings.recall_limit,
                     self.settings.context_turns,
                     self.settings.context_max_chars,
+                    include_speech=True,
                 )
+                context.input_prompt = input_prompt
+                if speech is not None:
+                    if context.epoch != speech["revision"]:
+                        raise SpeechUnavailable("speech_source_revision_changed")
+                    context.speech_prompt = self.speech.prompt(speech)
                 context.persona_prompt = await self.persona.render(owner=actor, scope=scope)
                 context.activity_prompt = await self.activity.render(actor, scope)
                 appraisal = Appraisal()
@@ -228,6 +244,12 @@ class ChatService:
                     )
 
                 def commit_social(conn):
+                    if speech is not None:
+                        self.speech.persist(conn, speech)
+                    if context.speech_sources:
+                        self.speech.persist_history(
+                            conn, actor, scope, event_id, context.speech_sources
+                        )
                     if visual is not None:
                         self.vision.persist(conn, visual)
                     if not self.settings.affect_enabled:
@@ -253,7 +275,7 @@ class ChatService:
                     actor,
                     scope,
                     event_id,
-                    prompt,
+                    input_prompt,
                     reply,
                     drafts,
                     context.epoch,
@@ -270,6 +292,9 @@ class ChatService:
             except VisualUnavailable:
                 await self.store.finish(event_id, "failed", "visual_unavailable_no_facts_saved")
                 return "本次图片理解未完成或未获授权，未将图片推测保存为事实。"
+            except SpeechUnavailable:
+                await self.store.finish(event_id, "failed", "speech_unavailable_no_facts_saved")
+                return "本次语音处理未完成或未获授权，请检查格式、语音及回复模型配置，或改用文字。"
             except Exception as exc:
                 # Provider errors can contain credentials or private text: never persist them.
                 outcome = (

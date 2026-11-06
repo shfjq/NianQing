@@ -501,5 +501,93 @@
         "default": 60
       }
     }
+  },
+  "speech": {
+    "type": "object",
+    "description": "P6.3-A 安全语音识别基础；默认关闭，不生成语音",
+    "default": {
+      "enabled": false,
+      "mode": "Local",
+      "local_provider_id": "",
+      "cloud_provider_id": "",
+      "chat_provider_id": "",
+      "cloud_authorized": false,
+      "allow_cloud_fallback": false,
+      "local_hosts": [
+        "localhost",
+        "127.0.0.1",
+        "::1"
+      ],
+      "allowed_roots": [],
+      "max_bytes": 5242880,
+      "max_seconds": 60,
+      "max_text_chars": 2000
+    },
+    "items": {
+      "enabled": {
+        "description": "启用 P6.3-A 语音转文字（还需工具权限）",
+        "type": "bool",
+        "default": false
+      },
+      "mode": {
+        "description": "语音模式 Local / Cloud / Auto",
+        "type": "string",
+        "default": "Local"
+      },
+      "local_provider_id": {
+        "description": "已配置的本地 STT Provider ID",
+        "type": "string",
+        "default": ""
+      },
+      "cloud_provider_id": {
+        "description": "已授权的云端 STT Provider ID",
+        "type": "string",
+        "default": ""
+      },
+      "chat_provider_id": {
+        "description": "语音转写后聊天 Provider ID（空为原会话模型；Local 必须本地）",
+        "type": "string",
+        "default": ""
+      },
+      "cloud_authorized": {
+        "description": "授权本场景音频及语音回复上下文发送至配置的云端 Provider",
+        "type": "bool",
+        "default": false
+      },
+      "allow_cloud_fallback": {
+        "description": "Auto 本地失败后允许云端回退（仍需云授权及副作用权限）",
+        "type": "bool",
+        "default": false
+      },
+      "local_hosts": {
+        "description": "受控本地服务主机白名单（localhost 或私有 IP）",
+        "type": "list",
+        "default": [
+          "localhost",
+          "127.0.0.1",
+          "::1"
+        ]
+      },
+      "allowed_roots": {
+        "description": "额外允许读取语音的本地目录（默认仅宿主临时目录）",
+        "type": "list",
+        "default": []
+      },
+      "max_bytes": {
+        "description": "每段音频输入及转换结果字节上限",
+        "type": "int",
+        "default": 5242880
+      },
+      "max_seconds": {
+        "description": "单段音频时长上限（秒）",
+        "type": "int",
+        "default": 60
+      },
+      "max_text_chars": {
+        "description": "转写文字长度上限（不截断后执行）",
+        "type": "int",
+        "default": 2000
+      }
+    }
   }
 }

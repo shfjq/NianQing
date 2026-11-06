@@ -60,6 +60,9 @@ class DialogueContext:
     social_prompt: str = ""
     activity_prompt: str = ""
     visual_prompt: str = ""
+    input_prompt: str = ""
+    speech_prompt: str = ""
+    speech_sources: list[str] = field(default_factory=list)
     epoch: int = 0
     memories: list[dict] = field(default_factory=list)
 
@@ -241,7 +244,16 @@ class MemoryStore:
     async def list(self, owner: str, scope: str) -> list[dict]:
         return await asyncio.to_thread(self._list, owner, scope)
 
-    def _prepare(self, owner: str, scope: str, prompt: str, limit: int, turns: int, chars: int):
+    def _prepare(
+        self,
+        owner: str,
+        scope: str,
+        prompt: str,
+        limit: int,
+        turns: int,
+        chars: int,
+        include_speech=False,
+    ):
         terms = list(dict.fromkeys(tokenize(prompt).split()))[:20]
         query = " OR ".join('"' + term.replace('"', '""') + '"' for term in terms if len(term) >= 2)
         conn = self.store._connect()
@@ -266,16 +278,29 @@ class MemoryStore:
                     )
                 ]
             history = []
+            speech_sources = []
             used = 0
             if turns:
                 for row in conn.execute(
-                    "SELECT prompt,response FROM dialogue WHERE owner=? AND scope=? ORDER BY at DESC,event_id DESC LIMIT ?",
+                    "SELECT event_id,prompt,response FROM dialogue WHERE owner=? AND scope=? ORDER BY at DESC,event_id DESC LIMIT ?",
                     (owner, scope, turns),
                 ):
+                    sources = [
+                        r[0]
+                        for r in conn.execute(
+                            "SELECT id FROM memories WHERE owner=? AND origin_scope=? AND source_event=? AND kind='context' AND key LIKE 'speech:%'",
+                            (owner, scope, row["event_id"]),
+                        )
+                    ]
+                    # Generic autonomous snapshots must not upload local speech through
+                    # dialogue history. Only the guarded chat path opts in.
+                    if sources and not include_speech:
+                        continue
                     size = len(row["prompt"]) + len(row["response"])
                     if used + size > chars:
                         break
                     used += size
+                    speech_sources.extend(sources)
                     history[0:0] = [
                         {"role": "user", "content": row["prompt"]},
                         {"role": "assistant", "content": row["response"]},
@@ -302,14 +327,19 @@ class MemoryStore:
                 + json.dumps(recall, ensure_ascii=False),
                 epoch=self._epoch(conn, owner),
                 memories=recall,
+                speech_sources=speech_sources,
             )
             conn.commit()
             return result
         finally:
             conn.close()
 
-    async def prepare(self, owner, scope, prompt, limit=6, turns=6, chars=8000) -> DialogueContext:
-        return await asyncio.to_thread(self._prepare, owner, scope, prompt, limit, turns, chars)
+    async def prepare(
+        self, owner, scope, prompt, limit=6, turns=6, chars=8000, *, include_speech=False
+    ) -> DialogueContext:
+        return await asyncio.to_thread(
+            self._prepare, owner, scope, prompt, limit, turns, chars, include_speech
+        )
 
     def _commit_turn(
         self, owner, scope, event_id, prompt, response, drafts, epoch, turns, chars, on_commit=None

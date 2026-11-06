@@ -242,7 +242,7 @@ class ActivityEngine:
                 (
                     row
                     for row in conn.execute(
-                        "SELECT id,content,source_event FROM memories WHERE owner=? AND scope=? ORDER BY (source_event=?) DESC,updated_at DESC",
+                        "SELECT id,content,source_event FROM memories WHERE owner=? AND scope=? AND epistemic IN ('reported','observed') ORDER BY (source_event=?) DESC,updated_at DESC",
                         (owner, scope, event_id),
                     )
                     if (
