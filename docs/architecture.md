@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-当前最高优先专项为[Memory V2 M0审查与兼容设计](memory-v2/M0-review-and-upgrade-plan.md)，本轮只改文档。以下P0—P6.3-B3架构与schema6仍是运行实现；V2版本/时间/检索/遗忘设计尚未实施，不以历史测试代表V2已通过。
+当前Memory V2已完成[M1-A兼容结构与迁移基础](memory-v2/M1-A-schema-and-migration.md)：schema7同库伴随结构、现存快照、备份和失效登记；P0—P6.3-B3仍保留。完整运行时版本采集、历史读取、排序和遗忘未启用，M0文档继续作为分阶段设计依据。
 
 本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为P6.3-B1固定音色TTS生成，第十七节为P6.3-B2受控QQ语音发送，第十八节为本轮P6.3-B3保守语音选择。更复杂的语音策略、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 
@@ -397,3 +397,9 @@ VoiceChoiceService复用活动快照的人格、相关记忆、情绪、关系�
 继续一套SQLite权威存储、原AstrBot Provider与P4唯一调度入口。保留memory ID、现有kind/epoch/删除依赖、人格/社会/目标权威模块；七逻辑类是视图与受限元数据，不建七套数据库或重复关系状态。当前同槽覆写和接收时间兼作occurred_at不能直接满足历史/生命周期要求。
 
 推荐先M1新增同库版本/元数据底座并接全直接writer，保持旧当前投影；M2再切换变化/纠错/时间与版本化证据联动，M3做受权限约束的SQLite多路召回/重排，M4做分类型巩固/降权/归档与恢复对账。保留1—6迁移，不直接向固定列数INSERT主表加列，不重放旧社会事件；历史版本同样必须可授权删除。完整数据字段、依赖图、风险及门槛见[M0方案](memory-v2/M0-review-and-upgrade-plan.md)，未来测试见[基准计划](memory-v2/benchmarks.md)。M0提交后停止，M1待用户确认。
+
+## 20. Memory V2 M1-A：schema7基础
+
+原memories/persons列与ID不变；新增memory_revisions、memory_v2_meta、memory_associations及严格Pydantic契约。migration7仅为已有记忆建立一份legacy_current_snapshot，未知真实时间NULL，冻结来源/场景/认识性质，不重放人格、社会或目标事件。新旧式INSERT只登记untracked，旧UPDATE使快照跟踪失效；本轮没有M1-B全writer自动历史采集，也无历史内容接口。
+
+Storage取得写锁后先独立读连接online备份并只读验证，再在同一原库事务内追加7、回填和检查完整性；异常回滚而不清库。删除沿既有闭环并级联新结构，当前FTS及Provider仍只读原当前值。升级/恢复、旧代码高版本拒绝与真实限制见[M1-A说明](memory-v2/M1-A-schema-and-migration.md)，未来接入见[写入者清单](memory-v2/writer-inventory.md)。

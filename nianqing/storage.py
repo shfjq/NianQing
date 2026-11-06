@@ -7,22 +7,28 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
+from . import memory_v2
+
 
 def utc_now() -> str:
     return datetime.now(UTC).isoformat()
 
 
 class Storage:
-    SCHEMA_VERSION = 6
+    SCHEMA_VERSION = 7
 
     def __init__(self, path: Path):
         self.path = path
+        self.last_migration_backup: Path | None = None
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.path, timeout=10)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys=ON")
         conn.execute("PRAGMA synchronous=FULL")
+        if conn.execute("PRAGMA user_version").fetchone()[0] > self.SCHEMA_VERSION:
+            conn.close()
+            raise RuntimeError("Database schema is newer than this plugin")
         return conn
 
     def _initialize(self, settings: dict) -> str:
@@ -36,8 +42,18 @@ class Storage:
             version = conn.execute("PRAGMA user_version").fetchone()[0]
             if version > self.SCHEMA_VERSION:
                 raise RuntimeError("Database schema is newer than this plugin")
-            conn.execute("PRAGMA journal_mode=WAL")
+            # A new empty database has no user data to back up. Existing databases
+            # keep their journal mode while the pre-upgrade snapshot is taken.
+            if version == 0:
+                conn.execute("PRAGMA journal_mode=WAL")
             conn.execute("BEGIN IMMEDIATE")
+            # Serialize with other writers before backing up committed state through
+            # a separate read connection; backing up this write connection can hang.
+            version = conn.execute("PRAGMA user_version").fetchone()[0]
+            if version > self.SCHEMA_VERSION:
+                raise RuntimeError("Database schema is newer than this plugin")
+            if 0 < version < self.SCHEMA_VERSION:
+                self.last_migration_backup = self._backup_before_upgrade(version)
             if version == 0:
                 for statement in (
                     "CREATE TABLE settings (id INTEGER PRIMARY KEY CHECK(id=1), value TEXT NOT NULL)",
@@ -108,6 +124,16 @@ class Storage:
                 )
                 conn.execute("CREATE INDEX tool_calls_time ON tool_calls(created_at,event_id)")
                 conn.execute("PRAGMA user_version=6")
+            if version < 7:
+                memory_v2.install(conn)
+                memory_v2.integrity_check(conn)
+                conn.execute("PRAGMA user_version=7")
+                conn.execute(
+                    "INSERT INTO audit(at,category,outcome) VALUES(?,'schema_migration',?)",
+                    (utc_now(), f"schema_{version}_to_7_integrity_verified"),
+                )
+            else:
+                memory_v2.integrity_check(conn)
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:
@@ -139,6 +165,32 @@ class Storage:
 
     async def initialize(self, settings: dict) -> str:
         return await asyncio.to_thread(self._initialize, settings)
+
+    @staticmethod
+    def _check_database(conn):
+        if [row[0] for row in conn.execute("PRAGMA integrity_check")] != ["ok"]:
+            raise RuntimeError("Database integrity check failed")
+        if conn.execute("PRAGMA foreign_key_check").fetchone() is not None:
+            raise RuntimeError("Database foreign key check failed")
+
+    def _backup_before_upgrade(self, version: int) -> Path:
+        destination = (
+            self.path.parent
+            / "backups"
+            / (
+                f"{self.path.stem}.schema-{version}.before-{self.SCHEMA_VERSION}.{uuid4().hex}.sqlite3"
+            )
+        )
+        self._backup(destination)
+        # The original stays write-locked and unmodified until verification succeeds.
+        backup = sqlite3.connect(destination.resolve().as_uri() + "?mode=ro", uri=True)
+        try:
+            self._check_database(backup)
+            if backup.execute("PRAGMA user_version").fetchone()[0] != version:
+                raise RuntimeError("Migration backup schema mismatch")
+        finally:
+            backup.close()
+        return destination
 
     def _claim(self, event_id: str, scope: str, actor: str, run_id: str) -> bool:
         conn = self._connect()

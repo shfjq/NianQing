@@ -5,6 +5,7 @@ import json
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from schema_fixtures import remove_v2_extensions_for_legacy_fixture
 
 from nianqing.qq_ledger import QQLedger
 from nianqing.storage import Storage
@@ -322,6 +323,7 @@ async def test_schema_four_database_migrates_in_place_and_preserves_old_run(ledg
     try:
         old_runs = [dict(r) for r in conn.execute("SELECT * FROM runs")]
         with conn:
+            remove_v2_extensions_for_legacy_fixture(conn)
             for name in ("tool_calls", "qq_operations", "qq_requests", "qq_contacts", "qq_inbound"):
                 conn.execute(f"DROP TABLE {name}")
             conn.execute("PRAGMA user_version=4")

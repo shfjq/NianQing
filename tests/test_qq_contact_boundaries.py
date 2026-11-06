@@ -10,6 +10,7 @@ from datetime import timedelta
 from unittest.mock import AsyncMock
 
 import pytest
+from schema_fixtures import remove_v2_extensions_for_legacy_fixture
 from test_qq_social import PLATFORM, SELF, USER, Runtime
 
 from nianqing.goals import GoalDraft
@@ -183,6 +184,7 @@ async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pendin
     emotion = await runtime.chat.social.emotion(owner=route["actor"], scope=route["scope"])
     await runtime.chat.close()
     with sqlite3.connect(runtime.path) as conn:
+        remove_v2_extensions_for_legacy_fixture(conn)
         for table in ("tool_calls", "qq_operations", "qq_requests", "qq_contacts", "qq_inbound"):
             conn.execute(f"DROP TABLE {table}")
         conn.execute("PRAGMA user_version=4")

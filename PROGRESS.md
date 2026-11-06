@@ -1,8 +1,24 @@
 # 念晴开发进度
 
-更新日期：2026-11-06（Asia/Shanghai）。运行基线v0.6.0a7、schema6、bb9d81225c4c9c9841ea052d7945af25f5d09ab8；启动工作区干净、远端main一致。本轮最高优先为Memory V2 M0，只改必要文档，不实现M1—M4。
+更新日期：2026-11-06（Asia/Shanghai）。本轮以M0提交48e8cc2、v0.6.0a7/schema6为基线，仅交付Memory V2 M1-A结构与兼容迁移基础。启动工作区干净、远端一致；当前版本v0.6.0a8/schema7，未进入M1-B。
 
-## 当前交付：Memory V2 M0 审查与兼容升级设计
+## 当前交付：Memory V2 M1-A（v0.6.0a8 / schema7）
+
+- 新增memory_revisions、memory_v2_meta、memory_associations三张同库伴随表与严格Pydantic模型；支持版本序号/前版、当前/历史/纠正/撤销状态、来源/可信度/认识性质、多时间字段、七类可空分类及类型化关联基础。memories原14列、persons原2列、旧API及ID不变；没有独立记忆/向量/图数据库。
+- 旧数据每行只回填一份当前legacy快照，冻结owner/来源scope/捕获scope和保守授权标记；原时间保留legacy字段，真实发生/陈述/首次记录/有效期未知时NULL，captured_at仅为迁移时间。inferred不升级，原FTS/共享/隐私和社会/人格/目标来源不改，不重放社会事件。
+- Storage在写锁内先独立连接online备份并只读验证，再同一事务追加迁移7、回填及完整性检查；备份失败/安装失败/后置检查失败均停止并回滚，旧库保留。已升级库启动仍检查完整性；正常旧Storage6拒绝schema7，新Storage也拒未知高版本。原1—6迁移正文经AST对照未改。
+- 新旧式INSERT仅登记untracked；旧UPDATE清head并标legacy_invalidated/legacy_changed，避免把旧快照称当前。隐私删除沿旧闭环并级联全部伴随内容与边。没有历史内容读取接口，也没有自动记录所有后续修改；M1-B全writer捕获仍待实施。
+- 已登记聊天/纠正/共享/摘要/自身经历、兴趣/活动、QQ观察及回执、视觉/STT及语音派生、语音偏好等全部入口。原人格、情绪、关系、目标模块保留权威状态。没有新排序、遗忘、人格/QQ重构、多模态或SSD启动器。
+
+实际测试：专项 **30 passed、0 failed、0 skipped**；原记忆/核心专项72项亦通过。最终 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m1a-final.xml`，**943 passed、0 failed、0 skipped，97.75秒**，其中原913项完整保留、真实AstrBot框架集成119项。不是沿用M0的240项或旧913项报告。新增用固定真实旧Storage6生成数据库、验证备份副本可由旧程序启动，未通过降低版本号伪造回滚。4个旧迁移测试夹具补去新扩展以真实构造schema2/4/5，原断言未删。仅1条上游audioop弃用警告。
+
+Ruff静态/格式检查64个Python文件通过，冻结依赖离线同步、配置默认值和193个本地文档链接检查通过；原1—6迁移及golden旧实现经语义对照一致。真实QQ/云Provider仍用替身，不新增真实账号或付费API验收；全部迁移/恢复测试只用隔离临时数据库，未重置或升级用户实际数据文件。
+
+升级/恢复步骤、实际能力与限制见[M1-A说明](docs/memory-v2/M1-A-schema-and-migration.md)，后续接入见[写入者清单](docs/memory-v2/writer-inventory.md)。备份含私密数据，旧备份删除对账仍待M4/P7；旧程序的正常初始化拒新schema不等于阻止管理员直接打开SQLite文件。完整历史采集/历史ACL/新检索/自然遗忘均未启用，不能声称整个M1或Memory V2已完成。
+
+停止点：提交推送原GitHub main并核验远端一致后立即停止。下一入口仅M1-B逐writer显式意图/原子版本登记和覆盖验证，须用户新指令；当前检索继续使用原memories当前值。精确提交及同步以交付报告为准，不预填推送成功。
+
+## Memory V2 M0 历史交付：审查与兼容升级设计
 
 - 已逐项审查MemoryStore/Storage、人格/成长、社会事件、时间/目标、上下文、媒体/QQ/语音偏好写入及相关测试定义；保留已有FTS、去重、来源、共享/删除闭环、epoch、备份及恢复能力，不重复列为全新需求。
 - 真实不足：同槽内容原位覆盖且统一按纠错撤销依赖；occurred_at实际取处理事件时间；无不可变事实版本/有效期与六类冲突、类型化关联/因果约束、多维重排或分类自然遗忘。摘要目前拼接截断，不能宣称语义巩固。
@@ -104,7 +120,7 @@
 
 ## P6.2-A 实现与历史验证
 
-以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部Memory V2 M0为准。
+以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部Memory V2 M1-A为准。
 
 预发布 **v0.6.0a2**，继续使用 AstrBot 4.29.4、现有 SQLite schema6、P6.1权限预算和原有Provider，无新增依赖、调度器或记忆数据库。本轮没有部署模型，也没有开发P6.2-B、语音、绘画、音乐、视频、向导或便携启动器。
 

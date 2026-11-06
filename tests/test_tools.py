@@ -4,6 +4,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from pydantic import BaseModel, ConfigDict, Field
+from schema_fixtures import remove_v2_extensions_for_legacy_fixture
 
 from nianqing.config import Settings
 from nianqing.service import ChatService
@@ -160,6 +161,7 @@ async def test_schema5_upgrade_retains_existing_core_state(gateway):
     persona = await chat.persona.get()
     await chat.close()
     with sqlite3.connect(chat.store.path) as conn:
+        remove_v2_extensions_for_legacy_fixture(conn)
         conn.execute("DROP TABLE tool_calls")
         conn.execute("PRAGMA user_version=5")
     await chat.start()

@@ -6,6 +6,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 from pydantic import ValidationError
+from schema_fixtures import remove_v2_extensions_for_legacy_fixture
 
 from nianqing.appraisal import Appraisal, rule_appraise, validate_proposal
 from nianqing.config import Settings
@@ -182,6 +183,7 @@ async def test_schema2_upgrade_preserves_memory_persona_without_inventing_social
             "goals",
         ):
             conn.execute(f"DROP TABLE {table}")
+        remove_v2_extensions_for_legacy_fixture(conn)
         conn.execute("DROP TABLE relationship_consents")
         conn.execute("DROP TABLE social_events")
         conn.execute("PRAGMA user_version=2")
