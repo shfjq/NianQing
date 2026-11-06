@@ -674,9 +674,16 @@ class NianQingPlugin(Star):
                     source_kind="chat_reply",
                     privacy_sources=tts_privacy_sources,
                 )
-                # In-memory handoff only. Do not create/send a Record or mark LLM_RESULT:
-                # the latter would enable AstrBot's independent global TTS decorator.
+                # Generation and QQ submission have separate results. Keep GENERAL_RESULT
+                # so AstrBot's global TTS decorator cannot generate/send a second voice.
                 event.set_extra("nianqing_tts_result", result)
+                if self.settings.tts.send_enabled and result.status == "generated":
+                    incoming = self._qq_inbound(event, str(question))
+                    if incoming is not None:
+                        sent = await self.service.voice_sender.send(
+                            AstrBotTTSBackend(self.context), result, route=incoming.model_dump()
+                        )
+                        event.set_extra("nianqing_voice_send_result", sent)
 
             answer = await self.service.respond(
                 event_id=event_id,

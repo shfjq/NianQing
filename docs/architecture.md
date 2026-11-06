@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为本轮P6.3-B1固定音色TTS生成。QQ语音发送、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
+本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为P6.3-B1固定音色TTS生成，第十七节为本轮P6.3-B2受控QQ语音发送。复杂自主语音策略、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 
 ## 1. 一套角色状态，一套平台入口
 
@@ -369,3 +369,15 @@ ChatService在成功提交文字后通过可选synthesize_reply(text,committed_r
 结果复用安全音频读取、真实格式与时长/字节校验。TTSResult保存内存音频及actor/scope/event/run/revision，prepare_handoff再次核验权限与来源；main仅放入当前事件extra的nianqing_tts_result，不创建Record或实际发送。保留原GENERAL_RESULT，防止宿主全局TTS装饰器触发另一条生成/发送路径。B2未来须独立接官方QQ发送能力与权限。
 
 生成状态及Provider/voice/来源事件/摘要/时长写原tool_calls与audit，不存正文、音频、路径、URL或密钥，不新增表或改变schema6。音频内存对象不在重启后恢复；宿主输出文件由宿主负责保护/清理，插件不删除共享文件，也不宣称控制了宿主内部落盘大小。详细边界见[正式需求](requirements-supplement-p6-3b1.md)与[接口依据](research/p6-3b1-tts.md)。
+
+## 17. P6.3-B2：同一QQ链路的语音发送
+
+VoiceSendService接B1 prepare_handoff与原QQAdapter.execute，不增加网络客户端、音频数据库或scheduler。原生Record.fromFileSystem沿AstrBot4.29.4 Aiocqhttp消息解析将WAV变为base64，再复用P5 _call；没有重复编码SILK。使用Record私有解析接口的兼容性仅声明已固定版本，通过实际框架回归；NapCat接收/最终转码和播放留真实环境验收。
+
+来源由原tool_calls成功生成、tts审计摘要和固定音色绑定；数据再验格式/哈希。route必须和TTS actor/scope/event相同，并匹配qq_contacts原platform/self/user/group/scope，不允许把私聊或群A的音频换给群B。每次交接还检查当前Provider/音色及来源隐私修订，不能在删除后重新赋予旧音频权限。
+
+tts.send_enabled与speech.send独立于生成许可，继续需要统一副作用/scope权限及QQ私群权限。原qq_operations存voice_message元数据，音频不入队列；发送认领、频率、取消、急停、预算、去重和恢复使用原组件。主动语音可信接口proactive=True受P5时窗/每日计数/未回应约束，语音与文字共用这些计数；当前只接回复链，不生成自主策略。普通后台执行跳过需内存音频的voice_message，重启/过期不能补发。
+
+音频位于临时0700目录/0600 WAV，SDK读取转base64、OneBot写返回/失败/取消后清理。原P5 dispatch guard在异步Record转换后、实际网络写前再次检查权限/队列状态/期限与TTS来源，减少撤权窗口；已发请求不可假称回滚，未知不自动重试。宿主对本地WAV直接读取不产生转换副本，B1 Provider原文件仍由宿主负责。
+
+生成结果与发送回执独立：event.extra.nianqing_tts_result保持生成阶段语义；nianqing_voice_send_result记录本轮发送结果。原QQ账本sent仅表示取得OneBot消息ID，accepted仅表示接口接受，均不证明收到或收听；缺ID、超时或网络错误unknown。保留普通GENERAL_RESULT及文字回复，避免宿主全局TTS装饰器重复生成/发送。正式配置/限制见[本阶段需求](requirements-supplement-p6-3b2.md)及[接口证据](research/p6-3b2-voice.md)。

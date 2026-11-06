@@ -1,5 +1,11 @@
 # 测试与验收计划
 
+## 本轮限定：P6.3-B2
+
+以845项原测试回归，新增验证真实TTS结果→prepare_handoff→官方Record→既有QQAdapter/OneBot私群发送；检查原联系人/群ID、actor/scope/event绑定、改群拒绝、源生成审计/摘要、有效WAV及临时0700/0600文件生命周期。独立发送开关、工具scope/副作用、QQ私群权限、DND、频率、主动窗口/每日共享计数、取消/急停、过期及重启不补发均需覆盖。
+
+Record转换完成后撤权应在P5真正网络写前被拦截；网络/超时/缺message_id必须unknown且同来源不重发。TTS generated继续保留，QQ阶段独立记录sent/API回执、failed/cancelled/unknown，不能称真实收到或收听。真实AstrBot框架+QQ/TTS替身通过不等于真实QQ/NapCat播放或转码验收。阶段范围见[正式要求](requirements-supplement-p6-3b2.md)，完成提交推送核验后停止。
+
 ## 本轮限定：P6.3-B1
 
 以797项基线回归验证文字进入原生TTSProvider.get_audio、固定音色配置与实例一致、Local实际客户端端点、Cloud/Auto独立云授权及副作用权限；非法/超长文字、坏音频、路径/URL越界、异常/超时、取消、预算和急停必须拒绝或明确未知，不伪报发送。每个后端尝试分别占次数，同一事件不重复生成，未知结果不自动回退。

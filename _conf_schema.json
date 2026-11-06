@@ -592,7 +592,7 @@
   },
   "tts": {
     "type": "object",
-    "description": "P6.3-B1 TTS生成基础；音色、云服务和聊天接入均独立授权",
+    "description": "P6.3-B2 固定音色TTS及独立QQ语音发送权限",
     "default": {
       "enabled": false,
       "chat_enabled": false,
@@ -611,16 +611,19 @@
       "allowed_roots": [],
       "max_text_chars": 2000,
       "max_bytes": 5242880,
-      "max_seconds": 60
+      "max_seconds": 60,
+      "send_enabled": false,
+      "send_interval_seconds": 60,
+      "send_ttl_seconds": 300
     },
     "items": {
       "enabled": {
-        "description": "启用 P6.3-B1 固定音色TTS生成（不会发送QQ语音）",
+        "description": "启用固定音色TTS生成（不单独授予QQ发送权限）",
         "type": "bool",
         "default": false
       },
       "chat_enabled": {
-        "description": "成功聊天回复后额外生成音频（只交接结果，不发送）",
+        "description": "成功聊天回复后额外生成音频（发送另需send_enabled）",
         "type": "bool",
         "default": false
       },
@@ -687,6 +690,21 @@
         "description": "生成音频时长上限（秒）",
         "type": "int",
         "default": 60
+      },
+      "send_enabled": {
+        "type": "bool",
+        "default": false,
+        "description": "独立允许QQ语音发送（还需speech.send及QQ私群权限）"
+      },
+      "send_interval_seconds": {
+        "type": "int",
+        "default": 60,
+        "description": "同一场景语音发送最小间隔秒数（包括失败/未知尝试）"
+      },
+      "send_ttl_seconds": {
+        "type": "int",
+        "default": 300,
+        "description": "生成音频允许交接发送的时效秒数（重启不补发）"
       }
     }
   }

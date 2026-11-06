@@ -316,7 +316,10 @@ class QQLedger:
                 (self.now().isoformat(), identifier),
             )
             payload = json.loads(row["payload"])
-            if row["kind"] == "private_message" and not payload.get("explicit_request", False):
+            if (
+                row["kind"] == "private_message"
+                or (row["kind"] == "voice_message" and not row["group_id"])
+            ) and not payload.get("explicit_request", False):
                 conn.execute(
                     "UPDATE qq_contacts SET unanswered=unanswered+1,updated_at=? WHERE platform_id=? AND self_id=? AND user_id=?",
                     (self.now().isoformat(), row["platform_id"], row["self_id"], row["user_id"]),
@@ -458,9 +461,13 @@ class QQLedger:
         for row in rows:
             if json.loads(row["payload"]).get("explicit_request", False):
                 continue
-            if row["kind"] == "private_message":
+            if row["kind"] == "private_message" or (
+                row["kind"] == "voice_message" and not row["group_id"]
+            ):
                 result["private_today"] += int(row["user_id"] == user_id)
-            elif row["kind"] == "group_message":
+            elif row["kind"] == "group_message" or (
+                row["kind"] == "voice_message" and row["group_id"]
+            ):
                 result["group_today"] += int(bool(group_id) and row["group_id"] == group_id)
             elif row["kind"] == "poke":
                 result["poke_today"] += int(row["user_id"] == user_id)

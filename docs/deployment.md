@@ -1,6 +1,6 @@
-# 安装、配置与 P6.3-B1 基础验收
+# 安装、配置与 P6.3-B2 基础验收
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a5，单实例、单QQ、单角色。此预发布仅到P6.3-B1，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a6，单实例、单QQ、单角色。此预发布仅到P6.3-B2，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 ## P6.2-B 发送配置与实际结果
 
@@ -78,11 +78,25 @@ Provider返回必须是安全本地路径，或受信替换后端提供的字节
 
 开发接口：service.tts.synthesize(backend,text,actor=...,scope=...,event_id=...,revision=...)返回TTSResult；prepare_handoff(backend,result,actor=...,scope=...,event_id=...)复查后返回SafeAudio或None。聊天开启时结果在当前event.extra的nianqing_tts_result中，delivery_status恒为not_attempted。审计只存来源/状态/元数据，无文字、音频或凭据；API Key仍只由受保护的宿主模型配置管理，不写插件配置、Git或日志。B2需独立开发发送权限、目标核验和真实回执。
 
+## P6.3-B2 QQ语音发送配置
+
+先保留上节B1固定音色/Provider/云授权，另开tts.send_enabled=true。聊天发送还需tts.chat_enabled=true；只开启发送不自动生成音频。统一tools.allowed_names需同时包含speech.synthesize和speech.send，允许精确scope并tools.allow_side_effects=true；QQ总开关、allow_private/allow_group及原对象/群许可仍需启用。所有新发送权限默认关闭，不因STT或TTS生成已授权而自动开放QQ写操作。
+
+同一事件TTS生成+语音发送至少占2次工具额度；STT/视觉等也共用额度，若先做STT则至少3次，授权Auto尝试两Provider还要多1次。额度不足拒绝后续操作，不静默提额。tts.send_interval_seconds默认60秒，按账号和当前scope约束语音尝试，失败/未知也占间隔；tts.send_ttl_seconds默认300秒，超过原生成时效不发送。P5 DND/拒绝/保护与持久急停继续生效，当前回复例外不免除DND或语音间隔。
+
+当前聊天路径对原联系人/原群额外发语音，同时保留普通文字回复；不跨场景搬运现成音频。开发API为service.voice_sender.send(backend,tts_result,route=原QQInbound.model_dump(),proactive=False)。未来主动调用可显式proactive=True，仍需目标原场景的真实生成事件及全部权限；受P5时窗、每日/未回应规则，语音和文字共用次数。本阶段没有自动选择文字或语音、主动联系对象与时机的策略。
+
+QQAdapter使用官方Record把规范PCM WAV转为WAV/base64再经原OneBot发送，不传本地路径给NapCat，也不要求远端共享本地挂载。不要预转SILK让SDK再转回WAV。NapCat具体版本/账号是否接受该输入及最终播放需在授权环境验收；不支持时明确失败或未知，不强行另写协议/转码兜底。
+
+临时发送副本为0700目录内0600 WAV，仅在SDK读取转换/发送期间存在，调用结束、失败、取消后清理；不删除B1宿主输出。队列只存音色、Provider、哈希和修订等元数据；原始音频、正文、URL、路径与凭据不入发送审计。依赖B1安全文件原语的平台限制仍在，Windows/SSD未因此完成验收。
+
+生成与发送分别查看event.extra的nianqing_tts_result、nianqing_voice_send_result和原QQ操作账本。sent+message_id表示平台API产生回执，不表示收到、已读或听到；unknown不可点击重试同一来源。重启不恢复内存音频、不补发过期队列。真实QQ/NapCat验收需用户明确提供授权账号/测试私聊与群，当前替身通过不能称上线。接口与边界见[调查](research/p6-3b2-voice.md)。
+
 ## 1. 安装与升级
 
 按 [AstrBot 官方文档](https://docs.astrbot.app/)准备宿主。QQ 接入复用 AstrBot `aiocqhttp` 和用户部署的 NapCat/OneBot；不提供登录凭据、独立后台或另一套模型客户端。保护宿主管理界面认证，不公开免密管理端口。
 
-本轮基线P6.3-A v0.6.0a4、`09e3e5f`、797项已推送。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a5，不用旧版本替代。
+本轮基线P6.3-B1 v0.6.0a5、`36efae4`、845项已推送。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a6，不用旧版本替代。
 
 目标目录不存在时，可从同一仓库安装已推送代码，在 AstrBot 根目录执行：
 
@@ -98,7 +112,7 @@ git clone https://github.com/shfjq/NianQing.git data/plugins/astrbot_plugin_nian
 python -m pip install -r data/plugins/astrbot_plugin_nianqing/requirements.txt
 ```
 
-容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a5和初始化日志，保留完整nianqing包及vendor许可。
+容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a6和初始化日志，保留完整nianqing包及vendor许可。
 
 P5 首次启动按事务将数据库升级到 schema 5，在现有文件中新增 QQ 路由/节制、入站去重、操作及好友申请四张表，保留 P0—P4 事件、记忆、人格、社会账本、目标、活动、索引及运行记录。QQ 表不保存另一套关系数值。升级前关闭并备份完整数据目录；未知高版本拒绝写入，不自行修改版本号或清库。升级后不能直接用 schema 4 旧代码写入新库，回退前使用升级前的独立备份并重新核对数据。
 

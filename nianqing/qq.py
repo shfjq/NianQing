@@ -483,6 +483,10 @@ class QQSocialService:
         row = await self.ledger.operation(identifier)
         if row is None or row["status"] != "pending":
             return {"status": row["status"] if row else "missing"}
+        if row["kind"] == "voice_message":
+            # Audio is an ephemeral authorized artifact, not a durable queue payload.
+            # Only VoiceSendService may claim it while holding the live TTS result.
+            return {"status": "deferred", "reason": "live_voice_artifact_required"}
         adapter = self.adapters.get((row["platform_id"], row["self_id"]))
         if adapter is None:
             await self.ledger.audit(row["kind"], "platform_unavailable", row.get("event_id"))
@@ -887,7 +891,7 @@ class QQSocialService:
             if not await self.activity._permitted():
                 await self.ledger.audit("decision", "disabled_or_halted")
                 return {"status": "deferred"}
-            pending = await self.ledger.pending()
+            pending = [row for row in await self.ledger.pending() if row["kind"] != "voice_message"]
             if pending:
                 if not await self.activity._reserve():
                     await self.ledger.audit("decision", "frequency_or_daily_budget")

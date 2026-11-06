@@ -12,6 +12,7 @@ import math
 import re
 from collections.abc import Awaitable, Callable
 from contextvars import ContextVar
+from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -290,6 +291,7 @@ class QQAdapter:
         *,
         group_id: str | None = None,
         text: str = "",
+        record_path: str = "",
         at_id: str | None = None,
         request_flag: str = "",
         approve: bool | None = None,
@@ -311,6 +313,7 @@ class QQAdapter:
                 target_id,
                 group_id=group_id,
                 text=text,
+                record_path=record_path,
                 at_id=at_id,
                 request_flag=request_flag,
                 approve=approve,
@@ -345,6 +348,8 @@ class QQAdapter:
             _BEFORE_DISPATCH.reset(token)
 
     async def _execute(self, action: str, target_id: str, **options) -> QQResult:
+        if options["record_path"] and action not in {"private_message", "group_message"}:
+            raise ValueError("Voice requires a message action")
         group = options["group_id"]
         if group is not None:
             group = qq_id(group)
@@ -356,7 +361,27 @@ class QQAdapter:
             parts = []
             if at_id is not None:
                 parts.append({"type": "at", "data": {"qq": qq_id(at_id)}})
-            parts.append({"type": "text", "data": {"text": self._text(options["text"])}})
+            if options["record_path"]:
+                from astrbot.api.message_components import Record
+                from astrbot.core.platform.sources.aiocqhttp.aiocqhttp_message_event import (
+                    AiocqhttpMessageEvent,
+                )
+
+                path = options["record_path"]
+                if (
+                    not isinstance(path, str)
+                    or not Path(path).is_absolute()
+                    or Path(path).suffix.lower() != ".wav"
+                    or options["text"]
+                    or at_id is not None
+                    or not await asyncio.to_thread(Path(path).is_file)
+                ):
+                    raise ValueError("Invalid voice file")
+                parts.append(
+                    await AiocqhttpMessageEvent._from_segment_to_dict(Record.fromFileSystem(path))
+                )
+            else:
+                parts.append({"type": "text", "data": {"text": self._text(options["text"])}})
             payload = {"message": parts}
             if action == "group_message":
                 if group is not None and group != target:

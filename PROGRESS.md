@@ -1,8 +1,26 @@
 # 念晴开发进度
 
-更新日期：2026-11-06（Asia/Shanghai）。本轮从已推送的 **P6.3-A v0.6.0a4 / `09e3e5f` / 797项测试**继续，仅完成P6.3-B1。启动时工作区干净；只读核验GitHub main为`09e3e5f8717e1a5afa90cf44e7cb2c1d400e85f7`。保留P0—P6.3-A、schema6及既有数据和接口契约，没有重建项目。
+更新日期：2026-11-06（Asia/Shanghai）。从已推送的 **P6.3-B1 v0.6.0a5 / `36efae4` / 845项通过**继续，仅完成P6.3-B2。启动时工作区干净；远端main只读核验为`36efae4a1f45800946cd31d46a671a932ec7740d`。保留P0—P6.3-B1、schema6及数据/接口契约，没有重建项目。
 
-## 当前交付：P6.3-B1 固定授权音色TTS基础
+## 当前交付：P6.3-B2 受控QQ语音发送与执行链路
+
+预发布 **v0.6.0a6**。新增VoiceSendService编排B1生成结果与原P5 QQAdapter/qq_operations；扩展原Adapter的record_path参数，使用AstrBot4.29.4官方Record解析后走原OneBot transport。没有新增QQ客户端、模型客户端、数据库、表、迁移或scheduler，原TTS Local/Cloud/Auto和固定音色授权不变。
+
+- **实际发送链**：TTS.prepare_handoff→音频格式/摘要重新校验→原QQ队列认领→私有WAV→官方Record转换WAV/base64→原QQAdapter._call私群接口。原生成账本/审计必须和音频hash、Provider、voice、run一致，不允许随意文件冒充授权音色。固定SDK会把Record规范成WAV，不另造SILK转码；NapCat接收与最终播放仍待实测。
+- **独立权限与准确目标**：tts.send_enabled默认false，另需speech.send、精确scope、副作用和QQ私群权限；必须匹配TTS actor/scope/event及原qq_contacts的platform/self/user/group/actor/scope，不能改群带出私聊内容。P5拒绝/DND与对象/群配置有效。当前消息回复仍保留普通文字，只有显式启用生成+发送后才额外发语音，不设计复杂自主策略。
+- **频率预算与未来入口**：复用P6.1工具预算，TTS与发送两次独立尝试，STT/视觉也共用额度；每场景默认60秒语音间隔，失败/未知尝试也占间隔。可信接口proactive=True受P5时窗、每日次数、未回应与拒绝约束，语音和文字共用计数，不自动形成主动语音候选。
+- **队列和临时音频**：voice_message仅是原队列种类，payload无正文/音频/路径/URL。音频默认原生成后300秒内有效；内存音频不持久化，普通后台执行不把voice_message当文字发送，重启不补发。0700目录/0600 WAV在SDK读取/转换和请求期间存在，成功/失败/取消后清理；不删除宿主原TTS输出。已验证本地WAV不产生额外转换副本。
+- **最后权限边界与两阶段回执**：异步Record转换后在P5实际网络写前再次校验TTS、运行、隐私修订、发送开关及队列状态。取消/急停阻止后续未发送操作；已发请求不可假称回滚。生成结果和发送结果分别在nianqing_tts_result、nianqing_voice_send_result及既有审计/操作账本记录。sent+OneBot消息ID只证明API回执，不证明收到或听到；失败/超时/缺ID/未知不重放。
+
+**最终验证**：`uv run --frozen --extra integration pytest -q --junitxml=/tmp/nianqing-p63b2-final.xml`，**880 passed、0 failed、0 skipped，79.25秒**。保留原845项，新增24项发送服务单元与11项真实AstrBot框架集成；真实框架集成合计109项。覆盖私群Record/base64/准确目标、0700/0600文件与清理、独立权限、重复/未知、DND/急停/取消、主动窗口与共享每日计数、音频完整性、过期和后台不回放；转换完成后撤发送权限不会写QQ。静态/格式检查57个Python文件通过；配置默认值/Pydantic/schema、冻结依赖离线同步、Python语法、159个本地文档链接及Git diff检查通过。只有1条宿主audioop弃用警告。
+
+**真实验收边界**：框架及SDK真实，QQ平台和TTS使用本地替身；模拟message_id只证明接口链与结果分类，不是实际QQ投递。未运行真实QQ/NapCat账号、转码/播放/收到/收听验收，也未调用付费API或下载模型。需要用户另行提供明确授权的QQ测试私聊/群及固定音色TTS配置才能做真实验收，凭据只放受保护宿主配置。没有当前代码或替身测试的凭据阻塞。
+
+具体需求与配置见[B2正式需求](docs/requirements-supplement-p6-3b2.md)、[接口复用](docs/research/p6-3b2-voice.md)、[架构第十七节](docs/architecture.md)、[部署](docs/deployment.md)和[验收](docs/acceptance.md)。SSD量产/可移植密钥与后续P7/P8需求保留。
+
+**停止点与下一入口**：提交并推送原GitHub main，确认远端一致后停止。下一次先可做授权QQ/NapCat语音联调，核对WAV输入、平台回执及端侧播放；如用户随后指定语音选择策略，则接同一voice_sender.send/proactive入口，不另建QQ队列或scheduler。本轮没有复杂自主语音决策、音乐、绘画、视频、完整管理或SSD启动器。精确提交及推送核验以最终交付报告为准，不预填成功。
+
+## P6.3-B1 历史交付：固定授权音色TTS基础
 
 预发布 **v0.6.0a5**。新增`tts.py`统一生成服务/原生Provider适配/受控音频交接，复用AstrBot4.29.4、Pydantic、原SQLite tool_calls/audit、P6.3-A音频校验及P6.1权限预算/取消/P4急停。不新增依赖、表、迁移、模型客户端、关系状态或调度器。
 
@@ -57,7 +75,7 @@
 
 ## P6.2-A 实现与历史验证
 
-以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部P6.3-B1为准。
+以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部P6.3-B2为准。
 
 预发布 **v0.6.0a2**，继续使用 AstrBot 4.29.4、现有 SQLite schema6、P6.1权限预算和原有Provider，无新增依赖、调度器或记忆数据库。本轮没有部署模型，也没有开发P6.2-B、语音、绘画、音乐、视频、向导或便携启动器。
 

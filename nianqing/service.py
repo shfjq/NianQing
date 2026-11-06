@@ -28,6 +28,7 @@ from .storage import Storage, utc_now
 from .tools import ToolService
 from .tts import TTSService
 from .vision import VisionService, VisualUnavailable
+from .voice_send import VoiceSendService
 
 
 class Reply(BaseModel):
@@ -62,6 +63,7 @@ class ChatService:
             settings, store, self.memory, self.persona, self.social, self.activity
         )
         self.emote_sender = EmoteSendService(settings, self.tools, self.qq, self.activity)
+        self.voice_sender = VoiceSendService(settings, self.tools, self.tts, self.qq, self.activity)
 
     async def start(self) -> None:
         if self.run_id is not None:
