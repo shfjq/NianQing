@@ -1,6 +1,16 @@
-# 安装、配置与 P6.2-A 基础验收
+# 安装、配置与 P6.2-B 基础验收
 
-目标：Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a2，单实例、单 QQ、单角色。此预发布只到P6.2-A基础，不表示整个P6完成。兼容声明 `>=4.29.4,<4.30.0` 不表示范围内全部版本逐一测过。实际测试结果见[阶段进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a3，单实例、单QQ、单角色。此预发布仅到P6.2-B，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+
+## P6.2-B 发送配置与实际结果
+
+沿用下节视觉和授权资源配置，另有`vision.emote_send_enabled=false`、`vision.auto_emotes=false`、`vision.emote_send_interval_seconds=60`。必须同时允许统一工具`emote.send`、当前精确scope及`tools.allow_side_effects`，并开启QQ总权限与相应私聊/群聊能力；拒绝、DND与急停仍有效。此阶段是当轮回应式发送，不添加无人聊天主动发图。
+
+`/念晴 表情 发送 资源ID或关键词`显式请求发送；普通对话是否附加表情由独立auto开关控制，仍根据人格、情绪和授权资源选择或不发。资源在发送前再次校验清单、actor/scope、原文件SHA与安全解码，搜索结果不是永久授权，SDK收到净化PNG而非本地路径。默认当前场景60秒间隔防连续发送，相同事件及未知结果不自动重试。
+
+AstrBot4.29.4官方`event.send`不返回QQ消息ID，账本只标记SDK返回及`delivery_unconfirmed`，不能称QQ已投递。异常/超时记unknown，不重发；真实QQ和真实视觉模型验收需用户单独授权测试环境。本轮只有捕获器验证，配置默认为关闭，未操作真实账号或付费模型。
+
+官方Provider的非空`modalities`明确无image时，视觉适配不提交图片；无声明按unknown做一次有预算尝试，不假称已支持。失败、超时、无效结构有固定审计，Auto仍需全部云授权才能回退。工具预算：显式发送或纯文字对话附加各需一次；图片本地分析+检索+发送最多三次，授权Auto两后端+检索+发送最多四次，额度不足时拒绝后续步骤而非绕过。
 
 ## P6.2-A 图文与授权表情配置
 
@@ -33,7 +43,7 @@ P6.1已将schema5升级到6，P6.2-A继续使用同一版本，保留原有数�
 
 按 [AstrBot 官方文档](https://docs.astrbot.app/)准备宿主。QQ 接入复用 AstrBot `aiocqhttp` 和用户部署的 NapCat/OneBot；不提供登录凭据、独立后台或另一套模型客户端。保护宿主管理界面认证，不公开免密管理端口。
 
-P0—P6.1已推送，P6.1基线为v0.6.0a1、`6960e29`、612项测试通过。本轮同步状态以[阶段进度](../PROGRESS.md)和交付报告为准；验收先核对`metadata.yaml`中的v0.6.0a2，不用旧版本替代。
+P6.2-A基线v0.6.0a2、`b05705b`、675项已推送。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a3，不用旧版本替代。
 
 目标目录不存在时，可从同一仓库安装已推送代码，在 AstrBot 根目录执行：
 
@@ -49,7 +59,7 @@ git clone https://github.com/shfjq/NianQing.git data/plugins/astrbot_plugin_nian
 python -m pip install -r data/plugins/astrbot_plugin_nianqing/requirements.txt
 ```
 
-容器/虚拟环境应在对应环境内执行。插件仍需要 Python SQLite 的 FTS5 和 jieba；若 FTS5 不可用，使用支持该扩展的 Python/SQLite 发行环境，不删除表或跳过索引来掩盖问题。加载后确认插件v0.6.0a2和初始化日志。复制完整`nianqing/`包时保留其vendor目录与MIT许可正文。
+容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a3和初始化日志，保留完整nianqing包及vendor许可。
 
 P5 首次启动按事务将数据库升级到 schema 5，在现有文件中新增 QQ 路由/节制、入站去重、操作及好友申请四张表，保留 P0—P4 事件、记忆、人格、社会账本、目标、活动、索引及运行记录。QQ 表不保存另一套关系数值。升级前关闭并备份完整数据目录；未知高版本拒绝写入，不自行修改版本号或清库。升级后不能直接用 schema 4 旧代码写入新库，回退前使用升级前的独立备份并重新核对数据。
 

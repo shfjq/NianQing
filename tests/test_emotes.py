@@ -1,5 +1,6 @@
 import base64
 import hashlib
+import io
 import json
 
 import pytest
@@ -109,3 +110,99 @@ async def test_catalog_is_read_only_and_results_are_bounded(catalog):
     hits = await search(service)
     assert len(hits) == 3 and [hit.id for hit in hits] == ["happy-0", "happy-1", "happy-2"]
     assert path.read_bytes() == before
+
+
+@pytest.fixture
+def resolvable(catalog):
+    from PIL import Image, PngImagePlugin
+
+    service, data, path = catalog
+    output = io.BytesIO()
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_text("private-comment", "do-not-forward-metadata")
+    Image.new("RGB", (3, 3), "red").save(output, format="PNG", pnginfo=metadata)
+    raw = output.getvalue()
+    (service.root / "happy.png").write_bytes(raw)
+    data["items"][0]["sha256"] = hashlib.sha256(raw).hexdigest()
+    path.write_text(json.dumps(data), encoding="utf-8")
+    return service, data, path
+
+
+async def test_resolve_rechecks_id_and_returns_verified_metadata_free_pixels(resolvable):
+    service, data, _ = resolvable
+    expected = data["items"][0]["sha256"]
+    resolved = await service.resolve("happy", "qq-person", "private", expected)
+    assert resolved is not None
+    assert resolved.hit.id == "happy" and resolved.hit.sha256 == expected
+    assert resolved.image.data_url.startswith("data:image/png;base64,")
+    raw = base64.b64decode(resolved.image.data_url.split(",", 1)[1])
+    assert b"do-not-forward-metadata" not in raw
+    assert resolved.image.sha256 == hashlib.sha256(raw).hexdigest()
+    assert resolved.image.source == "authorized-emote:happy:sha256:" + expected
+    assert "path" not in resolved.model_dump() and "file" not in resolved.model_dump_json()
+
+
+@pytest.mark.parametrize(
+    "emote,actor,scope",
+    [
+        ("missing", "qq-person", "private"),
+        ("happy", "other", "private"),
+        ("happy", "qq-person", "group:7"),
+        ("happy", "*", "private"),
+    ],
+)
+async def test_resolve_does_not_expand_search_authorization(resolvable, emote, actor, scope):
+    service, _, _ = resolvable
+    assert await service.resolve(emote, actor, scope) is None
+
+
+async def test_revoke_between_search_and_send_invalidates_previously_found_id(resolvable):
+    service, data, path = resolvable
+    hit = (await search(service))[0]
+    data["items"][0]["scopes"] = ["another-scope"]
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert await service.resolve(hit.id, "qq-person", "private", hit.sha256) is None
+
+
+async def test_replacing_authorized_file_and_manifest_does_not_reuse_selected_digest(resolvable):
+    from PIL import Image
+
+    service, data, path = resolvable
+    hit = (await search(service))[0]
+    output = io.BytesIO()
+    Image.new("RGB", (3, 3), "blue").save(output, format="PNG")
+    raw = output.getvalue()
+    (service.root / "happy.png").write_bytes(raw)
+    data["items"][0]["sha256"] = hashlib.sha256(raw).hexdigest()
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert await service.resolve(hit.id, "qq-person", "private", hit.sha256) is None
+    assert await service.resolve(hit.id, "qq-person", "private") is not None
+
+
+@pytest.mark.parametrize("replacement", ["missing", "symlink", "damaged"])
+async def test_resolve_rejects_missing_replaced_link_and_damaged_pixels(resolvable, replacement):
+    service, data, path = resolvable
+    selected = (await search(service))[0]
+    resource = service.root / "happy.png"
+    resource.unlink()
+    if replacement == "symlink":
+        outside = service.root.parent / "outside.png"
+        outside.write_bytes(PNG)
+        resource.symlink_to(outside)
+    elif replacement == "damaged":
+        raw = b"\x89PNG\r\n\x1a\ncorrupt"
+        resource.write_bytes(raw)
+        data["items"][0]["sha256"] = hashlib.sha256(raw).hexdigest()
+        path.write_text(json.dumps(data), encoding="utf-8")
+        assert await search(service)  # A lexical hit alone is not safe to send.
+    assert await service.resolve(selected.id, "qq-person", "private") is None
+
+
+async def test_resolve_reloads_manifest_and_does_not_follow_manifest_symlink(resolvable):
+    service, _, path = resolvable
+    assert await service.resolve("happy", "qq-person", "private") is not None
+    target = path.parent.parent / "manifest-copy.json"
+    target.write_bytes(path.read_bytes())
+    path.unlink()
+    path.symlink_to(target)
+    assert await service.resolve("happy", "qq-person", "private") is None

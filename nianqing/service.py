@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .activity import ActivityEngine
 from .appraisal import Appraisal, ambiguous, rule_appraise, validate_proposal
 from .config import Settings
+from .emote_send import EmoteSendService
 from .memory import (
     DialogueContext,
     Extraction,
@@ -56,6 +57,7 @@ class ChatService:
         self.qq = QQSocialService(
             settings, store, self.memory, self.persona, self.social, self.activity
         )
+        self.emote_sender = EmoteSendService(settings, self.tools, self.qq, self.activity)
 
     async def start(self) -> None:
         if self.run_id is not None:
@@ -80,6 +82,7 @@ class ChatService:
         analyze: Callable[[str], Awaitable[str]] | None = None,
         is_admin: bool = False,
         inspect_visual: Callable[[DialogueContext], Awaitable[dict]] | None = None,
+        send_emote: Callable[[str], Awaitable[object]] | None = None,
     ) -> str | None:
         async with self._lock:
             if self.run_id is None or self._closing:
@@ -95,7 +98,19 @@ class ChatService:
             if not await self.store.claim(event_id, scope, actor, self.run_id):
                 return None
             try:
-                managed = await self._management(actor, scope, event_id, prompt, is_admin)
+                if prompt.strip().startswith("表情 发送 "):
+                    result = (
+                        await send_emote(prompt.strip().split(maxsplit=2)[2])
+                        if send_emote
+                        else None
+                    )
+                    managed = (
+                        "已提交表情给AstrBot发送接口；QQ实际投递未确认。"
+                        if result is not None and result.status == "returned"
+                        else "表情未提交，或投递结果未确认；未自动重试。"
+                    )
+                else:
+                    managed = await self._management(actor, scope, event_id, prompt, is_admin)
                 if managed is not None:
                     await self.store.finish(event_id, "generated", "management_result_generated")
                     return managed

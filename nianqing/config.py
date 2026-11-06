@@ -28,6 +28,9 @@ class VisionPolicy(BaseModel):
     max_pixels: int = Field(default=16_000_000, ge=100, le=32_000_000)
     emote_manifest: str = Field(default="", max_length=1000)
     emote_root: str = Field(default="", max_length=1000)
+    emote_send_enabled: bool = False
+    auto_emotes: bool = False
+    emote_send_interval_seconds: int = Field(default=60, ge=1, le=3600)
 
 
 class Settings(BaseModel):

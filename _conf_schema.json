@@ -410,7 +410,10 @@
       "max_bytes": 5242880,
       "max_pixels": 16000000,
       "emote_manifest": "",
-      "emote_root": ""
+      "emote_root": "",
+      "emote_send_enabled": false,
+      "auto_emotes": false,
+      "emote_send_interval_seconds": 60
     },
     "items": {
       "enabled": {
@@ -481,6 +484,21 @@
         "description": "授权表情文件根目录",
         "type": "string",
         "default": ""
+      },
+      "emote_send_enabled": {
+        "type": "bool",
+        "description": "允许本场景经授权表情发送",
+        "default": false
+      },
+      "auto_emotes": {
+        "type": "bool",
+        "description": "允许普通对话按人格/情绪附加表情",
+        "default": false
+      },
+      "emote_send_interval_seconds": {
+        "type": "int",
+        "description": "同场景表情发送最小间隔秒数",
+        "default": 60
       }
     }
   }

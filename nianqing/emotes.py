@@ -8,13 +8,14 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
-import os
 import re
 from pathlib import Path
 from typing import Literal
 
 import jieba
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from .images import ImagePolicy, ImageRejected, SafeImage, _local_bytes, _verify
 
 MAX_MANIFEST = 128 * 1024
 MAX_IMAGE = 5 * 1024 * 1024
@@ -66,13 +67,15 @@ class EmoteHit(BaseModel):
     sha256: str
 
 
+class ResolvedEmote(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+
+    hit: EmoteHit
+    image: SafeImage
+
+
 def _read_bounded(path: Path, limit: int) -> bytes:
-    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
-    with os.fdopen(fd, "rb") as stream:
-        data = stream.read(limit + 1)
-    if len(data) > limit:
-        raise ValueError("Authorized resource exceeds limit")
-    return data
+    return _local_bytes(str(path.absolute()), [path.parent], limit)
 
 
 def _tokens(value: str) -> set[str]:
@@ -87,6 +90,45 @@ class EmoteCatalog:
     def __init__(self, manifest_path: Path, root: Path):
         self.manifest_path, self.root = Path(manifest_path), Path(root)
 
+    def _load(self):
+        if any(part.is_symlink() for part in (self.root, *self.root.parents)):
+            raise ValueError("Symlink resource root is not authorized")
+        root = self.root.resolve(strict=True)
+        if not root.is_dir():
+            raise ValueError("Missing resource root")
+        manifest = EmoteManifest.model_validate_json(
+            _read_bounded(self.manifest_path, MAX_MANIFEST)
+        )
+        return root, manifest
+
+    @staticmethod
+    def _raw(item: EmoteEntry, root: Path):
+        relative = Path(item.file)
+        if (
+            relative.is_absolute()
+            or any(part in {"..", "."} for part in relative.parts)
+            or "\\" in item.file
+        ):
+            raise ValueError("Resource path is not authorized")
+        path = root / relative
+        if path.suffix.casefold() not in {".png", ".jpg", ".jpeg", ".gif", ".webp"}:
+            raise ValueError("Resource format is not authorized")
+        raw = _local_bytes(str(path), [root], MAX_IMAGE)
+        if hashlib.sha256(raw).hexdigest() != item.sha256:
+            raise ValueError("Resource changed")
+        return raw
+
+    @staticmethod
+    def _hit(item: EmoteEntry, score: float):
+        return EmoteHit(
+            id=item.id,
+            tags=item.tags,
+            score=score,
+            source=item.source,
+            license=item.license,
+            sha256=item.sha256,
+        )
+
     def _search(self, query: str, actor: str, scope: str, limit: int) -> list[EmoteHit]:
         if not isinstance(query, str) or not query.strip() or len(query) > 500:
             return []
@@ -96,12 +138,7 @@ class EmoteCatalog:
         if not terms:
             return []
         try:
-            root = self.root.resolve(strict=True)
-            if self.manifest_path.is_symlink() or not self.manifest_path.is_file():
-                return []
-            manifest = EmoteManifest.model_validate_json(
-                _read_bounded(self.manifest_path, MAX_MANIFEST)
-            )
+            root, manifest = self._load()
         except (OSError, ValueError, TypeError):
             return []
         found = []
@@ -113,30 +150,8 @@ class EmoteCatalog:
             overlap = terms & words
             if not overlap:
                 continue
-            relative = Path(item.file)
-            if (
-                relative.is_absolute()
-                or any(part in {"..", "."} for part in relative.parts)
-                or "\\" in item.file
-            ):
-                continue
             try:
-                current = root
-                for part in relative.parts:
-                    current = current / part
-                    if current.is_symlink():
-                        raise ValueError("Symlink resource is not authorized")
-                path = current.resolve(strict=True)
-                if (
-                    not path.is_relative_to(root)
-                    or not path.is_file()
-                    or path.suffix.casefold() not in {".png", ".jpg", ".jpeg", ".gif", ".webp"}
-                ):
-                    continue
-                raw = _read_bounded(path, MAX_IMAGE)
-                digest = hashlib.sha256(raw).hexdigest()
-                if digest != item.sha256:
-                    continue
+                raw = self._raw(item, root)
                 header_ok = (
                     raw.startswith(b"\x89PNG\r\n\x1a\n")
                     or raw.startswith(b"\xff\xd8\xff")
@@ -147,18 +162,35 @@ class EmoteCatalog:
                     continue
             except (OSError, ValueError):
                 continue
-            found.append(
-                EmoteHit(
-                    id=item.id,
-                    tags=item.tags,
-                    score=round(len(overlap) / len(terms), 4),
-                    source=item.source,
-                    license=item.license,
-                    sha256=digest,
-                )
-            )
+            found.append(self._hit(item, round(len(overlap) / len(terms), 4)))
         return sorted(found, key=lambda item: (-item.score, item.id))[:limit]
 
     async def search(self, query: str, actor: str, scope: str, limit: int = 3) -> list[EmoteHit]:
         # Reload each time: withdrawing manifest authorization takes effect immediately.
         return await asyncio.to_thread(self._search, query, actor, scope, limit)
+
+    def _resolve(self, emote_id: str, actor: str, scope: str, expected_sha256: str | None):
+        try:
+            root, manifest = self._load()
+            item = next((item for item in manifest.items if item.id == emote_id), None)
+            if item is None or actor not in item.actors or scope not in item.scopes:
+                return None
+            if expected_sha256 is not None and expected_sha256 != item.sha256:
+                return None
+            raw = self._raw(item, root)
+            safe = _verify(raw, ImagePolicy(enabled=True, max_bytes=MAX_IMAGE)).model_copy(
+                update={"source": "authorized-emote:" + item.id + ":sha256:" + item.sha256}
+            )
+            return ResolvedEmote(hit=self._hit(item, 1.0), image=safe)
+        except (OSError, ValueError, TypeError, ImageRejected):
+            return None
+
+    async def resolve(
+        self, emote_id: str, actor: str, scope: str, expected_sha256: str | None = None
+    ) -> ResolvedEmote | None:
+        """Revalidate authorization and bytes immediately before a trusted send.
+
+        The manifest digest identifies the authorized original file; the returned
+        image digest identifies its verified, metadata-free first-frame PNG.
+        """
+        return await asyncio.to_thread(self._resolve, emote_id, actor, scope, expected_sha256)

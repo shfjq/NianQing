@@ -22,6 +22,7 @@ from .nianqing.qq_adapter import QQAdapter
 from .nianqing.qq_policy import valid_qq_id
 from .nianqing.service import ChatService
 from .nianqing.storage import Storage
+from .nianqing.tools import ToolResult
 from .nianqing.vision import AstrBotVisualBackend, VisualUnavailable
 
 if TYPE_CHECKING:
@@ -499,6 +500,41 @@ class NianQingPlugin(Star):
             ensure_ascii=False,
         )
         event_id = json.dumps([scope, str(message_id)]) if message_id else ""
+
+        async def send_emote(query, automatic=False):
+            incoming = self._qq_inbound(event, str(question))
+            if incoming is None or (incoming.actor, incoming.scope, incoming.event_id) != (
+                actor,
+                scope,
+                event_id,
+            ):
+                return ToolResult(status="denied", reason="context_mismatch")
+            route = incoming.model_dump()
+
+            async def submit(image):
+                live = self._qq_inbound(event, str(question))
+                if live is None or any(
+                    getattr(live, key) != route[key]
+                    for key in (
+                        "platform_id",
+                        "self_id",
+                        "user_id",
+                        "group_id",
+                        "actor",
+                        "scope",
+                        "event_id",
+                    )
+                ):
+                    raise ValueError("QQ event route changed")
+                # Official AstrBot Image/message chain and current-event sender; no new client.
+                await event.send(
+                    event.chain_result([Image.fromBase64(image.data_url.split(",", 1)[1])])
+                )
+
+            return await self.service.emote_sender.send(
+                query, route=route, sender=submit, automatic=automatic
+            )
+
         try:
             answer = await self.service.respond(
                 event_id=event_id,
@@ -516,12 +552,20 @@ class NianQingPlugin(Star):
                 ),
                 is_admin=event.is_admin(),
                 inspect_visual=inspect_visual if has_images else None,
+                send_emote=send_emote,
             )
         except Exception:
             # Do not print raw exceptions: even transport errors can embed secret values.
             self.logger.error("NianQing could not persist or process this message.")
             answer = "状态存储暂时不可用，本次处理未完成。"
         if answer is not None:
+            if self.settings.vision.auto_emotes and not str(question).startswith(
+                ("表情 ", "记忆 ", "人格 ", "活动 ", "QQ ", "目标 ")
+            ):
+                try:
+                    await send_emote(str(question), automatic=True)
+                except Exception:
+                    self.logger.error("NianQing emote submission unavailable; no automatic retry.")
             yield event.plain_result(answer)
         # Stop only after the yielded result has traversed the sending stages.
         event.stop_event()

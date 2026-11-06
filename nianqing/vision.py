@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import ipaddress
 import json
@@ -50,6 +51,20 @@ class VisualBackend(Protocol):
 class AstrBotVisualBackend:
     def __init__(self, context):
         self.context = context
+
+    async def image_capability(self, provider_id):
+        """Use AstrBot's configured modalities without guessing from model names.
+
+        As in AstrBot itself, an absent or empty declaration means unknown, not
+        text-only. A declaration is configuration evidence, never a real-model test.
+        """
+        provider = await self.context.provider_manager.get_provider_by_id(provider_id)
+        if provider is None:
+            return "unavailable"
+        modalities = getattr(provider, "provider_config", {}).get("modalities")
+        if not isinstance(modalities, list) or not modalities:
+            return "unknown"
+        return "supported" if "image" in modalities else "unsupported"
 
     async def local_allowed(self, provider_id, allowed_hosts):
         provider = await self.context.provider_manager.get_provider_by_id(provider_id)
@@ -197,12 +212,33 @@ class VisionService:
                 )
             )
         )
+        failure = "visual_model_unavailable"
         for provider_id, local in candidates:
-            if local and not await backend.local_allowed(provider_id, policy.local_hosts):
-                continue
+            if local:
+                try:
+                    async with asyncio.timeout(self.settings.tools.timeout_seconds):
+                        allowed = await backend.local_allowed(provider_id, policy.local_hosts)
+                except asyncio.CancelledError:
+                    raise
+                except Exception:
+                    allowed = False
+                if not allowed:
+                    failure = "vision_local_route_unavailable"
+                    await self.tools._audit(failure)
+                    continue
 
             # Each attempted backend, including an authorized fallback, consumes a call.
             async def execute(values, selected=provider_id, is_local=local):
+                capability = getattr(backend, "image_capability", None)
+                if capability is not None:
+                    try:
+                        state = await capability(selected)
+                    except (asyncio.CancelledError, TimeoutError):
+                        raise
+                    except Exception:
+                        return ToolResult(status="failed", reason="vision_provider_unavailable")
+                    if state in {"unsupported", "unavailable"}:
+                        return ToolResult(status="unsupported", reason="vision_provider_" + state)
                 if not await self.check_route(
                     backend,
                     provider_id=selected,
@@ -214,12 +250,22 @@ class VisionService:
                     run_id=run_id,
                 ):
                     raise VisualUnavailable("visual_permission_withdrawn")
-                raw = await backend.analyze(
-                    selected, values["question"], [i.data_url for i in images], system
-                )
+                try:
+                    raw = await backend.analyze(
+                        selected, values["question"], [i.data_url for i in images], system
+                    )
+                except (asyncio.CancelledError, TimeoutError):
+                    raise
+                except NotImplementedError:
+                    return ToolResult(status="unsupported", reason="vision_provider_unsupported")
+                except Exception:
+                    return ToolResult(status="failed", reason="vision_provider_failed")
                 if not isinstance(raw, str) or len(raw) > 8000:
-                    raise ValueError("Invalid visual response")
-                guess = VisualGuess.model_validate_json(raw)
+                    return ToolResult(status="failed", reason="vision_invalid_response")
+                try:
+                    guess = VisualGuess.model_validate_json(raw)
+                except ValueError:
+                    return ToolResult(status="failed", reason="vision_invalid_response")
                 guess.confidence = min(guess.confidence, 0.65)
                 return ToolResult(status="returned", text=guess.model_dump_json())
 
@@ -261,11 +307,25 @@ class VisionService:
                     "revision": dialogue.epoch,
                     "run_id": run_id,
                 }
+            failures = {
+                "vision_provider_unsupported",
+                "vision_provider_unavailable",
+                "vision_provider_failed",
+                "vision_invalid_response",
+            }
+            if result.reason in failures:
+                failure = result.reason
+                await self.tools._audit(failure)
+            elif result.reason == "timeout_no_replay":
+                failure = "vision_provider_timeout"
+                await self.tools._audit(failure)
+            elif result.reason == "call_budget_exhausted":
+                failure = "vision_budget_exhausted"
             if result.status == "denied" or (
                 result.status == "unknown" and result.reason != "timeout_no_replay"
             ):
                 break
-        raise VisualUnavailable("visual_model_unavailable")
+        raise VisualUnavailable(failure)
 
     @staticmethod
     def prompt(observation):

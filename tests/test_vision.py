@@ -1,3 +1,4 @@
+import asyncio
 import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -287,3 +288,114 @@ async def test_last_local_provider_check_cannot_race_a_permission_revocation(run
     with pytest.raises(VisualUnavailable):
         await analyze(chat, backend)
     assert backend.calls == []
+
+
+@pytest.mark.parametrize(
+    "modalities,present,expected",
+    [
+        (["text", "image"], True, "supported"),
+        (["text"], True, "unsupported"),
+        ([], True, "unknown"),
+        (None, True, "unknown"),
+        (["image"], False, "unavailable"),
+    ],
+)
+async def test_official_provider_capability_uses_modalities_not_model_name(
+    modalities, present, expected
+):
+    provider = SimpleNamespace(provider_config={"modalities": modalities}) if present else None
+    backend = AstrBotVisualBackend(
+        SimpleNamespace(
+            provider_manager=SimpleNamespace(get_provider_by_id=AsyncMock(return_value=provider))
+        )
+    )
+    assert await backend.image_capability("name-does-not-prove-vision") == expected
+
+
+@pytest.mark.parametrize("cloud_authorized", [False, True])
+async def test_declared_text_only_provider_never_receives_images_and_fallback_needs_auth(
+    runtime, cloud_authorized
+):
+    chat, backend = runtime
+    chat.settings.vision.mode = "Auto"
+    chat.settings.vision.cloud_authorized = cloud_authorized
+    chat.settings.vision.allow_cloud_fallback = cloud_authorized
+
+    async def capability(provider_id):
+        return "unsupported" if provider_id == "local-vision" else "supported"
+
+    backend.image_capability = capability
+    if cloud_authorized:
+        assert (await analyze(chat, backend))["provider_id"] == "cloud-vision"
+    else:
+        with pytest.raises(VisualUnavailable, match="vision_provider_unsupported"):
+            await analyze(chat, backend)
+    assert [call[0] for call in backend.calls] == (["cloud-vision"] if cloud_authorized else [])
+    with chat.store._connect() as conn:
+        assert conn.execute("SELECT count(*) FROM tool_calls").fetchone()[0] == 1 + int(
+            cloud_authorized
+        )
+        assert conn.execute(
+            "SELECT 1 FROM audit WHERE category='tool' AND outcome='vision_provider_unsupported'"
+        ).fetchone()
+
+
+async def test_unknown_capability_allows_one_bounded_attempt_without_claiming_verified(runtime):
+    chat, backend = runtime
+    backend.image_capability = AsyncMock(return_value="unknown")
+    result = await analyze(chat, backend)
+    assert result["guess"].confidence == 0.65
+    assert len(backend.calls) == 1
+    with pytest.raises(VisualUnavailable):
+        await analyze(chat, backend)
+    assert len(backend.calls) == 1
+
+
+@pytest.mark.parametrize(
+    "failure,expected",
+    [
+        (NotImplementedError("SECRET API response"), "vision_provider_unsupported"),
+        (RuntimeError("SECRET transport response"), "vision_provider_failed"),
+    ],
+)
+async def test_provider_errors_have_fixed_failure_categories_without_raw_exception(
+    runtime, failure, expected
+):
+    chat, backend = runtime
+    backend.analyze = AsyncMock(side_effect=failure)
+    with pytest.raises(VisualUnavailable, match=expected):
+        await analyze(chat, backend)
+    with chat.store._connect() as conn:
+        rows = [tuple(row) for row in conn.execute("SELECT * FROM audit WHERE category='tool'")]
+    assert expected in str(rows) and "SECRET" not in str(rows)
+
+
+async def test_visual_timeout_is_unknown_audited_and_same_call_is_not_replayed(runtime):
+    chat, backend = runtime
+    chat.settings.tools.timeout_seconds = 1
+    invoked = 0
+
+    async def blocked(*args):
+        nonlocal invoked
+        invoked += 1
+        await asyncio.Event().wait()
+
+    backend.analyze = blocked
+    with pytest.raises(VisualUnavailable, match="vision_provider_timeout"):
+        await analyze(chat, backend)
+    with pytest.raises(VisualUnavailable):
+        await analyze(chat, backend)
+    assert invoked == 1
+    with chat.store._connect() as conn:
+        assert conn.execute("SELECT status FROM tool_calls").fetchone()[0] == "unknown"
+        assert conn.execute(
+            "SELECT 1 FROM audit WHERE outcome='vision_provider_timeout'"
+        ).fetchone()
+
+
+async def test_malformed_visual_response_never_becomes_a_successful_hypothesis(runtime):
+    chat, backend = runtime
+    backend.analyze = AsyncMock(return_value='{"summary":"invented","asserted_fact":true}')
+    with pytest.raises(VisualUnavailable, match="vision_invalid_response"):
+        await analyze(chat, backend)
+    assert await chat.memory.list("person", "private") == []
