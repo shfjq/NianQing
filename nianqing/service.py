@@ -26,6 +26,7 @@ from .social import SocialService
 from .speech import SpeechService, SpeechUnavailable
 from .storage import Storage, utc_now
 from .tools import ToolService
+from .tts import TTSService
 from .vision import VisionService, VisualUnavailable
 
 
@@ -56,6 +57,7 @@ class ChatService:
         self.tools = ToolService(settings, store, self.activity)
         self.vision = VisionService(settings, store, self.tools)
         self.speech = SpeechService(settings, store, self.tools)
+        self.tts = TTSService(settings, store, self.tools)
         self.qq = QQSocialService(
             settings, store, self.memory, self.persona, self.social, self.activity
         )
@@ -86,6 +88,7 @@ class ChatService:
         inspect_visual: Callable[[DialogueContext], Awaitable[dict]] | None = None,
         send_emote: Callable[[str], Awaitable[object]] | None = None,
         transcribe_input: Callable[[], Awaitable[dict]] | None = None,
+        synthesize_reply: Callable[[str, int], Awaitable[object]] | None = None,
     ) -> str | None:
         async with self._lock:
             if self.run_id is None or self._closing:
@@ -243,7 +246,13 @@ class ChatService:
                         )
                     )
 
+                committed_revision = context.epoch
+
                 def commit_social(conn):
+                    nonlocal committed_revision
+                    # Corrections in this transaction may have advanced the revision.
+                    # Bind TTS to this exact committed reply, never re-sign it later.
+                    committed_revision = self.memory._epoch(conn, actor)
                     if speech is not None:
                         self.speech.persist(conn, speech)
                     if context.speech_sources:
@@ -308,6 +317,14 @@ class ChatService:
             except Exception:
                 # A failed event trigger must not discard a valid persisted chat reply.
                 pass
+            if synthesize_reply is not None:
+                try:
+                    await synthesize_reply(reply, committed_revision)
+                except asyncio.CancelledError:
+                    raise
+                except Exception:
+                    # Audio generation is optional and cannot undo a committed text reply.
+                    await self.tools._audit("tts_hook_failed_text_preserved")
             return reply
 
     async def _management(

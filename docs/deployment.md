@@ -1,6 +1,6 @@
-# 安装、配置与 P6.3-A 基础验收
+# 安装、配置与 P6.3-B1 基础验收
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a4，单实例、单QQ、单角色。此预发布仅到P6.3-A，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a5，单实例、单QQ、单角色。此预发布仅到P6.3-B1，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 ## P6.2-B 发送配置与实际结果
 
@@ -53,11 +53,36 @@ Cloud模式还要`speech.cloud_authorized=true`、`cloud_provider_id`及`tools.a
 
 无真实语音服务也可保持本阶段默认禁用，其余P0—P6.2-B功能继续运行。真实验收需提供已授权QQ/NapCat环境和STT/聊天Provider；API Key只在宿主受保护模型配置填写，不提交Git或普通插件配置。技术边界见[STT依据](research/p6-3a-stt.md)。
 
+## P6.3-B1 固定授权音色TTS配置
+
+本节只生成音频供未来发送接口使用，不发送QQ语音。tts.enabled、chat_enabled、voice_authorized、cloud_authorized和allow_cloud_fallback全部默认false；voice_id及Provider ID默认空。开语音识别不会自动启用TTS，TTS生成授权也不授予QQ发送权限。
+
+先在宿主配置已获授权的固定音色。本阶段原生适配仅接已核对的openai_tts_api（OpenAI兼容TTS），可连接本地兼容服务或云服务，不等于绑定某家云厂商。tts.voice_id必须与Provider的openai-tts-voice及已加载实例voice一致，两个后端必须同ID；不一致会拒绝，不会临时改音色。音色授权须由使用者明确确认，不能把配置或替身测试当作真实音色或现实人物授权证明。
+
+| tts字段 | 配置含义 |
+| --- | --- |
+| enabled / voice_authorized | 启用生成并明确确认有权使用固定音色，两者均需true |
+| chat_enabled | true时普通聊天成功后额外生成本轮回复音频；默认不生成，仅交接结果，不发QQ |
+| mode / local_provider_id | 默认Local；本地Provider的api_base与实际client.base_url必须一致且处于local_hosts白名单，无Provider代理 |
+| cloud_provider_id / cloud_authorized | Cloud所用Provider及独立云授权，可能产生费用；只上传当前待合成文字，不额外上传核心状态快照 |
+| allow_cloud_fallback | Auto还需此开关；明确失败且剩余预算足够才回退，超时/取消/未知不回退 |
+| voice_id | 固定授权音色ID；每次合成及prepare_handoff都复查 |
+| local_hosts / allowed_roots | 本地服务显式主机白名单 / 允许读取Provider音频的额外根目录；默认仅宿主临时目录 |
+| max_text_chars / max_bytes / max_seconds | 默认2000字、5MiB、60秒；超长拒绝，不截断；音频实际格式、读取及规范化结果均检查 |
+
+还需P6.1 tools.enabled=true、allowed_names含speech.synthesize及精确allowed_scopes，受autonomy_enabled、持久急停、每日8次/单事件2次默认额度和工具超时约束。Cloud及Auto云尝试另需tools.allow_side_effects=true；一次Local失败加Cloud尝试占两次，已有STT/视觉工具也共享该事件额度，额度不足明确拒绝，不绕过计数。普通聊天模型调用仍沿用旧规则，工具次数不是全部费用上限。
+
+STT/语音历史与当次视觉产生的待合成文字仍受原来源模式和权限约束。仅允许本地的数据不会因TTS云授权而上传；来源许可也须允许云，否则保留文字而不合成云音频。仅生成音频不重复更新关系或情绪。
+
+Provider返回必须是安全本地路径，或受信替换后端提供的字节；不按任意返回URL下载。原生请求WAV，现有WAV/SILK/AMR校验可复用，MP3/OGG等未支持输出拒绝。本地目录读取继续要求dir_fd/O_NOFOLLOW安全原语，缺少则拒绝，不据此声称Windows/SSD已兼容。规范化音频只在当前结果内存持有，重启不会恢复、补发或自动重新生成。宿主Provider生成文件由宿主管理，管理员须保护其临时目录、容量与清理；插件返回后读取限制不等于控制Provider内部落盘。
+
+开发接口：service.tts.synthesize(backend,text,actor=...,scope=...,event_id=...,revision=...)返回TTSResult；prepare_handoff(backend,result,actor=...,scope=...,event_id=...)复查后返回SafeAudio或None。聊天开启时结果在当前event.extra的nianqing_tts_result中，delivery_status恒为not_attempted。审计只存来源/状态/元数据，无文字、音频或凭据；API Key仍只由受保护的宿主模型配置管理，不写插件配置、Git或日志。B2需独立开发发送权限、目标核验和真实回执。
+
 ## 1. 安装与升级
 
 按 [AstrBot 官方文档](https://docs.astrbot.app/)准备宿主。QQ 接入复用 AstrBot `aiocqhttp` 和用户部署的 NapCat/OneBot；不提供登录凭据、独立后台或另一套模型客户端。保护宿主管理界面认证，不公开免密管理端口。
 
-本轮基线P6.2-B v0.6.0a3、`dd2ece5`、724项已推送。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a4，不用旧版本替代。
+本轮基线P6.3-A v0.6.0a4、`09e3e5f`、797项已推送。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a5，不用旧版本替代。
 
 目标目录不存在时，可从同一仓库安装已推送代码，在 AstrBot 根目录执行：
 
@@ -73,7 +98,7 @@ git clone https://github.com/shfjq/NianQing.git data/plugins/astrbot_plugin_nian
 python -m pip install -r data/plugins/astrbot_plugin_nianqing/requirements.txt
 ```
 
-容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a4和初始化日志，保留完整nianqing包及vendor许可。
+容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a5和初始化日志，保留完整nianqing包及vendor许可。
 
 P5 首次启动按事务将数据库升级到 schema 5，在现有文件中新增 QQ 路由/节制、入站去重、操作及好友申请四张表，保留 P0—P4 事件、记忆、人格、社会账本、目标、活动、索引及运行记录。QQ 表不保存另一套关系数值。升级前关闭并备份完整数据目录；未知高版本拒绝写入，不自行修改版本号或清库。升级后不能直接用 schema 4 旧代码写入新库，回退前使用升级前的独立备份并重新核对数据。
 

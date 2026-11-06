@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为本轮P6.3-A语音识别基础。TTS、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
+本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为本轮P6.3-B1固定音色TTS生成。QQ语音发送、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 
 ## 1. 一套角色状态，一套平台入口
 
@@ -357,3 +357,15 @@ SDK发送返回不携带QQ投递回执：仅记录SDK返回、投递未确认；
 `DialogueContext.speech_sources`追踪历史语音来源；仅受控聊天显式选择`memory.prepare(include_speech=True)`，每次生成前后复查运行、场景、修订及云授权。后续依赖回复用原`memory_links`关联，删除源记忆可清理派生标记及历史；默认通用上下文不含语音轮次或派生回复，防止P4规划/P5社交绕路上传。推测不升级为普通事实召回或自动摘要。
 
 新增配置`speech`默认关闭；schema仍6，没有第二套记忆、关系、LLM客户端或scheduler。格式、权限、不可用、超时和模型异常均封闭失败，不将模拟STT等同真实识别成功。详细边界及后续入口见[正式需求](requirements-supplement-p6-3a.md)和[技术依据](research/p6-3a-stt.md)。
+
+## 16. P6.3-B1：固定授权音色与生成交接
+
+`tts.py`提供可替换的TTSBackend、原生AstrBotTTSBackend及TTSService，调用官方TTSProvider.get_audio(text)，不创建模型客户端或调度器。当前原生适配限定已核对的openai_tts_api合同，可连接受控本地兼容服务或授权云服务；其他Provider需验证音色/实际传输后再扩展。未来sherpa-onnx、Kokoro、VITS留在同一边界，不下载模型。
+
+官方get_audio没有统一voice参数，因此固定授权voice_id必须与Provider配置及已初始化实例voice同时匹配；不为单次调用修改共享Provider。Local还比较配置api_base和实际client.base_url，并沿用显式主机白名单/无代理限制；Cloud独立授权，Auto需回退开关，每次尝试单独占工具预算。未知/取消/超时不回放或回退，明确失败才可在剩余额度内回退。
+
+ChatService在成功提交文字后通过可选synthesize_reply(text,committed_revision)钩子合成，修订号在同一提交事务内取得，避免在删除后给旧回复重新签授权。失败不撤销文字。tts.enabled、chat_enabled及voice_authorized均默认关闭；tts权限不能扩大当次STT/语音历史或视觉来源的云出站范围。生成不再更新情绪、关系或重复存经历。
+
+结果复用安全音频读取、真实格式与时长/字节校验。TTSResult保存内存音频及actor/scope/event/run/revision，prepare_handoff再次核验权限与来源；main仅放入当前事件extra的nianqing_tts_result，不创建Record或实际发送。保留原GENERAL_RESULT，防止宿主全局TTS装饰器触发另一条生成/发送路径。B2未来须独立接官方QQ发送能力与权限。
+
+生成状态及Provider/voice/来源事件/摘要/时长写原tool_calls与audit，不存正文、音频、路径、URL或密钥，不新增表或改变schema6。音频内存对象不在重启后恢复；宿主输出文件由宿主负责保护/清理，插件不删除共享文件，也不宣称控制了宿主内部落盘大小。详细边界见[正式需求](requirements-supplement-p6-3b1.md)与[接口依据](research/p6-3b1-tts.md)。

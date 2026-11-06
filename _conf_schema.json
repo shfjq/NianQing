@@ -589,5 +589,105 @@
         "default": 2000
       }
     }
+  },
+  "tts": {
+    "type": "object",
+    "description": "P6.3-B1 TTS生成基础；音色、云服务和聊天接入均独立授权",
+    "default": {
+      "enabled": false,
+      "chat_enabled": false,
+      "mode": "Local",
+      "local_provider_id": "",
+      "cloud_provider_id": "",
+      "voice_id": "",
+      "voice_authorized": false,
+      "cloud_authorized": false,
+      "allow_cloud_fallback": false,
+      "local_hosts": [
+        "localhost",
+        "127.0.0.1",
+        "::1"
+      ],
+      "allowed_roots": [],
+      "max_text_chars": 2000,
+      "max_bytes": 5242880,
+      "max_seconds": 60
+    },
+    "items": {
+      "enabled": {
+        "description": "启用 P6.3-B1 固定音色TTS生成（不会发送QQ语音）",
+        "type": "bool",
+        "default": false
+      },
+      "chat_enabled": {
+        "description": "成功聊天回复后额外生成音频（只交接结果，不发送）",
+        "type": "bool",
+        "default": false
+      },
+      "mode": {
+        "description": "TTS运行模式 Local / Cloud / Auto",
+        "type": "string",
+        "default": "Local"
+      },
+      "local_provider_id": {
+        "description": "已配置的受控本地TTS Provider ID",
+        "type": "string",
+        "default": ""
+      },
+      "cloud_provider_id": {
+        "description": "已授权云端TTS Provider ID",
+        "type": "string",
+        "default": ""
+      },
+      "voice_id": {
+        "description": "固定授权音色ID（须与Provider实际音色一致）",
+        "type": "string",
+        "default": ""
+      },
+      "voice_authorized": {
+        "description": "确认有权使用此固定音色（不代表授权克隆）",
+        "type": "bool",
+        "default": false
+      },
+      "cloud_authorized": {
+        "description": "授权将当前场景待合成文字发往所配置的云TTS",
+        "type": "bool",
+        "default": false
+      },
+      "allow_cloud_fallback": {
+        "description": "Auto本地失败后允许云回退（仍需云授权及副作用权限）",
+        "type": "bool",
+        "default": false
+      },
+      "local_hosts": {
+        "description": "受控本地TTS服务主机白名单",
+        "type": "list",
+        "default": [
+          "localhost",
+          "127.0.0.1",
+          "::1"
+        ]
+      },
+      "allowed_roots": {
+        "description": "额外允许读取Provider输出音频的目录（默认仅宿主临时目录）",
+        "type": "list",
+        "default": []
+      },
+      "max_text_chars": {
+        "description": "TTS合成文字上限（超长拒绝，不截断）",
+        "type": "int",
+        "default": 2000
+      },
+      "max_bytes": {
+        "description": "Provider输出读取及规范化字节上限",
+        "type": "int",
+        "default": 5242880
+      },
+      "max_seconds": {
+        "description": "生成音频时长上限（秒）",
+        "type": "int",
+        "default": 60
+      }
+    }
   }
 }

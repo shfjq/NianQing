@@ -1,6 +1,6 @@
 [project]
 name = "astrbot-plugin-nianqing"
-version = "0.6.0a4"
+version = "0.6.0a5"
 description = "念晴：具有连续状态与自主成长目标的 AstrBot 插件"
 license = "AGPL-3.0-or-later"
 requires-python = ">=3.12"

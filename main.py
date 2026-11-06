@@ -25,6 +25,7 @@ from .nianqing.service import ChatService
 from .nianqing.speech import AstrBotSpeechBackend, SpeechUnavailable
 from .nianqing.storage import Storage
 from .nianqing.tools import ToolResult
+from .nianqing.tts import AstrBotTTSBackend
 from .nianqing.vision import AstrBotVisualBackend, VisualUnavailable
 
 if TYPE_CHECKING:
@@ -373,6 +374,7 @@ class NianQingPlugin(Star):
             question = "[用户发送图片，无文字]"
         visual = None
         speech = None
+        tts_privacy_sources = ()
         speech_backend = AstrBotSpeechBackend(self.context)
 
         async def transcribe_input():
@@ -450,7 +452,15 @@ class NianQingPlugin(Star):
             return visual
 
         async def generate(dialogue: DialogueContext) -> str:
-            nonlocal provider_id
+            nonlocal provider_id, tts_privacy_sources
+            tts_privacy_sources = tuple(
+                source
+                for source, present in (
+                    ("speech", speech is not None or bool(dialogue.speech_sources)),
+                    ("vision", visual is not None),
+                )
+                if present
+            )
             if dialogue.speech_sources and not has_images:
                 provider_id = self.settings.speech.chat_provider_id.strip() or provider_id
             if visual is not None and not await self.service.vision.check_route(
@@ -652,6 +662,22 @@ class NianQingPlugin(Star):
             )
 
         try:
+
+            async def synthesize_reply(text, revision):
+                result = await self.service.tts.synthesize(
+                    AstrBotTTSBackend(self.context),
+                    text,
+                    actor=actor,
+                    scope=scope,
+                    event_id=event_id,
+                    revision=revision,
+                    source_kind="chat_reply",
+                    privacy_sources=tts_privacy_sources,
+                )
+                # In-memory handoff only. Do not create/send a Record or mark LLM_RESULT:
+                # the latter would enable AstrBot's independent global TTS decorator.
+                event.set_extra("nianqing_tts_result", result)
+
             answer = await self.service.respond(
                 event_id=event_id,
                 scope=scope,
@@ -673,6 +699,11 @@ class NianQingPlugin(Star):
                 inspect_visual=inspect_visual if has_images else None,
                 send_emote=send_emote,
                 transcribe_input=transcribe_input if has_audio else None,
+                synthesize_reply=(
+                    synthesize_reply
+                    if self.settings.tts.enabled and self.settings.tts.chat_enabled
+                    else None
+                ),
             )
         except Exception:
             # Do not print raw exceptions: even transport errors can embed secret values.

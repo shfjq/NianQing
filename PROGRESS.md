@@ -1,8 +1,26 @@
 # 念晴开发进度
 
-更新日期：2026-11-06（Asia/Shanghai）。从已推送的 **P6.2-B v0.6.0a3 / `dd2ece5` / 724项测试**继续，本轮仅完成P6.3-A。启动时工作区干净；只读核验远端main仍为`dd2ece5e8b8f7003a9e7bb02d3ccf24b55c63865`。保留P0—P6.2-B代码、schema6及权限/预算契约，没有重建项目。
+更新日期：2026-11-06（Asia/Shanghai）。本轮从已推送的 **P6.3-A v0.6.0a4 / `09e3e5f` / 797项测试**继续，仅完成P6.3-B1。启动时工作区干净；只读核验GitHub main为`09e3e5f8717e1a5afa90cf44e7cb2c1d400e85f7`。保留P0—P6.3-A、schema6及既有数据和接口契约，没有重建项目。
 
-## 当前交付：P6.3-A 语音识别基础
+## 当前交付：P6.3-B1 固定授权音色TTS基础
+
+预发布 **v0.6.0a5**。新增`tts.py`统一生成服务/原生Provider适配/受控音频交接，复用AstrBot4.29.4、Pydantic、原SQLite tool_calls/audit、P6.3-A音频校验及P6.1权限预算/取消/P4急停。不新增依赖、表、迁移、模型客户端、关系状态或调度器。
+
+- **固定授权音色**：tts.enabled、chat_enabled、voice_authorized默认关闭，voice_id默认空；原生先支持核对过的openai_tts_api（可连接本地兼容服务或授权云端）。配置与已加载实例voice必须匹配同一固定ID，调用前后复查，不修改共享Provider、不接克隆/参考声音或模型选音色。真实音色与授权效果仍须另验。
+- **Local / Cloud / Auto**：Local核对api_base、已初始化client.base_url及受控本地主机/无代理；Cloud需独立云授权及工具副作用许可，Auto另需回退开关。每次尝试独立占预算；明确失败可授权回退，超时/取消/未知不重放或回退。TTSBackend可替换，为sherpa-onnx/Kokoro/VITS服务留接口，不下载或部署模型。
+- **实际聊天接入**：ChatService在成功提交正常文字后调用可选合成钩子，绑定同一提交事务内的最终隐私修订；失败保留文字与旧记忆，不重复更新关系或情绪。只合成本轮回复，不额外传核心状态快照。STT/语音历史及当次视觉派生文字还受来源权限交集约束，TTS云授权不能扩大Local来源的出站范围。
+- **音频结果与交接**：复用安全目录读取、真实格式/时长/字节检查并规范化mono16k PCM16 WAV；拒绝未授权路径、任意返回URL及无效音频。TTSResult携actor/scope/event/run/revision及校验音频，prepare_handoff再次检查当前权限/音色/来源。当前事件extra保留nianqing_tts_result内存对象，delivery_status恒not_attempted；不创建或发送QQ Record。保留GENERAL_RESULT避免宿主全局TTS装饰器另行合成发送。
+- **持续元数据和审计**：原工具账本持续保留生成/失败/未知及去重，audit记录来源事件、Provider/voice、音频摘要/时长与固定结果，无正文、音频、源路径/URL、Key或原始错误。内存音频不在重启后恢复/补发，旧run交接拒绝；宿主Provider原输出由宿主负责保护/清理，不擅自删除共享文件，也不宣称限制了Provider内部落盘大小。
+
+**最终验证**：`uv run --frozen --extra integration pytest -q --junitxml=/tmp/nianqing-p63b1-final.xml`，**845 passed、0 failed、0 skipped，72.16秒**。保留797项原测试，新增38项TTS单元与10项真实AstrBot框架集成；集成合计98项。覆盖合法文字/固定音色、三种模式与云拒绝、失败/坏音频/超时、取消/急停/预算/重复不重放、交接撤权/重启、聊天纠正后修订绑定，以及STT来源云限制、实际客户端端点漂移与宿主全局TTS装饰器不绕路。Ruff静态/格式检查54个Python文件通过；配置默认值与Pydantic/schema一致，冻结依赖离线同步、Python语法、145个本地文档链接及Git diff检查通过；仅1条宿主audioop弃用警告，目标仍为Python3.12。
+
+**真实边界与配合**：框架真实，TTS/STT和聊天Provider为测试替身；预设WAV只证明接口、音色绑定与音频处理，不证明真实发音/音色、时延/费用或QQ语音投递。没有调用真实账号、付费API或下载模型。本阶段代码与替身测试不需要用户提供凭据；真实验收时需用户预配置受保护的TTS Provider及明确音色授权，B2真实QQ发送还需单独授权测试环境。其他AstrBot TTS适配器、MP3/OGG输出、Windows/SSD均未新增验收。
+
+需求/配置/技术依据见[P6.3-B1正式需求](docs/requirements-supplement-p6-3b1.md)、[接口复用](docs/research/p6-3b1-tts.md)、[架构第十六节](docs/architecture.md)、[部署](docs/deployment.md)与[验收](docs/acceptance.md)。SSD量产及API管理目标仍保留在[P7/P8正式需求](docs/requirements-supplement-p6-2a.md)。
+
+**停止点与P6.3-B2入口**：提交并推送既有GitHub main、核验远端一致后停止。B2需新指令，从prepare_handoff和当前事件nianqing_tts_result接官方Record发送，独立补QQ权限、准确目标、过期/频率/去重及真实回执；TTS生成许可不代替发送许可。自主语音策略、TTS模型部署、声音克隆、音乐、视频、绘画、完整管理或SSD启动器未实施。精确提交及推送核验以最终交付报告为准，不预填同步成功。
+
+## P6.3-A 历史交付：语音识别基础
 
 预发布 **v0.6.0a4**。只新增`audio.py`安全接收/规范化与`speech.py`可替换STT适配；复用AstrBot 4.29.4官方Record、STTProvider、ProviderManager、CustomFilter和回复接口，以及原P6.1工具网关、P2记忆/人格/上下文、P3情绪关系、P4审计/预算/急停。无新增运行依赖、schema迁移、LLM客户端、关系库或调度器。
 
@@ -39,7 +57,7 @@
 
 ## P6.2-A 实现与历史验证
 
-以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部P6.3-A为准。
+以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部P6.3-B1为准。
 
 预发布 **v0.6.0a2**，继续使用 AstrBot 4.29.4、现有 SQLite schema6、P6.1权限预算和原有Provider，无新增依赖、调度器或记忆数据库。本轮没有部署模型，也没有开发P6.2-B、语音、绘画、音乐、视频、向导或便携启动器。
 

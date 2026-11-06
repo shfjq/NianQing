@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，P6.3-A 安全语音识别与受控对话接入。
-version: v0.6.0a4
+desc: 念晴角色系统，P6.3-B1 固定授权音色与受控文字转语音生成。
+version: v0.6.0a5
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

@@ -1,5 +1,13 @@
 # 测试与验收计划
 
+## 本轮限定：P6.3-B1
+
+以797项基线回归验证文字进入原生TTSProvider.get_audio、固定音色配置与实例一致、Local实际客户端端点、Cloud/Auto独立云授权及副作用权限；非法/超长文字、坏音频、路径/URL越界、异常/超时、取消、预算和急停必须拒绝或明确未知，不伪报发送。每个后端尝试分别占次数，同一事件不重复生成，未知结果不自动回退。
+
+真实AstrBot加载及聊天流程中合成成功文字并取得可交接WAV；音色/权限/来源修订变化与重启后旧交接失效。TTS失败保留正常文字及旧记忆，生成不重复更新人格或关系。Local STT/视觉来源不能因TTS云授权而外传。开启宿主全局TTS并运行ResultDecorateStage，念晴普通结果仍不自动调用另一套Provider或发送Record。
+
+生成结果及审计须区分generated与delivery_status=not_attempted。无真实TTS时用官方Provider子类返回预设WAV，只能报告接口与音频边界通过，不能宣称音色效果、QQ投递或费用已验证。P6.3-B2发送/自主策略、本地模型部署及SSD不在本轮；提交推送核验后停止。需求映射见[正式要求](requirements-supplement-p6-3b1.md)。
+
 ## 本轮限定：P6.3-A
 
 保留P0—P6.2-B的724项基线，验证安全Record接收、真实格式/字节/时长、内联/根目录/QQ HTTPS边界、SILK/AMR可选解码、损坏/不支持/超时拒绝。以模拟STT验证Local/Cloud/Auto授权、云端副作用、预算、重复不重试、急停与撤权；原生STTProvider只取得私有临时WAV路径，成功/失败/取消后清理。
