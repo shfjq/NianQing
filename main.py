@@ -388,6 +388,7 @@ class NianQingPlugin(Star):
         visual = None
         speech = None
         tts_privacy_sources = ()
+        tts_privacy_memory_ids = ()
         suppress_text = False
         speech_backend = AstrBotSpeechBackend(self.context)
 
@@ -466,7 +467,8 @@ class NianQingPlugin(Star):
             return visual
 
         async def generate(dialogue: DialogueContext) -> str:
-            nonlocal provider_id, tts_privacy_sources
+            nonlocal provider_id, tts_privacy_sources, tts_privacy_memory_ids
+            tts_privacy_memory_ids = tuple(dialogue.speech_sources)
             tts_privacy_sources = tuple(
                 source
                 for source, present in (
@@ -508,6 +510,7 @@ class NianQingPlugin(Star):
                 scope=scope,
                 event_id=event_id,
                 revision=dialogue.epoch,
+                source_ids=dialogue.speech_sources,
             ):
                 raise SpeechUnavailable("speech_history_route_denied")
             response = await self.context.llm_generate(
@@ -544,6 +547,7 @@ class NianQingPlugin(Star):
                 scope=scope,
                 event_id=event_id,
                 revision=dialogue.epoch,
+                source_ids=dialogue.speech_sources,
             ):
                 raise SpeechUnavailable("speech_history_permission_withdrawn")
             if visual is not None and not await self.service.vision.check_route(
@@ -708,6 +712,7 @@ class NianQingPlugin(Star):
                     revision=revision,
                     source_kind="chat_reply",
                     privacy_sources=tts_privacy_sources,
+                    privacy_memory_ids=tts_privacy_memory_ids,
                 )
                 # Generation and QQ submission have separate results. Keep GENERAL_RESULT
                 # so AstrBot's global TTS decorator cannot generate/send a second voice.

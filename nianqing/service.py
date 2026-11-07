@@ -51,7 +51,7 @@ class ChatService:
         self.run_id: str | None = None
         self._lock = asyncio.Lock()
         self._closing = False
-        self.memory = MemoryStore(store)
+        self.memory = MemoryStore(store, settings)
         self.persona = PersonaService(store)
         self.social = SocialService(store)
         self.activity = ActivityEngine(settings, store, self.memory, self.persona, self.social)
@@ -420,6 +420,23 @@ class ChatService:
         parts = prompt.split(maxsplit=3)
         command = parts[1] if len(parts) > 1 else ""
         try:
+            if command == "历史" and len(parts) == 3:
+                revisions = await self.memory.history(
+                    actor,
+                    scope,
+                    parts[2],
+                    request_event=event_id,
+                    run_id=self.run_id,
+                )
+                return (
+                    "历史记录仅供核对，不作为当前事实：\n"
+                    + "\n".join(
+                        f"v{r['revision_no']} [{r['status']}/{r['epistemic']}/{r['source_kind']}] {r['content']}"
+                        for r in revisions
+                    )
+                    if revisions
+                    else "当前场景没有可查看的历史版本，或来源权限不可用。"
+                )
             if command in {"列表", "查看"}:
                 memories = await self.memory.list(actor, scope)
                 return (
@@ -434,6 +451,13 @@ class ChatService:
                     "已删除记忆及其派生内容，相关上下文已清理。"
                     if deleted
                     else "未找到当前场景有权操作的记忆。"
+                )
+            if command == "撤销来源" and len(parts) == 3:
+                revoked = await self.memory.revoke_source(actor, scope, parts[2])
+                return (
+                    "已撤销来源并删除其全部历史及派生内容；重新使用需要新的真实事件。"
+                    if revoked
+                    else "未找到当前场景有权操作的来源。"
                 )
             if command == "纠正" and len(parts) == 4:
                 corrected = await self.memory.correct(
@@ -460,7 +484,7 @@ class ChatService:
                 return f"已生成带来源依赖的合并摘要：{summary_id}"
         except (ValueError, TypeError):
             return "操作未完成：请检查记忆 ID、权限和参数格式。"
-        return "记忆命令：列表；删除 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"
+        return "记忆命令：列表；历史 ID；删除 ID；撤销来源 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"
 
     async def close(self) -> None:
         self._closing = True

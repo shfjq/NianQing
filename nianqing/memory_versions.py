@@ -6,6 +6,7 @@ legacy row contracts. Capture intent is mechanical, not semantic conflict analys
 
 from __future__ import annotations
 
+import json
 import re
 import sqlite3
 from datetime import UTC, datetime
@@ -132,6 +133,24 @@ def _matches(revision, row) -> bool:
     )
 
 
+def _privacy_caps(row) -> str:
+    if row["kind"] == "context" and row["key"].startswith(("vision:", "speech:")):
+        try:
+            policy = json.loads(row["content"])["media_policy"]
+            if (
+                not isinstance(policy, dict)
+                or set(policy) != {"version", "cloud_allowed"}
+                or type(policy.get("version")) is not int
+                or policy["version"] != 1
+                or type(policy.get("cloud_allowed")) is not bool
+            ):
+                return "legacy_unknown_restrictive"
+            return "explicit_policy_required" if policy["cloud_allowed"] else "local_only"
+        except (TypeError, ValueError, KeyError, AttributeError):
+            return "legacy_unknown_restrictive"
+    return "explicit_policy_required"
+
+
 def before_update(conn: sqlite3.Connection, memory_id: str) -> str | None:
     """Capture a still-live untracked row before overwriting; never invent lost past."""
     if not conn.in_transaction:
@@ -227,7 +246,7 @@ def capture(
         recorded_at=None if legacy else now,
         revised_at=now if latest and not legacy else None,
         captured_at=now,
-        privacy_caps="explicit_policy_required",
+        privacy_caps=_privacy_caps(row),
     )
     if latest:
         # The schema-7 safety trigger has just invalidated the former head.

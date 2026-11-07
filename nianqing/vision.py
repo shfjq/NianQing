@@ -13,6 +13,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from .media_provenance import media_policy, validate_media_source, validate_provider_id
 from .memory import tokenize
 from .memory_versions import capture
 from .tools import ToolBinding, ToolResult
@@ -386,12 +387,22 @@ class VisionService:
         ).fetchone()
         if event is None:
             raise ValueError("Missing visual source event")
+        images = observation["images"]
+        if not isinstance(images, list) or not 1 <= len(images) <= 4:
+            raise ValueError("Invalid visual source metadata")
+        sources = []
+        for image in images:
+            if not isinstance(image, dict) or set(image) != {"sha256", "source"}:
+                raise ValueError("Invalid visual source metadata")
+            source = validate_media_source(image["source"], "vision", image["sha256"])
+            sources.append({"sha256": image["sha256"], "source": source})
         content = json.dumps(
             {
                 "interpretation": observation["guess"].model_dump(),
-                "images": observation["images"],
-                "provider_id": observation["provider_id"],
+                "images": sources,
+                "provider_id": validate_provider_id(observation["provider_id"]),
                 "notice": "未经证实的视觉推测，不是人物事实",
+                "media_policy": media_policy(observation.get("local")),
             },
             ensure_ascii=False,
         )

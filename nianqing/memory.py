@@ -130,8 +130,9 @@ def rule_extract(statement: str) -> list[MemoryDraft]:
 
 
 class MemoryStore:
-    def __init__(self, store: Storage):
+    def __init__(self, store: Storage, settings=None):
         self.store = store
+        self.settings = settings
 
     @staticmethod
     def _epoch(conn, owner: str) -> int:
@@ -254,6 +255,32 @@ class MemoryStore:
     async def list(self, owner: str, scope: str) -> list[dict]:
         return await asyncio.to_thread(self._list, owner, scope)
 
+    def _history(self, owner, scope, memory_id, request_event, run_id, limit):
+        from .memory_history import read_history
+
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            result = read_history(
+                conn,
+                owner,
+                scope,
+                memory_id,
+                request_event=request_event,
+                run_id=run_id,
+                settings=self.settings,
+                limit=limit,
+            )
+            conn.commit()
+            return result
+        finally:
+            conn.close()
+
+    async def history(self, owner, scope, memory_id, *, request_event, run_id, limit=20):
+        return await asyncio.to_thread(
+            self._history, owner, scope, memory_id, request_event, run_id, limit
+        )
+
     def _prepare(
         self,
         owner: str,
@@ -295,6 +322,14 @@ class MemoryStore:
                     "SELECT event_id,prompt,response FROM dialogue WHERE owner=? AND scope=? ORDER BY at DESC,event_id DESC LIMIT ?",
                     (owner, scope, turns),
                 ):
+                    # Visual replies can quote local-only image interpretations.
+                    # Keep them out of later generic/cloud prompts rather than
+                    # silently changing their source permission into plain text.
+                    if conn.execute(
+                        "SELECT 1 FROM memories WHERE owner=? AND source_event=? AND kind='context' AND key LIKE 'vision:%'",
+                        (owner, row["event_id"]),
+                    ).fetchone():
+                        continue
                     sources = [
                         r[0]
                         for r in conn.execute(
@@ -510,7 +545,7 @@ class MemoryStore:
             on_commit,
         )
 
-    def _delete(self, owner, scope, memory_id):
+    def _delete(self, owner, scope, memory_id, *, source_revoked=False):
         conn = self.store._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
@@ -529,7 +564,14 @@ class MemoryStore:
             self._invalidate(conn, owner)
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
-                (utc_now(), "memory", memory_id, "deleted_with_derivatives"),
+                (
+                    utc_now(),
+                    "memory",
+                    memory_id,
+                    "source_revoked_with_derivatives"
+                    if source_revoked
+                    else "deleted_with_derivatives",
+                ),
             )
             conn.commit()
             return True
@@ -541,6 +583,14 @@ class MemoryStore:
 
     async def delete(self, owner: str, scope: str, memory_id: str) -> bool:
         return await asyncio.to_thread(self._delete, owner, scope, memory_id)
+
+    async def revoke_source(self, owner: str, scope: str, memory_id: str) -> bool:
+        """Withdraw use by purging the source and its full dependent closure.
+
+        This intentionally keeps no usable historical copy of a withdrawn source.
+        A new permission requires a new real event, not reviving an old version.
+        """
+        return await asyncio.to_thread(self._delete, owner, scope, memory_id, source_revoked=True)
 
     def _correct(self, owner, scope, memory_id, content, source_event, evidence):
         validated = MemoryDraft(key="correction", content=content, evidence=evidence)

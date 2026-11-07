@@ -1,8 +1,25 @@
 # 念晴开发进度
 
-更新日期：2026-11-07（Asia/Shanghai）。本轮基线 `b9e00c8`、v0.6.0a8/schema7；启动工作区干净，原GitHub main核对一致。仅交付 Memory V2 M1-B1，当前 v0.6.0a9/schema8；未进入M1-B2或其他阶段。
+更新日期：2026-11-07（Asia/Shanghai）。本轮基线 `46cc43e`、v0.6.0a9/schema8；启动工作区干净，原GitHub main核对一致。仅交付Memory V2 M1-B2-A，当前v0.6.0a10，仍为Schema8。未进入M1-B2-B或其他阶段。
 
-## 当前交付：Memory V2 M1-B1 自动版本写入与来源管理
+## 当前交付：Memory V2 M1-B2-A 历史权限与隐私联动
+
+- 新增受信历史查询服务和显式`记忆 历史 ID`管理命令。真实消息actor/scope/event/run及运行状态先校验，再分别验证当前root ACL、历史冻结ACL和generated来源；同场景最多20旧版/6000正文字符，返回superseded/corrected状态，不返回evidence、不调用模型、不参加普通FTS或聊天检索。共享当前值不授私人旧史，撤销共享不留旧版本旁路。
+- 新增`记忆 撤销来源 ID`，采用保守永久清源策略，复用原MemoryStore依赖闭包和epoch，清源/全部历史/摘要/FTS/对话及人格、社会、目标、活动、QQ待执行依据；区别纠错保留受限旧史与明确隐私删除。重复操作无新增贡献；审计只记ID、时间、类别和固定结果。
+- 多媒体persist再次校验安全digest/Provider标识，拒绝路径、URL和额外敏感元数据；新content.media_policy冻结Local/Cloud上限，复用privacy_caps现列，无新表/迁移。旧未知媒体不回写补授权，历史/Cloud复用保守拒绝；AI推断仍inferred。来源链可用性取当前ACL、当前开关和录入上限交集。
+- 修复视觉推断经旧dialogue绕到后续Cloud/自主快照的边界：视觉影响对话保守跳过。STT历史保留具体来源链，修改Cloud配置不能放宽旧Local；下游TTS生成/交接也检查这些历史源及执行元数据，不能经本地聊天后转云语音旁路。
+- 现有人格/情绪/关系/目标仍由原模块权威管理，不重放旧社会事件、不引入新调度/数据库/复杂冲突/排序或遗忘。M0、M1-A、M1-B1安装迁移原文和Schema8主表/ID契约保持。
+- [专项说明](docs/memory-v2/M1-B2-A-history-privacy.md)补充隔离恢复→导最新无正文删除/撤销清单→按原服务闭环重放或逐项核验→查FTS/派生/任务→确认出站的方案。离线备份不自动随活动库删除改变；清单导出/保护及自动恢复重放未实现，不能宣称旧备份隐私已消除。
+
+实际测试：记忆/旧版本/迁移/历史权限组合122项通过；新增history专项18项、媒体及TTS来源专项10项、真实AstrBot命令集成2项，共新增30项。原视觉/STT相关82项、原TTS/发送与新媒体组合72项亦通过（重叠范围不累加为全量）。最终完整回归 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m1b2a-full.xml`：**1003 passed、0 failed、0 skipped，100.81秒**；原973项完整保留并重新运行，真实AstrBot框架集成共121项。仅1条宿主audioop弃用警告，不把历史973项沿用为本轮结果。
+
+检查：Ruff静态及格式71个Python文件通过；213个本地文档链接、代码围栏、运行源码AST语法、metadata/冻结lock和Git diff检查通过。storage.py、Schema7安装/建表/触发器与Schema8安装函数及旧schema6固定fixture均与46cc43e对照未改，无新依赖、迁移或数据库重置。测试仅使用隔离临时数据库。
+
+真实边界：使用真实SQLite/FTS5、Pydantic和AstrBot4.29.4，模型与QQ接口为替身。未使用真实QQ、NapCat或付费服务；真实图片/STT/TTS效果及QQ投递仍待另行授权验收，本轮无需用户提供凭据。已发消息、宿主缓存和外部Provider副本无法靠本库删除追回；文件级加密和完整恢复产品不在本轮。
+
+停止点：提交推送原GitHub main并核验远端一致后立即停止。M1-B2-B仅作为下一入口，须用户新指令细分版本级证据/撤销剩余覆盖及恢复重放验收；语义冲突、自然偏好联动、排序、巩固、遗忘仍按M0后续阶段，不进入P6/P7/SSD。精确提交及同步以最终交付报告为准，不预填推送成功。
+
+## 历史交付：Memory V2 M1-B1 自动版本写入与来源管理
 
 - 复用Schema7的版本/head/关联结构；Schema8仅追加provenance、记忆事件去重和完整轮次去重凭据。主memories/persons列契约和稳定ID不变，未引入依赖、第二记忆库、向量/图服务。
 - 聊天新增/实际更新、明确纠错、摘要、自身经历、兴趣/活动、QQ观察/回执、视觉、STT/语音派生和语音偏好均已接入原事务；11处INSERT、4处UPDATE已覆盖（共享走ACL专用恢复，不新增事实版本）。任意未来rawSQL仍只受M1-A登记/失效屏障，新增writer必须接线。

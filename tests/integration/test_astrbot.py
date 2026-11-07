@@ -1547,3 +1547,61 @@ async def test_p5_explicit_command_keeps_single_social_event_when_normal_reply_p
     assert len(history) == 1
     assert not history[0].event_id.startswith("qq-observe:")
     assert len([call for call in runtime.qq_bot.calls if call[0] == "send_private_msg"]) == 1
+
+
+async def test_m1b2a_history_command_is_owner_scoped_and_never_calls_provider(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "m1b2a-history"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    introduced = runtime.event("念晴 我喜欢喝乌龙茶", message_id="history-before")
+    await runtime.dispatch(introduced)
+    await runtime.dispatch(runtime.event("念晴 我现在喜欢喝咖啡", message_id="history-after"))
+    actor, scope = dialogue_keys(introduced)
+    memory = next(
+        row for row in await plugin.service.memory.list(actor, scope) if "咖啡" in row["content"]
+    )
+    calls = len(provider.calls)
+    result = await runtime.dispatch(
+        runtime.event(f"念晴 记忆 历史 {memory['id']}", message_id="history-inspect")
+    )
+    assert "乌龙茶" in str(result) and "不作为当前事实" in str(result)
+    assert len(provider.calls) == calls
+    await runtime.dispatch(
+        runtime.event(f"念晴 记忆 共享 {memory['id']}", message_id="history-share")
+    )
+    for group in ("20011", "20012"):
+        denied = await runtime.dispatch(
+            runtime.event(
+                f"念晴 记忆 历史 {memory['id']}", group=group, message_id="history-" + group
+            )
+        )
+        assert "乌龙茶" not in str(denied)
+    assert len(provider.calls) == calls
+
+
+async def test_m1b2a_source_withdrawal_command_purges_history_without_model(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "m1b2a-withdrawal"})
+    provider = runtime.providers.providers["session-model"]
+    provider.extractor = extraction_rows
+    introduced = runtime.event("念晴 我喜欢喝乌龙茶", message_id="withdraw-original")
+    await runtime.dispatch(introduced)
+    await runtime.dispatch(runtime.event("念晴 我现在喜欢喝咖啡", message_id="withdraw-update"))
+    actor, scope = dialogue_keys(introduced)
+    memory = next(
+        row for row in await plugin.service.memory.list(actor, scope) if "咖啡" in row["content"]
+    )
+    calls = len(provider.calls)
+    result = await runtime.dispatch(
+        runtime.event(f"念晴 记忆 撤销来源 {memory['id']}", message_id="withdraw-request")
+    )
+    assert "已撤销来源" in str(result)
+    assert await plugin.service.memory.list(actor, scope) == []
+    with plugin.service.store._connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM memory_fts").fetchone()[0] == 0
+    again = await runtime.dispatch(
+        runtime.event(f"念晴 记忆 撤销来源 {memory['id']}", message_id="withdraw-again")
+    )
+    assert "未找到" in str(again) and len(provider.calls) == calls

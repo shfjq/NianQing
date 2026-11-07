@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-当前Memory V2完成[M1-B1自动版本写入与来源管理](memory-v2/M1-B1-version-writes-and-provenance.md)：schema8在M1-A基础上补来源与无正文去重凭据，所有现有内容writer在原事务采集版本；P0—P6.3-B3保留。历史读取、语义冲突升级、排序和遗忘未启用。以下各已交付阶段说明保留其历史边界。
+当前Memory V2完成[M1-B2-A历史权限与隐私联动](memory-v2/M1-B2-A-history-privacy.md)，仍使用Schema8。显式历史接口核对受信请求、当前ACL、冻结版本ACL和有效来源；历史不进入普通检索。媒体来源冻结权限并限制后续上下文和语音交接，来源撤销复用原删除闭环。P0—P6.3-B3保留，后续语义冲突、排序和遗忘未开发；以下保留已交付阶段历史边界。
 
 本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为P6.3-B1固定音色TTS生成，第十七节为P6.3-B2受控QQ语音发送，第十八节为本轮P6.3-B3保守语音选择。更复杂的语音策略、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 
@@ -412,3 +412,12 @@ Storage取得写锁后先独立读连接online备份并只读验证，再在同�
 来源分直接陈述、系统观察、转述、AI推断和未确认；分类不等于核实。真实发生、陈述及有效期无证据时NULL，received_at只代表本地来源事件处理记录。原change_kind的兼容快照标记与新增provenance.write_kind机械写入意图区别见[B1说明](memory-v2/M1-B1-version-writes-and-provenance.md)，六类智能语义判定未启用。
 
 共享仅改变当前ACL，不产生新事实版本、不修改历史捕获scope。当前召回仍只读memories/FTS，历史无公开读取接口；删除级联全部版本与来源、清派生/上下文并推进epoch。来源撤销沿旧人格/社会/目标/QQ闭环，不回放社会事件；历史证据投影和媒体版本级出站契约仍待后续。
+
+
+## 22. Memory V2 M1-B2-A：历史与来源权限
+
+`memory_history.read_history`只供显式管理命令调用；消息actor/scope/event/run不能由模型提供。读取须满足活动请求、当前root ACL、逐版冻结owner/origin/capture scope及generated来源，硬依赖仍授权；最多20版/6000字符，仅superseded/corrected，不返回evidence。当前共享不授私人旧史，普通FTS/prepare不读history。
+
+`media_provenance`检查录入时media_policy、revision.privacy_caps、当前开关及全部来源链交集。未知旧媒体保守拒绝；vision派生对话默认跳过，STT历史及其TTS交接须复查冻结来源上限，不因以后启Cloud自动放宽。无新表、迁移或第二记忆库；Schema1—8的安装迁移正文保留。
+
+`revoke_source`采用保守永久清源策略，复用_purge/_invalidate联动所有历史、摘要、状态证据和未执行任务，不保留可召回撤销正文。纠错仍保留受限旧史，隐私删除全清，均不重放社会事件。离线备份不随活动库删除自动改变；隔离恢复、导最新无正文ID清单、重放或逐项核验方案见[B2-A说明](memory-v2/M1-B2-A-history-privacy.md)，本轮未开发自动恢复中心。

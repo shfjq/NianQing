@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from pydantic import BaseModel, ConfigDict, Field
 
 from .audio import AudioPolicy, AudioRejected, SafeAudio, extract_audio
+from .media_provenance import source_access
 from .tools import ToolBinding, ToolResult
 from .vision import AstrBotVisualBackend
 
@@ -40,6 +41,7 @@ class TTSResult(BaseModel):
     local: bool = True
     source_kind: Literal["text", "chat_reply"] = "text"
     privacy_sources: tuple[Literal["speech", "vision"], ...] = ()
+    privacy_memory_ids: tuple[str, ...] = Field(default=(), max_length=128)
     delivery_status: Literal["not_attempted"] = "not_attempted"
 
 
@@ -168,6 +170,8 @@ class TTSService:
             result.provider_id, result.local, result.voice_id, result.source_kind
         ):
             return False
+        if result.status == "generated" and not await self.artifact_matches(result):
+            return False
         for source in result.privacy_sources:
             policy = getattr(self.settings, source)
             tool_name = "speech.transcribe" if source == "speech" else "vision.analyze"
@@ -198,17 +202,28 @@ class TTSService:
             None,
             result.source_kind,
         )
-        return await self.tools._db(
-            lambda conn: (
-                self.tools._denial(
-                    conn, binding, result.actor, result.scope, result.event_id, result.run_id
-                )
-                is None
-            )
-        )
 
-    async def _audit(self, result, source_kind):
+        def authorized(conn):
+            return self.tools._denial(
+                conn, binding, result.actor, result.scope, result.event_id, result.run_id
+            ) is None and all(
+                source_access(
+                    conn,
+                    source_id,
+                    result.actor,
+                    result.scope,
+                    cloud=not result.local,
+                    settings=self.settings,
+                )
+                for source_id in result.privacy_memory_ids
+            )
+
+        return await self.tools._db(authorized)
+
+    @staticmethod
+    def _metadata(result, source_kind=None):
         # No text, audio, URL, local path, API key or raw provider error in this ledger.
+        source_kind = result.source_kind if source_kind is None else source_kind
         metadata = {
             "status": result.status,
             "reason": result.reason,
@@ -217,6 +232,13 @@ class TTSService:
             "source_kind": source_kind if source_kind in {"text", "chat_reply"} else "invalid",
             "delivery_status": "not_attempted",
             "privacy_sources": list(result.privacy_sources),
+            "privacy_memory_ids": list(result.privacy_memory_ids),
+            "actor": result.actor,
+            "scope": result.scope,
+            "event_id": result.event_id,
+            "revision": result.revision,
+            "run_id": result.run_id,
+            "local": result.local,
         }
         if result.audio is not None:
             metadata.update(
@@ -224,6 +246,34 @@ class TTSService:
                 format=result.audio.format,
                 duration_seconds=result.audio.duration_seconds,
             )
+        return metadata
+
+    async def artifact_matches(self, result):
+        """Bind immutable in-memory output metadata to its actual generation audit."""
+        if (
+            result.audio is None
+            or result.status != "generated"
+            or hashlib.sha256(result.audio.data).hexdigest() != result.audio.sha256
+        ):
+            return False
+        expected = self._metadata(result)
+
+        def matches(conn):
+            for row in conn.execute(
+                "SELECT outcome FROM audit WHERE category='tts' AND event_id=? ORDER BY id DESC",
+                (result.event_id,),
+            ):
+                try:
+                    if json.loads(row[0]) == expected:
+                        return True
+                except (ValueError, TypeError):
+                    continue
+            return False
+
+        return await self.tools._db(matches)
+
+    async def _audit(self, result, source_kind):
+        metadata = self._metadata(result, source_kind)
         await self.tools._db(
             lambda conn: (
                 conn.execute(
@@ -248,6 +298,7 @@ class TTSService:
         revision,
         source_kind="text",
         privacy_sources=(),
+        privacy_memory_ids=(),
     ):
         policy = self.settings.tts
         common = {
@@ -259,6 +310,7 @@ class TTSService:
             "voice_id": policy.voice_id,
             "source_kind": source_kind if source_kind in {"text", "chat_reply"} else "text",
             "privacy_sources": tuple(privacy_sources),
+            "privacy_memory_ids": tuple(privacy_memory_ids),
         }
 
         async def finish(status, reason, **values):

@@ -13,6 +13,12 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .media_provenance import (
+    media_policy,
+    source_access,
+    validate_media_source,
+    validate_provider_id,
+)
 from .memory import tokenize
 from .memory_versions import capture
 from .tools import ToolBinding, ToolResult
@@ -170,7 +176,7 @@ class SpeechService:
         )
 
     async def check_history_route(
-        self, chat_backend, provider_id, *, actor, scope, event_id, revision
+        self, chat_backend, provider_id, *, actor, scope, event_id, revision, source_ids=()
     ):
         policy = self.settings.speech
         local = await chat_backend.local_allowed(provider_id, policy.local_hosts)
@@ -188,14 +194,26 @@ class SpeechService:
             event_id=event_id,
             revision=revision,
         )
-        return await self.tools._db(
-            lambda conn: (
+
+        def authorized(conn):
+            if (
                 self.tools._denial(
                     conn, binding, actor, scope, event_id, self.tools.activity.run_id
                 )
-                is None
+                is not None
+            ):
+                return False
+            if not source_ids:
+                # Legacy route-only callers do not authorize any historical data.
+                return local
+            return all(
+                source_access(
+                    conn, source_id, actor, scope, cloud=not local, settings=self.settings
+                )
+                for source_id in source_ids
             )
-        )
+
+        return await self.tools._db(authorized)
 
     async def transcribe(self, backend: SpeechBackend, audio, *, actor, scope, event_id, revision):
         if audio is None or not await self.permitted(actor, scope, event_id):
@@ -313,9 +331,12 @@ class SpeechService:
         content = json.dumps(
             {
                 "transcript": observation["text"],
-                "source": observation["source"],
-                "provider_id": observation["provider_id"],
+                "source": validate_media_source(
+                    observation["source"], "speech", observation.get("sha256")
+                ),
+                "provider_id": validate_provider_id(observation["provider_id"]),
                 "notice": "自动转写，未经确认",
+                "media_policy": media_policy(observation.get("local")),
             },
             ensure_ascii=False,
         )
@@ -363,7 +384,16 @@ class SpeechService:
                 "SELECT created_at FROM events WHERE id=? AND actor=? AND scope=?",
                 (event_id, actor, scope),
             ).fetchone()[0]
-            content = "此对话使用了本场景未确认的语音上下文；不是新的语音转写或人物事实。"
+            cloud_allowed = bool(source_ids) and all(
+                source_access(conn, source, actor, scope, cloud=True) for source in set(source_ids)
+            )
+            content = json.dumps(
+                {
+                    "notice": "此对话使用了本场景未确认的语音上下文；不是新的语音转写或人物事实。",
+                    "media_policy": {"version": 1, "cloud_allowed": cloud_allowed},
+                },
+                ensure_ascii=False,
+            )
             conn.execute(
                 "INSERT INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
