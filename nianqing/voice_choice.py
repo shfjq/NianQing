@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 from datetime import timedelta
@@ -78,6 +79,7 @@ class VoiceChoiceService:
         if mode is None or event.user_id == event.self_id:
             return
         source_id, at = "voice-preference:" + event.event_id, self.activity.now().isoformat()
+        privacy_intents = []
 
         def record(conn):
             if not self.activity._owns_runtime(conn):
@@ -98,6 +100,14 @@ class VoiceChoiceService:
                 ):
                     return
                 before_update(conn, old["id"])
+                privacy_intents.append(
+                    self.store.record_privacy(
+                        conn,
+                        MemoryStore._dependent_ids(conn, [old[0]]),
+                        event.actor,
+                        "voice_preference_changed",
+                    )
+                )
                 MemoryStore._purge(
                     conn, [i for i in MemoryStore._dependent_ids(conn, [old[0]]) if i != old[0]]
                 )
@@ -145,6 +155,15 @@ class VoiceChoiceService:
                 source_kind="user_direct",
                 write_kind="update" if old else "initial",
             )
+            if not old and mode == "never":
+                privacy_intents.append(
+                    self.store.record_privacy(
+                        conn,
+                        [identifier],
+                        event.actor,
+                        "voice_refused",
+                    )
+                )
             MemoryStore._invalidate(conn, event.actor)
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,'voice_preference',?,?)",
@@ -152,6 +171,7 @@ class VoiceChoiceService:
             )
 
         await self.qq.ledger.db(record)
+        await asyncio.to_thread(self.store.complete_privacy, privacy_intents)
 
     async def text_allowed(self, route, proactive=False, revision=None):
         kind = "group_message" if route.get("group_id") else "private_message"

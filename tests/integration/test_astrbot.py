@@ -1598,6 +1598,15 @@ async def test_m1b2a_source_withdrawal_command_purges_history_without_model(load
     )
     assert "已撤销来源" in str(result)
     assert await plugin.service.memory.list(actor, scope) == []
+    registry = plugin.service.store.privacy_journal.load()
+    assert any(
+        record["kind"] == "intent"
+        and record["action"] == "source_revoked"
+        and {"memory_id": memory["id"], "owner": actor} in record["targets"]
+        for record in registry
+    )
+    assert "乌龙茶" not in json.dumps(registry, ensure_ascii=False)
+    assert "咖啡" not in json.dumps(registry, ensure_ascii=False)
     with plugin.service.store._connect() as conn:
         assert conn.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
         assert conn.execute("SELECT COUNT(*) FROM memory_fts").fetchone()[0] == 0

@@ -1,0 +1,331 @@
+"""Verified backup envelopes and privacy replay into a quarantined new copy.
+
+No live replacement, activation, Provider, scheduler or QQ operation is offered.
+The trusted latest checkpoint must be retained outside the rollback domain.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import hashlib
+import json
+import os
+import sqlite3
+import stat
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+
+from . import memory_v2, memory_versions
+from .memory import MemoryStore
+from .privacy_journal import JournalError
+from .privacy_registry import binding, ensure
+
+
+class RecoveryError(RuntimeError):
+    """Fixed diagnostic; no private payload or sensitive filesystem path."""
+
+
+def _json_file(path: Path, data) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+        json.dump(data, stream, ensure_ascii=False, sort_keys=True)
+        stream.flush()
+        os.fsync(stream.fileno())
+    directory = os.open(path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+
+
+def _digest(path: Path) -> str:
+    descriptor = os.open(
+        path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    )
+    with os.fdopen(descriptor, "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise RecoveryError("backup_not_regular")
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _manifest_data(path):
+    descriptor = os.open(
+        path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    )
+    with os.fdopen(descriptor, "rb") as stream:
+        info = os.fstat(stream.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_size > 16_384:
+            raise RecoveryError("backup_manifest_invalid")
+        return json.loads(stream.read(16_385))
+
+
+def _connect_readonly(path):
+    return sqlite3.connect(path.resolve().as_uri() + "?mode=ro&immutable=1", uri=True)
+
+
+def _fts_check(conn):
+    if conn.execute("""SELECT 1 FROM memories m LEFT JOIN memory_fts f ON f.memory_id=m.id
+        WHERE f.memory_id IS NULL OR f.tokens!=m.tokens
+        UNION ALL SELECT 1 FROM memory_fts f LEFT JOIN memories m ON m.id=f.memory_id
+        WHERE m.id IS NULL
+        UNION ALL SELECT 1 FROM memory_fts GROUP BY memory_id HAVING count(*)!=1 LIMIT 1""").fetchone():
+        raise RecoveryError("backup_fts_inconsistent")
+
+
+def _verify_database(path, ledger_id):
+    if path.is_symlink() or any(
+        path.with_name(path.name + suffix).exists() for suffix in ("-wal", "-journal")
+    ):
+        raise RecoveryError("backup_not_standalone")
+    conn = _connect_readonly(path)
+    try:
+        conn.row_factory = sqlite3.Row
+        if conn.execute("PRAGMA user_version").fetchone()[0] != 8:
+            raise RecoveryError("backup_schema_unsupported")
+        memory_v2.integrity_check(conn, check_capture_scope=False)
+        memory_versions.integrity_check(conn)
+        _fts_check(conn)
+        if binding(conn) != ledger_id:
+            raise RecoveryError("backup_lineage_mismatch")
+    finally:
+        conn.close()
+
+
+class RecoveryManager:
+    def __init__(self, store):
+        self.store = store
+
+    def _current(self):
+        if self.store.path.is_symlink() or not self.store.path.is_file():
+            raise RecoveryError("current_role_database_required")
+        return self.store._connect()
+
+    def _backup(self, destination: Path):
+        destination = Path(destination)
+        manifest_path = destination.with_name(destination.name + ".manifest.json")
+        if destination.exists() or manifest_path.exists():
+            raise RecoveryError("backup_destination_exists")
+        if destination.resolve() in {
+            self.store.path.resolve(),
+            self.store.privacy_journal_path.resolve(),
+        }:
+            raise RecoveryError("backup_destination_conflict")
+        conn = self._current()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            ledger_id = ensure(conn, self.store.privacy_journal)
+            self.store._backup(destination)
+            _verify_database(destination, ledger_id)
+            with destination.open("rb") as stream:
+                os.fsync(stream.fileno())
+            record = self.store.privacy_journal.backup(_digest(destination), schema=8)
+            manifest = {
+                "format": 1,
+                "backup_id": record["event_id"],
+                "ledger_id": ledger_id,
+                "created_at": record["at"],
+                "schema": record["schema"],
+                **record["details"],
+            }
+            _json_file(manifest_path, manifest)
+            conn.commit()
+            return manifest
+        except (OSError, sqlite3.Error, JournalError, ValueError) as exc:
+            conn.rollback()
+            raise RecoveryError("backup_envelope_failed") from exc
+        finally:
+            conn.close()
+
+    async def backup(self, destination):
+        return await asyncio.to_thread(self._backup, Path(destination))
+
+    def _validated_manifest(self, backup, records, trusted_checkpoint):
+        if trusted_checkpoint is None:
+            raise RecoveryError("trusted_latest_checkpoint_required")
+        self.store.privacy_journal.verify(trusted_checkpoint)
+        path = backup.with_name(backup.name + ".manifest.json")
+        manifest = _manifest_data(path)
+        if set(manifest) != {
+            "format",
+            "backup_id",
+            "ledger_id",
+            "created_at",
+            "schema",
+            "sha256",
+            "snapshot_checkpoint",
+        }:
+            raise RecoveryError("backup_manifest_invalid")
+        if manifest["format"] != 1 or manifest["ledger_id"] != trusted_checkpoint["ledger_id"]:
+            raise RecoveryError("backup_manifest_invalid")
+        candidates = [r for r in records if r["event_id"] == manifest["backup_id"]]
+        record = next((r for r in candidates if r["kind"] == "backup"), None)
+        if record is None or any(r["kind"] == "backup_revoked" for r in candidates):
+            raise RecoveryError("backup_unregistered_or_revoked")
+        expected = {
+            "format": 1,
+            "backup_id": record["event_id"],
+            "ledger_id": trusted_checkpoint["ledger_id"],
+            "created_at": record["at"],
+            "schema": record["schema"],
+            **record["details"],
+        }
+        if manifest != expected or _digest(backup) != manifest["sha256"]:
+            raise RecoveryError("backup_integrity_or_metadata_mismatch")
+        created_at = datetime.fromisoformat(manifest["created_at"])
+        if created_at > datetime.now(UTC) + timedelta(minutes=5):
+            raise RecoveryError("backup_creation_time_in_future")
+        _verify_database(backup, trusted_checkpoint["ledger_id"])
+        return manifest
+
+    def _prepare_restore(self, backup, destination, trusted_checkpoint):
+        backup, destination = Path(backup), Path(destination)
+        marker = destination.with_name(destination.name + ".restore-quarantine")
+        if destination.exists() or marker.exists():
+            raise RecoveryError("restore_destination_exists")
+        protected = {
+            backup.resolve(),
+            self.store.path.resolve(),
+            self.store.privacy_journal_path.resolve(),
+        }
+        if destination.resolve() in protected or marker.resolve() in protected:
+            raise RecoveryError("restore_destination_conflict")
+        current = self._current()
+        try:
+            # Serialize privacy operations through the original database writer
+            # lock. No active database data or lifecycle is changed here.
+            current.execute("BEGIN IMMEDIATE")
+            if trusted_checkpoint is None:
+                raise RecoveryError("trusted_latest_checkpoint_required")
+            records = self.store.privacy_journal.verify(trusted_checkpoint)
+            if binding(current) != trusted_checkpoint["ledger_id"]:
+                raise RecoveryError("restore_lineage_mismatch")
+            manifest = self._validated_manifest(backup, records, trusted_checkpoint)
+            completed = {r["event_id"] for r in records if r["kind"] == "completed"}
+            intents = [
+                r
+                for r in records
+                if r["kind"] == "intent"
+                and (
+                    r["sequence"] > manifest["snapshot_checkpoint"]["sequence"]
+                    or r["event_id"] not in completed
+                )
+            ]
+            _json_file(
+                marker, {"state": "quarantined", "backup_id": manifest["backup_id"], "format": 1}
+            )
+            # Copy verified bytes to an exclusively created new file. Quarantine
+            # exists before any candidate data can be opened by the application.
+            source_fd = os.open(backup, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
+            try:
+                target_fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+                with (
+                    os.fdopen(target_fd, "wb") as target,
+                    os.fdopen(source_fd, "rb", closefd=False) as source,
+                ):
+                    for block in iter(lambda: source.read(1024 * 1024), b""):
+                        target.write(block)
+                    target.flush()
+                    os.fsync(target.fileno())
+            finally:
+                os.close(source_fd)
+            if _digest(destination) != manifest["sha256"]:
+                raise RecoveryError("restore_copy_changed")
+            conn = sqlite3.connect(destination)
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA foreign_keys=ON")
+            conn.execute("PRAGMA synchronous=FULL")
+            try:
+                conn.execute("PRAGMA journal_mode=DELETE")
+                conn.execute("BEGIN IMMEDIATE")
+                before = conn.execute("SELECT count(*) FROM memories").fetchone()[0]
+                owners = set()
+                for record in intents:
+                    ids = []
+                    owners.add(record["owner"])
+                    for item in record["targets"]:
+                        row = conn.execute(
+                            "SELECT owner FROM memories WHERE id=?", (item["memory_id"],)
+                        ).fetchone()
+                        if row is not None:
+                            if row[0] != item["owner"]:
+                                raise RecoveryError("restore_target_owner_mismatch")
+                            ids.append(item["memory_id"])
+                            owners.add(item["owner"])
+                    affected = MemoryStore._dependent_ids(conn, ids)
+                    for identifier in affected:
+                        owners.add(
+                            conn.execute(
+                                "SELECT owner FROM memories WHERE id=?", (identifier,)
+                            ).fetchone()[0]
+                        )
+                    MemoryStore._purge(conn, affected)
+                    conn.execute(
+                        "INSERT INTO audit(at,category,event_id,outcome) SELECT ?,'privacy_applied',?,? WHERE NOT EXISTS(SELECT 1 FROM audit WHERE category='privacy_applied' AND event_id=?)",
+                        (
+                            datetime.now(UTC).isoformat(),
+                            record["event_id"],
+                            "replayed_in_quarantine",
+                            record["event_id"],
+                        ),
+                    )
+                for owner in owners:
+                    MemoryStore._invalidate(conn, owner)
+                # Candidate permissions and work queues stay stopped, including
+                # decisions that did not depend on a particular removed memory.
+                conn.execute("UPDATE runtime_state SET halted=1")
+                conn.execute(
+                    "UPDATE activities SET status='cancelled',payload='{}',result='restore_quarantine' WHERE status IN ('pending','running')"
+                )
+                conn.execute(
+                    "UPDATE qq_operations SET status=CASE WHEN status='running' THEN 'unknown' ELSE 'cancelled' END,payload='{}',evidence='[]',result='{}' WHERE status IN ('pending','running')"
+                )
+                row = conn.execute("SELECT value FROM settings WHERE id=1").fetchone()
+                settings = json.loads(row[0]) if row else {}
+                settings.update(enabled=False, autonomy_enabled=False)
+                for key in ("qq", "tools", "vision", "speech", "tts"):
+                    settings.setdefault(key, {})["enabled"] = False
+                conn.execute(
+                    "INSERT OR REPLACE INTO settings VALUES(1,?)",
+                    (json.dumps(settings, ensure_ascii=False),),
+                )
+                after = conn.execute("SELECT count(*) FROM memories").fetchone()[0]
+                conn.commit()
+            except BaseException:
+                conn.rollback()
+                raise
+            finally:
+                conn.close()
+            _verify_database(destination, trusted_checkpoint["ledger_id"])
+            with destination.open("rb") as stream:
+                os.fsync(stream.fileno())
+            # Detect even a journal writer that failed to obey the database lock.
+            self.store.privacy_journal.verify(trusted_checkpoint)
+            current.rollback()
+            return {
+                "database_path": str(destination),
+                "quarantined": True,
+                "replayed_operations": len(intents),
+                "removed_memories": before - after,
+                "checkpoint": trusted_checkpoint,
+            }
+        except (
+            OSError,
+            sqlite3.Error,
+            JournalError,
+            ValueError,
+            KeyError,
+            TypeError,
+            RuntimeError,
+        ) as exc:
+            current.rollback()
+            if isinstance(exc, RecoveryError):
+                raise
+            raise RecoveryError("restore_rejected") from exc
+        finally:
+            current.close()
+
+    async def prepare_restore(self, backup, destination, *, trusted_checkpoint=None):
+        return await asyncio.to_thread(
+            self._prepare_restore, backup, destination, trusted_checkpoint
+        )

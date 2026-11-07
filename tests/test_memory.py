@@ -550,19 +550,20 @@ async def test_online_backup_restores_memory_persona_and_fts_at_new_path(chat, e
     )
     backup = tmp_path / "restored" / "state.sqlite3"
     await chat.store.backup(backup)
+    from nianqing.privacy_journal import JournalError
+
     restored = ChatService(Settings(), Storage(backup))
-    await restored.start()
-    try:
-        assert (await restored.persona.get()).model_dump() == (
-            await chat.persona.get()
-        ).model_dump()
-        context = await restored.memory.prepare("qq:1", "private:1", "蓝色", limit=1)
-        assert context.memories[0]["id"] == memory["id"]
-        assert "蓝色绘画" in await restored.persona.render(owner="qq:1", scope="private:1")
-        with sqlite3.connect(backup) as conn:
-            assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
-    finally:
-        await restored.close()
+    # A raw copy preserves data, but no longer authorizes runtime activation
+    # without its independent privacy registry. Inspect only; never start QQ.
+    with pytest.raises(JournalError):
+        await restored.start()
+    assert restored.run_id is None
+    assert (await restored.persona.get()).model_dump() == (await chat.persona.get()).model_dump()
+    context = await restored.memory.prepare("qq:1", "private:1", "蓝色", limit=1)
+    assert context.memories[0]["id"] == memory["id"]
+    assert "蓝色绘画" in await restored.persona.render(owner="qq:1", scope="private:1")
+    with sqlite3.connect(backup) as conn:
+        assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
 
 
 async def test_memory_source_event_cannot_be_borrowed_from_another_person_or_scope(chat, events):

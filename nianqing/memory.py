@@ -134,6 +134,15 @@ class MemoryStore:
         self.store = store
         self.settings = settings
 
+    def _privacy_intent(self, conn, ids, owner, action):
+        writer = getattr(self.store, "record_privacy", None)
+        return writer(conn, ids, owner, action) if writer is not None else None
+
+    def _privacy_complete(self, identifiers):
+        complete = getattr(self.store, "complete_privacy", None)
+        if complete is not None:
+            complete(identifiers)
+
     @staticmethod
     def _epoch(conn, owner: str) -> int:
         row = conn.execute("SELECT revision FROM memory_epochs WHERE owner=?", (owner,)).fetchone()
@@ -390,6 +399,7 @@ class MemoryStore:
         self, owner, scope, event_id, prompt, response, drafts, epoch, turns, chars, on_commit=None
     ):
         conn = self.store._connect()
+        privacy_intents = []
         try:
             conn.execute("BEGIN IMMEDIATE")
             if self._epoch(conn, owner) != epoch:
@@ -435,6 +445,14 @@ class MemoryStore:
                     if seen_event(conn, old["id"], event_id):
                         continue
                     before_update(conn, old["id"])
+                    roots = [old["id"]]
+                    if identical and identical[0] != old["id"]:
+                        roots.append(identical[0])
+                    privacy_intents.append(
+                        self._privacy_intent(
+                            conn, self._dependent_ids(conn, roots), owner, "memory_updated"
+                        )
+                    )
                     corrected = True
                     if identical and identical[0] != old["id"]:
                         self._purge(conn, self._dependent_ids(conn, [identical[0]]))
@@ -511,6 +529,7 @@ class MemoryStore:
                 on_commit(conn)
             remember_turn(conn, event_id)
             conn.commit()
+            self._privacy_complete(privacy_intents)
             return True
         except BaseException:
             conn.rollback()
@@ -560,7 +579,11 @@ class MemoryStore:
                     (owner, memory["scope"], memory["content"]),
                 )
             ]
-            self._purge(conn, self._dependent_ids(conn, equivalent))
+            affected = self._dependent_ids(conn, equivalent)
+            intent = self._privacy_intent(
+                conn, affected, owner, "source_revoked" if source_revoked else "privacy_deleted"
+            )
+            self._purge(conn, affected)
             self._invalidate(conn, owner)
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
@@ -574,6 +597,7 @@ class MemoryStore:
                 ),
             )
             conn.commit()
+            self._privacy_complete([intent])
             return True
         except BaseException:
             conn.rollback()
@@ -616,6 +640,9 @@ class MemoryStore:
                 conn.commit()
                 return True
             before_update(conn, memory_id)
+            intent = self._privacy_intent(
+                conn, self._dependent_ids(conn, [memory_id]), owner, "memory_corrected"
+            )
             self._purge(conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id])
             PersonaService.purge_evidence(conn, [memory_id])
             self._withdraw_social(conn, [memory_id], source_event)
@@ -645,6 +672,7 @@ class MemoryStore:
                 (utc_now(), "memory", memory_id, "corrected_with_derivatives_invalidated"),
             )
             conn.commit()
+            self._privacy_complete([intent])
             return True
         except BaseException:
             conn.rollback()
@@ -659,6 +687,7 @@ class MemoryStore:
 
     def _share(self, owner, scope, memory_id, revoke):
         conn = self.store._connect()
+        privacy_intents = []
         try:
             conn.execute("BEGIN IMMEDIATE")
             memory = self._visible(conn, owner, scope, memory_id)
@@ -669,6 +698,11 @@ class MemoryStore:
             if target != memory["scope"]:
                 revision_id = before_update(conn, memory_id)
                 if revoke:
+                    privacy_intents.append(
+                        self._privacy_intent(
+                            conn, self._dependent_ids(conn, [memory_id]), owner, "sharing_revoked"
+                        )
+                    )
                     self._purge_growth(conn, [memory_id], allowed_scope=target)
                 self._purge(
                     conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id]
@@ -690,6 +724,7 @@ class MemoryStore:
                     ),
                 )
             conn.commit()
+            self._privacy_complete(privacy_intents)
             return memory_id
         except BaseException:
             conn.rollback()

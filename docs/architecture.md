@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-当前Memory V2完成[M1-B2-A历史权限与隐私联动](memory-v2/M1-B2-A-history-privacy.md)，仍使用Schema8。显式历史接口核对受信请求、当前ACL、冻结版本ACL和有效来源；历史不进入普通检索。媒体来源冻结权限并限制后续上下文和语音交接，来源撤销复用原删除闭环。P0—P6.3-B3保留，后续语义冲突、排序和遗忘未开发；以下保留已交付阶段历史边界。
+当前Memory V2完成[M1-B2-B1安全恢复检查](memory-v2/M1-B2-B1-safe-recovery.md)，仍使用Schema8。独立无正文撤销登记先于SQLite隐私写入持久化；备份封装与外部可信最新checkpoint核验后，仅生成删除传播后的隔离副本，不覆盖运行库或激活。P0—P6.3-B3、历史权限及原检索保留，后续算法和完整跨设备防回滚未开发。以下保留已交付阶段的历史边界。
 
 本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为P6.3-B1固定音色TTS生成，第十七节为P6.3-B2受控QQ语音发送，第十八节为本轮P6.3-B3保守语音选择。更复杂的语音策略、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 
@@ -421,3 +421,12 @@ Storage取得写锁后先独立读连接online备份并只读验证，再在同�
 `media_provenance`检查录入时media_policy、revision.privacy_caps、当前开关及全部来源链交集。未知旧媒体保守拒绝；vision派生对话默认跳过，STT历史及其TTS交接须复查冻结来源上限，不因以后启Cloud自动放宽。无新表、迁移或第二记忆库；Schema1—8的安装迁移正文保留。
 
 `revoke_source`采用保守永久清源策略，复用_purge/_invalidate联动所有历史、摘要、状态证据和未执行任务，不保留可召回撤销正文。纠错仍保留受限旧史，隐私删除全清，均不重放社会事件。离线备份不随活动库删除自动改变；隔离恢复、导最新无正文ID清单、重放或逐项核验方案见[B2-A说明](memory-v2/M1-B2-A-history-privacy.md)，本轮未开发自动恢复中心。
+
+
+## 23. Memory V2 M1-B2-B1：独立登记与隔离恢复
+
+`privacy_journal`保存独立于SQLite快照的ID-only hash链登记：intent/完成状态、备份记录及撤销、UTC/Schema和checkpoint，不存私人正文或API Key。数据库通过既有audit绑定ledger_id；隐私事务先fsync intent，再沿原MemoryStore闭环及privacy_applied标记原子提交，最后写完成状态。登记缺失、绑定不匹配或存在未对账intent的数据库不能静默启动。原迁移1—8不改，无第二权威记忆库。
+
+`RecoveryManager.backup`复用Storage在线备份，并关联创建时间、有效备份ID、Schema、SQLite/FK/FTS/head、文件摘要及登记水位。`prepare_restore`要求受信调用者提供独立保存的最新checkpoint，验证后只复制到新路径；来源撤销/纠错/共享撤销在旧副本中保守清源，复用_purge/_invalidate清版本、摘要、索引和派生状态，不重放社会或自主事件。副本保持隔离、停止出站并取消旧任务，不能被Storage.initialize直接激活。
+
+同盘hash链不能证明最新，整SSD回退可能同时回退DB和登记；checkpoint外部信任来源、持续更新、解锁与同步目前由受信操作方保障。首轮登记只建立新基线，未登记旧备份拒绝，手工文件覆盖/旧程序/管理员脚本不受全防回滚保证。边界、资源上限、故障和后续激活门槛见[B1说明](memory-v2/M1-B2-B1-safe-recovery.md)。

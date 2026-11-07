@@ -21,6 +21,7 @@ from .memory import (
     rule_extract,
 )
 from .persona import PersonaService
+from .privacy_journal import JournalError
 from .qq import QQSocialService
 from .social import SocialService
 from .speech import SpeechService, SpeechUnavailable
@@ -482,6 +483,8 @@ class ChatService:
             if command in {"总结", "合并"} and len(parts) >= 3:
                 summary_id = await self.memory.summarize(actor, scope, prompt.split()[2:])
                 return f"已生成带来源依赖的合并摘要：{summary_id}"
+        except JournalError:
+            return "隐私登记不可用或需要核验，本次操作未完成；请保留数据目录并检查登记状态。"
         except (ValueError, TypeError):
             return "操作未完成：请检查记忆 ID、权限和参数格式。"
         return "记忆命令：列表；历史 ID；删除 ID；撤销来源 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"

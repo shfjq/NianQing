@@ -1,6 +1,6 @@
-# 安装、配置与 Memory V2 M1-B2-A 验收
+# 安装、配置与 Memory V2 M1-B2-B1 验收
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a10，单实例、单QQ、单角色。此预发布保留P6.3-B3并增加M1-B2-A历史权限与隐私联动，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a11，单实例、单QQ、单角色。此预发布保留P6.3-B3并增加M1-B2-B1安全恢复检查和独立撤销登记，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 ## P6.2-B 发送配置与实际结果
 
@@ -92,11 +92,19 @@ QQAdapter使用官方Record把规范PCM WAV转为WAV/base64再经原OneBot发送
 
 生成与发送分别查看event.extra的nianqing_tts_result、nianqing_voice_send_result和原QQ操作账本。sent+message_id表示平台API产生回执，不表示收到、已读或听到；unknown不可点击重试同一来源。重启不恢复内存音频、不补发过期队列。真实QQ/NapCat验收需用户明确提供授权账号/测试私聊与群，当前替身通过不能称上线。接口与边界见[调查](research/p6-3b2-voice.md)。
 
-## M1-B2-A 来源与恢复提示
+## M1-B2-B1 独立登记与隔离恢复
+
+仍为Schema8，无新迁移。初始化会绑定独立的`<数据库文件名>.privacy.json`，也可在受信Storage构造中指定可移动路径；升级/迁移数据目录时保留该登记。丢失或无法对账时不要重新创建登记来消除错误。首次绑定不等于补齐旧删除史，未登记raw备份不能进入受控恢复。登记包含身份元数据，当前仅文件权限保护、未加密且无解锁UI。
+
+受控备份/恢复只供受信维护代码使用`RecoveryManager`，本轮无QQ恢复命令或自动激活入口。恢复必须给出独立位置保存的可信最新checkpoint，不能拿同一份可回退登记自读head冒充外部新鲜度证明。副本始终隔离，停止QQ/Provider/调度，并按撤销登记清源后核验；不覆盖当前库、不自动激活。原Storage.backup仅为底层raw copy，不是安全恢复凭据。
+
+整SSD旧镜像可能同时回退数据库和登记，本地hash一致无法自动发现；外部最新checkpoint、登记完整副本与可信解锁条件不足时拒绝受控恢复。人工绕过/旧程序不能宣称受本机制全程保护。当前只实测Linux临时数据，Windows/SSD断电持久性、跨设备同步、密码解锁及正式切换待后续。使用步骤与限制见[B1说明](memory-v2/M1-B2-B1-safe-recovery.md)。
+
+## 历史阶段：M1-B2-A 来源与恢复提示
 
 本小阶段仍为Schema8，不新增迁移或重建数据。结构兼容不表示旧运行程序具备本轮新增权限检查；部署和恢复验收应使用v0.6.0a10，不能用降级绕过来源限制。显式历史查看仅限原场景授权，当前共享不授旧版；媒体新记录冻结权限，旧未知媒体历史/Cloud复用保守拒绝。撤销来源会永久删除源、全部历史和派生，后续使用须新的真实事件。
 
-离线备份不会被活动库删除自动清理。恢复必须隔离QQ/Provider/调度出站，导入可信最新无正文删除/撤销清单并按现服务闭环重放，或逐项重新核验；无法获取最新清单时保持隔离。完整步骤见[B2-A说明](memory-v2/M1-B2-A-history-privacy.md#4-离线备份的删除传播限制)。自动清单导出、完整性保护和恢复重放工具尚未开发。
+离线备份不会被活动库删除自动清理。恢复必须隔离QQ/Provider/调度出站，导入可信最新无正文删除/撤销清单并按现服务闭环重放，或逐项重新核验；无法获取最新清单时保持隔离。完整步骤见[B2-A说明](memory-v2/M1-B2-A-history-privacy.md#4-离线备份的删除传播限制)。此为B2-A当时边界；B2-B1现已实现独立登记和隔离重放，正式激活、跨设备可信根维护仍未实现。
 
 ## Memory V2 M1-B1 升级提示
 
@@ -108,7 +116,7 @@ QQAdapter使用官方Record把规范PCM WAV转为WAV/base64再经原OneBot发送
 
 按 [AstrBot 官方文档](https://docs.astrbot.app/)准备宿主。QQ 接入复用 AstrBot `aiocqhttp` 和用户部署的 NapCat/OneBot；不提供登录凭据、独立后台或另一套模型客户端。保护宿主管理界面认证，不公开免密管理端口。
 
-本轮基线M1-B1 v0.6.0a9/schema8、`46cc43e`、973项；本轮实际测试不沿用该计数。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a10，不用旧版本替代。
+本轮基线M1-B2-A v0.6.0a10/schema8、`631cb98`、1003项；本轮实际测试不沿用该计数。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a11，不用旧版本替代。
 
 目标目录不存在时，可从同一仓库安装已推送代码，在 AstrBot 根目录执行：
 
@@ -124,7 +132,7 @@ git clone https://github.com/shfjq/NianQing.git data/plugins/astrbot_plugin_nian
 python -m pip install -r data/plugins/astrbot_plugin_nianqing/requirements.txt
 ```
 
-容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a10和初始化日志，保留完整nianqing包及vendor许可。
+容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a11和初始化日志，保留完整nianqing包及vendor许可。
 
 P5 首次启动按事务将数据库升级到 schema 5，在现有文件中新增 QQ 路由/节制、入站去重、操作及好友申请四张表，保留 P0—P4 事件、记忆、人格、社会账本、目标、活动、索引及运行记录。QQ 表不保存另一套关系数值。升级前关闭并备份完整数据目录；未知高版本拒绝写入，不自行修改版本号或清库。升级后不能直接用 schema 4 旧代码写入新库，回退前使用升级前的独立备份并重新核对数据。
 

@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import logging
 import sqlite3
 from datetime import UTC, datetime
 from pathlib import Path
@@ -17,9 +18,35 @@ def utc_now() -> str:
 class Storage:
     SCHEMA_VERSION = 8
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, *, privacy_journal_path: Path | None = None):
         self.path = path
         self.last_migration_backup: Path | None = None
+        self.privacy_journal_path = privacy_journal_path or path.with_name(
+            path.name + ".privacy.json"
+        )
+
+    @property
+    def privacy_journal(self):
+        from .privacy_journal import PrivacyJournal
+
+        return PrivacyJournal(self.privacy_journal_path)
+
+    def record_privacy(self, conn, ids, owner, action):
+        from .privacy_registry import intent
+
+        return intent(conn, self.privacy_journal, ids, owner, action)
+
+    def complete_privacy(self, identifiers):
+        from .privacy_journal import JournalError
+
+        for identifier in identifiers:
+            if identifier:
+                try:
+                    self.privacy_journal.complete(identifier)
+                except (OSError, JournalError):
+                    # The durable intent still prevents restoration. SQLite has
+                    # committed; do not falsely report that the deletion failed.
+                    logging.getLogger(__name__).warning("privacy_completion_pending")
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.path, timeout=10)
@@ -32,6 +59,8 @@ class Storage:
         return conn
 
     def _initialize(self, settings: dict) -> str:
+        if self.path.with_name(self.path.name + ".restore-quarantine").exists():
+            raise RuntimeError("Restored database is quarantined; activation is not implemented")
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
         try:
             self.path.touch(mode=0o600, exist_ok=False)
@@ -143,6 +172,9 @@ class Storage:
                 )
             memory_v2.integrity_check(conn, check_capture_scope=False)
             memory_versions.integrity_check(conn)
+            from .privacy_registry import ensure
+
+            ensure(conn, self.privacy_journal)
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:

@@ -68,3 +68,8 @@ M1-B1 已将登记的11处 INSERT、4处 UPDATE 接入原事务，保留主表�
 ## 5. M1-B2-A 权限与撤销补充
 
 所有既有writer继续沿M1-B1版本捕获；媒体writer新增受控media_policy并冻结privacy_caps，未更改Schema8或旧迁移。history为独立受信只读管理接口，不替代prepare。revoke_source调用原永久删除闭环；既有纠错、共享撤销和隐私删除不回放事件。视觉影响的对话默认不进入后续通用历史；STT和后续TTS交接保留具体来源ID并复查录入上限。新语义排序、自然遗忘和版本级社会证据演化未实施。完整限制及备份恢复方案见[M1-B2-A](M1-B2-A-history-privacy.md)。
+
+
+## 6. M1-B2-B1 撤销登记接入
+
+MemoryStore的隐私删除/来源撤销、明确纠错、聊天同槽实际更新、共享撤销，以及VoiceChoice偏好变更/初次明确拒绝，均在原SQLite事务内先写独立无正文intent，再写privacy_applied并执行原清理，提交后标完成。重复陈述/无变化/重复删除不新增intent。MemoryStore静态_purge用于隔离恢复重放时不再次生成新撤销或社会事件。旧Storage6固定测试实现不接入新登记，也不修改已发布迁移。备份之后的撤销及未完成intent按[B1](M1-B2-B1-safe-recovery.md)保守清源，不从审计猜最新正确事实。

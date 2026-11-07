@@ -1,8 +1,24 @@
 # 念晴开发进度
 
-更新日期：2026-11-07（Asia/Shanghai）。本轮基线 `46cc43e`、v0.6.0a9/schema8；启动工作区干净，原GitHub main核对一致。仅交付Memory V2 M1-B2-A，当前v0.6.0a10，仍为Schema8。未进入M1-B2-B或其他阶段。
+更新日期：2026-11-07（Asia/Shanghai）。本轮基线`631cb98`、v0.6.0a10/schema8；工作区启动干净，原GitHub main核对一致。仅交付Memory V2 M1-B2-B1，当前v0.6.0a11，仍为Schema8；未进入M1-B2-B2或其他阶段。
 
-## 当前交付：Memory V2 M1-B2-A 历史权限与隐私联动
+## 当前交付：Memory V2 M1-B2-B1 安全恢复检查与删除记录防复活
+
+- 新增独立PrivacyJournal，默认数据库旁的`.privacy.json`、可受信指定可移动路径。记录唯一intent ID、owner/目标memory ID、UTC、Schema、intent/completed及backup/撤销状态、序号/hash链和checkpoint，不含正文、证据、API Key或机器固定路径。它是最小撤销元数据，不是第二套记忆库；仍需保护身份元数据。
+- 既有MemoryStore删除、来源撤销、纠错、同槽更新、共享撤销和VoiceChoice控制偏好写入，按intent fsync→原SQLite清理及applied审计原子提交→completed执行。缺登记/身份不符/未对账intent安全拒绝启动；完成标记失败保留intent，不误报数据库删除从未发生。首次登记仅新基线，不能补造旧删除史。
+- RecoveryManager复用在线备份，新增受控封装并绑定登记：backup_id、真实UTC创建时间、Schema8、SQLite/FK/head/provenance/FTS、文件摘要、有效状态与快照checkpoint。缺封装、坏文件、不兼容Schema、时间/来源不符、失效备份、缺失或非最新可信登记拒绝。
+- 恢复只到全新隔离路径，绝不覆盖当前库。按备份水位后撤销及不确定intent，在隔离副本调用原_purge/_invalidate传播当前/历史/摘要/FTS/人格/社会/目标/活动/QQ依赖清理，不回放旧社会或自主事件；取消旧待执行任务，QQ运行中保留unknown边界，副本关闭出站并保持quarantine，Storage拒绝直接启动。
+- hash链不证明新鲜，恢复必须显式获得来自独立回滚域的可信最新checkpoint。整SSD同时回退DB/登记、手工文件覆盖或旧程序不能声称受到完整防回滚保证。API无法自动证明锚点来源；外部锚点维护/同步、安全解锁、正式激活切换和完全丢失当前库的跨设备引导尚未实现。本轮只测试Linux临时数据，不宣称Windows/SSD断电验收通过。
+
+实际测试：新增登记专项 **25 passed**、隔离恢复专项 **20 passed**；相关原记忆/QQ与新增专项组合 **99 passed**。完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m1b2b1-full.xml`：**1048 passed、0 failed、0 skipped，100.14秒**，包括121项真实AstrBot框架集成；原1003项用例保留并重跑，新增45项。两项旧raw备份测试现保留全部数据/人格/目标/权限断言，增加无独立登记不能启动的安全约束，未把原raw复制等同于已授权恢复激活。真实框架来源撤销测试补查无正文journal。仅1条宿主audioop弃用警告。
+
+检查：Ruff静态及格式76个Python文件通过，运行源码语法、220个本地文档链接/围栏、metadata与冻结lock及Git diff检查通过。Schema1—8迁移正文/安装结构与旧schema6固定fixture经AST/差异核验未改；无新依赖或数据库重置。
+
+限制：当前raw Storage.backup仍为底层复制接口，未登记旧备份不进入新受控恢复；隔离副本准备通过不是正式库已恢复。可访问备份能登记撤销或准备清理副本，不自动擦除所有离线副本/已发QQ/Provider缓存。登记仅文件权限保护、未加密无解锁UI；16MiB/50000条/单intent1024目标的资源上限触发拒绝，可信轮换尚待后续。全部测试使用合成临时数据，未删除真实用户备份、未调用真实QQ或付费服务。
+
+结构、受信API、隔离步骤和现实限制见[专项说明](docs/memory-v2/M1-B2-B1-safe-recovery.md)。停止点：提交推送原GitHub main并核验后立即停止。下一入口M1-B2-B2须用户新指令，优先细分激活前最新登记复核、可信锚点维护及安全切换验收；不自动继续跨设备同步、解锁UI、记忆算法、P6/P7或SSD启动器。精确Git提交和远端状态以最终交付报告为准。
+
+## 历史交付：Memory V2 M1-B2-A 历史权限与隐私联动
 
 - 新增受信历史查询服务和显式`记忆 历史 ID`管理命令。真实消息actor/scope/event/run及运行状态先校验，再分别验证当前root ACL、历史冻结ACL和generated来源；同场景最多20旧版/6000正文字符，返回superseded/corrected状态，不返回evidence、不调用模型、不参加普通FTS或聊天检索。共享当前值不授私人旧史，撤销共享不留旧版本旁路。
 - 新增`记忆 撤销来源 ID`，采用保守永久清源策略，复用原MemoryStore依赖闭包和epoch，清源/全部历史/摘要/FTS/对话及人格、社会、目标、活动、QQ待执行依据；区别纠错保留受限旧史与明确隐私删除。重复操作无新增贡献；审计只记ID、时间、类别和固定结果。

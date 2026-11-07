@@ -218,8 +218,13 @@ async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pendin
     restored = ChatService(runtime.chat.settings, Storage(backup))
     restored.activity.clock = lambda: runtime.now
     restored.social.clock = lambda: runtime.now
-    await restored.start()
-    runtime.services.append(restored)
+    from nianqing.privacy_journal import JournalError
+
+    with pytest.raises(JournalError):
+        await restored.start()
+    assert restored.run_id is None
+    # Preserve all migration/backup data assertions without activating a raw
+    # database copy or replaying its pending platform operations.
     assert await restored.persona.get() == persona
     assert await restored.goals.get(goal.id, route["actor"], route["scope"]) == goal
     assert (await restored.qq.ledger.operation(operation))["status"] == "pending"
