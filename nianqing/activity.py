@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .goals import LEVELS, GoalDraft, GoalService
 from .memory import MemoryStore, ambiguous_statement, tokenize
+from .memory_versions import capture, classify_statement
 from .timeline import Timeline, to_utc
 
 INTERNAL_OWNER = "@nianqing"
@@ -283,6 +284,12 @@ class ActivityEngine:
                         self.now().isoformat(),
                         tokenize(text),
                     ),
+                )
+                capture(
+                    conn,
+                    memory_id,
+                    writer="activity.observe_chat",
+                    source_kind=classify_statement(text),
                 )
             else:
                 memory_id = memory[0]
@@ -1231,6 +1238,12 @@ class ActivityEngine:
             )
             conn.executemany(
                 "INSERT INTO memory_links VALUES(?,?)", [(i, memory_id) for i in evidence]
+            )
+            capture(
+                conn,
+                memory_id,
+                writer="activity.complete",
+                source_kind="system_observation",
             )
             conn.execute(
                 "UPDATE activities SET status='completed',source_event=?,finished_at=?,result=? WHERE id=?",

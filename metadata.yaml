@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
 desc: 念晴角色系统，Memory V2 M1-A 兼容结构与安全迁移基础。
-version: v0.6.0a8
+version: v0.6.0a9
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

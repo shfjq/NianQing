@@ -1,4 +1,4 @@
-"""M1-A schema foundation; no history retrieval or automatic V2 writer is enabled.
+"""Published M1-A schema foundation; runtime capture lives in memory_versions.
 
 Legacy current rows retain their 14-column contract. Companion snapshots are
 invalidated when an unversioned writer changes them, rather than pretending a
@@ -301,7 +301,9 @@ def install(conn: sqlite3.Connection) -> None:
     END""")
 
 
-def integrity_check(conn: sqlite3.Connection, *, require_v2: bool = True) -> None:
+def integrity_check(
+    conn: sqlite3.Connection, *, require_v2: bool = True, check_capture_scope: bool | None = None
+) -> None:
     """Fail closed on SQLite/FK/head inconsistency without exposing private rows."""
     if [row[0] for row in conn.execute("PRAGMA integrity_check")] != ["ok"]:
         raise RuntimeError("SQLite integrity check failed")
@@ -309,7 +311,9 @@ def integrity_check(conn: sqlite3.Connection, *, require_v2: bool = True) -> Non
         raise RuntimeError("SQLite foreign-key check failed")
     if not require_v2:
         return
-    # Every current row is registered, but only migration baselines have a V2 head.
+    if check_capture_scope is None:
+        check_capture_scope = conn.execute("PRAGMA user_version").fetchone()[0] < 8
+    # Unintegrated SQL retains the registration/invalidation fence.
     if conn.execute(
         "SELECT 1 FROM memories m LEFT JOIN memory_v2_meta v ON v.memory_id=m.id WHERE v.memory_id IS NULL LIMIT 1"
     ).fetchone():
@@ -321,10 +325,13 @@ def integrity_check(conn: sqlite3.Connection, *, require_v2: bool = True) -> Non
                SELECT 1 FROM memory_revisions x WHERE x.memory_id=v.memory_id AND x.status='current'))
         LIMIT 1""").fetchone():
         raise RuntimeError("Inconsistent memory revision head")
-    if conn.execute("""SELECT 1 FROM memory_v2_meta v JOIN memory_revisions r ON r.id=v.current_revision_id
+    if conn.execute(
+        """SELECT 1 FROM memory_v2_meta v JOIN memory_revisions r ON r.id=v.current_revision_id
         JOIN memories m ON m.id=v.memory_id
         WHERE r.owner_snapshot!=m.owner OR r.origin_scope_snapshot!=m.origin_scope
-           OR r.scope_at_capture!=m.scope OR r.source_event!=m.source_event
+           OR (? AND r.scope_at_capture!=m.scope) OR r.source_event!=m.source_event
            OR r.content!=m.content OR r.evidence!=m.evidence OR r.epistemic!=m.epistemic
-           OR r.confidence!=m.confidence LIMIT 1""").fetchone():
+           OR r.confidence!=m.confidence LIMIT 1""",
+        (check_capture_scope,),
+    ).fetchone():
         raise RuntimeError("Stale current memory snapshot")

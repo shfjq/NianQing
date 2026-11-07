@@ -2,6 +2,8 @@
 
 基线：`48e8cc2`（运行代码v0.6.0a7/schema6）。本清单登记现有写入点与未来接入责任，不把登记等同于M1-B已实现全量版本化。M1-A不修改事实提取算法、不改变现有kind和14列memories/2列persons契约；精确行号指向基线，后续源码增加行数时按函数名定位。
 
+以上为 M1-A 登记基线；M1-B1（v0.6.0a9/schema8）的实际接入状态见第4节，不能用基线中的“后续”措辞判断当前实现。M0、M1-A 原阶段说明保持不变。
+
 ## 1. 主记忆写入点
 
 | 入口 | 基线SQL位置 | 现实用途与必须保留的契约 | 后续版本化接入责任 |
@@ -40,6 +42,24 @@
 - `ToolService`、TTS/VoiceSend及QQ适配：读取events、memory_epochs和来源记录进行权限/预算/最终写前检查；模型切换不应删除或复制记忆。
 - `TimelineService`：管理真实UTC/恢复幂等，不是外部历史事件时间生成器。
 
-## 4. 后续接入门槛
+## 4. M1-B1 当前覆盖与后续门槛
 
-M1-A只提供结构、迁移快照及安全失效基础。M1-B应逐一给上表入口补写入意图和同事务版本记录，并以每个入口的实际写入测试覆盖；未接入的writer不得被宣称已完整保存未来历史。原检索接口继续以memories当前值为准，历史内容接口在完整版本ACL就绪前不开放。M1-A迁移会为现存条目种一份legacy快照；新legacy INSERT仅登记untracked，UPDATE将快照标legacy_invalidated并清空head/撤回关联，DELETE以外键级联清除伴随版本与边。这是安全失效屏障，不是自动保存所有未来历史，也不对聊天开放历史内容。结构的versioned状态仅用于表达未来受控写入；真正全入口追加版本留M1-B。实际交付及测试以[M1-A进度](../../PROGRESS.md)为准。
+M1-B1 已将登记的11处 INSERT、4处 UPDATE 接入原事务，保留主表列数、稳定ID和当前检索契约。实现见 `memory_versions.py`，结构、语义和迁移细节见 [M1-B1 交付](M1-B1-version-writes-and-provenance.md)。
+
+| 入口 | 当前处理 |
+| --- | --- |
+| `_commit_turn` | 新增首版；实际更新前捕获旧行、更新后追加版本；重复陈述仅记无正文来源回执，旧轮次重放不重建上下文或重复提交回调 |
+| `_correct` | 稳定ID追加明确纠错版本，前版标 corrected；重复事件/同内容不生成无意义版本，保留派生状态撤销 |
+| `_share` | ACL-only 专用处理：保留并恢复 head，不新增事实版本；scope_at_capture 冻结，当前 ACL 始终读 memories |
+| `_summarize` | 首版及保守来源；保留全部 memory_links、min confidence 和来源集合去重 |
+| `_observe_interaction` | 对实际且有审计依据的文本生成经历捕获 system_observation；不宣称平台投递 |
+| `ActivityEngine.observe_chat/_complete` | 分别记录真实陈述来源、实际内部活动结果的首版；原活动去重不变 |
+| `QQSocialService._observe_experience/_receipt` | 真实收到的陈述与适配器回执分别捕获；忽略重复插入后查实际ID，仍区分接口接受、投递和已读 |
+| `VisionService.persist`、`SpeechService.persist/persist_history` | 已落库实际ID与 inferred 版本；语音派生历史保留全部来源依赖，不升级为确定事实 |
+| `VoiceChoiceService.observe_inbound` | 首版与偏好实际变化追加版本；同场景同模式重述不增版本，不吞掉场景变化，拒绝继续约束最终发送 |
+
+来源采用 user_direct/system_observation/third_party/ai_inference/unconfirmed 保守分类，重复次数不增加可信度。Schema 8 新增 provenance 和两个仅存ID的处理回执表；旧快照不猜来源或历史时间。普通更新使用兼容快照 marker，动作以 write_kind 为准，不提前判断复杂冲突。
+
+任意未接入 raw SQL 继续受 M1-A 登记/失效屏障保护：INSERT 登记 untracked，UPDATE 使旧 head 失效并撤下关联，不能把过时快照当 current。受控入口覆盖不等于任意未来插件都已接入；新增 writer 必须显式接线并测试。删除继续通过原闭包及外键清除伴随数据，不重放社会事件。
+
+当前仍不提供历史内容检索。后续 M1-B2 须经用户确认细分，重点完善版本级媒体出站限制、历史 ACL、来源与不可变证据联动及撤销传播；复杂语义变化留 M2。旧备份可能保留已删信息，旧覆写历史无法恢复，同槽变化仍沿用原派生状态撤销语义。实际测试数量及提交结果见 [PROGRESS](../../PROGRESS.md)，不沿用历史测试数宣称本轮通过。

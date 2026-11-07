@@ -11,6 +11,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict
 
 from .memory import MemoryStore, ambiguous_statement, tokenize
+from .memory_versions import before_update, capture, seen_event
 from .qq import QQInbound
 
 PREFERENCE_KEY = "voice:preference"
@@ -87,11 +88,16 @@ class VoiceChoiceService:
             ).rowcount:
                 return
             old = conn.execute(
-                "SELECT id FROM memories WHERE owner=? AND kind='context' AND key=?",
+                "SELECT id,scope,content FROM memories WHERE owner=? AND kind='context' AND key=?",
                 (event.actor, PREFERENCE_KEY),
             ).fetchone()
             content = json.dumps({"mode": mode})
             if old:
+                if seen_event(conn, old["id"], source_id) or (
+                    old["scope"] == event.scope and old["content"] == content
+                ):
+                    return
+                before_update(conn, old["id"])
                 MemoryStore._purge(
                     conn, [i for i in MemoryStore._dependent_ids(conn, [old[0]]) if i != old[0]]
                 )
@@ -109,12 +115,14 @@ class VoiceChoiceService:
                         old[0],
                     ),
                 )
+                identifier = old["id"]
             else:
+                identifier = uuid4().hex
                 conn.execute("INSERT OR IGNORE INTO persons VALUES(?,?)", (event.actor, at))
                 conn.execute(
                     "INSERT INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (
-                        uuid4().hex,
+                        identifier,
                         event.actor,
                         event.scope,
                         event.scope,
@@ -130,6 +138,13 @@ class VoiceChoiceService:
                         tokenize(content),
                     ),
                 )
+            capture(
+                conn,
+                identifier,
+                writer="voice_choice.observe_inbound",
+                source_kind="user_direct",
+                write_kind="update" if old else "initial",
+            )
             MemoryStore._invalidate(conn, event.actor)
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,'voice_preference',?,?)",

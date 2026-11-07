@@ -12,6 +12,16 @@ from uuid import uuid4
 import jieba
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .memory_versions import (
+    before_update,
+    capture,
+    classify_statement,
+    remember_event,
+    remember_turn,
+    restore_acl_head,
+    seen_event,
+    turn_seen,
+)
 from .persona import PersonaService
 from .qq_ledger import QQLedger
 from .storage import Storage, utc_now
@@ -357,6 +367,9 @@ class MemoryStore:
             ).fetchone()
             if event is None:
                 raise ValueError("Memory source event does not exist")
+            if turn_seen(conn, event_id):
+                conn.commit()
+                return True
             conn.execute("INSERT OR IGNORE INTO persons VALUES(?,?)", (owner, now))
             corrected = False
             for draft in drafts:
@@ -378,10 +391,15 @@ class MemoryStore:
                     # Repeated words in distinct real events are separate experiences.
                     identical = None
                 if identical and old is None:
+                    remember_event(conn, identical[0], event_id)
                     continue
                 if old and old["content"] == draft.content:
+                    remember_event(conn, old["id"], event_id)
                     continue
                 if old:
+                    if seen_event(conn, old["id"], event_id):
+                        continue
+                    before_update(conn, old["id"])
                     corrected = True
                     if identical and identical[0] != old["id"]:
                         self._purge(conn, self._dependent_ids(conn, [identical[0]]))
@@ -404,11 +422,19 @@ class MemoryStore:
                             old["id"],
                         ),
                     )
+                    capture(
+                        conn,
+                        old["id"],
+                        writer="memory.commit_turn",
+                        source_kind=classify_statement(prompt),
+                        write_kind="update",
+                    )
                 else:
+                    memory_id = uuid4().hex
                     conn.execute(
                         "INSERT INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                         (
-                            uuid4().hex,
+                            memory_id,
                             owner,
                             scope,
                             scope,
@@ -424,10 +450,16 @@ class MemoryStore:
                             tokenize(draft.content),
                         ),
                     )
+                    capture(
+                        conn,
+                        memory_id,
+                        writer="memory.commit_turn",
+                        source_kind=classify_statement(prompt),
+                    )
             # A reply generated against superseded memory can still quote its old value.
             if turns and not corrected and len(prompt) + len(response) <= chars:
                 conn.execute(
-                    "INSERT INTO dialogue VALUES(?,?,?,?,?,?)",
+                    "INSERT OR IGNORE INTO dialogue VALUES(?,?,?,?,?,?)",
                     (event_id, owner, scope, prompt, response, now),
                 )
             retained, used = [], 0
@@ -442,6 +474,7 @@ class MemoryStore:
                     conn.execute("DELETE FROM dialogue WHERE event_id=?", (row["event_id"],))
             if on_commit is not None:
                 on_commit(conn)
+            remember_turn(conn, event_id)
             conn.commit()
             return True
         except BaseException:
@@ -514,7 +547,8 @@ class MemoryStore:
         conn = self.store._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
-            if self._visible(conn, owner, scope, memory_id) is None:
+            memory = self._visible(conn, owner, scope, memory_id)
+            if memory is None:
                 conn.rollback()
                 return False
             event = conn.execute(
@@ -523,6 +557,15 @@ class MemoryStore:
             ).fetchone()
             if event is None:
                 raise ValueError("Correction must reference a real source event")
+            if (
+                memory["content"] == validated.content
+                or memory["source_event"] == source_event
+                or seen_event(conn, memory_id, source_event)
+            ):
+                remember_event(conn, memory_id, source_event)
+                conn.commit()
+                return True
+            before_update(conn, memory_id)
             self._purge(conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id])
             PersonaService.purge_evidence(conn, [memory_id])
             self._withdraw_social(conn, [memory_id], source_event)
@@ -539,6 +582,13 @@ class MemoryStore:
                     tokenize(content),
                     memory_id,
                 ),
+            )
+            capture(
+                conn,
+                memory_id,
+                writer="memory.correct",
+                source_kind=classify_statement(validated.evidence),
+                write_kind="correction",
             )
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
@@ -567,6 +617,7 @@ class MemoryStore:
                 return None
             target = memory["origin_scope"] if revoke else SHARED
             if target != memory["scope"]:
+                revision_id = before_update(conn, memory_id)
                 if revoke:
                     self._purge_growth(conn, [memory_id], allowed_scope=target)
                 self._purge(
@@ -577,6 +628,7 @@ class MemoryStore:
                     "UPDATE memories SET scope=?,updated_at=? WHERE id=?",
                     (target, utc_now(), memory_id),
                 )
+                restore_acl_head(conn, memory_id, revision_id)
                 self._invalidate(conn, owner)
                 conn.execute(
                     "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
@@ -643,6 +695,7 @@ class MemoryStore:
                 ),
             )
             conn.executemany("INSERT INTO memory_links VALUES(?,?)", [(i, memory_id) for i in ids])
+            capture(conn, memory_id, writer="memory.summarize", source_kind="unconfirmed")
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                 (now, "memory", memory_id, "summary_created"),
@@ -699,6 +752,12 @@ class MemoryStore:
                     now,
                     tokenize(content),
                 ),
+            )
+            capture(
+                conn,
+                memory_id,
+                writer="memory.observe_interaction",
+                source_kind="system_observation",
             )
             conn.commit()
             return memory_id

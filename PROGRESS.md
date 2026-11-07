@@ -1,8 +1,25 @@
 # 念晴开发进度
 
-更新日期：2026-11-06（Asia/Shanghai）。本轮以M0提交48e8cc2、v0.6.0a7/schema6为基线，仅交付Memory V2 M1-A结构与兼容迁移基础。启动工作区干净、远端一致；当前版本v0.6.0a8/schema7，未进入M1-B。
+更新日期：2026-11-07（Asia/Shanghai）。本轮基线 `b9e00c8`、v0.6.0a8/schema7；启动工作区干净，原GitHub main核对一致。仅交付 Memory V2 M1-B1，当前 v0.6.0a9/schema8；未进入M1-B2或其他阶段。
 
-## 当前交付：Memory V2 M1-A（v0.6.0a8 / schema7）
+## 当前交付：Memory V2 M1-B1 自动版本写入与来源管理
+
+- 复用Schema7的版本/head/关联结构；Schema8仅追加provenance、记忆事件去重和完整轮次去重凭据。主memories/persons列契约和稳定ID不变，未引入依赖、第二记忆库、向量/图服务。
+- 聊天新增/实际更新、明确纠错、摘要、自身经历、兴趣/活动、QQ观察/回执、视觉、STT/语音派生和语音偏好均已接入原事务；11处INSERT、4处UPDATE已覆盖（共享走ACL专用恢复，不新增事实版本）。任意未来rawSQL仍只受M1-A登记/失效屏障，新增writer必须接线。
+- 初始版、前后版本与唯一current head持久化，旧版标superseded或corrected；普通重复不增版本或可信度。同事件重试和较旧事件重放不能回退当前值；补充无正文回执，阻止普通重复事件及等值纠错在后续变化后重放，也不复活旧dialogue或重复执行on_commit。
+- 来源区分user_direct/system_observation/third_party/ai_inference/unconfirmed，旧来源保守标未确认；视觉/STT不提升为事实。实际发生/陈述/有效期未知时NULL，received_at仅本地事件认领/处理时间。机械write_kind与旧兼容快照marker分开，不把新内容擅自判断为某种语义冲突。
+- share/revoke冻结原scope_at_capture，以当前memories ACL约束当前读取；无历史内容API。隐私删除沿旧闭环及CASCADE清版本、provenance、记忆级receipt、摘要/索引/上下文和派生状态；完整轮次receipt仅保留事件ID防复活。版本记录不重放情绪、关系或目标事件。
+- 原迁移1—7正文未改；真schema6和schema7副本通过备份、完整性、原子前向升级与故障回滚测试。没有重置用户数据库；开发只用隔离临时数据。schema7备份可复制隔离恢复，并再次前向升级，不能降低user_version冒充回滚。
+
+实际专项：新增 **30 passed、0 failed、0 skipped**（24版本/隐私/幂等 + 6真schema7迁移）；记忆与旧迁移组合104项通过。首轮完整回归973项通过后，补强真实AstrBot纠错版本、活动来源和语音偏好删除断言，并为事件去重查询补索引，最终完整回归：`uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m1b1-final.xml`，**973 passed、0 failed、0 skipped，96.30秒**；保留原943项并增加30项，包含119项真实AstrBot框架集成。不是沿用历史测试结果。仅1条宿主audioop弃用警告。
+
+检查：Ruff静态与格式67个Python文件通过；版本metadata/冻结lock一致，运行源码语法、206个本地文档链接及Git diff检查通过；Schema1—6 Storage迁移正文、Storage迁移7正文、memory_v2.install及建表/触发器AST与b9e00c8对照一致。原schema6 golden fixture未改。
+
+边界：未开放历史查询、版本级媒体出站新契约或复杂语义冲突；同槽变化仍沿原撤销派生状态语义，不宣称自然偏好变化联动已完成。旧备份可能保留后来删除的隐私，跨备份删除对账留M4/P7；丢失的旧覆写历史不能恢复。真实QQ/NapCat/模型仍为替身，框架集成不等于真实投递或识别/音色验收。无需用户提供凭据完成本轮。
+
+具体结构和写入路径见[M1-B1说明](docs/memory-v2/M1-B1-version-writes-and-provenance.md)及[入口清单](docs/memory-v2/writer-inventory.md)。停止点：提交推送原GitHub main并核验远端后立即停止；下一入口M1-B2需用户新指令，优先细分版本级媒体出站限制、不可变来源证据及撤销传播验收，历史读取需完整ACL后才可开放；不提前实施M2—M4/P6/SSD。精确Git提交与远端核验以最终交付报告为准，不预填推送成功。
+
+## 历史交付：Memory V2 M1-A（v0.6.0a8 / schema7）
 
 - 新增memory_revisions、memory_v2_meta、memory_associations三张同库伴随表与严格Pydantic模型；支持版本序号/前版、当前/历史/纠正/撤销状态、来源/可信度/认识性质、多时间字段、七类可空分类及类型化关联基础。memories原14列、persons原2列、旧API及ID不变；没有独立记忆/向量/图数据库。
 - 旧数据每行只回填一份当前legacy快照，冻结owner/来源scope/捕获scope和保守授权标记；原时间保留legacy字段，真实发生/陈述/首次记录/有效期未知时NULL，captured_at仅为迁移时间。inferred不升级，原FTS/共享/隐私和社会/人格/目标来源不改，不重放社会事件。
@@ -120,7 +137,7 @@ Ruff静态/格式检查64个Python文件通过，冻结依赖离线同步、配�
 
 ## P6.2-A 实现与历史验证
 
-以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部Memory V2 M1-A为准。
+以下保留P6.2-A交付时的范围和675项基线，当前交付以顶部Memory V2 M1-B1为准。
 
 预发布 **v0.6.0a2**，继续使用 AstrBot 4.29.4、现有 SQLite schema6、P6.1权限预算和原有Provider，无新增依赖、调度器或记忆数据库。本轮没有部署模型，也没有开发P6.2-B、语音、绘画、音乐、视频、向导或便携启动器。
 

@@ -14,6 +14,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field
 
 from .memory import tokenize
+from .memory_versions import capture
 from .tools import ToolBinding, ToolResult
 from .vision import AstrBotVisualBackend
 
@@ -337,6 +338,15 @@ class SpeechService:
                 tokenize(content),
             ),
         )
+        identifier = conn.execute(
+            "SELECT id FROM memories WHERE owner=? AND scope=? AND kind='context' AND key=?",
+            (
+                observation["actor"],
+                observation["scope"],
+                "speech:" + hashlib.sha256(observation["event_id"].encode()).hexdigest(),
+            ),
+        ).fetchone()[0]
+        capture(conn, identifier, writer="speech.persist", source_kind="ai_inference")
 
     @staticmethod
     def persist_history(conn, actor, scope, event_id, source_ids):
@@ -377,3 +387,4 @@ class SpeechService:
             "INSERT OR IGNORE INTO memory_links VALUES(?,?)",
             [(source, identifier) for source in set(source_ids) if source != identifier],
         )
+        capture(conn, identifier, writer="speech.persist_history", source_kind="ai_inference")

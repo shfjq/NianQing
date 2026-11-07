@@ -101,6 +101,13 @@ async def test_timer_without_chat_performs_real_internal_review(runtime):
     memories = await runtime.chat.memory.list(INTERNAL_OWNER, INTERNAL_SCOPE)
     assert len(memories) == 1 and memories[0]["kind"] == "self_experience"
     assert memories[0]["epistemic"] == "observed"
+    versions = runtime.rows(
+        """SELECT r.memory_id,r.epistemic,p.source_kind,p.writer
+        FROM memory_revisions r JOIN memory_revision_provenance p ON p.revision_id=r.id"""
+    )
+    assert len(versions) == 1 and versions[0]["memory_id"] == memories[0]["id"]
+    assert versions[0]["source_kind"] == "system_observation"
+    assert versions[0]["writer"] == "activity.complete"
     assert runtime.rows("SELECT * FROM dialogue") == []
     decision = runtime.rows("SELECT * FROM activity_decisions")[0]
     assert decision["trigger"] == "timer" and decision["executed"] == 1

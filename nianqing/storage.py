@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from . import memory_v2
+from . import memory_v2, memory_versions
 
 
 def utc_now() -> str:
@@ -15,7 +15,7 @@ def utc_now() -> str:
 
 
 class Storage:
-    SCHEMA_VERSION = 7
+    SCHEMA_VERSION = 8
 
     def __init__(self, path: Path):
         self.path = path
@@ -133,7 +133,16 @@ class Storage:
                     (utc_now(), f"schema_{version}_to_7_integrity_verified"),
                 )
             else:
-                memory_v2.integrity_check(conn)
+                memory_v2.integrity_check(conn, check_capture_scope=version < 8)
+            if version < 8:
+                memory_versions.install(conn)
+                conn.execute("PRAGMA user_version=8")
+                conn.execute(
+                    "INSERT INTO audit(at,category,outcome) VALUES(?,'schema_migration',?)",
+                    (utc_now(), f"schema_{version}_to_8_provenance_verified"),
+                )
+            memory_v2.integrity_check(conn, check_capture_scope=False)
+            memory_versions.integrity_check(conn)
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:

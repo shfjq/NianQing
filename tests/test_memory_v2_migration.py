@@ -157,7 +157,7 @@ async def test_schema6_upgrade_keeps_ids_dependencies_fts_and_core_state(old_dat
     before = snapshot(old_database["path"])
     fts = rows(old_database["path"], "memory_fts")
     store = await upgraded(old_database)
-    assert db_version(store.path) == 7
+    assert db_version(store.path) == Storage.SCHEMA_VERSION
     assert snapshot(store.path) == before
     assert rows(store.path, "memory_fts") == fts
     assert len(rows(store.path, "memories")[0]) == 14
@@ -232,7 +232,7 @@ async def test_backup_is_real_pre_upgrade_schema_and_old_program_can_restore_it(
     assert snapshot(restore) == before
     with pytest.raises(RuntimeError, match="newer"):
         await LegacyStorage(store.path).initialize(Settings().model_dump())
-    assert db_version(store.path) == 7
+    assert db_version(store.path) == Storage.SCHEMA_VERSION
 
 
 async def test_upgrade_is_idempotent_and_does_not_seed_fake_old_versions(old_database):
@@ -293,7 +293,7 @@ async def test_migration_failure_rolls_back_and_keeps_valid_old_backup(
     assert snapshot(store.last_migration_backup) == before
 
 
-async def test_correction_and_share_invalidate_shadow_head_without_recalling_old_value(
+async def test_correction_versions_migrated_head_without_recalling_old_value(
     old_database,
 ):
     store = await upgraded(old_database)
@@ -312,13 +312,15 @@ async def test_correction_and_share_invalidate_shadow_head_without_recalling_old
         for row in rows(store.path, "memory_v2_meta")
         if row["memory_id"] == old_database["fact"]
     )
-    assert meta["current_revision_id"] is None and meta["capture_state"] == "legacy_changed"
-    revision = next(
+    assert meta["current_revision_id"] is not None and meta["capture_state"] == "versioned"
+    revisions = [
         row
         for row in rows(store.path, "memory_revisions")
         if row["memory_id"] == old_database["fact"]
-    )
-    assert revision["status"] == "legacy_invalidated"
+    ]
+    assert [row["status"] for row in revisions] == ["corrected", "current"]
+    assert revisions[1]["id"] == meta["current_revision_id"]
+    assert revisions[1]["content"] == "我只喜欢白开水"
     with store._connect() as conn:
         memory_v2.integrity_check(conn)
 
@@ -348,7 +350,7 @@ async def test_privacy_delete_removes_all_snapshot_versions_and_typed_edges(old_
         memory_v2.integrity_check(conn)
 
 
-async def test_new_legacy_writes_are_registered_untracked_without_claiming_full_capture(
+async def test_chat_writes_are_versioned_after_compatible_migration(
     old_database,
 ):
     store = await upgraded(old_database)
@@ -370,10 +372,11 @@ async def test_new_legacy_writes_are_registered_untracked_without_claiming_full_
         metadata = next(
             row for row in rows(store.path, "memory_v2_meta") if row["memory_id"] == new["id"]
         )
-        assert metadata["capture_state"] == "untracked" and metadata["current_revision_id"] is None
-        assert not any(
-            row["memory_id"] == new["id"] for row in rows(store.path, "memory_revisions")
-        )
+        assert metadata["capture_state"] == "versioned"
+        revisions = [
+            row for row in rows(store.path, "memory_revisions") if row["memory_id"] == new["id"]
+        ]
+        assert len(revisions) == 1 and revisions[0]["id"] == metadata["current_revision_id"]
     finally:
         await chat.close()
 

@@ -14,6 +14,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from .memory import tokenize
+from .memory_versions import capture
 from .tools import ToolBinding, ToolResult
 
 
@@ -413,3 +414,12 @@ class VisionService:
                 tokenize(content),
             ),
         )
+        identifier = conn.execute(
+            "SELECT id FROM memories WHERE owner=? AND scope=? AND kind='context' AND key=?",
+            (
+                observation["actor"],
+                observation["scope"],
+                "vision:" + hashlib.sha256(observation["event_id"].encode()).hexdigest(),
+            ),
+        ).fetchone()[0]
+        capture(conn, identifier, writer="vision.persist", source_kind="ai_inference")

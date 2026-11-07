@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from .appraisal import rule_appraise
 from .goals import GoalService
 from .memory import MemoryStore, ambiguous_statement, tokenize
+from .memory_versions import capture, classify_statement
 from .qq_adapter import QQAdapter
 from .qq_ledger import QQLedger
 from .qq_policy import PolicyState, valid_qq_id
@@ -298,6 +299,12 @@ class QQSocialService:
                     now,
                     tokenize(quote),
                 ),
+            )
+            capture(
+                conn,
+                mid,
+                writer="qq.observe_experience",
+                source_kind=classify_statement(event.text),
             )
             if self.settings.affect_enabled:
                 self.social.apply(
@@ -709,9 +716,15 @@ class QQSocialService:
                     tokenize(text),
                 ),
             )
+            # INSERT OR IGNORE may retain a previous receipt and its stable ID.
+            mid = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND kind='self_experience' AND key=?",
+                (row["actor"], row["scope"], identifier),
+            ).fetchone()[0]
             for source in row["evidence"]:
                 if MemoryStore._visible(conn, row["actor"], row["scope"], source):
                     conn.execute("INSERT OR IGNORE INTO memory_links VALUES(?,?)", (source, mid))
+            capture(conn, mid, writer="qq.receipt", source_kind="system_observation")
 
         await self.ledger.db(record)
 

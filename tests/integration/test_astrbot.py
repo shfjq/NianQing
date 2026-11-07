@@ -327,6 +327,19 @@ async def test_p2_correction_replaces_fact_and_removes_stale_context(loaded_plug
     current = await plugin.service.memory.list(actor, scope)
     assert any("咖啡" in item["content"] for item in current)
     assert all("乌龙茶" not in item["content"] for item in current)
+    # The real command pipeline must persist history without feeding it back to
+    # the Provider as a current fact.
+    with plugin.service.store._connect() as conn:
+        versions = conn.execute(
+            """SELECT r.memory_id,r.status,p.write_kind,p.writer
+            FROM memory_revisions r JOIN memory_revision_provenance p ON p.revision_id=r.id
+            WHERE r.memory_id=? ORDER BY r.revision_no""",
+            (memory_id,),
+        ).fetchall()
+    assert [row["status"] for row in versions] == ["corrected", "current"]
+    assert [row["write_kind"] for row in versions] == ["initial", "correction"]
+    assert versions[1]["writer"] == "memory.correct"
+    assert {row["memory_id"] for row in versions} == {memory_id}
 
 
 async def test_p2_deleting_source_removes_derived_summary_and_context(loaded_plugin):

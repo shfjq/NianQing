@@ -57,6 +57,13 @@ async def test_preference_single_authority_other_contacts_and_deletion(rig):
         m for m in await chat.memory.list(event.actor, event.scope) if m["key"] == PREFERENCE_KEY
     ]
     assert len(rows) == 1
+    with chat.store._connect() as conn:
+        revisions = conn.execute(
+            """SELECT r.id,p.source_kind FROM memory_revisions r
+            JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE r.memory_id=?""",
+            (rows[0]["id"],),
+        ).fetchall()
+    assert len(revisions) == 1 and revisions[0]["source_kind"] == "user_direct"
     await chat.qq.observe(event)
     assert (
         len(
@@ -77,6 +84,10 @@ async def test_preference_single_authority_other_contacts_and_deletion(rig):
     context = await chat.memory.prepare(group.actor, group.scope, "语音")
     assert "不要给我" not in str(context.memories)
     assert await chat.memory.delete(event.actor, event.scope, rows[0]["id"])
+    with chat.store._connect() as conn:
+        assert not conn.execute(
+            "SELECT 1 FROM memory_revisions WHERE memory_id=?", (rows[0]["id"],)
+        ).fetchone()
     assert await chat.voice_choice.allowed(event.actor)
     await chat.qq.observe(event)  # Old event cannot resurrect a deleted preference.
     assert await chat.voice_choice.allowed(event.actor)
