@@ -73,3 +73,10 @@ M1-B1 已将登记的11处 INSERT、4处 UPDATE 接入原事务，保留主表�
 ## 6. M1-B2-B1 撤销登记接入
 
 MemoryStore的隐私删除/来源撤销、明确纠错、聊天同槽实际更新、共享撤销，以及VoiceChoice偏好变更/初次明确拒绝，均在原SQLite事务内先写独立无正文intent，再写privacy_applied并执行原清理，提交后标完成。重复陈述/无变化/重复删除不新增intent。MemoryStore静态_purge用于隔离恢复重放时不再次生成新撤销或社会事件。旧Storage6固定测试实现不接入新登记，也不修改已发布迁移。备份之后的撤销及未完成intent按[B1](M1-B2-B1-safe-recovery.md)保守清源，不从审计猜最新正确事实。
+
+
+## 7. M1-B2-C1 变化/待核实入口
+
+原11处INSERT/4处UPDATE是M1-A登记基线。本轮新增memory_claims.pending_claim受控context/inferred写入，仍同事务capture；自然变化的memory_invalidation退休过时派生，不重放实际经历。_commit_turn与受信_correct记录固定memory_change分类元数据；模型只交原文候选，不能选source_kind或变化类型。删除/纠错/共享撤销仍登记独立privacy intent，恢复预检与正式激活关闭保持。
+
+自然变化保留人格/社会和完成记录；若原证据为将被退休的摘要，将其evidence IDs重挂到仍存续的真实来源（包括persona_history），不改变形成时间、进度或结果，保持日后隐私删除可达。明确错误、隐私删除和源撤销继续清失效依据；privacydelete还检查所有历史source_event以撤旧同意。完整不可变证据版本及复杂历史定位仍待后续。细节见[C1](M1-B2-C1-fact-changes.md)。

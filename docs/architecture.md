@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-当前Memory V2完成[M1-B2-B2-A最新登记与安全切换预检](memory-v2/M1-B2-B2-A-preflight.md)，仍使用Schema8。隔离候选的原登记水位与最终摘要由当前角色audit独立绑定，预检在固定锁顺序下复核，任何新撤销都使旧候选失效。结果不包含可复用激活许可，正式切换仍未实施；P0—P6.3-B3保留。
+当前完成[Memory V2 M1-B2-C1](memory-v2/M1-B2-C1-fact-changes.md)，Schema仍8。受控规则以原文证据区分真实变化与纠错，未知冲突进入inferred待核实记录，不覆盖当前事实。自然变化保留合法经历，当前失效派生与计划保守清理；正式恢复仍关闭。[V2.1六项长期目标](memory-v2/Memory-V2.1-long-term-plan.md)仅作为后续路线，不替代已完成阶段与未完成安全工作。
 
 本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为P6.3-B1固定音色TTS生成，第十七节为P6.3-B2受控QQ语音发送，第十八节为本轮P6.3-B3保守语音选择。更复杂的语音策略、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 
@@ -437,3 +437,10 @@ Storage取得写锁后先独立读连接online备份并只读验证，再在同�
 prepare成功时写入recovery_prepared审计，并原子补全隔离marker的准备ID、原checkpoint及最终候选摘要；不能仅改候选或调用参数来自证已清理。preflight_restore按当前DB写锁→本进程journal锁→候选DB写锁复核来源、摘要、SQLite/FTS/版本、关闭状态及已处理撤销；源DB忙时安全拒绝。登记head变化必须重新准备，不允许将新head贴到旧候选。
 
 成功审计按准备ID幂等，拒绝仅记固定脱敏结果；异常回滚/释放锁，原库不替换。返回activation_enabled=False、requires_revalidation=True，报告不是激活票据。未来正式切换仍需停出站并持锁复核直到切换完成，未在本轮实现。跨进程登记同步、外部锚点新鲜度和整盘回退限制沿B1保留。
+
+
+## 25. Memory V2 M1-B2-C1：受控变化判断
+
+memory_changes只判断原句/证据，模型提取是候选；当前写入沿原事务、身份、epoch与去重。Schema8已有temporal_update/preference_change/opinion_change/fact_correction/unresolved_conflict用于版本，完整分类另以无正文memory_change审计关联revision。memory_claims将冲突/猜测留在同speaker/scope的context/inferred，人物名字不转换成当事人确认。
+
+memory_invalidation仅退休过时当前摘要与未执行计划，保留根社会/人格和完成经历；清理摘要时保留完成证据的存续源ID，确保未来隐私删除仍能传播。纠错撤销错误当前依据，隐私删除检查全部版本源并清所有派生。完整不可变证据与时间语义仍未实现，详见[C1边界](memory-v2/M1-B2-C1-fact-changes.md)。原恢复代码、激活关闭与独立检查点条件不变。

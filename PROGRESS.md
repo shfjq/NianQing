@@ -1,8 +1,25 @@
 # 念晴开发进度
 
-更新日期：2026-11-07（Asia/Shanghai）。本轮基线`7ea5d30`、v0.6.0a11/schema8；启动工作区干净。仅交付Memory V2 M1-B2-B2-A，当前v0.6.0a12，仍为Schema8；不启用正式恢复，不自动进入其他阶段。
+更新日期：2026-11-07（Asia/Shanghai）。本轮基线`eada515`、v0.6.0a12/schema8；工作区启动干净、原GitHub main已核对一致。仅交付Memory V2 M1-B2-C1，当前v0.6.0a13，Schema仍8；未进入C2或其他阶段。
 
-## 当前交付：Memory V2 M1-B2-B2-A 最新删除登记与安全切换预检
+## 当前交付：Memory V2 M1-B2-C1 事实变化识别与历史认知修正
+
+- 新增[Memory V2.1长期计划](docs/memory-v2/Memory-V2.1-long-term-plan.md)，逐项对照六核心能力的已有基础、需增强/未实现和技术路线。明确FTS非完整语义检索、摘要非完整巩固、事件链和自然遗忘尚未实现，保留原阶段历史及全部恢复安全待办。
+- 新增受控memory_changes/Pydantic判断：新事实、兼容补充、明确状态变化、偏好、明确观点改变、匹配目标的纠错、来源冲突和未确认意向。只以真实原句及证据判断，模型提取仍仅候选，无新增LLM或外部工具调用。
+- A搬迁保留旧版superseded，当前同ID更新上海；B对当前北京的明确否定走fact_correction，前版corrected，撤销错误当前依据；C计划不改现住所；D第三方猜测留原speaker/scope的context/inferred，不建假人物或冒充当事人确认。不同主体、无变化证据或复杂观点保持pending。
+- 原Schema8表/字段/ID保留；现有change_kind记录变化，完整分类记无正文memory_change审计。新claim使用原context/capture/provenance，人类直接冲突、转述和未确认信息与AI推断分开，但均不能当确认依据；普通事实检索不含pending或旧版。重复/明显同义和旧事件不增版本/可信度。旧已知时间保留，未知发生/有效期不猜。
+- 自然变化不撤合法根社会事件/同意，不清已形成的人格、真实完成目标/活动/observed经历；退休过时当前摘要并取消旧值驱动的未执行计划，进度/结果不重算。摘要源被清理时，保留记录（含persona_history）的证据重挂存续来源ID，防未来隐私删除断链。明确纠错仍清错误依赖；隐私删除全清并撤全部历史来源的关系同意。
+- 原独立撤销登记继续记录旧快照失效，恢复仍保守清源。M1-B2-B2-A恢复代码、候选绑定/最新head/锁和拒绝策略保留，正式恢复激活继续关闭，跨设备/Windows/SSD未验收事项不删减。
+
+实际验证：新增规则27项、认知与依赖27项、真实AstrBot端到端1项，共新增55项；原source-type专项加强为third_party/uncertain必须pending/inferred而非reported。首轮完整1115项通过；随后补强历史consent、人类冲突归因、受信模糊纠错拒绝和真实框架用例，交付前再修复摘要人格依赖连续性（人格/认知组合45项通过）。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m1b2c1-final.xml`：**1119 passed、0 failed、0 skipped，106.42秒**，含122项真实AstrBot框架集成；原1064项用例保留并重跑。仅1条宿主audioop弃用警告。
+
+检查：Ruff静态与格式83个Python文件通过；242个本地文档链接/围栏、运行语法、metadata/冻结lock和Git diff检查通过。Schema1—8安装迁移与旧schema6固定fixture未改；恢复、预检、独立登记模块与eada515完全一致，activation保持关闭。无新依赖、数据表/列、数据库重建或数据批量重判。
+
+边界：句式覆盖有限，复杂指代/话题、任一旧版精确纠错、完整不可变证据版本与时间推断仍待后续；旧数据不批量改判，不重建丢失历史。不开发事件链、排序、巩固、自然遗忘或新的QQ/语音/SSD功能。所有测试为可复现合成数据；SQLite和AstrBot真实，QQ/模型替身，未使用真实账号、付费API或真实外部环境验收。本轮无需用户提供凭据。
+
+阶段实现与限制见[C1说明](docs/memory-v2/M1-B2-C1-fact-changes.md)。提交推送原GitHub main并核验干净后立即停止；C2建议从pending的受信确认/撤销及精确证据版本关联细分，必须等待用户新指令；正式恢复安全任务继续单独保留，不自动启用。精确Git提交及同步以交付报告为准。
+
+## 历史交付：Memory V2 M1-B2-B2-A 最新删除登记与安全切换预检
 
 - prepare完成后，当前角色audit中的recovery_prepared绑定准备ID、原登记checkpoint、来源backup和最终候选文件摘要，并原子补全quarantine marker。旧B1未绑定准备需新路径重新prepare；不能只修改候选/marker/report来自证已清理。
 - 新增受信维护API preflight_restore，固定取锁顺序为当前DB写锁（busy_timeout=0安全拒绝）→本进程journal checked_checkpoint锁→候选DB写锁。复核外部最新head、当前绑定/撤销已处理证据、候选hash、Schema/FK/FTS/版本和关闭配置/停用队列；检查末再次验证。

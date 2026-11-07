@@ -20,6 +20,7 @@ from .memory import (
     ambiguous_statement,
     rule_extract,
 )
+from .memory_changes import controlled_drafts
 from .persona import PersonaService
 from .privacy_journal import JournalError
 from .qq import QQSocialService
@@ -195,6 +196,11 @@ class ChatService:
                 drafts = []
                 if self.settings.automatic_extraction:
                     drafts = rule_extract(prompt)
+                    by_slot = {(d.kind, d.key): d for d in drafts}
+                    for values in controlled_drafts(prompt):
+                        draft = MemoryDraft.model_validate(values)
+                        by_slot[(draft.kind, draft.key)] = draft
+                    drafts = list(by_slot.values())
                     if extract is not None and not ambiguous_statement(prompt):
                         try:
                             payload = json.dumps(
@@ -432,7 +438,7 @@ class ChatService:
                 return (
                     "历史记录仅供核对，不作为当前事实：\n"
                     + "\n".join(
-                        f"v{r['revision_no']} [{r['status']}/{r['epistemic']}/{r['source_kind']}] {r['content']}"
+                        f"v{r['revision_no']} [{r['status']}/{r['epistemic']}/{r['source_kind']}/{r['change_kind']}] {r['content']}"
                         for r in revisions
                     )
                     if revisions
@@ -467,7 +473,7 @@ class ChatService:
                 return (
                     "已纠正记忆并清理旧摘要和上下文。"
                     if corrected
-                    else "未找到当前场景有权操作的记忆。"
+                    else "未找到当前场景有权操作的记忆，或纠错信息仍需核实；当前事实未修改。"
                 )
             if command in {"共享", "取消共享"} and len(parts) == 3:
                 changed = await self.memory.share(

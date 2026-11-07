@@ -15,7 +15,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .memory_v2 import MemoryRevision
+from .memory_v2 import ChangeKind, MemoryRevision
 
 SourceKind = Literal[
     "user_direct", "system_observation", "third_party", "ai_inference", "unconfirmed"
@@ -182,13 +182,14 @@ def capture(
     writer: str,
     source_kind: SourceKind,
     write_kind: WriteKind = "initial",
+    change_kind: ChangeKind | None = None,
 ) -> str | None:
     """Capture a successful SQL write in its caller's transaction; does not commit.
 
     Unknown real-world, assertion and validity times stay NULL. events.created_at
     is only a local receipt/processing record, never the reported event time.
-    The old CHECK-compatible change_kind is a compatibility snapshot marker;
-    provenance.write_kind alone labels initial/update intent until M2 semantics.
+    Neutral snapshots retain the CHECK-compatible legacy marker. C1 writers
+    supply only rule-checked semantic change kinds; write_kind stays mechanical.
     """
     if not conn.in_transaction:
         raise RuntimeError("Memory capture requires a caller transaction")
@@ -215,7 +216,11 @@ def capture(
     if event is None:
         raise ValueError("Memory source event does not exist")
     if row["epistemic"] == "inferred":
-        source_kind = "ai_inference"
+        allowed = {"third_party", "unconfirmed", "ai_inference"}
+        if writer == "memory.pending_claim":
+            allowed.add("user_direct")
+        if source_kind not in allowed:
+            source_kind = "ai_inference"
     elif source_kind == "ai_inference":
         raise ValueError("Inferred source must retain inferred epistemic status")
     now = datetime.now(UTC)
@@ -229,7 +234,8 @@ def capture(
         memory_id=memory_id,
         revision_no=latest["revision_no"] + 1 if latest else 1,
         previous_revision_id=latest["id"] if latest else None,
-        change_kind="fact_correction" if write_kind == "correction" else "legacy_current_snapshot",
+        change_kind=change_kind
+        or ("fact_correction" if write_kind == "correction" else "legacy_current_snapshot"),
         source_event=row["source_event"],
         owner_snapshot=row["owner"],
         origin_scope_snapshot=row["origin_scope"],
@@ -294,6 +300,8 @@ def restore_acl_head(conn: sqlite3.Connection, memory_id: str, revision_id: str 
 def integrity_check(conn: sqlite3.Connection) -> None:
     if conn.execute("""SELECT 1 FROM memory_revisions r
         LEFT JOIN memory_revision_provenance p ON p.revision_id=r.id
-        WHERE p.revision_id IS NULL OR (r.epistemic='inferred' AND p.source_kind!='ai_inference')
+        WHERE p.revision_id IS NULL OR (r.epistemic='inferred'
+          AND p.source_kind NOT IN ('ai_inference','third_party','unconfirmed')
+          AND NOT (p.source_kind='user_direct' AND p.writer='memory.pending_claim'))
         LIMIT 1""").fetchone():
         raise RuntimeError("Inconsistent memory revision provenance")

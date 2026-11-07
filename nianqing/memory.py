@@ -12,6 +12,9 @@ from uuid import uuid4
 import jieba
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .memory_changes import ChangeDecision, classify_change
+from .memory_claims import pending_claim, record_change
+from .memory_invalidation import retire_current
 from .memory_versions import (
     before_update,
     capture,
@@ -223,7 +226,12 @@ class MemoryStore:
         conn.executemany("DELETE FROM activity_triggers WHERE memory_id=?", [(i,) for i in ids])
 
     @staticmethod
-    def _withdraw_social(conn, ids: list[str], revision_event: str | None = None) -> None:
+    def _withdraw_social(
+        conn,
+        ids: list[str],
+        revision_event: str | None = None,
+        source_events: list[str] | None = None,
+    ) -> None:
         if not ids:
             return
         marks = ",".join("?" for _ in ids)
@@ -231,10 +239,31 @@ class MemoryStore:
             row[0]
             for row in conn.execute(f"SELECT source_event FROM memories WHERE id IN ({marks})", ids)
         ]
-        conn.execute(
-            f"UPDATE social_events SET active=0,revision_event=? WHERE memory_id IN ({marks})",
-            [revision_event, *ids],
-        )
+        if source_events is None and conn.execute("PRAGMA user_version").fetchone()[0] >= 7:
+            sources = list(
+                set(sources)
+                | {
+                    row[0]
+                    for row in conn.execute(
+                        f"SELECT source_event FROM memory_revisions WHERE memory_id IN ({marks})",
+                        ids,
+                    )
+                }
+            )
+        if source_events is not None:
+            sources = list(set(source_events))
+            event_marks = ",".join("?" for _ in sources)
+            if not sources:
+                return
+            conn.execute(
+                f"UPDATE social_events SET active=0,revision_event=? WHERE memory_id IN ({marks}) AND event_id IN ({event_marks})",
+                [revision_event, *ids, *sources],
+            )
+        else:
+            conn.execute(
+                f"UPDATE social_events SET active=0,revision_event=? WHERE memory_id IN ({marks})",
+                [revision_event, *ids],
+            )
         for source in sources:
             conn.execute(
                 "UPDATE relationship_consents SET active=0 WHERE user_event=? OR character_event=?",
@@ -417,6 +446,7 @@ class MemoryStore:
                 return True
             conn.execute("INSERT OR IGNORE INTO persons VALUES(?,?)", (owner, now))
             corrected = False
+            pending_ids = []
             for draft in drafts:
                 # No model-selected ownership, sharing, epistemic authority or role experience.
                 if (
@@ -424,10 +454,37 @@ class MemoryStore:
                     or draft.evidence not in prompt
                 ):
                     continue
+                # The quoted user evidence, not a model paraphrase, is the
+                # content authority. Ownership and uncertainty stay server-side.
+                draft = draft.model_copy(update={"content": draft.evidence})
                 old = conn.execute(
-                    "SELECT id,content FROM memories WHERE owner=? AND scope=? AND kind=? AND key=?",
+                    "SELECT * FROM memories WHERE owner=? AND scope=? AND kind=? AND key=?",
                     (owner, scope, draft.kind, draft.key),
                 ).fetchone()
+                decision = classify_change(
+                    old=dict(old) if old else None,
+                    content=draft.content,
+                    evidence=draft.evidence,
+                    statement=prompt,
+                    kind=draft.kind,
+                    key=draft.key,
+                )
+                if decision.pending:
+                    pending_ids.append(
+                        pending_claim(
+                            conn,
+                            owner,
+                            scope,
+                            event_id,
+                            draft,
+                            decision,
+                            old["id"] if old else None,
+                        )
+                    )
+                    continue
+                if old and decision.reason.startswith("same_"):
+                    remember_event(conn, old["id"], event_id)
+                    continue
                 identical = conn.execute(
                     "SELECT id FROM memories WHERE owner=? AND scope IN (?,?) AND content=?",
                     (owner, scope, SHARED, draft.content),
@@ -456,11 +513,14 @@ class MemoryStore:
                     corrected = True
                     if identical and identical[0] != old["id"]:
                         self._purge(conn, self._dependent_ids(conn, [identical[0]]))
-                    affected = self._dependent_ids(conn, [old["id"]])
-                    self._purge(conn, [i for i in affected if i != old["id"]])
-                    PersonaService.purge_evidence(conn, [old["id"]])
-                    self._withdraw_social(conn, [old["id"]], event_id)
-                    self._purge_growth(conn, [old["id"]])
+                    if decision.category == "correction":
+                        affected = self._dependent_ids(conn, [old["id"]])
+                        self._purge(conn, [i for i in affected if i != old["id"]])
+                        PersonaService.purge_evidence(conn, [old["id"]])
+                        self._withdraw_social(conn, [old["id"]], event_id, [old["source_event"]])
+                        self._purge_growth(conn, [old["id"]])
+                    else:
+                        retire_current(conn, old["id"], event_id)
                     self._invalidate(conn, owner)
                     conn.execute(
                         "UPDATE memories SET content=?,evidence=?,source_event=?,confidence=?,epistemic='reported',occurred_at=?,updated_at=?,tokens=? WHERE id=?",
@@ -475,13 +535,15 @@ class MemoryStore:
                             old["id"],
                         ),
                     )
-                    capture(
+                    revision = capture(
                         conn,
                         old["id"],
                         writer="memory.commit_turn",
-                        source_kind=classify_statement(prompt),
-                        write_kind="update",
+                        source_kind=decision.source_kind,
+                        write_kind="correction" if decision.category == "correction" else "update",
+                        change_kind=decision.change_kind,
                     )
+                    record_change(conn, old["id"], revision, decision)
                 else:
                     memory_id = uuid4().hex
                     conn.execute(
@@ -503,11 +565,21 @@ class MemoryStore:
                             tokenize(draft.content),
                         ),
                     )
-                    capture(
+                    revision = capture(
                         conn,
                         memory_id,
                         writer="memory.commit_turn",
-                        source_kind=classify_statement(prompt),
+                        source_kind=decision.source_kind,
+                        change_kind=decision.change_kind,
+                    )
+                    record_change(conn, memory_id, revision, decision)
+            for pending_id in set(pending_ids):
+                if conn.execute("SELECT 1 FROM memories WHERE id=?", (pending_id,)).fetchone():
+                    conn.execute(
+                        """INSERT OR IGNORE INTO memory_links(source_id,derived_id)
+                        SELECT id,? FROM memories WHERE owner=? AND scope=? AND source_event=?
+                          AND kind!='context' AND id!=?""",
+                        (pending_id, owner, scope, event_id, pending_id),
                     )
             # A reply generated against superseded memory can still quote its old value.
             if turns and not corrected and len(prompt) + len(response) <= chars:
@@ -631,6 +703,21 @@ class MemoryStore:
             ).fetchone()
             if event is None:
                 raise ValueError("Correction must reference a real source event")
+            proposed = classify_change(
+                old=dict(memory),
+                content=validated.content,
+                evidence=validated.evidence,
+                statement=validated.evidence,
+                kind=memory["kind"],
+                key=memory["key"],
+            )
+            if proposed.pending and proposed.reason not in {
+                "same_slot_relation_unproven",
+                "residence_transition_unproven",
+            }:
+                pending_claim(conn, owner, scope, source_event, validated, proposed, memory_id)
+                conn.commit()
+                return False
             if (
                 memory["content"] == validated.content
                 or memory["source_event"] == source_event
@@ -645,7 +732,7 @@ class MemoryStore:
             )
             self._purge(conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id])
             PersonaService.purge_evidence(conn, [memory_id])
-            self._withdraw_social(conn, [memory_id], source_event)
+            self._withdraw_social(conn, [memory_id], source_event, [memory["source_event"]])
             self._purge_growth(conn, [memory_id])
             self._invalidate(conn, owner)
             conn.execute(
@@ -660,12 +747,24 @@ class MemoryStore:
                     memory_id,
                 ),
             )
-            capture(
+            revision = capture(
                 conn,
                 memory_id,
                 writer="memory.correct",
                 source_kind=classify_statement(validated.evidence),
                 write_kind="correction",
+            )
+            record_change(
+                conn,
+                memory_id,
+                revision,
+                ChangeDecision(
+                    category="correction",
+                    reason="explicit_correction_command",
+                    source_kind=classify_statement(validated.evidence),
+                    pending=False,
+                    change_kind="fact_correction",
+                ),
             )
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",

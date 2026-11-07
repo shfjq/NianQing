@@ -82,6 +82,7 @@ def read_history(conn, owner, scope, memory_id, *, request_event, run_id, settin
                     "epistemic",
                     "confidence",
                     "source_kind",
+                    "change_kind",
                     "source_event",
                     "event_time_start",
                     "event_time_end",

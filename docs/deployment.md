@@ -1,6 +1,6 @@
-# 安装、配置与 Memory V2 M1-B2-B2-A 验收
+# 安装、配置与 Memory V2 M1-B2-C1 验收
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a12，单实例、单QQ、单角色。此预发布保留P6.3-B3并增加M1-B2-B2-A最新登记与候选切换预检，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a13，单实例、单QQ、单角色。此预发布保留P6.3-B3并增加M1-B2-C1受控事实变化与认知修正，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 ## P6.2-B 发送配置与实际结果
 
@@ -92,6 +92,12 @@ QQAdapter使用官方Record把规范PCM WAV转为WAV/base64再经原OneBot发送
 
 生成与发送分别查看event.extra的nianqing_tts_result、nianqing_voice_send_result和原QQ操作账本。sent+message_id表示平台API产生回执，不表示收到、已读或听到；unknown不可点击重试同一来源。重启不恢复内存音频、不补发过期队列。真实QQ/NapCat验收需用户明确提供授权账号/测试私聊与群，当前替身通过不能称上线。接口与边界见[调查](research/p6-3b2-voice.md)。
 
+## M1-B2-C1 认知写入
+
+仍使用Schema8，不新增表或迁移。明确搬家/偏好变化保留合法旧版；无法验证的新旧关系只留待核实，不覆当前事实。可用原记忆列表/受信历史核对，inferred候选不会成为普通事实检索、人格或目标的确认依据；复杂历史目标纠错可能需要进一步确认。当前已有数据不批量改判，旧二进制不保证理解新增归因，使用v0.6.0a13验收。
+
+独立撤销登记和恢复预检继续执行，正式恢复激活仍关闭；C1不要求新Provider、真实账号、付费API或新配置。具体句式与限制见[C1说明](memory-v2/M1-B2-C1-fact-changes.md)，V2.1未来目标不表示本轮已实现。
+
 ## M1-B2-B2-A 预检入口
 
 受信维护代码可调用`await manager.preflight_restore(prepared, trusted_checkpoint=trusted_latest_checkpoint)`，每次须取得独立来源的最新可信水位。结果仍为隔离候选，activation_enabled恒False，不得据旧结果删除marker或覆盖正式库。新删除/撤权后须新路径重新prepare再预检，不能只替换旧报告的head。
@@ -122,7 +128,7 @@ QQAdapter使用官方Record把规范PCM WAV转为WAV/base64再经原OneBot发送
 
 按 [AstrBot 官方文档](https://docs.astrbot.app/)准备宿主。QQ 接入复用 AstrBot `aiocqhttp` 和用户部署的 NapCat/OneBot；不提供登录凭据、独立后台或另一套模型客户端。保护宿主管理界面认证，不公开免密管理端口。
 
-本轮基线M1-B2-B1 v0.6.0a11/schema8、`7ea5d30`、1048项；本轮实际测试不沿用该计数。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a12，不用旧版本替代。
+本轮基线M1-B2-B2-A v0.6.0a12/schema8、`eada515`、1064项；本轮实际测试不沿用该计数。本轮同步以[进度](../PROGRESS.md)和交付报告为准；先核对metadata中的v0.6.0a13，不用旧版本替代。
 
 目标目录不存在时，可从同一仓库安装已推送代码，在 AstrBot 根目录执行：
 
@@ -138,7 +144,7 @@ git clone https://github.com/shfjq/NianQing.git data/plugins/astrbot_plugin_nian
 python -m pip install -r data/plugins/astrbot_plugin_nianqing/requirements.txt
 ```
 
-容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a12和初始化日志，保留完整nianqing包及vendor许可。
+容器/虚拟环境应在对应环境内执行。插件仍需要Python SQLite的FTS5和jieba；若FTS5不可用，应更换支持的Python/SQLite，不删除表或跳过索引。加载后确认v0.6.0a13和初始化日志，保留完整nianqing包及vendor许可。
 
 P5 首次启动按事务将数据库升级到 schema 5，在现有文件中新增 QQ 路由/节制、入站去重、操作及好友申请四张表，保留 P0—P4 事件、记忆、人格、社会账本、目标、活动、索引及运行记录。QQ 表不保存另一套关系数值。升级前关闭并备份完整数据目录；未知高版本拒绝写入，不自行修改版本号或清库。升级后不能直接用 schema 4 旧代码写入新库，回退前使用升级前的独立备份并重新核对数据。
 

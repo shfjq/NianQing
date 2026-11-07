@@ -1614,3 +1614,43 @@ async def test_m1b2a_source_withdrawal_command_purges_history_without_model(load
         runtime.event(f"念晴 记忆 撤销来源 {memory['id']}", message_id="withdraw-again")
     )
     assert "未找到" in str(again) and len(provider.calls) == calls
+
+
+async def test_c1_real_plugin_separates_move_correction_and_speculation(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "c1-cognition"})
+    provider = runtime.providers.providers["session-model"]
+    introduced = runtime.event("念晴 我住在北京", message_id="c1-home")
+    await runtime.dispatch(introduced)
+    actor, scope = dialogue_keys(introduced)
+    original = next(
+        row for row in await plugin.service.memory.list(actor, scope) if row["key"] == "residence"
+    )
+    await runtime.dispatch(runtime.event("念晴 我搬到上海了", message_id="c1-move"))
+    current = next(
+        row for row in await plugin.service.memory.list(actor, scope) if row["key"] == "residence"
+    )
+    assert current["id"] == original["id"] and "上海" in current["content"]
+    with plugin.service.store._connect() as conn:
+        revisions = conn.execute(
+            "SELECT status,change_kind FROM memory_revisions WHERE memory_id=? ORDER BY revision_no",
+            (original["id"],),
+        ).fetchall()
+    assert [row["status"] for row in revisions] == ["superseded", "current"]
+    assert revisions[1]["change_kind"] == "temporal_update"
+    await runtime.dispatch(runtime.event("念晴 我可能准备搬到广州", message_id="c1-plan"))
+    await runtime.dispatch(runtime.event("念晴 我猜小李现在住在深圳", message_id="c1-third"))
+    await runtime.dispatch(runtime.event("念晴 我目前住哪里", message_id="c1-recall"))
+    assert "上海" in provider.calls[-1]["system_prompt"]
+    assert "广州" not in provider.calls[-1]["system_prompt"]
+    assert "小李" not in provider.calls[-1]["system_prompt"]
+    with plugin.service.store._connect() as conn:
+        assert (
+            conn.execute(
+                "SELECT COUNT(*) FROM memory_revisions WHERE memory_id=?", (original["id"],)
+            ).fetchone()[0]
+            == 2
+        )
+    group = runtime.event("念晴 我住哪里", group="20011", message_id="c1-private-boundary")
+    await runtime.dispatch(group)
+    assert "上海" not in str(provider.calls[-1])

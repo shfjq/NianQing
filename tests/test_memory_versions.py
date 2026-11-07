@@ -162,10 +162,27 @@ async def test_repeated_equal_correction_does_not_create_history(repository):
 async def test_source_type_keeps_report_and_uncertainty_distinct(
     repository, statement, source_kind
 ):
-    memory_id = await repository.put("source", statement)
-    (revision,) = repository.revisions(memory_id)
+    repository.source("source")
+    epoch = (await repository.memory.prepare(OWNER, PRIVATE, statement)).epoch
+    assert await repository.memory.commit_turn(
+        OWNER,
+        PRIVATE,
+        "source",
+        statement,
+        "收到",
+        [MemoryDraft(key="preference:饮品", content=statement, evidence=statement, confidence=0.7)],
+        epoch,
+        turns=0,
+    )
+    (stored,) = await repository.memory.list(OWNER, PRIVATE)
+    (revision,) = repository.revisions(stored["id"])
     assert revision["source_kind"] == source_kind
-    assert revision["confidence"] == 0.7
+    if source_kind == "user_direct":
+        assert revision["confidence"] == 0.7 and revision["epistemic"] == "reported"
+    else:
+        assert stored["key"].startswith("claim:")
+        assert revision["confidence"] <= 0.6 and revision["epistemic"] == "inferred"
+        assert (await repository.memory.prepare(OWNER, PRIVATE, "饮品")).memories == []
 
 
 async def test_unknown_real_event_and_assertion_times_are_not_fabricated(repository):
