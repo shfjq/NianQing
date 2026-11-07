@@ -17,6 +17,7 @@ import os
 import re
 import stat
 import threading
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -290,6 +291,18 @@ class PrivacyJournal:
     def checkpoint(self) -> dict:
         with self._lock:
             return _checkpoint(self._read())
+
+    @contextmanager
+    def checked_checkpoint(self, checkpoint):
+        """Freeze this process's journal writers while a DB-locked caller checks.
+
+        Always acquire the database writer lock first. This is not a cross-device
+        freshness service or an activation lease; verify again before any use.
+        """
+        with self._lock:
+            records = self.verify(checkpoint)
+            yield records
+            self.verify(checkpoint)
 
     def verify(self, checkpoint) -> list[dict]:
         with self._lock:

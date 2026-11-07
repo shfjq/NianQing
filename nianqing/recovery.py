@@ -14,6 +14,7 @@ import sqlite3
 import stat
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from uuid import uuid4
 
 from . import memory_v2, memory_versions
 from .memory import MemoryStore
@@ -300,14 +301,45 @@ class RecoveryManager:
             with destination.open("rb") as stream:
                 os.fsync(stream.fileno())
             # Detect even a journal writer that failed to obey the database lock.
-            self.store.privacy_journal.verify(trusted_checkpoint)
-            current.rollback()
+            preparation_id = uuid4().hex
+            seal = {
+                "format": 1,
+                "preparation_id": preparation_id,
+                "backup_id": manifest["backup_id"],
+                "checkpoint": trusted_checkpoint,
+                "candidate_sha256": _digest(destination),
+            }
+            # The current realm's audit seals the candidate independently from
+            # its editable marker; a caller cannot merely relabel an old copy.
+            with self.store.privacy_journal.checked_checkpoint(trusted_checkpoint):
+                current.execute(
+                    "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,'recovery_prepared',?,?)",
+                    (
+                        datetime.now(UTC).isoformat(),
+                        preparation_id,
+                        json.dumps(seal, sort_keys=True),
+                    ),
+                )
+                temporary = marker.with_name(marker.name + "." + preparation_id + ".tmp")
+                try:
+                    _json_file(temporary, {"state": "quarantined", "prepared": True, **seal})
+                    os.replace(temporary, marker)
+                    directory = os.open(marker.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+                    try:
+                        os.fsync(directory)
+                    finally:
+                        os.close(directory)
+                    current.commit()
+                finally:
+                    temporary.unlink(missing_ok=True)
             return {
                 "database_path": str(destination),
                 "quarantined": True,
                 "replayed_operations": len(intents),
                 "removed_memories": before - after,
                 "checkpoint": trusted_checkpoint,
+                "preparation_id": preparation_id,
+                "candidate_sha256": seal["candidate_sha256"],
             }
         except (
             OSError,
@@ -329,3 +361,9 @@ class RecoveryManager:
         return await asyncio.to_thread(
             self._prepare_restore, backup, destination, trusted_checkpoint
         )
+
+    async def preflight_restore(self, prepared, *, trusted_checkpoint=None):
+        """Recheck an isolated copy; never grants or performs activation."""
+        from .recovery_preflight import preflight
+
+        return await asyncio.to_thread(preflight, self, prepared, trusted_checkpoint)

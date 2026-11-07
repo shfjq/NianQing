@@ -1,8 +1,23 @@
 # 念晴开发进度
 
-更新日期：2026-11-07（Asia/Shanghai）。本轮基线`631cb98`、v0.6.0a10/schema8；工作区启动干净，原GitHub main核对一致。仅交付Memory V2 M1-B2-B1，当前v0.6.0a11，仍为Schema8；未进入M1-B2-B2或其他阶段。
+更新日期：2026-11-07（Asia/Shanghai）。本轮基线`7ea5d30`、v0.6.0a11/schema8；启动工作区干净。仅交付Memory V2 M1-B2-B2-A，当前v0.6.0a12，仍为Schema8；不启用正式恢复，不自动进入其他阶段。
 
-## 当前交付：Memory V2 M1-B2-B1 安全恢复检查与删除记录防复活
+## 当前交付：Memory V2 M1-B2-B2-A 最新删除登记与安全切换预检
+
+- prepare完成后，当前角色audit中的recovery_prepared绑定准备ID、原登记checkpoint、来源backup和最终候选文件摘要，并原子补全quarantine marker。旧B1未绑定准备需新路径重新prepare；不能只修改候选/marker/report来自证已清理。
+- 新增受信维护API preflight_restore，固定取锁顺序为当前DB写锁（busy_timeout=0安全拒绝）→本进程journal checked_checkpoint锁→候选DB写锁。复核外部最新head、当前绑定/撤销已处理证据、候选hash、Schema/FK/FTS/版本和关闭配置/停用队列；检查末再次验证。
+- 新删除、权限撤销或登记head变化，使旧候选和旧预检失效，即使调用方把report head换成最新也拒绝；必须重新准备。成功按准备ID只记一次脱敏通过审计，拒绝审计best effort，无私人正文或原路径。异常rollback并释放锁，不替换原库。
+- 返回activation_enabled=False、requires_revalidation=True，旧报告不是正式切换许可；没有清marker、rename正式库或激活API。未来正式切换必须停止出站/实例，并在同一持锁区间复核直到切换完成，本轮未实现。跨设备同步/安全解锁及整SSD回退的独立锚点条件保留B1限制。
+
+专项：新增16项预检测试全部通过，原登记/隔离恢复及新增组合 **61 passed、0 failed、0 skipped**。最终完整回归 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m1b2b2a-full.xml`：**1064 passed、0 failed、0 skipped，100.20秒**；原1048项完整保留并重跑，新增16项，含121项真实AstrBot框架集成。仅1条宿主audioop弃用警告。
+
+检查：Ruff静态/格式78个Python文件通过，运行源码语法、225个本地Markdown链接/围栏、metadata/冻结lock及Git diff检查通过。Schema1—8迁移正文/安装结构、旧schema6固定fixture未改；无新依赖、表、数据库或默认激活开关。
+
+边界：当前journal线程锁只覆盖本进程，SQLite锁负责协作写入；不宣称支持多设备并发登记或管理员原始文件写入。外部checkpoint真实性/最新性由受信调用者保障，同盘自读旧head不能证明整盘未回退。全部测试为合成临时数据库，无真实用户数据库或备份删除；框架真实，QQ和模型为替身，真实Windows/SSD/平台验收未执行。
+
+说明及受信入口见[专项文档](docs/memory-v2/M1-B2-B2-A-preflight.md)。提交推送原GitHub main并核验后立即停止。下一阶段仅待用户指令细分真正切换、持锁到提交和失败回退协议；不进入B2-C、后续记忆算法、P6/P7或便携启动器。精确提交和远端一致性以交付报告为准。
+
+## 历史交付：Memory V2 M1-B2-B1 安全恢复检查与删除记录防复活
 
 - 新增独立PrivacyJournal，默认数据库旁的`.privacy.json`、可受信指定可移动路径。记录唯一intent ID、owner/目标memory ID、UTC、Schema、intent/completed及backup/撤销状态、序号/hash链和checkpoint，不含正文、证据、API Key或机器固定路径。它是最小撤销元数据，不是第二套记忆库；仍需保护身份元数据。
 - 既有MemoryStore删除、来源撤销、纠错、同槽更新、共享撤销和VoiceChoice控制偏好写入，按intent fsync→原SQLite清理及applied审计原子提交→completed执行。缺登记/身份不符/未对账intent安全拒绝启动；完成标记失败保留intent，不误报数据库删除从未发生。首次登记仅新基线，不能补造旧删除史。

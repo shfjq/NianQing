@@ -1,6 +1,6 @@
 # 念晴（NianQing）
 
-念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前预发布 **v0.6.0a11** 完成[Memory V2 M1-B2-B1](docs/memory-v2/M1-B2-B1-safe-recovery.md)：独立无正文撤销登记、受控备份验证及删除传播后的隔离恢复。数据库保持Schema8，保留P0—P6.3-B3和已有记忆功能。恢复需要独立保存的可信最新checkpoint，缺失则拒绝；本轮不替换或激活正式库，不能保证自动检测整盘旧镜像回退。真实QQ/NapCat及音色仍未验收。未来SSD量产和凭据管理仍为[P7/P8正式需求](docs/requirements-supplement-p6-2a.md)，未提前实施。测试证据见[阶段进度](PROGRESS.md)。
+念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前预发布 **v0.6.0a12** 完成[Memory V2 M1-B2-B2-A](docs/memory-v2/M1-B2-B2-A-preflight.md)：隔离候选绑定、最新删除登记复核及并发切换预检。数据库保持Schema8；预检结果不授予激活权限，正式恢复切换仍关闭。保留P0—P6.3-B3和已有记忆功能。恢复需独立可信最新checkpoint，不能据同盘登记保证整块SSD未回退。真实QQ/NapCat及音色仍未验收。SSD量产和凭据管理仍为[P7/P8正式需求](docs/requirements-supplement-p6-2a.md)，未提前实施。测试证据见[阶段进度](PROGRESS.md)。
 
 ## 当前能力
 
@@ -24,7 +24,7 @@
 
 ## 使用
 
-目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a11**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
+目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a12**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
 
 1. 按[部署说明](docs/deployment.md)安装对应版本并启用插件。
 2. 在 AstrBot 原生配置中设置 Provider，可优先使用 DeepSeek；密钥只填宿主受保护配置，不填入念晴字段、仓库或聊天。

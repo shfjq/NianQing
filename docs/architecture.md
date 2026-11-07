@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-当前Memory V2完成[M1-B2-B1安全恢复检查](memory-v2/M1-B2-B1-safe-recovery.md)，仍使用Schema8。独立无正文撤销登记先于SQLite隐私写入持久化；备份封装与外部可信最新checkpoint核验后，仅生成删除传播后的隔离副本，不覆盖运行库或激活。P0—P6.3-B3、历史权限及原检索保留，后续算法和完整跨设备防回滚未开发。以下保留已交付阶段的历史边界。
+当前Memory V2完成[M1-B2-B2-A最新登记与安全切换预检](memory-v2/M1-B2-B2-A-preflight.md)，仍使用Schema8。隔离候选的原登记水位与最终摘要由当前角色audit独立绑定，预检在固定锁顺序下复核，任何新撤销都使旧候选失效。结果不包含可复用激活许可，正式切换仍未实施；P0—P6.3-B3保留。
 
 本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为P6.3-B1固定音色TTS生成，第十七节为P6.3-B2受控QQ语音发送，第十八节为本轮P6.3-B3保守语音选择。更复杂的语音策略、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 
@@ -430,3 +430,10 @@ Storage取得写锁后先独立读连接online备份并只读验证，再在同�
 `RecoveryManager.backup`复用Storage在线备份，并关联创建时间、有效备份ID、Schema、SQLite/FK/FTS/head、文件摘要及登记水位。`prepare_restore`要求受信调用者提供独立保存的最新checkpoint，验证后只复制到新路径；来源撤销/纠错/共享撤销在旧副本中保守清源，复用_purge/_invalidate清版本、摘要、索引和派生状态，不重放社会或自主事件。副本保持隔离、停止出站并取消旧任务，不能被Storage.initialize直接激活。
 
 同盘hash链不能证明最新，整SSD回退可能同时回退DB和登记；checkpoint外部信任来源、持续更新、解锁与同步目前由受信操作方保障。首轮登记只建立新基线，未登记旧备份拒绝，手工文件覆盖/旧程序/管理员脚本不受全防回滚保证。边界、资源上限、故障和后续激活门槛见[B1说明](memory-v2/M1-B2-B1-safe-recovery.md)。
+
+
+## 24. Memory V2 M1-B2-B2-A：最新登记预检
+
+prepare成功时写入recovery_prepared审计，并原子补全隔离marker的准备ID、原checkpoint及最终候选摘要；不能仅改候选或调用参数来自证已清理。preflight_restore按当前DB写锁→本进程journal锁→候选DB写锁复核来源、摘要、SQLite/FTS/版本、关闭状态及已处理撤销；源DB忙时安全拒绝。登记head变化必须重新准备，不允许将新head贴到旧候选。
+
+成功审计按准备ID幂等，拒绝仅记固定脱敏结果；异常回滚/释放锁，原库不替换。返回activation_enabled=False、requires_revalidation=True，报告不是激活票据。未来正式切换仍需停出站并持锁复核直到切换完成，未在本轮实现。跨进程登记同步、外部锚点新鲜度和整盘回退限制沿B1保留。
