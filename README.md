@@ -1,6 +1,6 @@
 # 念晴（NianQing）
 
-念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前预发布 **v0.6.0a13** 完成[Memory V2 M1-B2-C1](docs/memory-v2/M1-B2-C1-fact-changes.md)：受控区分真实变化、补充、明确纠错及待核实冲突，保留合法过去并使当前记忆安全更新。数据库保持Schema8，原恢复预检与拒绝边界保留，正式激活仍关闭。[Memory V2.1长期计划](docs/memory-v2/Memory-V2.1-long-term-plan.md)列明六项未来能力，并非全部实现。P0—P6.3-B3保留；真实QQ/NapCat及音色仍未验收，SSD量产等仍按[P7/P8需求](docs/requirements-supplement-p6-2a.md)保留。测试证据见[阶段进度](PROGRESS.md)。
+念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前预发布 **v0.6.0a14** 完成[Memory V2 M1-B2-C2-A](docs/memory-v2/M1-B2-C2-A-claim-evidence.md)：受信本人陈述确认、证据撤销/纠正、历史版本关联与隐私联动；本人确认不等于独立验证，复杂信息继续待核实。数据库保持Schema8，原恢复预检与拒绝边界保留，正式激活仍关闭。[Memory V2.1长期计划](docs/memory-v2/Memory-V2.1-long-term-plan.md)列明六项未来能力，并非全部实现。P0—P6.3-B3保留；真实QQ/NapCat及音色仍未验收，SSD量产等仍按[P7/P8需求](docs/requirements-supplement-p6-2a.md)保留。测试证据见[阶段进度](PROGRESS.md)。
 
 ## 当前能力
 
@@ -24,7 +24,7 @@
 
 ## 使用
 
-目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a13**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
+目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a14**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
 
 1. 按[部署说明](docs/deployment.md)安装对应版本并启用插件。
 2. 在 AstrBot 原生配置中设置 Provider，可优先使用 DeepSeek；密钥只填宿主受保护配置，不填入念晴字段、仓库或聊天。

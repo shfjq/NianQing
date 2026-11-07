@@ -427,6 +427,22 @@ class ChatService:
         parts = prompt.split(maxsplit=3)
         command = parts[1] if len(parts) > 1 else ""
         try:
+            if command == "确认" and len(parts) == 4:
+                result = await self.memory.confirm_claim(
+                    actor, scope, parts[2], parts[3], request_event=event_id, run_id=self.run_id
+                )
+                if result["status"] in {"confirmed", "already_confirmed"}:
+                    return "已记录本人的明确陈述及历史证据；这不是外部独立验证，也不授予操作权限。"
+                return "证据不足或当前场景无权确认；继续保留待核实，未覆盖当前事实。"
+            if command == "撤销证据" and len(parts) == 3:
+                result = await self.memory.withdraw_evidence(
+                    actor, scope, parts[2], request_event=event_id, run_id=self.run_id
+                )
+                return (
+                    "已撤销证据，依赖该依据的当前认知已失效；受限历史保留，隐私删除请使用删除命令。"
+                    if result["status"] in {"withdrawn", "already_withdrawn"}
+                    else "未找到当前场景有权撤销的证据。"
+                )
             if command == "历史" and len(parts) == 3:
                 revisions = await self.memory.history(
                     actor,
@@ -448,7 +464,8 @@ class ChatService:
                 memories = await self.memory.list(actor, scope)
                 return (
                     "\n".join(
-                        f"{row['id']} [{row['kind']}/用户陈述] {row['content']}" for row in memories
+                        f"{row['id']} [{row['kind']}/{row['epistemic']}] {row['content']}"
+                        for row in memories
                     )
                     or "当前场景没有可查看的记忆。"
                 )
@@ -493,7 +510,7 @@ class ChatService:
             return "隐私登记不可用或需要核验，本次操作未完成；请保留数据目录并检查登记状态。"
         except (ValueError, TypeError):
             return "操作未完成：请检查记忆 ID、权限和参数格式。"
-        return "记忆命令：列表；历史 ID；删除 ID；撤销来源 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"
+        return "记忆命令：列表；历史 ID；确认 ID 本人明确陈述；撤销证据 ID；删除 ID；撤销来源 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"
 
     async def close(self) -> None:
         self._closing = True

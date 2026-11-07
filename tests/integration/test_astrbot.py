@@ -1654,3 +1654,50 @@ async def test_c1_real_plugin_separates_move_correction_and_speculation(loaded_p
     group = runtime.event("念晴 我住哪里", group="20011", message_id="c1-private-boundary")
     await runtime.dispatch(group)
     assert "上海" not in str(provider.calls[-1])
+
+
+async def test_c2_authenticated_claim_confirmation_withdrawal_and_privacy(loaded_plugin):
+    """Real AstrBot messages/Provider dispatch, synthetic evidence and transport."""
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "c2-evidence"})
+    provider = runtime.providers.providers["session-model"]
+    introduced = runtime.event("念晴 我可能准备搬到上海", message_id="c2-plan")
+    await runtime.dispatch(introduced)
+    actor, scope = dialogue_keys(introduced)
+    claim = next(
+        row
+        for row in await plugin.service.memory.list(actor, scope)
+        if row["key"].startswith("claim:")
+    )
+    calls = len(provider.calls)
+    result = await runtime.dispatch(
+        runtime.event(f"念晴 记忆 确认 {claim['id']} 我现在住在上海", message_id="c2-confirm")
+    )
+    assert "不是外部独立验证" in str(result)
+    assert len(provider.calls) == calls  # Management never gives the model authority.
+    fact = next(
+        row for row in await plugin.service.memory.list(actor, scope) if row["key"] == "residence"
+    )
+    assert fact["epistemic"] == "reported"
+    await runtime.dispatch(runtime.event("念晴 我目前住哪里", message_id="c2-recall"))
+    assert "上海" in provider.calls[-1]["system_prompt"]
+    denied = await runtime.dispatch(
+        runtime.event(
+            f"念晴 记忆 撤销证据 {claim['id']}", group="20011", message_id="c2-cross-scene"
+        )
+    )
+    assert "未找到当前场景有权" in str(denied)
+    result = await runtime.dispatch(
+        runtime.event(f"念晴 记忆 撤销证据 {claim['id']}", message_id="c2-withdraw")
+    )
+    assert "已撤销证据" in str(result)
+    await runtime.dispatch(runtime.event("念晴 我目前住哪里", message_id="c2-after-withdraw"))
+    assert "上海" not in provider.calls[-1]["system_prompt"]
+    result = await runtime.dispatch(
+        runtime.event(f"念晴 记忆 删除 {claim['id']}", message_id="c2-delete")
+    )
+    assert "已删除" in str(result)
+    assert await plugin.service.memory.list(actor, scope) == []
+    with plugin.store._connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM memory_fts").fetchone()[0] == 0

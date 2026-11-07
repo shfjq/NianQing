@@ -278,6 +278,8 @@ class MemoryStore:
         ).fetchone()
 
     def _list(self, owner: str, scope: str) -> list[dict]:
+        from .memory_evidence import accessible
+
         conn = self.store._connect()
         try:
             return [
@@ -286,6 +288,7 @@ class MemoryStore:
                     "SELECT * FROM memories WHERE owner=? AND scope IN (?,?) ORDER BY updated_at DESC,id LIMIT 100",
                     (owner, scope, SHARED),
                 )
+                if accessible(conn, owner, scope, row["id"])
             ]
         finally:
             conn.close()
@@ -319,6 +322,21 @@ class MemoryStore:
             self._history, owner, scope, memory_id, request_event, run_id, limit
         )
 
+    async def confirm_claim(self, owner, scope, claim_id, statement, *, request_event, run_id):
+        """Trusted message pipeline only; never exposed as a model tool."""
+        from .memory_evidence import confirm
+
+        return await asyncio.to_thread(
+            confirm, self, owner, scope, claim_id, statement, request_event, run_id
+        )
+
+    async def withdraw_evidence(self, owner, scope, claim_id, *, request_event, run_id):
+        from .memory_evidence import change_evidence
+
+        return await asyncio.to_thread(
+            change_evidence, self, owner, scope, claim_id, request_event, run_id
+        )
+
     def _prepare(
         self,
         owner: str,
@@ -329,6 +347,8 @@ class MemoryStore:
         chars: int,
         include_speech=False,
     ):
+        from .memory_evidence import accessible
+
         terms = list(dict.fromkeys(tokenize(prompt).split()))[:20]
         query = " OR ".join('"' + term.replace('"', '""') + '"' for term in terms if len(term) >= 2)
         conn = self.store._connect()
@@ -352,6 +372,7 @@ class MemoryStore:
                         (owner, scope, SHARED, SHARED, scope, limit),
                     )
                 ]
+            memories = [row for row in memories if accessible(conn, owner, scope, row["id"])]
             history = []
             speech_sources = []
             used = 0
@@ -482,7 +503,11 @@ class MemoryStore:
                         )
                     )
                     continue
-                if old and decision.reason.startswith("same_"):
+                if (
+                    old
+                    and old["epistemic"] in {"reported", "observed"}
+                    and decision.reason.startswith("same_")
+                ):
                     remember_event(conn, old["id"], event_id)
                     continue
                 identical = conn.execute(
@@ -495,7 +520,11 @@ class MemoryStore:
                 if identical and old is None:
                     remember_event(conn, identical[0], event_id)
                     continue
-                if old and old["content"] == draft.content:
+                if (
+                    old
+                    and old["epistemic"] in {"reported", "observed"}
+                    and old["content"] == draft.content
+                ):
                     remember_event(conn, old["id"], event_id)
                     continue
                 if old:
@@ -651,7 +680,9 @@ class MemoryStore:
                     (owner, memory["scope"], memory["content"]),
                 )
             ]
-            affected = self._dependent_ids(conn, equivalent)
+            from .memory_evidence import privacy_closure
+
+            affected = privacy_closure(self, conn, equivalent)
             intent = self._privacy_intent(
                 conn, affected, owner, "source_revoked" if source_revoked else "privacy_deleted"
             )
@@ -690,6 +721,32 @@ class MemoryStore:
 
     def _correct(self, owner, scope, memory_id, content, source_event, evidence):
         validated = MemoryDraft(key="correction", content=content, evidence=evidence)
+        # Claim correction invalidates supporting evidence without treating
+        # retained versions as privacy-erased data or promoting the new claim.
+        lookup = self.store._connect()
+        try:
+            claim = lookup.execute(
+                "SELECT 1 FROM memories WHERE id=? AND kind='context' AND key LIKE 'claim:%'",
+                (memory_id,),
+            ).fetchone()
+            event_run = lookup.execute(
+                "SELECT run_id FROM events WHERE id=?", (source_event,)
+            ).fetchone()
+        finally:
+            lookup.close()
+        if claim:
+            from .memory_evidence import change_evidence
+
+            result = change_evidence(
+                self,
+                owner,
+                scope,
+                memory_id,
+                source_event,
+                event_run[0] if event_run else None,
+                correction=validated.evidence,
+            )
+            return result["status"] == "pending"
         conn = self.store._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
@@ -785,12 +842,17 @@ class MemoryStore:
         )
 
     def _share(self, owner, scope, memory_id, revoke):
+        from .memory_evidence import accessible
+
         conn = self.store._connect()
         privacy_intents = []
         try:
             conn.execute("BEGIN IMMEDIATE")
             memory = self._visible(conn, owner, scope, memory_id)
             if memory is None:
+                conn.rollback()
+                return None
+            if not revoke and not accessible(conn, owner, SHARED, memory_id):
                 conn.rollback()
                 return None
             target = memory["origin_scope"] if revoke else SHARED
@@ -835,6 +897,8 @@ class MemoryStore:
         return await asyncio.to_thread(self._share, owner, scope, memory_id, revoke)
 
     def _summarize(self, owner, scope, ids, guard=None):
+        from .memory_evidence import accessible
+
         ids = list(dict.fromkeys(ids))
         if not 2 <= len(ids) <= 8:
             raise ValueError("Choose 2 to 8 distinct memory IDs")
@@ -845,7 +909,10 @@ class MemoryStore:
                 raise ValueError("Activity write permission was withdrawn")
             sources = [self._visible(conn, owner, scope, i) for i in ids]
             if any(
-                row is None or row["epistemic"] not in {"reported", "observed"} for row in sources
+                row is None
+                or row["epistemic"] not in {"reported", "observed"}
+                or not accessible(conn, owner, scope, row["id"])
+                for row in sources
             ):
                 raise ValueError("Summary sources must be visible factual reports")
             target = SHARED if all(row["scope"] == SHARED for row in sources) else scope

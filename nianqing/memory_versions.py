@@ -217,7 +217,11 @@ def capture(
         raise ValueError("Memory source event does not exist")
     if row["epistemic"] == "inferred":
         allowed = {"third_party", "unconfirmed", "ai_inference"}
-        if writer == "memory.pending_claim":
+        if writer in {
+            "memory.pending_claim",
+            "memory.claim_confirmation",
+            "memory.claim_lifecycle",
+        }:
             allowed.add("user_direct")
         if source_kind not in allowed:
             source_kind = "ai_inference"
@@ -302,6 +306,7 @@ def integrity_check(conn: sqlite3.Connection) -> None:
         LEFT JOIN memory_revision_provenance p ON p.revision_id=r.id
         WHERE p.revision_id IS NULL OR (r.epistemic='inferred'
           AND p.source_kind NOT IN ('ai_inference','third_party','unconfirmed')
-          AND NOT (p.source_kind='user_direct' AND p.writer='memory.pending_claim'))
+          AND NOT (p.source_kind='user_direct' AND p.writer IN
+            ('memory.pending_claim','memory.claim_confirmation','memory.claim_lifecycle')))
         LIMIT 1""").fetchone():
         raise RuntimeError("Inconsistent memory revision provenance")

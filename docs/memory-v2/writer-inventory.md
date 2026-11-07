@@ -80,3 +80,9 @@ MemoryStore的隐私删除/来源撤销、明确纠错、聊天同槽实际更�
 原11处INSERT/4处UPDATE是M1-A登记基线。本轮新增memory_claims.pending_claim受控context/inferred写入，仍同事务capture；自然变化的memory_invalidation退休过时派生，不重放实际经历。_commit_turn与受信_correct记录固定memory_change分类元数据；模型只交原文候选，不能选source_kind或变化类型。删除/纠错/共享撤销仍登记独立privacy intent，恢复预检与正式激活关闭保持。
 
 自然变化保留人格/社会和完成记录；若原证据为将被退休的摘要，将其evidence IDs重挂到仍存续的真实来源（包括persona_history），不改变形成时间、进度或结果，保持日后隐私删除可达。明确错误、隐私删除和源撤销继续清失效依据；privacydelete还检查所有历史source_event以撤旧同意。完整不可变证据版本及复杂历史定位仍待后续。细节见[C1](M1-B2-C1-fact-changes.md)。
+
+## 8. M1-B2-C2-A 证据生命周期入口
+
+新增memory_evidence.confirm通过现有MemoryStore受信API调用：同事务核对原claim/真实消息/身份/原场景/运行，复用C1分类，新增或更新同ID事实，capture两个版本并写supports/revises关联；writer为memory.claim_confirmation。claim保留context/inferred，新本人陈述仅reported。memory_evidence.change_evidence用于撤销与claim纠错，writer为memory.claim_lifecycle；失效当前主要依据时同ID追加inferred撤销快照，旧版retracted，保留受限历史。无Schema变更或迁移。
+
+确认、撤销和纠错复用独立无正文privacy intent/原事务/提交完成；重复事件和无变化不增版本/置信度。新增受控C2关联隐私闭包用于原_delete，清关联两端及原硬依赖；普通语义关联不做全图删除。当前读取、摘要及共享复核C2来源ACL。现有社会、人格、目标/活动清理器沿用，不重放旧事件。详见[C2-A](M1-B2-C2-A-claim-evidence.md)。
