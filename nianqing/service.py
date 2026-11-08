@@ -438,6 +438,10 @@ class ChatService:
                 result = await self.memory.withdraw_evidence(
                     actor, scope, parts[2], request_event=event_id, run_id=self.run_id
                 )
+                if result.get("retained_memory_ids"):
+                    return (
+                        "已撤销证据；仍有独立有效本人陈述支持的认知已保留，历史和隐私限制继续生效。"
+                    )
                 return (
                     "已撤销证据，依赖该依据的当前认知已失效；受限历史保留，隐私删除请使用删除命令。"
                     if result["status"] in {"withdrawn", "already_withdrawn"}

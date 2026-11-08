@@ -1,4 +1,4 @@
-"""C2-A: authenticated self-report evidence, not an LLM confirmation tool.
+"""Authenticated self-report evidence, not an LLM confirmation tool.
 
 Claim rows remain inferred. Only a fresh, scene-bound, explicit self-report can
 support a reported fact; neither repetition nor this workflow proves its truth.
@@ -108,10 +108,15 @@ def _save_claim(conn, row, payload, event_id, change_kind, *, writer=LIFECYCLE_W
 
     previous = before_update(conn, row["id"])
     content = json.dumps(payload, ensure_ascii=False, sort_keys=True)
+    evidence = (
+        payload["confirmation"]["statement"]
+        if payload.get("state") == "confirmed" and "confirmation" in payload
+        else payload["claim"]
+    )
     conn.execute(
         """UPDATE memories SET content=?,evidence=?,source_event=?,updated_at=?,tokens=?
         WHERE id=?""",
-        (content, payload["claim"], event_id, utc_now(), tokenize(content), row["id"]),
+        (content, evidence, event_id, utc_now(), tokenize(content), row["id"]),
     )
     current = capture(
         conn,
@@ -155,34 +160,49 @@ def accessible(conn, owner, scope, memory_id):
     """A shared fact remains bounded by its primary confirmation source ACL."""
     if conn.execute("PRAGMA user_version").fetchone()[0] < 8:
         return True
+    from .memory_support import REASSESSMENT_WRITER, proofs
+
     primaries = conn.execute(
         """WITH RECURSIVE sources(id) AS (
             SELECT ? UNION SELECT l.source_id FROM memory_links l JOIN sources s ON l.derived_id=s.id
-        ) SELECT r.id FROM sources x JOIN memory_v2_meta v ON v.memory_id=x.id
+        ) SELECT r.*,p.writer FROM sources x JOIN memory_v2_meta v ON v.memory_id=x.id
         JOIN memory_revisions r ON r.id=v.current_revision_id
         JOIN memory_revision_provenance p ON p.revision_id=r.id
-        WHERE p.writer=? AND r.epistemic IN ('reported','observed')""",
-        (memory_id, WRITER),
+        WHERE p.writer IN (?,?) AND r.epistemic IN ('reported','observed')""",
+        (memory_id, WRITER, REASSESSMENT_WRITER),
     ).fetchall()
-    return all(
-        conn.execute(
-            """SELECT 1 FROM memory_associations a
+    for target in primaries:
+        valid = proofs(conn, target, access_scope=scope)
+        if any(p["role"] == "primary" for p in valid):
+            continue
+        if target["writer"] == REASSESSMENT_WRITER:
+            return False
+        # Legacy C2-A primary remains readable under its old contract; it
+        # cannot stand in as an independent supplementary statement.
+        legacy = conn.execute(
+            """SELECT s.content FROM memory_associations a
         JOIN memory_revisions s ON s.id=a.source_revision
         JOIN memory_revisions t ON t.id=a.target_revision
         JOIN memory_revision_provenance p ON p.revision_id=s.id
+        JOIN memory_v2_meta cv ON cv.current_revision_id=s.id AND cv.memory_id=s.memory_id
         JOIN memories c ON c.id=s.memory_id
         JOIN events e ON e.id=t.source_event
         JOIN runs r ON r.id=e.run_id
         WHERE a.target_revision=? AND a.relation_type='supports' AND p.writer=?
           AND s.source_event=t.source_event AND c.owner=? AND c.scope IN (?, '@shared')
+          AND s.status='current' AND c.source_event=s.source_event AND c.epistemic='inferred'
           AND e.actor=? AND e.scope=c.origin_scope AND (e.status='generated' OR
             (e.status='processing' AND r.stopped_at IS NULL AND NOT EXISTS
               (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))""",
-            (primary[0], WRITER, owner, scope, owner),
+            (target["id"], WRITER, owner, scope, owner),
         ).fetchone()
-        is not None
-        for primary in primaries
-    )
+        try:
+            data = json.loads(legacy[0]) if legacy else None
+        except (TypeError, ValueError):
+            return False
+        if not isinstance(data, dict) or "confirmation" in data or data.get("state") != "confirmed":
+            return False
+    return True
 
 
 def confirm(store, owner, scope, identifier, statement, request_event, run_id):
@@ -347,10 +367,20 @@ def confirm(store, owner, scope, identifier, statement, request_event, run_id):
             source_kind="user_direct",
             independently_verified=False,
         )
+        from .memory_support import ConfirmationEvidence
+
+        payload["confirmation"] = ConfirmationEvidence(
+            statement=statement,
+            source_event=request_event,
+            target_revision=revision,
+            role="supplementary" if unchanged else "primary",
+        ).model_dump()
         current, _ = _save_claim(
             conn, row, payload, request_event, "legacy_current_snapshot", writer=WRITER
         )
-        _link(conn, current, "supports", revision, evidence=revision)
+        _link(conn, current, "supports", revision, evidence=current)
+        if not unchanged:
+            _link(conn, revision, "derived_from", current, evidence=current)
         store._invalidate(conn, owner)
         _audit(conn, request_event, "confirmed_self_report_not_independent_verification")
         conn.commit()
@@ -365,8 +395,10 @@ def confirm(store, owner, scope, identifier, statement, request_event, run_id):
 
 def _retract_support(store, conn, identifier, event_id):
     """Only retract the primary current evidence, never a newer independent fact."""
+    from .memory_support import primary, proofs, reproject
+
     targets = conn.execute(
-        """SELECT DISTINCT t.*,s.source_event AS supporting_event,
+        """SELECT DISTINCT t.*,s.source_event AS supporting_event,s.id AS supporting_revision,
         v.current_revision_id FROM memory_associations a
         JOIN memory_revisions s ON s.id=a.source_revision
         JOIN memory_revision_provenance p ON p.revision_id=s.id
@@ -376,22 +408,27 @@ def _retract_support(store, conn, identifier, event_id):
         WHERE s.memory_id=? AND a.relation_type='supports' AND p.writer=?""",
         (identifier, WRITER),
     ).fetchall()
+    retained = []
     for target in targets:
         root = target["memory_id"]
         # A redundant confirmation of an independently reported row is only
         # supplementary support, not authority to invalidate that original row.
-        primary = target["source_event"] == target["supporting_event"] and (
-            conn.execute(
-                "SELECT writer FROM memory_revision_provenance WHERE revision_id=?", (target["id"],)
-            ).fetchone()[0]
-            == WRITER
-        )
-        if not primary:
+        if not primary(conn, target, target["supporting_revision"], target["supporting_event"]):
             continue
         if target["id"] == target["current_revision_id"]:
+            candidates = proofs(
+                conn, target, exclude_claim=identifier, exclude_events=[target["supporting_event"]]
+            )
+            if candidates:
+                reproject(store, conn, target, candidates, event_id, target["supporting_event"])
+                retained.append(root)
+                conn.execute(
+                    "UPDATE memory_revisions SET status='retracted' WHERE id=?", (target["id"],)
+                )
+                continue
             store._purge(conn, [i for i in store._dependent_ids(conn, [root]) if i != root])
             PersonaService.purge_evidence(conn, [root])
-            store._withdraw_social(conn, [root], event_id, [target["source_event"]])
+            store._withdraw_social(conn, [root], event_id, [target["supporting_event"]])
             store._purge_growth(conn, [root])
             before_update(conn, root)
             conn.execute(
@@ -411,6 +448,7 @@ def _retract_support(store, conn, identifier, event_id):
             "UPDATE memory_revisions SET status='retracted' WHERE id=? AND status!='current'",
             (target["id"],),
         )
+    return sorted(set(retained))
 
 
 def change_evidence(store, owner, scope, identifier, event_id, run_id, *, correction=None):
@@ -446,7 +484,7 @@ def change_evidence(store, owner, scope, identifier, event_id, run_id, *, correc
         intent = store._privacy_intent(
             conn, privacy_closure(store, conn, [identifier]), owner, "claim_evidence_revoked"
         )
-        _retract_support(store, conn, identifier, event_id)
+        retained = _retract_support(store, conn, identifier, event_id)
         # Direct downstream claim summaries/state also lose their authority.
         # Keep fact roots (including an independently updated one) and histories.
         fact_roots = {
@@ -479,6 +517,7 @@ def change_evidence(store, owner, scope, identifier, event_id, run_id, *, correc
         payload.update(state="revoked" if correction is None else "pending")
         payload.pop("fact_id", None)
         payload.pop("fact_revision", None)
+        payload.pop("confirmation", None)
         if correction is not None:
             from .memory_versions import classify_statement
 
@@ -500,7 +539,11 @@ def change_evidence(store, owner, scope, identifier, event_id, run_id, *, correc
         )
         conn.commit()
         store._privacy_complete([intent])
-        return {"status": "withdrawn" if correction is None else "pending", "claim_id": identifier}
+        return {
+            "status": "withdrawn" if correction is None else "pending",
+            "claim_id": identifier,
+            "retained_memory_ids": retained,
+        }
     except BaseException:
         conn.rollback()
         raise

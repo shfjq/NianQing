@@ -874,6 +874,9 @@ class MemoryStore:
                     (target, utc_now(), memory_id),
                 )
                 restore_acl_head(conn, memory_id, revision_id)
+                from .memory_support import restore_acl_bindings
+
+                restore_acl_bindings(conn, revision_id)
                 self._invalidate(conn, owner)
                 conn.execute(
                     "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",

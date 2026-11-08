@@ -86,3 +86,11 @@ MemoryStore的隐私删除/来源撤销、明确纠错、聊天同槽实际更�
 新增memory_evidence.confirm通过现有MemoryStore受信API调用：同事务核对原claim/真实消息/身份/原场景/运行，复用C1分类，新增或更新同ID事实，capture两个版本并写supports/revises关联；writer为memory.claim_confirmation。claim保留context/inferred，新本人陈述仅reported。memory_evidence.change_evidence用于撤销与claim纠错，writer为memory.claim_lifecycle；失效当前主要依据时同ID追加inferred撤销快照，旧版retracted，保留受限历史。无Schema变更或迁移。
 
 确认、撤销和纠错复用独立无正文privacy intent/原事务/提交完成；重复事件和无变化不增版本/置信度。新增受控C2关联隐私闭包用于原_delete，清关联两端及原硬依赖；普通语义关联不做全图删除。当前读取、摘要及共享复核C2来源ACL。现有社会、人格、目标/活动清理器沿用，不重放旧事件。详见[C2-A](M1-B2-C2-A-claim-evidence.md)。
+
+## 9. M1-B2-C2-B 具体证据与重评入口
+
+原memory_evidence确认在claim确认版保存真实新原句、严格confirmation格式及录入主/补角色；supports.evidence_revision指向该确认版，事实主要依据以derived_from关联。无重复事实版本或置信度增加，旧C2A缺少原句的补充证据不补造升级。
+
+memory_support.proofs在原撤销/claim纠正事务内核对当前head、确切事实/admission版本、人物/原场景、实际消息、权限、原句和同源去重。存在有效替代时reproject同ID更新当前事实并capture，writer为memory.evidence_reassessment、source_kind为unconfirmed，source_event是本次处理事件；实际本人证据事件由关联到确认版追踪。旧版retracted，新版重新绑定有效证据；不能直接重用旧事件绕过capture receipt。
+
+保留原root有效人格/目标进度，不重放社会/活动/外部操作；清失效来源贡献及旧派生摘录。新增writer接入当前读取/摘要/共享ACL检查；ACL-only恢复只针对current端点与current证据，重核源权限。隐私删除、永久来源撤销仍使用原全清闭包，不能调用重评保留。Schema8安装和恢复安全机制不变。细节见[C2-B](M1-B2-C2-B-evidence-reassessment.md)。

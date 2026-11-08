@@ -1,8 +1,27 @@
 # 念晴开发进度
 
-更新日期：2026-11-08（Asia/Shanghai）。本轮基线`12a403c`、v0.6.0a13/schema8；启动工作区干净，原GitHub main已核对一致。仅交付Memory V2 M1-B2-C2-A，当前v0.6.0a14，Schema仍8；不进入C2-B或其他阶段。
+更新日期：2026-11-08（Asia/Shanghai）。本轮基线`e4ae9af`、v0.6.0a14/schema8；启动工作区干净，原GitHub main已核对一致。仅交付Memory V2 M1-B2-C2-B，当前v0.6.0a15，Schema仍8；不进入其他阶段。
 
-## 当前交付：Memory V2 M1-B2-C2-A 待核实证据确认、撤销及版本关联
+## 当前交付：Memory V2 M1-B2-C2-B 版本级重评与独立依据保护
+
+- 新增memory_support及严格Pydantic ConfirmationEvidence，新确认保存实际本人原句、source_event、具体admission版本与录入主/补角色。supports.evidence_revision指向实际确认版，derived_from记录每个事实版本的主要依据，不用永久claim ID代替版本角色。不为补充确认新增事实版本，不提高可信度。
+- 原证据撤销/claim纠正事务内重新验证确切当前版本、当前证据head、原始本人归因、人物/原场景、真实消息/租约、原句值、admission归属及ACL。按实际source_event去重，主绑定优先；同源引用、AI/第三方、失效/损坏/非当前来源、旧值与权限不足均不能替代。最多64个候选，复杂语义保守不自动确认。
+- 存在有效独立原始陈述时，同事实ID追加重评head保持reported，旧依据版retracted；重新绑定有效证据，可连续A→B→C撤销。重评版source_event是本次撤销/纠正处理事件，实际本人事件/原句由supports/derived_from追踪，provenance unconfirmed不把处理消息当作新本人事实。未知现实/有效时间仍NULL。
+- 保留root仍有依据的人格/目标和进度，移除失效硬依赖，建立有效主要依据依赖；旧派生摘录保守清理，只撤失效来源的社会贡献，不重新apply、不推进目标、不执行活动或QQ操作。无替代仍走C2-A inferred失效路径；后来的独立新事实不受旧版证据撤销影响。
+- 当前读取/摘要/共享检查新writer的实际证据权限，私人来源不承接共享范围。ACL-only只恢复仍为current的端点/证据并重核权限；隐私删除和永久来源撤销继续双向全清历史/FTS/摘要/缓存/派生，即使存在独立证据也不保留私人复制。独立隐私登记、Schema8发布迁移、恢复预检与正式激活关闭不变。
+- 更新[C2-B说明](docs/memory-v2/M1-B2-C2-B-evidence-reassessment.md)、架构、V2.1、路线、部署、入口清单及验收。无新依赖/数据库/迁移；旧C2A补充确认缺少新原句，不自动升级为独立依据。使用本交付代码，不能把新投影交旧二进制继续写；完整派生版本投影、开放语义核查和精细隐私裁剪仍未实现。
+
+专项实际：新增 **24 passed、0 failed、0 skipped**；与原C2-A组合 **59 passed**，原证据/认知/版本组合 **86 passed**（重叠不累计）。真实AstrBot新增端到端与原命令组合 **2 passed**，均为真实框架+模型/QQ替身。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m1b2c2b-final.xml`：**1180 passed、0 failed、0 skipped，103.81秒**，含124项真实AstrBot框架集成；原1155项保留并全部重跑，新增25项。仅1条宿主audioop弃用警告。
+
+检查：Ruff静态及格式87个Python文件通过；254个本地文档链接/围栏、运行源码AST、metadata/冻结lock及Git diff检查通过。Storage、Schema7/8定义与安装、memory_versions整体、旧schema6固定fixture及恢复/预检/独立登记模块与e4ae9af对照完全未改。测试只操作合成隔离数据库，无新依赖、迁移或用户数据重置。
+
+边界：本轮重评覆盖原受信claim证据流程，不自动重构所有legacy普通事实writer或提供任意历史版本修正入口。独立是不同真实原始陈述记录及无派生依赖，不是独立外部来源验证；reported不是客观真伪证明。共享撤销和隐私删除继续保守清理；离线备份不自动擦除，旧备份恢复按原清源而不重建新认知。正式恢复、跨设备可信根和Windows/SSD实机验收仍未完成。未使用真实账号/付费API，无需新增授权或凭据完成本轮。
+
+停止点：提交推送原GitHub main、核对远端一致与工作区干净后立即停止。下一建议仅为派生认知的精确版本绑定和受信证据查询，须用户新指令明确小范围；不自动进入M2—M4、其他P6或SSD功能。精确提交及同步以最终交付报告为准。
+
+## 历史交付：Memory V2 M1-B2-C2-A 待核实证据确认、撤销及版本关联
+
+历史基线`12a403c` / v0.6.0a13，交付v0.6.0a14，仅完成C2-A。以下保留原阶段记录。
 
 - 新增memory_evidence受信流程及原ChatService命令：`记忆 确认 ID 本人明确陈述`、`记忆 撤销证据 ID`；原`纠正`对claim走证据纠正，不当成直接事实提升。实际actor/原scope/活跃run/消息状态/租约检查，不开放模型工具或管理员跨人旁路；不新增LLM调用或费用。
 - 有限住所/偏好本人值匹配规则，模糊确认、不同值、第三方、AI、媒体和未知话题保持未确认。候选原ID、context/inferred保留；新本人陈述形成reported事实，复用已有稳定事实ID，不声称独立验证。版本记录supports/revises和具体来源，未知现实时间仍NULL。

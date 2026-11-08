@@ -1701,3 +1701,52 @@ async def test_c2_authenticated_claim_confirmation_withdrawal_and_privacy(loaded
     with plugin.store._connect() as conn:
         assert conn.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
         assert conn.execute("SELECT COUNT(*) FROM memory_fts").fetchone()[0] == 0
+
+
+async def test_c2b_independent_evidence_retains_reply_context_until_privacy_delete(loaded_plugin):
+    """Real framework dispatch, synthetic self-reports, no external account."""
+    runtime = loaded_plugin.runtime
+    plugin = await runtime.load({"data_path": "c2b-reassessment"})
+    provider = runtime.providers.providers["session-model"]
+    original = runtime.event("念晴 我可能准备搬到上海", message_id="c2b-candidate-a")
+    await runtime.dispatch(original)
+    actor, scope = dialogue_keys(original)
+    first = next(
+        r for r in await plugin.service.memory.list(actor, scope) if r["key"].startswith("claim:")
+    )
+    await runtime.dispatch(
+        runtime.event(f"念晴 记忆 确认 {first['id']} 我现在住在上海", message_id="c2b-proof-a")
+    )
+    fact = next(
+        r for r in await plugin.service.memory.list(actor, scope) if r["key"] == "residence"
+    )
+    await runtime.dispatch(runtime.event("念晴 我可能住在上海", message_id="c2b-candidate-b"))
+    second = next(
+        r
+        for r in await plugin.service.memory.list(actor, scope)
+        if r["key"].startswith("claim:") and r["id"] != first["id"]
+    )
+    await runtime.dispatch(
+        runtime.event(f"念晴 记忆 确认 {second['id']} 我目前住在上海", message_id="c2b-proof-b")
+    )
+    before = len(provider.calls)
+    result = await runtime.dispatch(
+        runtime.event(f"念晴 记忆 撤销证据 {first['id']}", message_id="c2b-withdraw-a")
+    )
+    assert "独立有效" in str(result)
+    assert len(provider.calls) == before
+    current = next(
+        r for r in await plugin.service.memory.list(actor, scope) if r["id"] == fact["id"]
+    )
+    assert current["epistemic"] == "reported" and current["content"] == "我目前住在上海"
+    await runtime.dispatch(runtime.event("念晴 我目前住哪里", message_id="c2b-recall"))
+    assert "上海" in provider.calls[-1]["system_prompt"]
+    await runtime.dispatch(
+        runtime.event("念晴 我目前住哪里", group="20011", message_id="c2b-group")
+    )
+    assert "上海" not in provider.calls[-1]["system_prompt"]
+    await runtime.dispatch(runtime.event(f"念晴 记忆 删除 {first['id']}", message_id="c2b-privacy"))
+    assert await plugin.service.memory.list(actor, scope) == []
+    with plugin.store._connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM memory_fts").fetchone()[0] == 0

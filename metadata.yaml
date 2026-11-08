@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，Memory V2 待核实证据确认、撤销与历史隐私联动。
-version: v0.6.0a14
+desc: 念晴角色系统，Memory V2 版本级证据重评、独立依据与隐私保护。
+version: v0.6.0a15
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'
