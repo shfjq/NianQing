@@ -1,8 +1,23 @@
 # 念晴开发进度
 
-更新日期：2026-11-08（Asia/Shanghai）。本轮基线`e4ae9af`、v0.6.0a14/schema8；启动工作区干净，原GitHub main已核对一致。仅交付Memory V2 M1-B2-C2-B，当前v0.6.0a15，Schema仍8；不进入其他阶段。
+更新日期：2026-11-11（Asia/Shanghai）。本轮基线`4f1b81d`，启动工作区干净，仅执行接入端可替换性T0文档审查。运行代码继续v0.6.0a15 / Schema8，未实施T1或修改核心记忆库。
 
-## 当前交付：Memory V2 M1-B2-C2-B 版本级重评与独立依据保护
+## 当前交付：接入端可替换性 T0 架构审查
+
+- 新增[T0报告与T1分片](docs/transport/T0-replaceable-qq-access.md)，审查main、QQAdapter、QQ服务、语音/表情、媒体读取、Provider/Agent及持久路由。区分AstrBot宿主与QQ协议/平台服务；现有集中适配器可复用，但aiocqhttp输入过滤、actor、scope、Record内部转换及公开route仍有专有耦合，尚未实现多驱动。
+- 设计逻辑人物/场景与TransportRoute分离：个人UIN与官方openid分命名空间，经受信账号/群/人物核验后一对一兼容绑定到旧actor/scope，保留ID/历史/删除登记；无法核验则隔离或拒绝。没有写迁移、换键或在真实数据库操作。
+- 规划统一事件/发送/能力/结果/错误合同，保留原账本、权限/预算/急停/去重。指出当前standard available仅标准假设；部署声明/只读探测/授权实测与权限分别判断。逐项记录私群/@/图片/语音/拍/好友/退群/空间/签名支持及缺失降级；不支持不伪报、unknown不换渠道重发，旧请求凭据不跨驱动搬迁。
+- 固定官方文档/SDK及现有AstrBot官方QQ适配源，确认保留宿主更换接入的路线可研究，但官方机器人不是个人号全功能替身，openid不能继承UIN私聊。记录go-cqhttp维护声明和其他候选未完成准入；没有部署新QQ客户端或验证真实官方API。
+- 核实NapCat最新受限许可证及非商业限制，商业SSD无额外授权不得准入；进程/Docker/用户后装不构成许可豁免。AGPL宿主与项目、MIT依赖、专有QQ/NT组件和规范正文分别审查；P8保留实际发行物BOM/NOTICE/源码/资源授权及无用户秘密母版要求。
+- 更新架构、路线、部署、验收及P5许可补充，正式约束未来新QQ功能优先稳定接口。Memory V2后续、D1—D5、P6—P8及未完成恢复安全任务全部保留；D1—D5未检索到独立编号定义，仅保留待对照位置，不猜内容或改号。正式恢复激活仍关闭。
+
+本轮相关回归：8个现有QQ/语音/表情测试文件 **292 passed、0 failed、0 skipped**；`tests/integration/test_astrbot.py -k p5` **15 passed、0 failed、0 skipped、52 deselected**。合计 **307 passed**，其中15项真实AstrBot框架+QQ接口替身；52项是过滤未选中，不是跳过。测试输出分别为`/tmp/nianqing-t0-platform.xml`、`/tmp/nianqing-t0-astrbot.xml`。本轮未重新运行历史完整1180项，不把这些结果当新驱动、身份迁移、真实QQ或许可证准入已验收。
+
+检查：本轮仅8个Markdown文件变更；263个本地文档链接与代码围栏、运行源码AST、版本/冻结lock一致性及Git diff检查通过。main、nianqing、测试、配置、冻结lock、LICENSE及恢复机制与4f1b81d对照未改；不提升代码版本、不新增依赖/表/迁移或协议客户端。官方文档/SDK的固定快照读取成功，源码与许可文档事实复核通过，NapCat的商业准入限制仍未解除；原GitHub main基线已核对一致。完成提交推送原GitHub main、核对一致与干净后立即停止；T1须新指令，不自动实施。
+
+## 历史代码交付：Memory V2 M1-B2-C2-B 版本级重评与独立依据保护
+
+历史基线`e4ae9af` / v0.6.0a14，交付v0.6.0a15 / Schema8。以下保留原阶段记录。
 
 - 新增memory_support及严格Pydantic ConfirmationEvidence，新确认保存实际本人原句、source_event、具体admission版本与录入主/补角色。supports.evidence_revision指向实际确认版，derived_from记录每个事实版本的主要依据，不用永久claim ID代替版本角色。不为补充确认新增事实版本，不提高可信度。
 - 原证据撤销/claim纠正事务内重新验证确切当前版本、当前证据head、原始本人归因、人物/原场景、真实消息/租约、原句值、admission归属及ACL。按实际source_event去重，主绑定优先；同源引用、AI/第三方、失效/损坏/非当前来源、旧值与权限不足均不能替代。最多64个候选，复杂语义保守不自动确认。

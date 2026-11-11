@@ -14,6 +14,8 @@
 
 NapCat 的实际 LICENSE 是 **Limited Redistribution License for NapCat**，有非商业及修改、再分发限制，不能笼统称为 MIT 或可任意复制的开源库。本项目通过 AstrBot 的 OneBot 客户端连接用户合法部署的服务，不复制、修改或捆绑 NapCat 实现；当前不制作便携包。
 
+2026-11-11 T0补核：上段描述技术连接方式，不构成商业用途许可。当前许可证仍限制商业使用，独立进程、Docker或用户后装也不能推定解除限制；商业SSD母版须取得额外授权或选择许可和平台授权均适合的替代路线。固定新快照、宿主/协议区别及替换规划见[T0报告](../transport/T0-replaceable-qq-access.md)，原P5历史证据保持。
+
 ## AstrBot 原生消息与事件入口
 
 - `AiocqhttpAdapter` 已注册 `on_message("private")`、`on_message("group")`、`on_notice()`、`on_request()`，转换后通过官方消息队列和插件过滤器分发。插件不另建 QQ 协议客户端或网络连接。
