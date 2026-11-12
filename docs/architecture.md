@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-新增正式要求：[接入端可替换性 T0 审查与 T1 规划](transport/T0-replaceable-qq-access.md)。AstrBot 宿主与 QQ 协议接入分别管理；未来新增 QQ 能力优先通过稳定事件、身份/场景、发送、能力和结果接口实现，专有参数/SDK 类型限定在具体驱动。T0 仅文档，不宣称已有多接入实现或身份迁移；当前 v0.6.0a15 / Schema8、AstrBot + 原QQ适配器保持，Memory V2、D1—D5、P6—P8与恢复安全待办不删减。
+本轮完成[T1-A统一通信契约与兼容封装](transport/T1-A-communication-contracts.md)，v0.6.0a16 / Schema8。依据[T0](transport/T0-replaceable-qq-access.md)将身份/场景、来源/路由、内容、能力、结果和错误定义为严格Pydantic/Protocol合同。QQSocialService和VoiceSend在原队列认领后经dispatch_qq→MessagePort→OneBotPort→原QQAdapter，保持最终权限guard，不新增发送系统。模型没有注册后端或映射权限；官方openid与UIN分类型，未修改旧身份键。图片event.send、main解析与Record转换等留T1-B；真实第二驱动、身份迁移和切换未实施。Memory V2、D1—D5、P6—P8与恢复安全待办全部保留。
 
 当前完成[Memory V2 M1-B2-C2-B](memory-v2/M1-B2-C2-B-evidence-reassessment.md)，Schema仍8。复用C1/C2-A，memory_support以严格结构化原句和具体版本区分主要/补充证据，原memory_evidence事务内重评撤销/纠正：有效独立依据保留同ID认知，否则降待核实。重评处理事件与实际本人证据事件分别追踪，不重放社会/成长/目标或外部行为；普通删除仍保守清全部关联历史及派生。本人陈述只形成reported，不是外部核验；来源ACL与历史权限继续有效。正式恢复关闭，[V2.1长期目标](memory-v2/Memory-V2.1-long-term-plan.md)和未完成安全事项不因此算完成。
 

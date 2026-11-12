@@ -1,8 +1,25 @@
 # 念晴开发进度
 
-更新日期：2026-11-11（Asia/Shanghai）。本轮基线`4f1b81d`，启动工作区干净，仅执行接入端可替换性T0文档审查。运行代码继续v0.6.0a15 / Schema8，未实施T1或修改核心记忆库。
+更新日期：2026-11-12（Asia/Shanghai）。本轮基线`6690be1`，启动工作区干净，仅执行T1-A统一通信契约与现有驱动兼容封装。当前v0.6.0a16 / Schema8，不进入T1-B—E，不修改Memory V2机制或真实身份键。
 
-## 当前交付：接入端可替换性 T0 架构审查
+## 当前交付：T1-A 统一通信契约与兼容封装
+
+- 新增communication纯Pydantic/Protocol合同：账号/人物/会话/隐私、来源/临时路由、结构化事件/内容/操作、能力声明、结果和固定错误分类。UIN与app范围openid分命名空间、严格拒绝类型强转/额外权限字段；只有数据描述，没有身份映射/权限授予或模型注册入口。
+- 新增qq_port兼容边界：真实QQAdapter注册为OneBotPort，QQSocialService原队列和VoiceSend最后发送阶段经dispatch_qq传入typed MessagePort，再委托原QQAdapter/客户端；保留原对象和参数。QQInbound提供事件转换，旧actor/scope/event ID不重写，发生时间未知仍None。
+- 新能力集合有available/partial/unknown/unsupported及来源/核验状态/UTC；旧OneBot标准只标partial/unverified，不冒充实测。未知/缺失能力或未声明消息类型不进入驱动；原能力管理输出及所有权限默认值保持。
+- 结果区分未执行/拒绝/失败/接口接受/对象回执/核实/未知，校验派发阶段不矛盾。进入send后的任意异常或损坏回执保守unknown；原终态/重启阻止重发。新读操作需guard，原删除/退群派发后的只读核实继续允许；before_dispatch仍传至原每个native写操作前。
+- 测试最小CapturePort无OneBot API/客户端，通过同一业务队列运行私群发送、unsupported、unknown、权限/来源撤销/急停/重启；旧受信legacy注入保留兼容，不复制状态。官方openid端口不能注册成旧UIN账号；未增加真实第二驱动、容器或协议登录。
+- 图片/表情继续原main注入sender/event.send，新合同可表达image但OneBotPort未承担此发送；main aiocqhttp解析/过滤、Record内部转换、voice/emote旧actor校验及公开route拼接仍留T1-B。Memory V2.1、D1—D5、P6—P8和恢复安全待办全部保留，正式恢复激活关闭。
+
+专项：新增 **37项通信契约通过**（命名空间、类型、guard、媒体能力、未知回执等），新增真实AstrBot队列/端口/原生客户端捕获集成 **1项通过**；既有QQ社交/空间/语音阶段性组合 **91项通过**，重叠不累加。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-t1a-full.xml`：**1218 passed、0 failed、0 skipped，118.10秒**，含125项真实AstrBot框架集成；原1180项保留并重新运行，新增38项。仅1条宿主audioop弃用警告，真实QQ/付费模型/第二驱动实机未验收。
+
+兼容核对：main、原QQAdapter、QQLedger、QQPolicy、Schema/Storage、所有memory模块、人格/社会/目标/活动、配置schema与恢复/独立登记共23个受保护文件与6690be1对照未改；测试只使用合成隔离库。无新依赖、数据库表/列、身份迁移、第二队列或调度器。Ruff静态和格式90个Python文件通过，272个本地文档链接/围栏、运行源码AST、metadata/冻结lock一致及Git diff检查通过；原GitHub main基线核对一致。
+
+详细合同、接线、旧结果映射和未迁移模块见[T1-A说明](docs/transport/T1-A-communication-contracts.md)。下一入口仅T1-B桥接入口收敛及旧图片sender兼容，须新指令；不顺便做T1-C身份迁移、T1-D切换、T1-E实机/许可准入。提交推送原GitHub main并核验一致、工作区干净后立即停止。
+
+## 历史交付：接入端可替换性 T0 架构审查
+
+2026-11-11，以4f1b81d为基线，T0仅文档，运行版本v0.6.0a15 / Schema8。以下保留原审查记录。
 
 - 新增[T0报告与T1分片](docs/transport/T0-replaceable-qq-access.md)，审查main、QQAdapter、QQ服务、语音/表情、媒体读取、Provider/Agent及持久路由。区分AstrBot宿主与QQ协议/平台服务；现有集中适配器可复用，但aiocqhttp输入过滤、actor、scope、Record内部转换及公开route仍有专有耦合，尚未实现多驱动。
 - 设计逻辑人物/场景与TransportRoute分离：个人UIN与官方openid分命名空间，经受信账号/群/人物核验后一对一兼容绑定到旧actor/scope，保留ID/历史/删除登记；无法核验则隔离或拒绝。没有写迁移、换键或在真实数据库操作。

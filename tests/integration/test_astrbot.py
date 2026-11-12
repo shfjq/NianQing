@@ -1750,3 +1750,60 @@ async def test_c2b_independent_evidence_retains_reply_context_until_privacy_dele
     with plugin.store._connect() as conn:
         assert conn.execute("SELECT COUNT(*) FROM memory_revisions").fetchone()[0] == 0
         assert conn.execute("SELECT COUNT(*) FROM memory_fts").fetchone()[0] == 0
+
+
+async def test_t1a_registered_onebot_port_uses_native_client_and_existing_queue(
+    loaded_plugin, monkeypatch
+):
+    import importlib
+
+    runtime = loaded_plugin.runtime
+    package = runtime.module_path.rsplit(".", 1)[0]
+    plugin = await runtime.load(
+        {
+            "data_path": "t1a-compatible-port",
+            "provider_id": "configured-model",
+            "qq": {"enabled": True, "allow_private": True},
+        }
+    )
+    # AstrBot reloads plugin modules; use the classes from this actual load.
+    MessagePort = importlib.import_module(package + ".nianqing.communication").MessagePort
+    OneBotPort = importlib.import_module(package + ".nianqing.qq_port").OneBotPort
+    plugin.service.activity.clock = lambda: datetime.now(UTC).replace(hour=4, minute=0, second=0)
+    runtime.qq_bot.responses["get_friend_list"] = [{"user_id": 10001}]
+    event = await qq_message(runtime, "/念晴 我喜欢天文学，谢谢你", message_id=9191)
+    await (await official_pipeline(runtime)).execute(event)
+    port = plugin.service.qq.adapters[("qq-test", "99999")]
+    assert isinstance(port, OneBotPort) and isinstance(port, MessagePort)
+    captured = []
+    send = port.send
+
+    async def capture(request, *, before_dispatch):
+        captured.append(request)
+        return await send(request, before_dispatch=before_dispatch)
+
+    monkeypatch.setattr(port, "send", capture)
+    runtime.qq_bot.calls.clear()
+    identifier = await plugin.service.qq.enqueue(
+        plugin._qq_inbound(event).model_dump(),
+        "private_message",
+        payload={"text": "有空可以继续聊聊你感兴趣的天文。"},
+    )
+    result = await plugin.service.qq.execute(identifier)
+    assert result["status"] == "sent" and len(captured) == 1
+    request = captured[0]
+    actor, scope = dialogue_keys(event)
+    assert request.privacy.actor_key == actor and request.privacy.scope_key == scope
+    assert request.route.target_id == "10001" and request.route.source == port.binding
+    sends = [p for action, p in runtime.qq_bot.calls if action == "send_private_msg"]
+    assert len(sends) == 1 and str(sends[0]["user_id"]) == "10001"
+    incoming = plugin._qq_inbound(event).communication_event(
+        port.binding, received_at=datetime.now(UTC)
+    )
+    assert incoming.privacy.actor_key == actor and incoming.privacy.scope_key == scope
+    with plugin.store._connect() as conn:
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        row = conn.execute(
+            "SELECT actor,scope,status FROM qq_operations WHERE id=?", (request.operation_id,)
+        ).fetchone()
+    assert tuple(row) == (actor, scope, "sent")

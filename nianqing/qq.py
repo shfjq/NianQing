@@ -23,6 +23,7 @@ from .memory_versions import capture, classify_statement
 from .qq_adapter import QQAdapter
 from .qq_ledger import QQLedger
 from .qq_policy import PolicyState, valid_qq_id
+from .qq_port import dispatch_qq, register_port
 
 
 class QQInbound(BaseModel):
@@ -49,6 +50,11 @@ class QQInbound(BaseModel):
             raise ValueError("An exact numeric QQ identity is required")
         return value
 
+    def communication_event(self, binding, *, received_at):
+        from .qq_port import incoming_from_qq
+
+        return incoming_from_qq(self, binding, received_at=received_at)
+
 
 class QQSocialService:
     def __init__(self, settings, store, memory, persona, social, activity):
@@ -62,6 +68,7 @@ class QQSocialService:
         self._lock = asyncio.Lock()
 
     def register(self, adapter):
+        adapter = register_port(adapter)
         self.adapters[(adapter.platform_id, adapter.self_id)] = adapter
 
     async def start(self):
@@ -634,12 +641,14 @@ class QQSocialService:
                 if row["kind"] in {"leave_group", "group_message"}
                 else row["user_id"]
             )
-            result = await adapter.execute(
+            result = await dispatch_qq(
+                adapter,
+                row,
                 row["kind"],
                 target,
-                group_id=row["group_id"] or None,
-                before_dispatch=before_dispatch,
-                **args,
+                args,
+                identifier,
+                before_dispatch,
             )
         except asyncio.CancelledError:
             await self.ledger.finish(

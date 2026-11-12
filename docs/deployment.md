@@ -1,8 +1,10 @@
-# 安装、配置与 Memory V2 M1-B2-C2-B 验收
+# 安装、配置与 T1-A 通信兼容验收
 
-接入替换以[T0审查](transport/T0-replaceable-qq-access.md)为规划依据，尚未实现新驱动或迁移。保持当前接入配置，不将官方机器人openid套作个人QQ UIN，不直接改平台名或全库替换actor/scope。NapCat受限许可证的商业使用与再分发需额外授权；独立部署/Docker/用户后装不能推定商业SSD已获许可。未来新增QQ功能优先通过稳定接口，真实账号验收仍需单独授权。
+接入替换以[T0审查](transport/T0-replaceable-qq-access.md)为规划依据；[T1-A](transport/T1-A-communication-contracts.md)仅增加合同与原驱动兼容封装，无新QQ容器/配置开关/身份迁移。真实QQAdapter注册时自动复用OneBotPort，原队列、语音与权限不变；图片/表情仍走原event.send。保持现有接入配置，不将openid套作UIN，不直接改平台名或全库换actor/scope。NapCat商业使用/再分发需额外授权，独立进程/Docker/用户后装不自动取得许可。
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a15，单实例、单QQ、单角色。此预发布保留P6.3-B3与既有Memory V2，增加C2-B版本级证据失效重评，不表示整个P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a16，单实例、单QQ、单角色。此预发布保留P6.3-B3与Memory V2证据重评，新增T1-A；不表示整个T1或P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+
+新合同是受信宿主接口，不是允许模型选择账号/路由的工具；测试驱动仅存在测试目录，不随配置默认启用。当前端口不自动探测账号能力，旧标准声明以partial/unverified表达；权限仍独立核对。未知发送不重发、不改驱动兜底，端口丰富结果保守映射原QQResult，不升级Schema8。未来真实新驱动/身份绑定/切换须单独实施T1-B—E及授权验收；正式恢复仍关闭。
 
 ## C2-B 独立证据保护
 

@@ -16,6 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .audio import AudioPolicy, AudioRejected, extract_audio
 from .qq import QQInbound
+from .qq_port import dispatch_qq
 from .tools import ToolBinding, ToolResult
 
 
@@ -243,12 +244,14 @@ class VoiceSendService:
                         )
                         return ToolResult(status="denied", reason="voice_withdrawn_before_dispatch")
                     group = route.get("group_id")
-                    receipt = await adapter.execute(
+                    receipt = await dispatch_qq(
+                        adapter,
+                        route,
                         "group_message" if group else "private_message",
                         group or route["user_id"],
-                        group_id=group,
-                        record_path=str(path),
-                        before_dispatch=before_dispatch,
+                        {"record_path": str(path)},
+                        operation_id,
+                        before_dispatch,
                     )
             except asyncio.CancelledError:
                 current = await self.qq.ledger.operation(operation_id)
