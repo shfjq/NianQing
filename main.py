@@ -3,24 +3,21 @@
 from __future__ import annotations
 
 import asyncio
-import hashlib
 import json
 from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from astrbot.api import AstrBotConfig
 from astrbot.api.event import AstrMessageEvent, filter
-from astrbot.api.message_components import At, Image, Plain, Record, Reply
+from astrbot.api.message_components import Image, Plain, Record, Reply
 from astrbot.api.star import Context, Star, StarTools
 from astrbot.core.agent.message import AssistantMessageSegment, UserMessageSegment
 from astrbot.core.star.filter.command import GreedyStr
 
 from .nianqing.audio import AudioPolicy, AudioRejected, bounded_qq_audio_fetch, extract_audio
 from .nianqing.config import Settings
+from .nianqing.host_bridge import TrustedMessageBridge
 from .nianqing.images import ImagePolicy, ImageRejected, bounded_qq_fetch, extract_images
-from .nianqing.qq import QQInbound
-from .nianqing.qq_adapter import QQAdapter
-from .nianqing.qq_policy import valid_qq_id
 from .nianqing.service import ChatService
 from .nianqing.speech import AstrBotSpeechBackend, SpeechUnavailable
 from .nianqing.storage import Storage
@@ -61,10 +58,9 @@ class SpeechCaptureFilter(filter.CustomFilter):
         if (
             self.settings is not None
             and self.settings.enabled
-            and event.get_platform_name() == "aiocqhttp"
+            and TrustedMessageBridge.is_personal_qq(event)
         ):
-            text = event.get_message_str().lstrip("/").strip()
-            if text and text.split(maxsplit=1)[0] in {"念晴", "nianqing"}:
+            if TrustedMessageBridge.is_command(event):
                 capture_speech(event)
         return True
 
@@ -77,10 +73,9 @@ class QQInputFilter(filter.CustomFilter):
     def filter(self, event: AstrMessageEvent, cfg: AstrBotConfig) -> bool:
         if self.settings is None or not self.settings.enabled or not self.settings.qq.enabled:
             return False
-        if event.get_platform_name() != "aiocqhttp":
+        if not TrustedMessageBridge.is_personal_qq(event):
             return False
-        text = event.get_message_str().lstrip("/").strip()
-        accepted = text.split(maxsplit=1)[0] not in {"念晴", "nianqing"} if text else True
+        accepted = not TrustedMessageBridge.is_command(event)
         if accepted:
             capture_speech(event)
         return accepted
@@ -93,6 +88,7 @@ class NianQingPlugin(Star):
         self.settings = Settings.model_validate(dict(config))
         self.service: ChatService | None = None
         self.store: Storage | None = None
+        self._ingress = TrustedMessageBridge()
         self._autonomy_scheduler = None
         self._autonomy_job_id = "astrbot_plugin_nianqing:activity"
 
@@ -217,116 +213,25 @@ class NianQingPlugin(Star):
         return response.completion_text
 
     def _register_qq_transport(self, event: AstrMessageEvent):
-        if (
-            self.service is None
-            or not self.settings.qq.enabled
-            or event.get_platform_name() != "aiocqhttp"
-        ):
+        if self.service is None or not self.settings.qq.enabled:
             return
-        bot = getattr(event, "bot", None)
-        if bot is None:
-            platform = self.context.get_platform_inst(event.get_platform_id())
-            bot = getattr(platform, "bot", None)
-        if bot is not None:
-            self.service.qq.register(
-                QQAdapter(
-                    event.get_platform_id(),
-                    str(event.get_self_id()),
-                    bot,
-                    extensions=set(self.settings.qq.qq_extensions),
-                )
-            )
+        adapter = self._ingress.event_adapter(
+            event, self.context, extensions=self.settings.qq.qq_extensions
+        )
+        if adapter is not None:
+            self.service.qq.register(adapter)
 
     async def _register_qq_platforms(self):
         if self.service is None or not self.settings.qq.enabled:
             return
-        for platform in self.context.platform_manager.get_insts():
-            if platform.meta().name != "aiocqhttp" or not getattr(platform, "bot", None):
-                continue
-            try:
-                # Read-only identity query through the already configured official client.
-                async with asyncio.timeout(2):
-                    info = await platform.bot.call_action("get_login_info")
-                self_id = str(info.get("user_id", "")) if isinstance(info, dict) else ""
-                if self_id.isdecimal():
-                    self.service.qq.register(
-                        QQAdapter(
-                            platform.meta().id,
-                            self_id,
-                            platform.bot,
-                            extensions=set(self.settings.qq.qq_extensions),
-                        )
-                    )
-            except Exception:
-                self.logger.warning("NianQing QQ transport identity is not currently available.")
+        async for adapter in self._ingress.platform_adapters(
+            self.context, extensions=self.settings.qq.qq_extensions, logger=self.logger
+        ):
+            self.service.qq.register(adapter)
 
     def _qq_inbound(self, event: AstrMessageEvent, text: str | None = None):
-        if event.get_platform_name() != "aiocqhttp":
-            return None
-        user_id, self_id = str(event.get_sender_id()), str(event.get_self_id())
-        group_id = str(event.get_group_id()) if event.get_group_id() else None
-        if (
-            not valid_qq_id(user_id)
-            or not valid_qq_id(self_id)
-            or user_id == self_id
-            or (group_id is not None and not valid_qq_id(group_id))
-        ):
-            return None
-        raw = getattr(event.message_obj, "raw_message", None)
-        raw = raw if isinstance(raw, dict) else {}
-        kind = "message"
-        flag = ""
-        message_id = str(event.message_obj.message_id)
-        scope = json.dumps(
-            [event.get_platform_id(), self_id, event.unified_msg_origin], ensure_ascii=False
-        )
-        actor = json.dumps(["aiocqhttp", self_id, user_id], ensure_ascii=False)
-        event_id = json.dumps([scope, message_id])
-        if raw.get("post_type") == "request":
-            if raw.get("request_type") != "friend" or not raw.get("flag"):
-                return None
-            kind, flag = "friend_request", str(raw["flag"])
-            event_id = json.dumps(["qq-request", event.get_platform_id(), self_id, flag])
-        elif raw.get("post_type") == "notice":
-            if raw.get("sub_type") != "poke" or str(raw.get("target_id")) != self_id:
-                return None
-            if not raw.get("time") and not raw.get("seq"):
-                return None
-            kind = "poke"
-            key = {key: raw.get(key) for key in ("time", "seq", "user_id", "target_id", "group_id")}
-            event_id = json.dumps(
-                [
-                    "qq-poke",
-                    event.get_platform_id(),
-                    self_id,
-                    hashlib.sha256(json.dumps(key, sort_keys=True).encode()).hexdigest(),
-                ]
-            )
-        if kind == "message" and not message_id:
-            return None
-        return QQInbound(
-            platform_id=event.get_platform_id(),
-            self_id=self_id,
-            user_id=user_id,
-            group_id=group_id,
-            message_id=message_id,
-            kind=kind,
-            text=(
-                str(raw.get("comment", ""))
-                if kind == "friend_request"
-                else event.get_message_str()
-                if text is None
-                else text
-            ),
-            at_self=any(
-                isinstance(part, At) and str(part.qq) == self_id for part in event.get_messages()
-            ),
-            request_flag=flag,
-            sub_type=str(raw.get("sub_type", "")),
-            scope=scope,
-            actor=actor,
-            event_id=event_id,
-        )
+        # Compatibility entry for existing callers; no native fields parsed here.
+        return self._ingress.qq_inbound(event, text)
 
     @filter.custom_filter(QQInputFilter)
     async def qq_input(self, event: AstrMessageEvent):
@@ -335,6 +240,7 @@ class NianQingPlugin(Star):
             return
         incoming = self._qq_inbound(event)
         if incoming is None:
+            event.stop_event()
             return
         self._register_qq_transport(event)
         try:
@@ -368,19 +274,24 @@ class NianQingPlugin(Star):
         # In AstrBot 4.29.4 ProcessStage, call_llm=True suppresses the fallback agent.
         # Keep propagation alive until RespondStage sends the yielded result.
         event.should_call_llm(True)
+        route_context = self._ingress.reply_context(event)
+        if route_context is None:
+            self.logger.warning("NianQing refused an unverified message source.")
+            event.stop_event()
+            return
         if self.service is None:
             yield event.plain_result("念晴尚未初始化。")
             event.stop_event()
             return
-
+        actor, scope, event_id = (route_context.actor, route_context.scope, route_context.event_id)
         provider_id = self.settings.provider_id.strip()
-        has_images = event.get_platform_name() == "aiocqhttp" and any(
+        has_images = route_context.personal_qq and any(
             isinstance(c, Image) for c in event.message_obj.message
         )
         records = event.get_extra("nianqing_audio_records", []) or [
             c for c in event.message_obj.message if isinstance(c, Record)
         ]
-        has_audio = event.get_platform_name() == "aiocqhttp" and bool(records)
+        has_audio = route_context.personal_qq and bool(records)
         if has_audio and not question.strip():
             question = "[用户发送语音，无文字]"
         if has_images and not question.strip():
@@ -497,7 +408,7 @@ class NianQingPlugin(Star):
                 raise VisualUnavailable("visual_reply_permission_withdrawn")
             if not provider_id:
                 provider_id = await self.context.get_current_chat_provider_id(
-                    event.unified_msg_origin
+                    route_context.provider_origin
                 )
             if speech is not None and not await self.service.speech.check_chat_route(
                 speech_backend, AstrBotVisualBackend(self.context), provider_id, speech
@@ -572,7 +483,7 @@ class NianQingPlugin(Star):
             nonlocal provider_id
             if not provider_id:
                 provider_id = await self.context.get_current_chat_provider_id(
-                    event.unified_msg_origin
+                    route_context.provider_origin
                 )
             response = await self.context.llm_generate(
                 chat_provider_id=provider_id,
@@ -600,7 +511,7 @@ class NianQingPlugin(Star):
             nonlocal provider_id
             if not provider_id:
                 provider_id = await self.context.get_current_chat_provider_id(
-                    event.unified_msg_origin
+                    route_context.provider_origin
                 )
             response = await self.context.llm_generate(
                 chat_provider_id=provider_id,
@@ -620,30 +531,6 @@ class NianQingPlugin(Star):
             if response.role != "assistant" or response.tools_call_name:
                 raise ValueError("Memory extraction must return assistant JSON without tools")
             return response.completion_text
-
-        message_id = event.message_obj.message_id
-        if not all(
-            (
-                message_id,
-                event.get_sender_id(),
-                event.get_self_id(),
-                event.get_platform_id(),
-                event.unified_msg_origin,
-            )
-        ):
-            yield event.plain_result("无法确认消息来源，本次未调用模型。")
-            event.stop_event()
-            return
-        scope = json.dumps(
-            [event.get_platform_id(), event.get_self_id(), event.unified_msg_origin],
-            ensure_ascii=False,
-        )
-        # Identity excludes group ID; scope includes it. No context is shared across scopes.
-        actor = json.dumps(
-            [event.get_platform_name(), event.get_self_id(), event.get_sender_id()],
-            ensure_ascii=False,
-        )
-        event_id = json.dumps([scope, str(message_id)]) if message_id else ""
 
         async def send_emote(query, automatic=False):
             incoming = self._qq_inbound(event, str(question))
@@ -683,6 +570,9 @@ class NianQingPlugin(Star):
 
             async def synthesize_reply(text, revision):
                 nonlocal suppress_text
+                if self._ingress.reply_context(event) != route_context:
+                    suppress_text = True
+                    return
                 if self.settings.tts.auto_select:
                     suppress_text = (
                         True  # Permission/check failures cannot trigger a fallback write.
@@ -717,6 +607,9 @@ class NianQingPlugin(Star):
                 # Generation and QQ submission have separate results. Keep GENERAL_RESULT
                 # so AstrBot's global TTS decorator cannot generate/send a second voice.
                 event.set_extra("nianqing_tts_result", result)
+                if self._ingress.reply_context(event) != route_context:
+                    suppress_text = True
+                    return
                 if (
                     self.settings.tts.auto_select
                     and result.status != "generated"
@@ -771,6 +664,12 @@ class NianQingPlugin(Star):
             # Do not print raw exceptions: even transport errors can embed secret values.
             self.logger.error("NianQing could not persist or process this message.")
             answer = "状态存储暂时不可用，本次处理未完成。"
+        # The host route must still match after asynchronous model work. Never
+        # yield a private reply to an event whose destination has changed.
+        if self._ingress.reply_context(event) != route_context:
+            self.logger.warning("NianQing message route changed; reply suppressed.")
+            event.stop_event()
+            return
         if answer is not None and not suppress_text:
             if (
                 not has_audio
@@ -783,6 +682,9 @@ class NianQingPlugin(Star):
                     await send_emote(str(question), automatic=True)
                 except Exception:
                     self.logger.error("NianQing emote submission unavailable; no automatic retry.")
+            if self._ingress.reply_context(event) != route_context:
+                event.stop_event()
+                return
             yield event.plain_result(answer)
         # Stop only after the yielded result has traversed the sending stages.
         event.stop_event()

@@ -65,7 +65,7 @@ def legacy_scope(route, binding):
 
 
 def incoming_from_qq(event, binding, *, received_at: datetime):
-    """Trusted host bridge only; native normalization remains in main for T1-B."""
+    """T1-A conversion reused by the trusted host_bridge ingress; no native parsing."""
     row = event.model_dump()
     privacy = legacy_scope(row, binding)
     return IncomingEvent(

@@ -1,6 +1,12 @@
 # 测试与验收计划
 
-## 本轮：T1-A 统一通信合同与兼容封装
+## 本轮：T1-B1 受信消息入口与身份路由
+
+真实AstrBot框架加合成数据/平台与模型替身，验证私群/@/好友申请/拍一拍、旧JSON键与flag/指纹、默认和独立群会话、临时私聊、无raw兼容、原始字段矛盾/unknown/无效UIN/openid拒绝。验证来源失效及权限、重复消息跨重启不重算、Provider使用冻结来源、异步路由改变不发送、原生工具绑定不绕过入口。原命令、图片、语音和全部Memory/社会/目标/恢复测试继续回归，数量见[进度](../PROGRESS.md)。
+
+详见[T1-B1兼容边界](transport/T1-B1-trusted-ingress.md)。不验收真实QQ/NapCat投递、第二驱动、身份迁移、热切换、Windows/SSD或商业发行。正式恢复激活仍关闭；T1-B2媒体发送封装未提前实施。
+
+## 历史交付：T1-A 统一通信合同与兼容封装
 
 专项验证：UIN/openid/application/tenant与私群场景区分、旧键保持、事件UTC及未知发生时间、严格字段、能力状态/来源/验证时间、结果证据和派发阶段一致性、旧OneBot参数/最终guard、媒体缺能力拒绝。独立MessagePort替身进入原队列，覆盖私群发送、unsupported、unknown终态/重启不重试、DND/急停/来源撤销；driver进入send后异常或损坏回执必须保守unknown。新读操作需guard，派发后旧只读结果核实继续允许。
 

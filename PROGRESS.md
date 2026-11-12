@@ -1,8 +1,25 @@
 # 念晴开发进度
 
-更新日期：2026-11-12（Asia/Shanghai）。本轮基线`6690be1`，启动工作区干净，仅执行T1-A统一通信契约与现有驱动兼容封装。当前v0.6.0a16 / Schema8，不进入T1-B—E，不修改Memory V2机制或真实身份键。
+更新日期：2026-11-12（Asia/Shanghai）。本轮基线`3eb0191`，启动工作区干净，远端main与基线一致。仅执行T1-B1受信消息入口、身份与路由解析集中化；当前v0.6.0a17 / Schema8。不进入T1-B2、身份迁移或热切换。
 
-## 当前交付：T1-A 统一通信契约与兼容封装
+## 当前交付：T1-B1 受信消息入口与身份路由集中化
+
+- 新增host_bridge.TrustedMessageBridge，集中当前QQ私群消息、@自己、notify/poke、好友申请、原账号发现与注册。复用T1-A IncomingEvent及原QQInbound；main的旧方法保留薄委托，不建第二监听/队列/连接或数据库。
+- 核对宿主与原生账号、人物、群、消息ID、场景及会话。拒绝未知原生事件、字段矛盾、无效UIN和自身回声；不将openid/昵称/模型建议当个人身份。原始payload不可识别时不退回无raw路径；真实宿主标准消息无raw属性仍兼容。
+- 旧actor/scope/事件JSON键、原好友申请flag和poke原始指纹保持；同人跨群同actor、独立scope。默认群、宿主unique_session和临时私聊分别验证，不提升私聊为群权限；无Schema/旧身份迁移。
+- ReplyContext冻结来源、业务键与Provider会话；命令、普通消息及原宿主工具绑定复用入口。异步模型/语音后与最终文字交接前复核路由，原工具执行前复核绑定，不改变宿主原工具权限或注册新模型工具。未知QQ来源在念晴接管入口停止，不继续模型兜底。
+- 保留原捕获音频的WakingCheck时序与引用音频隔离；不提前改图片/表情event.send、Record转换、媒体下载或发送器。原记忆、社会事件、目标、队列账本、预算/免打扰/急停、unknown不重发及来源删除机制保持。
+- 更新[T1-B1兼容说明](docs/transport/T1-B1-trusted-ingress.md)、架构、路线、部署及验收；保留T0/T1-A历史。正式恢复激活仍关闭；Memory V2.1、D1—D5、P6—P8及安全恢复待办全部保留。
+
+实际测试：新增入口专项初次修复后32项通过，补两项宿主类型/会话不一致拒绝用例后共**34项**，全部纳入完整回归。最终 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-t1b1-full.xml`：**1252 passed、0 failed、0 skipped，117.45秒**，其中**159项真实AstrBot框架集成**。原1218项保留并全部重跑；新增34项，模拟QQ/Provider边界，不是实机验收。原P4隐私场景fixture使用非数字群号，已改合成合法数字群号，保持测试目的；修复标准宿主消息raw_message属性缺失的兼容问题。此前中间失败及修复不冒充最终结果。仅1条宿主audioop弃用警告，未使用真实QQ或付费模型。
+
+检查：Ruff静态/格式92个Python文件通过；运行源码AST、metadata/冻结lock版本一致和Git diff检查通过。30个记忆/Schema/恢复、QQ账本/策略/发送器、人格/社会/目标/活动等受保护文件与3eb0191逐字节相同；无新依赖、配置开关、表/列/迁移或用户数据修改。原T1-A合同不变，qq_port只更新入口说明。282个文档本地链接及围栏检查通过；原音频捕获、表情发送和调度回调AST不变。具体运行记录随代码提交保存。
+
+边界：信任已配置AstrBot宿主与连接，字段一致性核验不是跨接入账号认证，也不能防同进程恶意插件伪造对象。QQAdapter仍有OneBot actions/Record内部依赖；main仍有宿主消息组件/event.send，媒体引用与旧actor校验保持。这些留T1-B2及后续，不宣称第二驱动、官方身份映射或真实QQ验收。
+
+停止点：提交推送原GitHub main、核验远端一致与工作区干净后立即停止。下一入口T1-B2为旧图片/表情sender及Record/媒体驱动边界，须用户新指令；不自动开发。
+
+## 历史交付：T1-A 统一通信契约与兼容封装
 
 - 新增communication纯Pydantic/Protocol合同：账号/人物/会话/隐私、来源/临时路由、结构化事件/内容/操作、能力声明、结果和固定错误分类。UIN与app范围openid分命名空间、严格拒绝类型强转/额外权限字段；只有数据描述，没有身份映射/权限授予或模型注册入口。
 - 新增qq_port兼容边界：真实QQAdapter注册为OneBotPort，QQSocialService原队列和VoiceSend最后发送阶段经dispatch_qq传入typed MessagePort，再委托原QQAdapter/客户端；保留原对象和参数。QQInbound提供事件转换，旧actor/scope/event ID不重写，发生时间未知仍None。

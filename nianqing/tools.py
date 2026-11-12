@@ -260,15 +260,14 @@ class ToolService:
         from astrbot.core.astr_agent_context import AgentContextWrapper, AstrAgentContext
         from astrbot.core.astr_agent_tool_exec import FunctionToolExecutor
 
+        from .host_bridge import TrustedMessageBridge
+
+        bridge = TrustedMessageBridge()
+        route = bridge.reply_context(event)
+        if route is None:
+            raise ValueError("A verified host message is required for native tool binding")
         manager = context.get_llm_tool_manager()
-        scope = json.dumps(
-            [event.get_platform_id(), event.get_self_id(), event.unified_msg_origin],
-            ensure_ascii=False,
-        )
-        actor = json.dumps(
-            [event.get_platform_name(), event.get_self_id(), event.get_sender_id()],
-            ensure_ascii=False,
-        )
+        actor, scope, event_id = route.actor, route.scope, route.event_id
 
         def available():
             tool = manager.get_full_tool_set().get_tool(name)
@@ -281,6 +280,8 @@ class ToolService:
             )
 
         async def execute(arguments):
+            if bridge.reply_context(event) != route:
+                return ToolResult(status="denied", reason="host_event_changed")
             if not available():
                 return ToolResult(status="unsupported", reason="host_tool_unavailable")
             tool = manager.get_full_tool_set().get_tool(name)
@@ -304,7 +305,6 @@ class ToolService:
                     return ToolResult(status="failed", reason="result_limit")
             return ToolResult(status="returned", text="\n".join(parts))
 
-        event_id = json.dumps([scope, str(event.message_obj.message_id)])
         self.register(
             ToolBinding(name, inputs, execute, available, side_effects, actor, scope, event_id)
         )

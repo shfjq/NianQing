@@ -1123,7 +1123,7 @@ async def test_p4_private_events_are_excluded_from_group_activity_provider_input
     actor, private_scope = dialogue_keys(private)
     private_payload = await plugin.service.activity.context(actor, private_scope)
     assert "734291" in json.dumps(private_payload, ensure_ascii=False)
-    group = runtime.event("念晴 我喜欢木工", group="p4-other-group", message_id="p4-planning-group")
+    group = runtime.event("念晴 我喜欢木工", group="20004", message_id="p4-planning-group")
     await runtime.dispatch(group)
     same_actor, group_scope = dialogue_keys(group)
     assert same_actor == actor
