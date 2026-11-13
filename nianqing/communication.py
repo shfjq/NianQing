@@ -4,6 +4,7 @@ Only trusted host code constructs routes and supplies a live dispatch guard.
 These types neither map identities nor register tools, queues or connections.
 """
 
+import hashlib
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from typing import Literal, Protocol, runtime_checkable
@@ -134,9 +135,18 @@ class MessagePart(Contract):
     text: str = Field(default="", max_length=20000)
     reference: str = Field(default="", max_length=4000, repr=False)
     media_type: str = Field(default="", max_length=100)
+    # Ephemeral normalized media bytes: never serialized into a queue or log.
+    data: bytes = Field(default=b"", max_length=5 * 1024 * 1024, repr=False, exclude=True)
 
     @model_validator(mode="after")
     def meaningful(self):
+        if self.data and (
+            self.kind != "image"
+            or self.media_type != "image/png"
+            or self.reference != "sha256:" + hashlib.sha256(self.data).hexdigest()
+            or not self.data.startswith(b"\x89PNG\r\n\x1a\n")
+        ):
+            raise ValueError("Invalid inline image payload")
         if self.kind == "text":
             valid = bool(self.text) and not self.reference and not self.media_type
         elif self.kind == "mention":

@@ -112,6 +112,18 @@ def operation_from_qq(binding, row, action, target_id, options, operation_id):
         parts.append(
             MessagePart(kind="audio", reference=options["record_path"], media_type="audio/wav")
         )
+    if options.get("image") is not None:
+        from .images import SafeImage, _decode
+
+        image = SafeImage.model_validate(options["image"])
+        parts.append(
+            MessagePart(
+                kind="image",
+                reference="sha256:" + image.sha256,
+                media_type=image.media_type,
+                data=_decode(image.data_url, 5 * 1024 * 1024),
+            )
+        )
     fields = OperationOptions.model_fields
     return OutgoingOperation(
         operation_id=operation_id,
@@ -226,9 +238,9 @@ class OneBotPort:
                 source="specification" if values["support"] == "standard" else "deployment",
                 verification="unverified" if values["support"] == "standard" else "declared",
                 message_types=(
-                    ("text", "audio", "mention")
+                    ("text", "audio", "mention", "image")
                     if action == "group_message"
-                    else ("text", "audio")
+                    else ("text", "audio", "image")
                     if action == "private_message"
                     else ()
                 ),
@@ -273,11 +285,25 @@ class OneBotPort:
                 dispatch="not_dispatched",
                 error=AdapterError(code="permission_denied"),
             )
-        if any(p.kind == "image" for p in operation.content):
+        images = [p for p in operation.content if p.kind == "image"]
+        if images and any(not p.data for p in images):
             return OperationResult(
                 status="unsupported",
                 dispatch="not_dispatched",
                 error=AdapterError(code="unsupported"),
+            )
+        try:
+            for part in images:
+                MessagePart(
+                    kind=part.kind,
+                    text=part.text,
+                    reference=part.reference,
+                    media_type=part.media_type,
+                    data=part.data,
+                )
+        except (ValueError, TypeError):
+            return OperationResult(
+                status="failed", dispatch="not_dispatched", error=AdapterError(code="invalid_media")
             )
         text = "".join(p.text for p in operation.content if p.kind == "text")
         mentions = [p.reference for p in operation.content if p.kind == "mention"]
@@ -285,6 +311,8 @@ class OneBotPort:
         if (
             len(mentions) > 1
             or len(audio) > 1
+            or len(images) > 1
+            or (images and (text or mentions or audio))
             or (audio and (text or mentions or audio[0].media_type != "audio/wav"))
         ):
             return OperationResult(
@@ -309,9 +337,18 @@ class OneBotPort:
             text=text,
             at_id=mentions[0] if mentions else None,
             record_path=audio[0].reference if audio else "",
+            image_data=images[0].data if images else b"",
             before_dispatch=guard,
             **operation.options.model_dump(),
         )
+        if (
+            images
+            and attempted
+            and result.error in {"invalid_parameters", "platform_api_unavailable"}
+        ):
+            # An exception from inside the native write is not proof that the
+            # image was never submitted. Keep pre-dispatch validation definite.
+            result = QQResult(status="unknown", error="transport_unconfirmed")
         return from_legacy_result(result, attempted=attempted or operation.action == "qzone_feeds")
 
 
@@ -326,6 +363,8 @@ def register_port(adapter):
 async def dispatch_qq(adapter, row, action, target_id, options, operation_id, before_dispatch):
     """Called after the original ledger claim. Never a model tool or a new queue."""
     if not isinstance(adapter, MessagePort):
+        if options.get("image") is not None:
+            return QQResult(status="unsupported", error="message_type_unavailable")
         return await adapter.execute(
             action,
             target_id,

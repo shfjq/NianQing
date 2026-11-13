@@ -1,6 +1,7 @@
 """Real core services/SQLite, with only the outbound sender replaced."""
 
 import asyncio
+import base64
 import hashlib
 import io
 import json
@@ -9,6 +10,52 @@ from unittest.mock import AsyncMock
 import pytest
 from PIL import Image
 from test_qq_social import Runtime
+
+from nianqing.communication import (
+    AccountIdentity,
+    Capability,
+    OperationResult,
+    TransportSource,
+)
+from nianqing.images import SafeImage
+
+
+class CaptureImagePort:
+    """Only the network is captured; use the same guarded message contract."""
+
+    def __init__(self, route, sender):
+        self.binding = TransportSource(
+            driver_id="test.emote",
+            instance_id=route["platform_id"],
+            account=AccountIdentity(namespace="qq.uin", account_id=route["self_id"]),
+        )
+        self.sender = sender
+
+    def capability_set(self):
+        return tuple(
+            Capability(
+                action=action,
+                support="available",
+                source="driver",
+                verification="declared",
+                message_types=("image",),
+            )
+            for action in ("private_message", "group_message")
+        )
+
+    async def send(self, operation, *, before_dispatch):
+        if await before_dispatch() is not True:
+            return OperationResult(status="denied", dispatch="not_dispatched")
+        part = operation.content[0]
+        await self.sender(
+            SafeImage(
+                media_type=part.media_type,
+                sha256=part.reference.removeprefix("sha256:"),
+                data_url="data:image/png;base64," + base64.b64encode(part.data).decode("ascii"),
+                source="test-captured-image",
+            )
+        )
+        return OperationResult(status="accepted", dispatch="attempted", evidence="api_acknowledged")
 
 
 @pytest.fixture
@@ -56,7 +103,9 @@ async def rig(tmp_path):
 
 async def send(rig, query="happy", **kwargs):
     runtime, route, sender, _ = rig
-    return await runtime.chat.emote_sender.send(query, route=route, sender=sender, **kwargs)
+    return await runtime.chat.emote_sender.send(
+        query, route=route, port=CaptureImagePort(route, sender), **kwargs
+    )
 
 
 async def test_emote_uses_clean_bytes_and_records_submission_not_verified_delivery(rig):
@@ -136,7 +185,9 @@ async def test_new_events_still_obey_persistent_send_interval(rig):
     assert (await send(rig)).status == "returned"
     new_route, _ = await runtime.seed("继续开心地聊")
     assert (
-        await runtime.chat.emote_sender.send("happy", route=new_route, sender=sender)
+        await runtime.chat.emote_sender.send(
+            "happy", route=new_route, port=CaptureImagePort(new_route, sender)
+        )
     ).status == "denied"
     assert sender.await_count == 1
 

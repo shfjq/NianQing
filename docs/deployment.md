@@ -1,10 +1,10 @@
-# 安装、配置与 T1-B1 消息入口兼容验收
+# 安装、配置与 T1-B2-A 图片发送兼容验收
 
-接入替换以[T0审查](transport/T0-replaceable-qq-access.md)为规划依据；[T1-A](transport/T1-A-communication-contracts.md)仅增加合同与原驱动兼容封装，无新QQ容器/配置开关/身份迁移。真实QQAdapter注册时自动复用OneBotPort，原队列、语音与权限不变；图片/表情仍走原event.send。保持现有接入配置，不将openid套作UIN，不直接改平台名或全库换actor/scope。NapCat商业使用/再分发需额外授权，独立进程/Docker/用户后装不自动取得许可。
+接入替换以[T0审查](transport/T0-replaceable-qq-access.md)为规划依据；[T1-A](transport/T1-A-communication-contracts.md)仅增加合同与原驱动兼容封装，无新QQ容器/配置开关/身份迁移。真实QQAdapter注册时自动复用OneBotPort，原队列、语音与权限不变；图片/表情现经[T1-B2-A统一端口](transport/T1-B2-A-image-port.md)进入原QQAdapter，不再直调event.send。保持现有接入配置，不将openid套作UIN，不直接改平台名或全库换actor/scope。NapCat商业使用/再分发需额外授权，独立进程/Docker/用户后装不自动取得许可。
 
-[T1-B1受信入口](transport/T1-B1-trusted-ingress.md)集中消息转换与账号发现，不增加配置开关或连接。矛盾/未知QQ事件、无效UIN和错误会话安全拒绝，不退回通用聊天。默认群会话、AstrBot unique_session和临时私聊保持原键；原图片/语音发送及媒体安全策略不改。核验只证明已配置宿主字段一致，不是跨接入账号认证，T1-B2与T1-C/D/E仍待后续。
+[T1-B1受信入口](transport/T1-B1-trusted-ingress.md)集中消息转换与账号发现，不增加配置开关或连接。矛盾/未知QQ事件、无效UIN和错误会话安全拒绝，不退回通用聊天。默认群会话、AstrBot unique_session和临时私聊保持原键；原媒体授权/安全策略保持。T1-B2-A新增有界内存PNG与发送最终核验，未配置或没有图片能力时拒绝，不回退其他发送通道。Record转换及T1-C/D/E仍待后续；宿主字段核验不是跨接入账号认证。
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a17，单实例、单QQ、单角色。此预发布保留P6.3-B3与Memory V2证据重评，新增T1-B1；不表示整个T1或P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a18，单实例、单QQ、单角色。此预发布保留P6.3-B3与Memory V2证据重评，新增T1-B2-A；不表示整个T1或P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 新合同是受信宿主接口，不是允许模型选择账号/路由的工具；测试驱动仅存在测试目录，不随配置默认启用。当前端口不自动探测账号能力，旧标准声明以partial/unverified表达；权限仍独立核对。未知发送不重发、不改驱动兜底，端口丰富结果保守映射原QQResult，不升级Schema8。未来真实新驱动/身份绑定/切换须单独实施T1-B—E及授权验收；正式恢复仍关闭。
 

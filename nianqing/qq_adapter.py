@@ -8,6 +8,8 @@ Extensions are opt-in deployment capabilities, never inferred from a model reque
 from __future__ import annotations
 
 import asyncio
+import base64
+import hashlib
 import math
 import re
 from collections.abc import Awaitable, Callable
@@ -292,6 +294,7 @@ class QQAdapter:
         group_id: str | None = None,
         text: str = "",
         record_path: str = "",
+        image_data: bytes = b"",
         at_id: str | None = None,
         request_flag: str = "",
         approve: bool | None = None,
@@ -314,6 +317,7 @@ class QQAdapter:
                 group_id=group_id,
                 text=text,
                 record_path=record_path,
+                image_data=image_data,
                 at_id=at_id,
                 request_flag=request_flag,
                 approve=approve,
@@ -348,6 +352,8 @@ class QQAdapter:
             _BEFORE_DISPATCH.reset(token)
 
     async def _execute(self, action: str, target_id: str, **options) -> QQResult:
+        if options["image_data"] and action not in {"private_message", "group_message"}:
+            raise ValueError("Images require a message action")
         if options["record_path"] and action not in {"private_message", "group_message"}:
             raise ValueError("Voice requires a message action")
         group = options["group_id"]
@@ -361,7 +367,34 @@ class QQAdapter:
             parts = []
             if at_id is not None:
                 parts.append({"type": "at", "data": {"qq": qq_id(at_id)}})
-            if options["record_path"]:
+            if options["image_data"]:
+                from astrbot.api.message_components import Image
+                from astrbot.core.platform.sources.aiocqhttp.aiocqhttp_message_event import (
+                    AiocqhttpMessageEvent,
+                )
+
+                from .images import ImagePolicy, _verify
+
+                data = options["image_data"]
+                if (
+                    not isinstance(data, bytes)
+                    or len(data) > 5 * 1024 * 1024
+                    or options["record_path"]
+                    or options["text"]
+                    or at_id is not None
+                ):
+                    raise ValueError("Invalid inline image")
+                clean = await asyncio.to_thread(
+                    _verify, data, ImagePolicy(enabled=True, max_bytes=5 * 1024 * 1024)
+                )
+                if clean.sha256 != hashlib.sha256(data).hexdigest():
+                    raise ValueError("Image must be a normalized PNG")
+                parts.append(
+                    await AiocqhttpMessageEvent._from_segment_to_dict(
+                        Image.fromBase64(base64.b64encode(data).decode("ascii"))
+                    )
+                )
+            elif options["record_path"]:
                 from astrbot.api.message_components import Record
                 from astrbot.core.platform.sources.aiocqhttp.aiocqhttp_message_event import (
                     AiocqhttpMessageEvent,
@@ -386,9 +419,9 @@ class QQAdapter:
             if action == "group_message":
                 if group is not None and group != target:
                     raise ValueError("Ambiguous group identifier")
-                payload["group_id"] = target
+                payload["group_id"] = int(target) if options["image_data"] else target
             else:
-                payload["user_id"] = target
+                payload["user_id"] = int(target) if options["image_data"] else target
                 if group is not None:
                     if await self.is_group_member(group, target) is not True:
                         return QQResult(status="failed", error="unverified_group_member")
@@ -398,6 +431,13 @@ class QQAdapter:
                     # Existing temporary sessions may work; no group fallback.
             response = await self._call(_APIS[action], **payload)
             external = self._external(response, "message_id")
+            if options["image_data"] and external:
+                # Preserve the old image submission receipt. An object ID still
+                # proves neither recipient delivery nor that it has been viewed.
+                return QQResult(
+                    status="accepted",
+                    external_id=external,
+                )
             return (
                 QQResult(status="sent", external_id=external)
                 if external

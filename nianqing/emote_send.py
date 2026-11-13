@@ -1,4 +1,4 @@
-"""P6.2-B bounded emote delivery through the current official AstrBot event.
+"""Bounded emote delivery through the registered T1 communication port.
 
 The shared QQ ledger records SDK submission, never claims verified QQ delivery.
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict, Field
 
 from .emotes import EmoteCatalog
+from .qq_port import dispatch_qq
 from .tools import ToolBinding, ToolResult
 
 
@@ -67,8 +68,8 @@ class EmoteSendService:
         kind = "group_message" if route.get("group_id") else "private_message"
         return self.qq._authorize(conn, route, kind, {"explicit_request": True}, []).allowed
 
-    async def send(self, query, *, route, sender, automatic=False):
-        """Trusted caller supplies a route bound to a real current QQ event."""
+    async def send(self, query, *, route, port, automatic=False):
+        """Trusted host supplies the current route and a guarded communication port."""
         route = dict(route)
         run_id = self.activity.run_id
         name = "emote.send"
@@ -82,6 +83,7 @@ class EmoteSendService:
         )
         identifier = hashlib.sha256((route["event_id"] + ":emote-send").encode()).hexdigest()
         policy = self.settings.vision
+        resource_config = (policy.emote_manifest, policy.emote_root)
         if not policy.emote_manifest or not policy.emote_root:
             await self.qq.ledger.audit("emote", "resource_not_configured", route["event_id"])
             return ToolResult(status="unsupported", reason="resource_not_configured")
@@ -146,6 +148,11 @@ class EmoteSendService:
             )
 
             def guard(conn, reserved=False):
+                if resource_config != (
+                    self.settings.vision.emote_manifest,
+                    self.settings.vision.emote_root,
+                ):
+                    return False
                 if not self._policy(conn, route, automatic, run_id):
                     return False
                 if self.tools._denial(
@@ -198,7 +205,31 @@ class EmoteSendService:
                         {"status": "cancelled", "error": "resource_or_permission_withdrawn"},
                     )
                     return ToolResult(status="denied", reason="resource_or_permission_withdrawn")
-                await sender(fresh.image)
+
+                async def before_dispatch():
+                    # Also run after native component conversion. Permission,
+                    # the manifest and original file can change during any await.
+                    live = await catalog.resolve(
+                        selected.hit.id,
+                        route["actor"],
+                        route["scope"],
+                        expected_sha256=selected.hit.sha256,
+                    )
+                    return (
+                        live is not None
+                        and live.image.sha256 == fresh.image.sha256
+                        and await self.tools._db(lambda conn: guard(conn, reserved=True))
+                    )
+
+                result = await dispatch_qq(
+                    port,
+                    route,
+                    "group_message" if route.get("group_id") else "private_message",
+                    route.get("group_id") or route["user_id"],
+                    {"image": fresh.image},
+                    operation_id,
+                    before_dispatch,
+                )
             except asyncio.CancelledError:
                 await self.qq.ledger.finish(
                     operation_id, {"status": "unknown", "error": "cancelled_delivery_unconfirmed"}
@@ -209,11 +240,25 @@ class EmoteSendService:
                     operation_id, {"status": "unknown", "error": "sdk_delivery_unconfirmed"}
                 )
                 return ToolResult(status="unknown", reason="sdk_delivery_unconfirmed")
-            await self.qq.ledger.finish(
-                operation_id,
-                {"status": "accepted", "error": "astrbot_returned_delivery_unconfirmed"},
+            # Persist only receipt metadata, never arbitrary driver data or bytes.
+            receipt = {"status": result.status}
+            if result.external_id:
+                receipt["external_id"] = result.external_id
+            if result.status == "accepted":
+                receipt["error"] = "astrbot_returned_delivery_unconfirmed"
+            elif result.status == "unknown":
+                receipt["error"] = "sdk_delivery_unconfirmed"
+            else:
+                receipt["error"] = "image_" + result.status
+            await self.qq.ledger.finish(operation_id, receipt)
+            if result.status in {"accepted", "sent", "verified"}:
+                return ToolResult(
+                    status="returned", reason="sdk_submission_only", text=selected.hit.id
+                )
+            return ToolResult(
+                status="denied" if result.status == "cancelled" else result.status,
+                reason=receipt["error"],
             )
-            return ToolResult(status="returned", reason="sdk_submission_only", text=selected.hit.id)
 
         binding = ToolBinding(
             name,

@@ -542,28 +542,12 @@ class NianQingPlugin(Star):
                 return ToolResult(status="denied", reason="context_mismatch")
             route = incoming.model_dump()
 
-            async def submit(image):
-                live = self._qq_inbound(event, str(question))
-                if live is None or any(
-                    getattr(live, key) != route[key]
-                    for key in (
-                        "platform_id",
-                        "self_id",
-                        "user_id",
-                        "group_id",
-                        "actor",
-                        "scope",
-                        "event_id",
-                    )
-                ):
-                    raise ValueError("QQ event route changed")
-                # Official AstrBot Image/message chain and current-event sender; no new client.
-                await event.send(
-                    event.chain_result([Image.fromBase64(image.data_url.split(",", 1)[1])])
-                )
-
+            registered = self.service.qq.adapters.get((incoming.platform_id, incoming.self_id))
+            port = self._ingress.bind_qq_port(event, registered)
+            if port is None:
+                return ToolResult(status="unsupported", reason="image_port_unavailable")
             return await self.service.emote_sender.send(
-                query, route=route, sender=submit, automatic=automatic
+                query, route=route, port=port, automatic=automatic
             )
 
         try:

@@ -15,10 +15,18 @@ from astrbot.api.event import AstrMessageEvent
 from astrbot.api.message_components import At
 from astrbot.core.platform import MessageType
 
-from .communication import AccountIdentity, IncomingEvent, TransportSource
+from .communication import (
+    AccountIdentity,
+    AdapterError,
+    IncomingEvent,
+    MessagePort,
+    OperationResult,
+    TransportSource,
+)
 from .qq import QQInbound
 from .qq_adapter import QQAdapter
 from .qq_policy import valid_qq_id
+from .qq_port import legacy_scope
 
 
 def _token(value, limit=1000):
@@ -56,6 +64,70 @@ class QQIngress:
     legacy: QQInbound
     message: IncomingEvent
     provider_origin: str
+
+
+class BoundImagePort:
+    """Current-event route guard over the same registered port, not another sender."""
+
+    def __init__(self, bridge, event, port, incoming):
+        self.bridge, self.event, self.port = bridge, event, port
+        self.binding = TransportSource.model_validate(port.binding)
+        self.original = incoming.model_dump()
+        self.privacy = legacy_scope(self.original, self.binding)
+
+    def capability_set(self):
+        return self.port.capability_set()
+
+    def _live(self):
+        current = self.bridge.qq_inbound(self.event)
+        return (
+            self.port.binding == self.binding
+            and current is not None
+            and current.kind == "message"
+            and all(
+                getattr(current, key) == self.original[key]
+                for key in (
+                    "platform_id",
+                    "self_id",
+                    "user_id",
+                    "group_id",
+                    "actor",
+                    "scope",
+                    "event_id",
+                )
+            )
+        )
+
+    async def send(self, operation, *, before_dispatch):
+        scene = self.privacy.conversation
+        if (
+            operation.route.source != self.binding
+            or operation.privacy != self.privacy
+            or operation.route.conversation != scene
+            or operation.route.target_id != scene.conversation_id
+            or operation.action != ("group_message" if scene.kind == "group" else "private_message")
+            or len(operation.content) != 1
+            or operation.content[0].kind != "image"
+        ):
+            return OperationResult(
+                status="denied",
+                dispatch="not_dispatched",
+                error=AdapterError(code="target_mismatch"),
+            )
+
+        async def guarded():
+            return (
+                self._live()
+                and callable(before_dispatch)
+                and await before_dispatch() is True
+                and self._live()
+            )
+
+        if not self._live():
+            return OperationResult(
+                status="denied", dispatch="not_dispatched", error=AdapterError(code="stale_route")
+            )
+        return await self.port.send(operation, before_dispatch=guarded)
 
 
 class TrustedMessageBridge:
@@ -224,6 +296,15 @@ class TrustedMessageBridge:
     def qq_inbound(self, event, text=None):
         converted = self.qq_event(event, text)
         return converted.legacy if converted is not None else None
+
+    def bind_qq_port(self, event, port):
+        incoming = self.qq_inbound(event)
+        if incoming is None or incoming.kind != "message" or not isinstance(port, MessagePort):
+            return None
+        try:
+            return BoundImagePort(self, event, port, incoming)
+        except (ValueError, TypeError, AttributeError, KeyError):
+            return None
 
     def reply_context(self, event):
         if self.is_personal_qq(event):

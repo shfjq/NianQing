@@ -1,8 +1,22 @@
 # 念晴开发进度
 
-更新日期：2026-11-12（Asia/Shanghai）。本轮基线`3eb0191`，启动工作区干净，远端main与基线一致。仅执行T1-B1受信消息入口、身份与路由解析集中化；当前v0.6.0a17 / Schema8。不进入T1-B2、身份迁移或热切换。
+更新日期：2026-11-13（Asia/Shanghai）。本轮基线`c60f476`，启动工作区干净、原GitHub main与基线一致；仅执行T1-B2-A图片/表情包统一发送与现有驱动兼容。当前v0.6.0a18 / Schema8，不进入Record重构、身份迁移或热切换。
 
-## 当前交付：T1-B1 受信消息入口与身份路由集中化
+## 当前交付：T1-B2-A 图片表情统一通信端口
+
+- MessagePart新增最大5MiB的规范化PNG内存bytes，严格核对MIME/签名/SHA，隐藏repr及普通序列化；不接任意URL/路径、不持久化字节。原资源目录、manifest actor/scope、原文件hash与去元数据规则保持。
+- main移除图片组件发送回调和event.send，改为从同账号注册表取得原MessagePort，经host_bridge BoundImagePort绑定精确原事件/人物/群/privacy，再由原EmoteSendService预算与QQ账本认领进入dispatch_qq→OneBotPort→QQAdapter→AstrBot官方Image转换→原_call/client。无第二队列、连接或驱动切换。
+- 驱动只发有载荷的单张规范化PNG，拒绝混合媒体和无载荷引用；私群目标保留原SDK图片参数形式，个人逻辑身份键不变。SDK转换后最终重读manifest/原文件/PNG内容，检查配置仍绑定原资源路径，再核验原run/epoch/事件/账本及权限/免打扰/急停；实时路由在原guard前后复核。
+- 图片当前合法原生消息ID仅记录accepted/提交，对方收到/看过未核实；新端口合法状态透传，不再无条件覆盖accepted。未知、损坏回执、超时、取消及写调用后的参数/API异常保持unknown或原安全终态，不重发、不回退event.send或其他通道；回执不保存driver任意正文。
+- 复用原人格/情绪/关系的表情选择，原音频捕获、Record转换及语音选择/发送不重构。Schema8、Memory V2证据/删除/恢复、原QQ账本/策略及目标/活动保持；正式恢复激活关闭，Memory V2.1、D1—D5、P6—P8和安全恢复待办全部保留。
+
+专项：最小图片驱动最初27项通过，补资源配置撤销用例后共28项；原通信/适配/表情与真实框架组合170项通过，重叠不累加。新真实AstrBot框架图片专项11项通过。中间复测发现并修复原SDK图片目标int与适配器字符串参数差异、资源配置撤销竞态和原生写后的异常误判。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-t1b2a-full.xml`：**1291 passed、0 failed、0 skipped，136.72秒**，其中**170项真实AstrBot框架集成**。原1252项全部保留并重跑，新增加28项端口/业务测试及11项框架测试，共39项；前述专项重叠不累加。仅1条宿主audioop弃用警告。
+
+检查：Ruff静态及格式94个Python文件通过；289个本地文档链接/围栏、运行源码AST、metadata/冻结lock版本一致与Git diff检查通过。29个记忆/Schema/恢复、QQ账本/策略、原资源安全、工具、语音/人格/社会/目标/活动等受保护文件与c60f476逐字节相同；Record转换块、原音频捕获及调度回调AST不变。main不再含event.send调用；无新依赖、数据库表/迁移、配置开关或真实用户数据修改。使用隔离合成数据和真实AstrBot框架配模型/QQ捕获替身，未操作真实账号/付费API，无真实QQ投递、第二驱动、Windows/SSD或商业发行验收。
+
+详细接线、内存载荷契约、回执及剩余风险见[T1-B2-A说明](docs/transport/T1-B2-A-image-port.md)。下一入口T1-B2-B仅为QQAdapter的record_path分支及Record内部转换、VoiceSend/OneBotPort交接，保留原TTS授权/TTL/文件/最终guard与未知终态；须新指令。提交推送原GitHub main、核验一致与工作区干净后立即停止。
+
+## 历史交付：T1-B1 受信消息入口与身份路由集中化
 
 - 新增host_bridge.TrustedMessageBridge，集中当前QQ私群消息、@自己、notify/poke、好友申请、原账号发现与注册。复用T1-A IncomingEvent及原QQInbound；main的旧方法保留薄委托，不建第二监听/队列/连接或数据库。
 - 核对宿主与原生账号、人物、群、消息ID、场景及会话。拒绝未知原生事件、字段矛盾、无效UIN和自身回声；不将openid/昵称/模型建议当个人身份。原始payload不可识别时不退回无raw路径；真实宿主标准消息无raw属性仍兼容。
