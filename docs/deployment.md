@@ -1,4 +1,6 @@
-# 安装、配置与 T1-B2-B 语音驱动兼容验收
+# 安装、配置与 Memory V2.1 C3-A 兼容验收
+
+本轮[Memory C3-A](memory-v2/M1-B2-C3-A-trusted-evidence-query.md)无新增配置/密钥/依赖/迁移，仍Schema8。原消息入口使用`念晴 记忆 依据 ID`，只返回有界版本/来源元数据；需真实processing请求、当前人物/原场景/run权限，当前共享不等于跨群历史授权。不注册模型工具、不调用Provider。新摘要精确关联现有版本，旧摘要不回填。T1-C/D/E暂停；原QQ/语音/图片配置继续保持。
 
 接入替换以[T0审查](transport/T0-replaceable-qq-access.md)为规划依据；[T1-A](transport/T1-A-communication-contracts.md)仅增加合同与原驱动兼容封装，无新QQ容器/配置开关/身份迁移。真实QQAdapter注册时自动复用OneBotPort，原队列、语音与权限不变；图片/表情现经[T1-B2-A统一端口](transport/T1-B2-A-image-port.md)进入原QQAdapter，不再直调event.send。保持现有接入配置，不将openid套作UIN，不直接改平台名或全库换actor/scope。NapCat商业使用/再分发需额外授权，独立进程/Docker/用户后装不自动取得许可。
 
@@ -6,7 +8,7 @@
 
 语音保持原固定授权音色及Local/Cloud/Auto，不新增配置。业务向统一端口交接私有WAV引用与实际SHA，当前OneBot驱动对缺SHA的裸音频引用拒绝；VoiceSend正常提供摘要。转换后重核真实文件、音色/模式/来源、账号/client、原任务到期和权限，取消/未知不重试或改通道。WAV临时文件在SDK/发送结束后清理；旧数据库不存此合同，Schema8无需迁移，不能重放历史语音任务。当前安全本地读取依赖O_NOFOLLOW/dir_fd，缺少这些能力的平台安全拒绝；Windows等价实现尚未交付，不将Linux测试视为Windows验收。
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a19，单实例、单QQ、单角色。此预发布保留P6.3-B3与Memory V2证据重评，新增T1-B2-B；不表示整个T1或P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a20，单实例、单QQ、单角色。此预发布保留P6.3-B3与Memory V2证据重评，新增C3-A证据查询，保留T1-B2-B；不表示整个T1或P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 新合同是受信宿主接口，不是允许模型选择账号/路由的工具；测试驱动仅存在测试目录，不随配置默认启用。当前端口不自动探测账号能力，旧标准声明以partial/unverified表达；权限仍独立核对。未知发送不重发、不改驱动兜底，端口丰富结果保守映射原QQResult，不升级Schema8。未来真实新驱动/身份绑定/切换须单独实施T1-B—E及授权验收；正式恢复仍关闭。
 

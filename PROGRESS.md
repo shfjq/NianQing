@@ -1,8 +1,22 @@
 # 念晴开发进度
 
-更新日期：2026-11-13（Asia/Shanghai）。本轮基线`39c93b3`，启动工作区干净，原GitHub main与基线一致；仅执行T1-B2-B语音Record转换与QQ驱动隔离。当前v0.6.0a19 / Schema8，不进入T1-C/D或后续P阶段。
+更新日期：2026-11-13（Asia/Shanghai）。本轮基线`15d966f`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-A受信证据查询及派生版本关联。当前v0.6.0a20 / Schema8。T0/T1-A/B1/B2-A/B2-B成果保留，按新指令暂停T1-C/D/E。
 
-## 当前交付：T1-B2-B 语音Record驱动边界
+## 当前交付：Memory V2.1 C3-A 受信证据与派生版本查询
+
+- 新增memory_query和MemoryStore.evidence，经原管理命令“记忆 依据 ID”使用真实消息owner/origin_scope/event/run权限；只返回有界版本/来源/状态元数据，无正文/确认JSON/媒体Provider路径，不注册LLM工具或调用模型。
+- 复用C2 proofs验证具体当前fact/claim、主补/录入角色、原始陈述与source_event、权限和独立性；同源事件去重，AI/转述/不确定不自动升事实。当前、已撤销、已纠正、待核实、历史、证据不足、重复及未绑定分别标识，旧证据不移植到新头。
+- 新摘要在原事务内记录summary_revision→source_revision的derived_from，evidence_revision锁定同一来源版；保留memory_links删除传播和稳定ID。旧摘要幂等返回、不倒填历史，不把当前源头伪称成旧摘要的形成依据。
+- 正反向查询同时验证版本、实际C2支持及证据指针，定位受影响的当前派生；错误证据指针/AI重标不能正查不支持却反查valid。当前与冻结版本ACL、硬依赖和媒体来源权限逐项核验，共享当前事实不授权其他群查询私聊证据。隐私删除/来源撤销沿原清理，查询不从备份、历史或其他独立证据恢复内容。
+- 查询只写脱敏审计，不增加版本/置信度或重放人格/情绪/关系/目标。复用Schema8现有关系/事务，无新数据库/迁移/依赖/调度器；原QQ解耦和多模态保持，Memory后续、D1—D5、P6—P8及安全恢复待办保留，正式恢复激活关闭。
+
+专项实际：原Memory/版本/C2-A/C2-B/历史权限组合145项通过；新增查询专项29项、真实AstrBot命令5项通过（重叠不累计）。复审修复纠正状态被撤销标志覆盖、派生媒体权限交集以及正反向证据有效性不一致，补对应回归。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-c3a-full.xml`：**1361 passed、0 failed、0 skipped，147.42秒**，其中**191项真实AstrBot框架集成**。原1327项全部保留重跑，新增加29项查询/关联及5项框架测试，共34项；专项重叠不累计。仅1条宿主audioop弃用警告。
+
+检查：Ruff静态及格式100个Python文件通过；309个本地文档链接/围栏、运行源码AST、metadata/冻结lock版本一致及Git diff检查通过。除MemoryStore接线/新摘要关联与ChatService管理命令外，42个原nianqing文件与15d966f逐字节相同（含全部Schema/迁移、C2证据/历史/撤销、恢复/隐私、人格/社会/目标/活动及QQ/多模态边界）；main与所有旧测试不改。无新依赖、表/列、迁移、配置开关或用户数据重置。仅使用隔离合成数据及真实AstrBot框架+模型/QQ替身，无真实账号或付费API。查询是原场景一跳有界元数据核对，不是完整多层证据图、通用事实验证或所有状态writer版本投影；旧摘要不回填，复杂嵌套证据保持保守未确认。本人陈述不是外部独立验证，查询不更改原认知真假。
+
+细节见[C3-A交付](docs/memory-v2/M1-B2-C3-A-trusted-evidence-query.md)。下一建议为另立连续事件最小契约/来源视图小阶段：先分真实观察/陈述/转述、事件边界、进展结果与未知时间，再验证纠错/撤权/删除传播；不从时间先后推因果。具体编号和范围待新指令。提交推送main、核验一致与干净后立即停止，不自动进入其他阶段。
+
+## 历史交付：T1-B2-B 语音Record驱动边界
 
 - 新增onebot_record，集中Record.fromFileSystem与AstrBot私有消息转换，QQAdapter委托此边界；只复用官方转换，不自行写编码/上传/协议。VoiceSend不导入SDK类型，以中性audio.validate_wav复用原WAV规范化，原大小/时长/文件与来源限制保持。
 - 原WAV reference/audio-wav合同保留，新增可选sha256元数据；空字段不改变旧图片/文字序列化。VoiceSend将原实际SHA传入驱动，缺摘要的OneBot裸音频引用unsupported。转换模块安全读取/验证WAV及预期摘要，严格核对SDK的record/base64载荷与实际字节，复读文件，防换音频后还原文件绕过。

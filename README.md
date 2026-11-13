@@ -1,8 +1,8 @@
 # 念晴（NianQing）
 
-已完成[T1-B2-B语音Record驱动隔离](docs/transport/T1-B2-B-record-boundary.md)，沿用统一通信合同、原WAV交接、授权音色与QQ账本。Record转换集中在OneBot边界，实际音频摘要和最终权限/账号/来源/任务状态共同校验；未知结果不重发。原图片表情发送保持，未实施身份迁移或驱动切换。Memory V2.1、D1—D5和P6—P8计划全部保留。
+已完成[Memory V2.1 C3-A受信证据查询与派生认知版本关联](docs/memory-v2/M1-B2-C3-A-trusted-evidence-query.md)。`念晴 记忆 依据 ID`在原人物/场景权限内核对确切版本与来源，新摘要绑定形成时的来源版本，旧摘要不回填；查询不改变置信度或人格/社会/目标。原QQ解耦成果保留，T1-C/D/E暂停。完整事件链、D1—D5及P6—P8规划保留。
 
-念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前预发布 **v0.6.0a19** 增加T1-B2-B语音驱动边界，保留[Memory V2 M1-B2-C2-B](docs/memory-v2/M1-B2-C2-B-evidence-reassessment.md)的证据重评与隐私保护。本人陈述不等于外部独立验证。数据库保持Schema8，原恢复预检与拒绝边界保留，正式激活仍关闭。[Memory V2.1长期计划](docs/memory-v2/Memory-V2.1-long-term-plan.md)列明六项未来能力，并非全部实现。P0—P6.3-B3保留；真实QQ/NapCat及音色仍未验收，SSD量产等仍按[P7/P8需求](docs/requirements-supplement-p6-2a.md)保留。测试证据见[阶段进度](PROGRESS.md)。
+念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前预发布 **v0.6.0a20** 增加C3-A受信证据查询与摘要版本关联，保留[Memory V2 M1-B2-C2-B](docs/memory-v2/M1-B2-C2-B-evidence-reassessment.md)的证据重评与隐私保护。本人陈述不等于外部独立验证。数据库保持Schema8，原恢复预检与拒绝边界保留，正式激活仍关闭。[Memory V2.1长期计划](docs/memory-v2/Memory-V2.1-long-term-plan.md)列明六项未来能力，并非全部实现。P0—P6.3-B3保留；真实QQ/NapCat及音色仍未验收，SSD量产等仍按[P7/P8需求](docs/requirements-supplement-p6-2a.md)保留。测试证据见[阶段进度](PROGRESS.md)。
 
 ## 当前能力
 
@@ -26,7 +26,7 @@
 
 ## 使用
 
-目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a19**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
+目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a20**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
 
 1. 按[部署说明](docs/deployment.md)安装对应版本并启用插件。
 2. 在 AstrBot 原生配置中设置 Provider，可优先使用 DeepSeek；密钥只填宿主受保护配置，不填入念晴字段、仓库或聊天。

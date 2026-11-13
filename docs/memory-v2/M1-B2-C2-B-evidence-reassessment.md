@@ -2,6 +2,8 @@
 
 基线 `e4ae9af` / v0.6.0a14，交付 v0.6.0a15，Schema 仍为 8。复用 C1、C2-A、MemoryStore、版本、FTS5、来源依赖及隐私登记；不新增表、迁移、数据库、Provider 或外部服务。重评覆盖原受信 claim 确认/证据撤销/证据纠正链路，不把所有 legacy 普通事实写入自动改造成新的证据生命周期。测试结果见[进度](../../PROGRESS.md)。
 
+后续记录：2026-11-13[C3-A](M1-B2-C3-A-trusted-evidence-query.md)已补受信证据元数据查询及新摘要的精确来源版本；其他状态的全面版本投影仍未完成，以下保留C2-B交付范围。
+
 ## 1. 证据与角色绑定到具体版本
 
 新的受信确认仍使用原 `记忆 确认 CLAIM_ID 本人明确陈述`，继承 C2-A 身份、原场景、运行租约及受控住所/偏好规则。新增严格 Pydantic `ConfirmationEvidence`，在 claim 的原 JSON content 中保存：

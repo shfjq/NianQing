@@ -447,6 +447,31 @@ class ChatService:
                     if result["status"] in {"withdrawn", "already_withdrawn"}
                     else "未找到当前场景有权撤销的证据。"
                 )
+            if command == "依据" and len(parts) == 3:
+                report = await self.memory.evidence(
+                    actor, scope, parts[2], request_event=event_id, run_id=self.run_id
+                )
+                if report["status"] != "available":
+                    return "当前场景没有可查询的证据，或来源权限不可用。"
+                lines = [
+                    "证据版本核对（元数据）；本人陈述不等于外部独立验证。",
+                    f"当前版本：{report['current_revision_id']} [{report['epistemic']}]",
+                    f"有效来源事件数：{report['independent_sources']}",
+                ]
+                lines.extend(
+                    f"[{e['status']}/{e['role']}] {e['memory_id']} v{e['revision_no']} "
+                    f"版本 {e['revision_id']}，当前支撑 {'是' if e['supports_current'] else '否'}，"
+                    f"来源 {e['source_kind']}，事件 {e['source_event'][:200]}"
+                    f"{'…' if len(e['source_event']) > 200 else ''}"
+                    for e in report["sources"]
+                )
+                lines.extend(
+                    f"派生 [{e['status']}] {e['memory_id']}，当前版本 {e['current_revision_id']}"
+                    for e in report["derived"]
+                )
+                if report["truncated"]:
+                    lines.append("已达到本次查询上限，结果不代表完整证据链。")
+                return "\n".join(lines)
             if command == "历史" and len(parts) == 3:
                 revisions = await self.memory.history(
                     actor,
@@ -514,7 +539,7 @@ class ChatService:
             return "隐私登记不可用或需要核验，本次操作未完成；请保留数据目录并检查登记状态。"
         except (ValueError, TypeError):
             return "操作未完成：请检查记忆 ID、权限和参数格式。"
-        return "记忆命令：列表；历史 ID；确认 ID 本人明确陈述；撤销证据 ID；删除 ID；撤销来源 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"
+        return "记忆命令：列表；依据 ID；历史 ID；确认 ID 本人明确陈述；撤销证据 ID；删除 ID；撤销来源 ID；纠正 ID 新内容；共享 ID；取消共享 ID；总结 ID1 ID2。"
 
     async def close(self) -> None:
         self._closing = True

@@ -322,6 +322,36 @@ class MemoryStore:
             self._history, owner, scope, memory_id, request_event, run_id, limit
         )
 
+    def _evidence(self, owner, scope, memory_id, request_event, run_id, limit):
+        from .memory_query import read_evidence
+
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            result = read_evidence(
+                conn,
+                owner,
+                scope,
+                memory_id,
+                request_event=request_event,
+                run_id=run_id,
+                settings=self.settings,
+                limit=limit,
+            )
+            conn.commit()
+            return result
+        except BaseException:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+
+    async def evidence(self, owner, scope, memory_id, *, request_event, run_id, limit=20):
+        """Explicit authenticated metadata query; never a model tool or recall route."""
+        return await asyncio.to_thread(
+            self._evidence, owner, scope, memory_id, request_event, run_id, limit
+        )
+
     async def confirm_claim(self, owner, scope, claim_id, statement, *, request_event, run_id):
         """Trusted message pipeline only; never exposed as a model tool."""
         from .memory_evidence import confirm
@@ -926,6 +956,9 @@ class MemoryStore:
             if existing:
                 conn.rollback()
                 return existing[0]
+            # Freeze exact source heads in this same write transaction. A legacy
+            # untracked source can capture only its present snapshot, never lost past.
+            source_revisions = [before_update(conn, row["id"]) for row in sources]
             text = "；".join(row["content"] for row in sources)[:1500]
             memory_id, now = uuid4().hex, utc_now()
             first = sources[0]
@@ -949,7 +982,16 @@ class MemoryStore:
                 ),
             )
             conn.executemany("INSERT INTO memory_links VALUES(?,?)", [(i, memory_id) for i in ids])
-            capture(conn, memory_id, writer="memory.summarize", source_kind="unconfirmed")
+            revision = capture(
+                conn, memory_id, writer="memory.summarize", source_kind="unconfirmed"
+            )
+            if revision is not None:
+                from .memory_evidence import _link
+
+                for source_revision in source_revisions:
+                    if source_revision is None:
+                        raise ValueError("A summary source has no current version")
+                    _link(conn, revision, "derived_from", source_revision, evidence=source_revision)
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                 (now, "memory", memory_id, "summary_created"),
