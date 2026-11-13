@@ -214,6 +214,13 @@ def _normalize_wav(data, policy, input_format):
         raise AudioRejected("audio_invalid") from None
 
 
+async def validate_wav(data: bytes, policy: AudioPolicy) -> SafeAudio:
+    """Reuse bounded WAV validation without a platform message or codec selection."""
+    if not policy.enabled or not isinstance(data, bytes) or len(data) > policy.max_bytes:
+        raise AudioRejected("audio_too_large_or_disabled")
+    return await asyncio.to_thread(_normalize_wav, data, policy, "wav")
+
+
 async def _silk_wav(data, policy):
     if data.startswith((b"\x02#!SILK_V3", b"\x03#!SILK_V3")):
         data = data[1:]

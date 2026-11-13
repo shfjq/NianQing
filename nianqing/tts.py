@@ -165,12 +165,11 @@ class TTSService:
             revision=revision,
         )
 
-    async def check_route(self, backend, result):
+    def handoff_allowed(self, conn, result):
+        """Current synchronous policy/source check for the final media write guard."""
         if not self.route_allowed(
             result.provider_id, result.local, result.voice_id, result.source_kind
         ):
-            return False
-        if result.status == "generated" and not await self.artifact_matches(result):
             return False
         for source in result.privacy_sources:
             policy = getattr(self.settings, source)
@@ -185,12 +184,6 @@ class TTSService:
                 )
             ):
                 return False
-        if not await backend.voice_matches(result.provider_id, result.voice_id):
-            return False
-        if result.local and not await backend.local_allowed(
-            result.provider_id, self.settings.tts.local_hosts
-        ):
-            return False
         binding = self._binding(
             result.provider_id,
             result.local,
@@ -202,23 +195,34 @@ class TTSService:
             None,
             result.source_kind,
         )
-
-        def authorized(conn):
-            return self.tools._denial(
-                conn, binding, result.actor, result.scope, result.event_id, result.run_id
-            ) is None and all(
-                source_access(
-                    conn,
-                    source_id,
-                    result.actor,
-                    result.scope,
-                    cloud=not result.local,
-                    settings=self.settings,
-                )
-                for source_id in result.privacy_memory_ids
+        return self.tools._denial(
+            conn, binding, result.actor, result.scope, result.event_id, result.run_id
+        ) is None and all(
+            source_access(
+                conn,
+                source_id,
+                result.actor,
+                result.scope,
+                cloud=not result.local,
+                settings=self.settings,
             )
+            for source_id in result.privacy_memory_ids
+        )
 
-        return await self.tools._db(authorized)
+    async def check_route(self, backend, result):
+        if not self.route_allowed(
+            result.provider_id, result.local, result.voice_id, result.source_kind
+        ):
+            return False
+        if result.status == "generated" and not await self.artifact_matches(result):
+            return False
+        if not await backend.voice_matches(result.provider_id, result.voice_id):
+            return False
+        if result.local and not await backend.local_allowed(
+            result.provider_id, self.settings.tts.local_hosts
+        ):
+            return False
+        return await self.tools._db(lambda conn: self.handoff_allowed(conn, result))
 
     @staticmethod
     def _metadata(result, source_kind=None):

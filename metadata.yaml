@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，统一图片表情发送与现有QQ驱动兼容。
-version: v0.6.0a18
+desc: 念晴角色系统，语音Record驱动隔离与最终发送核验。
+version: v0.6.0a19
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

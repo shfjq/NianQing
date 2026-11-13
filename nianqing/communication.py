@@ -137,9 +137,16 @@ class MessagePart(Contract):
     media_type: str = Field(default="", max_length=100)
     # Ephemeral normalized media bytes: never serialized into a queue or log.
     data: bytes = Field(default=b"", max_length=5 * 1024 * 1024, repr=False, exclude=True)
+    # Optional metadata for the existing WAV-reference contract. Empty values
+    # do not change serialized image/text contracts.
+    sha256: str = Field(
+        default="", pattern=r"^(?:[a-f0-9]{64})?$", repr=False, exclude_if=lambda value: not value
+    )
 
     @model_validator(mode="after")
     def meaningful(self):
+        if self.sha256 and self.kind != "audio":
+            raise ValueError("A WAV handoff digest requires an audio part")
         if self.data and (
             self.kind != "image"
             or self.media_type != "image/png"

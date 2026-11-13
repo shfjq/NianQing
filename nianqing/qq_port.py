@@ -110,7 +110,12 @@ def operation_from_qq(binding, row, action, target_id, options, operation_id):
         parts.append(MessagePart(kind="text", text=options["text"]))
     if options.get("record_path"):
         parts.append(
-            MessagePart(kind="audio", reference=options["record_path"], media_type="audio/wav")
+            MessagePart(
+                kind="audio",
+                reference=options["record_path"],
+                media_type="audio/wav",
+                sha256=options.get("record_sha256", ""),
+            )
         )
     if options.get("image") is not None:
         from .images import SafeImage, _decode
@@ -220,6 +225,7 @@ class OneBotPort:
 
     def __init__(self, adapter: QQAdapter):
         self.adapter = adapter
+        self._client = adapter.bot  # Existing connection; a voice operation cannot rebind it.
         self.binding = TransportSource(
             driver_id="astrbot.onebot11",
             instance_id=adapter.platform_id,
@@ -308,6 +314,12 @@ class OneBotPort:
         text = "".join(p.text for p in operation.content if p.kind == "text")
         mentions = [p.reference for p in operation.content if p.kind == "mention"]
         audio = [p for p in operation.content if p.kind == "audio"]
+        if audio and not audio[0].sha256:
+            return OperationResult(
+                status="unsupported",
+                dispatch="not_dispatched",
+                error=AdapterError(code="invalid_media"),
+            )
         if (
             len(mentions) > 1
             or len(audio) > 1
@@ -322,7 +334,17 @@ class OneBotPort:
 
         async def guard():
             nonlocal attempted
+            account_route = {
+                "platform_id": operation.route.source.instance_id,
+                "self_id": operation.route.source.account.account_id,
+            }
+            if audio and not binding_current(self, account_route):
+                return False
             allowed = await before_dispatch()
+            if audio and (
+                self.binding != operation.route.source or not binding_current(self, account_route)
+            ):
+                return False
             if allowed is True:
                 attempted = True
                 return True
@@ -337,17 +359,18 @@ class OneBotPort:
             text=text,
             at_id=mentions[0] if mentions else None,
             record_path=audio[0].reference if audio else "",
+            record_sha256=audio[0].sha256 if audio else "",
             image_data=images[0].data if images else b"",
             before_dispatch=guard,
             **operation.options.model_dump(),
         )
         if (
-            images
+            (images or audio)
             and attempted
             and result.error in {"invalid_parameters", "platform_api_unavailable"}
         ):
             # An exception from inside the native write is not proof that the
-            # image was never submitted. Keep pre-dispatch validation definite.
+            # media was never submitted. Keep pre-dispatch validation definite.
             result = QQResult(status="unknown", error="transport_unconfirmed")
         return from_legacy_result(result, attempted=attempted or operation.action == "qzone_feeds")
 
@@ -358,6 +381,33 @@ def register_port(adapter):
     if isinstance(adapter, MessagePort):
         return adapter if isinstance(adapter, (OneBotPort, QQPortView)) else QQPortView(adapter)
     return adapter  # Existing trusted legacy test/host injections retain their contract.
+
+
+def binding_current(adapter, route):
+    """Check an existing voice binding; never discover, migrate or authorize it."""
+    try:
+        if (adapter.platform_id, adapter.self_id) != (route["platform_id"], route["self_id"]):
+            return False
+        if not isinstance(adapter, MessagePort):
+            return True  # Original trusted legacy injections have no namespace mapping.
+        binding = TransportSource.model_validate(adapter.binding)
+        if (
+            binding.instance_id != route["platform_id"]
+            or binding.account.namespace != "qq.uin"
+            or binding.account.account_id != route["self_id"]
+        ):
+            return False
+        if isinstance(adapter, QQPortView):
+            return adapter.port.binding == binding
+        if isinstance(adapter, OneBotPort):
+            return (
+                adapter.adapter.platform_id == binding.instance_id
+                and adapter.adapter.self_id == binding.account.account_id
+                and adapter.adapter.bot is adapter._client
+            )
+        return True
+    except (ValueError, TypeError, AttributeError, KeyError):
+        return False
 
 
 async def dispatch_qq(adapter, row, action, target_id, options, operation_id, before_dispatch):

@@ -2,6 +2,8 @@
 
 2026-11-13（Asia/Shanghai），基线 `c60f476`；交付 v0.6.0a18 / Schema 8。复用[T1-A合同](T1-A-communication-contracts.md)、[T1-B1受信入口](T1-B1-trusted-ingress.md)与原 QQAdapter 客户端。本轮只统一已有授权表情资源的图片发送，不增加任意路径/URL发送接口，不改 Record 转换、身份映射、数据库或调度。实际测试结果见[进度](../../PROGRESS.md)。
 
+2026-11-13后续：[T1-B2-B](T1-B2-B-record-boundary.md)已封装语音Record及转换后最终核验，原图片路径保持；不代表完成T1-C身份迁移或T1-D切换。以下保留原交付事实。
+
 ## 1. 单一执行路径
 
 ```mermaid

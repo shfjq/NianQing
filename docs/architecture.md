@@ -1,6 +1,6 @@
 # 念晴架构与边界
 
-本轮完成[T1-B2-A图片与表情统一端口](transport/T1-B2-A-image-port.md)，v0.6.0a18 / Schema8。复用T1-A合同与T1-B1受信入口，原EmoteSendService在同一预算/QQ账本认领后经dispatch_qq→BoundImagePort→OneBotPort→原QQAdapter与客户端，main不再直接event.send图片。新增仅内存的有界规范化PNG载荷；SDK转换后最终检查资源、配置、来源、账号/目标及原权限。未知结果不重发、不换通道；图片接受不等于已投递。原actor/scope/事件ID及Schema不变，Record转换留T1-B2-B，身份迁移/切换未实施。Memory V2.1、D1—D5、P6—P8与恢复安全待办全部保留，正式恢复激活关闭。
+本轮完成[T1-B2-B语音Record驱动隔离](transport/T1-B2-B-record-boundary.md)，v0.6.0a19 / Schema8。复用原MessagePort、WAV交接、TTS授权及QQ账本；onebot_record集中官方Record与私有SDK转换，VoiceSend只使用中性WAV验证和原来源/业务权限。音频合同可选SHA直接绑定转换载荷，最终核验实际文件、当前音色/模式/来源、账号/client、任务固定到期和原策略；未知不重发、不换通道。图片/表情原路径保持。无身份迁移、驱动切换、新队列或数据库迁移，Memory V2.1、D1—D5、P6—P8及安全恢复待办全部保留，正式恢复激活关闭。
 
 当前完成[Memory V2 M1-B2-C2-B](memory-v2/M1-B2-C2-B-evidence-reassessment.md)，Schema仍8。复用C1/C2-A，memory_support以严格结构化原句和具体版本区分主要/补充证据，原memory_evidence事务内重评撤销/纠正：有效独立依据保留同ID认知，否则降待核实。重评处理事件与实际本人证据事件分别追踪，不重放社会/成长/目标或外部行为；普通删除仍保守清全部关联历史及派生。本人陈述只形成reported，不是外部核验；来源ACL与历史权限继续有效。正式恢复关闭，[V2.1长期目标](memory-v2/Memory-V2.1-long-term-plan.md)和未完成安全事项不因此算完成。
 

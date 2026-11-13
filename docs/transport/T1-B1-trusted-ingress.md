@@ -2,6 +2,8 @@
 
 基线 `3eb0191`，交付 v0.6.0a17 / Schema 8。依据[T0审查](T0-replaceable-qq-access.md)及[T1-A合同](T1-A-communication-contracts.md)，本轮只集中当前 AstrBot 4.29.4 的入站解析与账号发现，不安装、更换或连接新 QQ 接入端。实际测试数量见[进度](../../PROGRESS.md)。
 
+2026-11-13后续：[T1-B2-B](T1-B2-B-record-boundary.md)已封装语音Record及转换后最终核验，原图片路径保持；不代表完成T1-C身份迁移或T1-D切换。以下保留原交付事实。
+
 2026-11-13后续：[T1-B2-A图片统一端口](T1-B2-A-image-port.md)已收敛图片/表情发送，Record仍留T1-B2-B。以下保留原阶段事实，不能据此视为已完成身份迁移或切换。
 
 ## 实际接线

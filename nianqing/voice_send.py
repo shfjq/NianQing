@@ -3,20 +3,18 @@
 from __future__ import annotations
 
 import asyncio
-import base64
 import hashlib
 import json
 import os
 import tempfile
 from datetime import datetime, timedelta
 from pathlib import Path
-from types import SimpleNamespace
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .audio import AudioPolicy, AudioRejected, extract_audio
+from .audio import AudioPolicy, AudioRejected, _read_local, validate_wav
 from .qq import QQInbound
-from .qq_port import dispatch_qq
+from .qq_port import binding_current, dispatch_qq
 from .tools import ToolBinding, ToolResult
 
 
@@ -41,6 +39,12 @@ class VoiceSendService:
         ):
             return False
         if not self.settings.tts.send_enabled or not self.activity._run_guard(conn, result.run_id):
+            return False
+        if (
+            not self.tts.handoff_allowed(conn, result)
+            or len(result.audio.data) > self.settings.tts.max_bytes
+            or result.audio.duration_seconds > self.settings.tts.max_seconds
+        ):
             return False
         # The source must be a real generated artifact, never an arbitrary file with
         # a copied voice label. Existing ledgers already carry this provenance.
@@ -119,10 +123,7 @@ class VoiceSendService:
         except (ValueError, TypeError, AttributeError):
             return await denied("voice_context_mismatch")
         adapter = self.qq.adapters.get((route["platform_id"], route["self_id"]))
-        if adapter is None or (adapter.platform_id, adapter.self_id) != (
-            route["platform_id"],
-            route["self_id"],
-        ):
+        if adapter is None or not binding_current(adapter, route):
             return await denied("voice_platform_unavailable")
         identifier = hashlib.sha256((route["event_id"] + ":voice-send").encode()).hexdigest()
 
@@ -138,13 +139,8 @@ class VoiceSendService:
                 return await denied("voice_artifact_withdrawn")
             try:
                 policy = self.settings.tts
-                fresh = await extract_audio(
-                    [
-                        SimpleNamespace(
-                            type="Record", file="base64://" + base64.b64encode(audio.data).decode()
-                        )
-                    ],
-                    [],
+                fresh = await validate_wav(
+                    audio.data,
                     AudioPolicy(
                         enabled=True, max_bytes=policy.max_bytes, max_seconds=policy.max_seconds
                     ),
@@ -174,6 +170,7 @@ class VoiceSendService:
             def guard(conn, reserved=False):
                 if (
                     self.qq.adapters.get((route["platform_id"], route["self_id"])) is not adapter
+                    or not binding_current(adapter, route)
                     or not self._policy(conn, route, result, proactive, reserved=reserved)
                     or self.tools._denial(
                         conn,
@@ -186,9 +183,17 @@ class VoiceSendService:
                 ):
                     return False
                 current = conn.execute(
-                    "SELECT status FROM qq_operations WHERE id=?", (operation_id,)
+                    "SELECT status,expires_at FROM qq_operations WHERE id=?", (operation_id,)
                 ).fetchone()
                 if current is None or current[0] != ("running" if reserved else "pending"):
+                    return False
+                try:
+                    if (
+                        not current["expires_at"]
+                        or datetime.fromisoformat(current["expires_at"]) <= self.activity.now()
+                    ):
+                        return False
+                except (ValueError, TypeError):
                     return False
                 cutoff = (
                     self.activity.now() - timedelta(seconds=self.settings.tts.send_interval_seconds)
@@ -227,7 +232,33 @@ class VoiceSendService:
                         is None
                     ):
                         return False
-                    return await self.tools._db(lambda conn: guard(conn, reserved=True))
+                    try:
+                        current_policy = self.settings.tts
+                        data = await asyncio.to_thread(
+                            _read_local, str(path), [path.parent], current_policy.max_bytes
+                        )
+                        verified = await validate_wav(
+                            data,
+                            AudioPolicy(
+                                enabled=True,
+                                max_bytes=current_policy.max_bytes,
+                                max_seconds=current_policy.max_seconds,
+                            ),
+                        )
+                        if (
+                            verified.sha256 != fresh.sha256
+                            or hashlib.sha256(data).hexdigest() != fresh.sha256
+                        ):
+                            return False
+                    except (ValueError, OSError):
+                        return False
+                    allowed = await self.tools._db(lambda conn: guard(conn, reserved=True))
+                    return (
+                        allowed
+                        and self.qq.adapters.get((route["platform_id"], route["self_id"]))
+                        is adapter
+                        and binding_current(adapter, route)
+                    )
 
                 # Only this freshly verified private WAV goes to AstrBot Record.
                 # SDK resolves it to base64 before the shared OneBot write returns.
@@ -249,7 +280,7 @@ class VoiceSendService:
                         route,
                         "group_message" if group else "private_message",
                         group or route["user_id"],
-                        {"record_path": str(path)},
+                        {"record_path": str(path), "record_sha256": fresh.sha256},
                         operation_id,
                         before_dispatch,
                     )

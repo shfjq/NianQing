@@ -1,8 +1,22 @@
 # 念晴开发进度
 
-更新日期：2026-11-13（Asia/Shanghai）。本轮基线`c60f476`，启动工作区干净、原GitHub main与基线一致；仅执行T1-B2-A图片/表情包统一发送与现有驱动兼容。当前v0.6.0a18 / Schema8，不进入Record重构、身份迁移或热切换。
+更新日期：2026-11-13（Asia/Shanghai）。本轮基线`39c93b3`，启动工作区干净，原GitHub main与基线一致；仅执行T1-B2-B语音Record转换与QQ驱动隔离。当前v0.6.0a19 / Schema8，不进入T1-C/D或后续P阶段。
 
-## 当前交付：T1-B2-A 图片表情统一通信端口
+## 当前交付：T1-B2-B 语音Record驱动边界
+
+- 新增onebot_record，集中Record.fromFileSystem与AstrBot私有消息转换，QQAdapter委托此边界；只复用官方转换，不自行写编码/上传/协议。VoiceSend不导入SDK类型，以中性audio.validate_wav复用原WAV规范化，原大小/时长/文件与来源限制保持。
+- 原WAV reference/audio-wav合同保留，新增可选sha256元数据；空字段不改变旧图片/文字序列化。VoiceSend将原实际SHA传入驱动，缺摘要的OneBot裸音频引用unsupported。转换模块安全读取/验证WAV及预期摘要，严格核对SDK的record/base64载荷与实际字节，复读文件，防换音频后还原文件绕过。
+- 最终guard同时检查实际临时文件原始/规范化摘要、当前大小/时长、原音色/三模式/多模态来源授权及ACL、run/epoch/事件/QQ权限、联系人偏好、频率/免打扰/急停和固定expires_at。新TTS.handoff_allowed复用原同步政策/依赖检查，避免prepare_handoff后文件await窗口；不额外调用模型或收费API。
+- 语音端口在最终guard前后核对原账号、namespace/实例、注册对象/底层端口和同一客户端，转换期间换绑定拒绝。保持原QQ账本/任务去重、预算、取消和过期恢复；写后参数/API异常仅在音频分支保守unknown，不切通道重发。私有WAV继续600/目录700，到SDK/发送await结束后清理，审计不存音频/路径/正文。
+- 图片/表情载荷/发送、Schema8及迁移、人物身份与Memory证据/删除/恢复不重写。正式数据库恢复激活继续关闭；Memory V2.1、D1—D5、P6—P8及未完成安全恢复工作全部保留。
+
+专项：原语音/TTS/选择/通信与框架组合最终133项通过；新增最小音频驱动20项、新增真实AstrBot Record框架16项均通过（重叠不累加）。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-t1b2b-full.xml`：**1327 passed、0 failed、0 skipped，142.70秒**，其中**186项真实AstrBot框架集成**。原1291项全部保留重跑，新增加20项端口/业务和16项框架测试，共36项；专项重叠不累加。仅1条宿主audioop弃用警告。复审修复实际转换载荷未绑定原摘要、文件await后授权撤销窗口、可变账号/client、固定任务到期及写后异常分类，新增对应回归。
+
+检查：Ruff静态及格式97个Python文件通过；300个本地文档链接/围栏、运行源码AST、metadata/冻结lock版本一致及Git diff检查通过。29个main/Schema/记忆/恢复、QQ账本/策略、图片表情/受信入口、人格/社会/目标/活动等受保护文件与39c93b3逐字节相同；原图片转换块AST及既有音频函数AST不变，仅增加中性WAV入口。无新依赖、数据库表/迁移、配置开关或用户数据修改。仅使用隔离合成数据库/WAV及真实AstrBot框架+模型/QQ替身，无真实QQ/NapCat/付费模型/实际音色播放/第二驱动或Windows/SSD验收。SDK转换固定4.29.4输出，宿主升级须重验onebot_record；不能防同进程恶意插件或全盘旧镜像覆盖。已知本地安全读取依赖O_NOFOLLOW/dir_fd，缺能力时拒绝WAV交接；Windows等价安全实现尚未交付，留P7/P8验证，不以放宽路径兜底。
+
+细节见[T1-B2-B说明](docs/transport/T1-B2-B-record-boundary.md)。提交推送main、核验远端一致与干净后立即停止，不自动进入T1-C。后续建议先明确稳定身份映射与旧键兼容的核验预检范围，正式迁移/切换须新指令。
+
+## 历史交付：T1-B2-A 图片表情统一通信端口
 
 - MessagePart新增最大5MiB的规范化PNG内存bytes，严格核对MIME/签名/SHA，隐藏repr及普通序列化；不接任意URL/路径、不持久化字节。原资源目录、manifest actor/scope、原文件hash与去元数据规则保持。
 - main移除图片组件发送回调和event.send，改为从同账号注册表取得原MessagePort，经host_bridge BoundImagePort绑定精确原事件/人物/群/privacy，再由原EmoteSendService预算与QQ账本认领进入dispatch_qq→OneBotPort→QQAdapter→AstrBot官方Image转换→原_call/client。无第二队列、连接或驱动切换。

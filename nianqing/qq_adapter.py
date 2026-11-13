@@ -294,6 +294,7 @@ class QQAdapter:
         group_id: str | None = None,
         text: str = "",
         record_path: str = "",
+        record_sha256: str = "",
         image_data: bytes = b"",
         at_id: str | None = None,
         request_flag: str = "",
@@ -317,6 +318,7 @@ class QQAdapter:
                 group_id=group_id,
                 text=text,
                 record_path=record_path,
+                record_sha256=record_sha256,
                 image_data=image_data,
                 at_id=at_id,
                 request_flag=request_flag,
@@ -395,10 +397,7 @@ class QQAdapter:
                     )
                 )
             elif options["record_path"]:
-                from astrbot.api.message_components import Record
-                from astrbot.core.platform.sources.aiocqhttp.aiocqhttp_message_event import (
-                    AiocqhttpMessageEvent,
-                )
+                from .onebot_record import record_to_segment
 
                 path = options["record_path"]
                 if (
@@ -411,7 +410,7 @@ class QQAdapter:
                 ):
                     raise ValueError("Invalid voice file")
                 parts.append(
-                    await AiocqhttpMessageEvent._from_segment_to_dict(Record.fromFileSystem(path))
+                    await record_to_segment(path, expected_sha256=options["record_sha256"])
                 )
             else:
                 parts.append({"type": "text", "data": {"text": self._text(options["text"])}})
