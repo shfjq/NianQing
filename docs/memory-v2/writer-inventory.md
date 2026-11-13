@@ -94,3 +94,18 @@ MemoryStore的隐私删除/来源撤销、明确纠错、聊天同槽实际更�
 memory_support.proofs在原撤销/claim纠正事务内核对当前head、确切事实/admission版本、人物/原场景、实际消息、权限、原句和同源去重。存在有效替代时reproject同ID更新当前事实并capture，writer为memory.evidence_reassessment、source_kind为unconfirmed，source_event是本次处理事件；实际本人证据事件由关联到确认版追踪。旧版retracted，新版重新绑定有效证据；不能直接重用旧事件绕过capture receipt。
 
 保留原root有效人格/目标进度，不重放社会/活动/外部操作；清失效来源贡献及旧派生摘录。新增writer接入当前读取/摘要/共享ACL检查；ACL-only恢复只针对current端点与current证据，重核源权限。隐私删除、永久来源撤销仍使用原全清闭包，不能调用重评保留。Schema8安装和恢复安全机制不变。细节见[C2-B](M1-B2-C2-B-evidence-reassessment.md)。
+
+## 10. M1-B2-C3-A/B 查询与事件阶段入口
+
+C3-A的 `_summarize` 在原事务追加 `summary_revision --derived_from--> source_revision`，evidence_revision冻结为当时来源版本；旧摘要不按今天head回填。受信 `MemoryStore.evidence` 只查询有界版本元数据，不作为新事实writer，详情见[C3-A](M1-B2-C3-A-trusted-evidence-query.md)。
+
+C3-B新增 `memory_episodes.write_episode`，仅经真实processing消息及原人物/原场景/运行校验调用：
+
+| 入口 | writer与事务内处理 | 保留的安全边界 |
+| --- | --- | --- |
+| `start_episode` | `memory.episode_identity`写不可变context/inferred身份并capture；`memory.episode_step`写首个recent_event阶段并capture | 新主题不会自动借用旧事件ID；身份容器不算确定事实；无Schema改动 |
+| `append_episode` | 新独立阶段及精确revision；写root→stage硬依赖、root_revision→stage_revision的derived_from/evidence关联 | 不改旧合法阶段，不对正常进展执行纠错撤销，不重放社会/成长/目标 |
+| `correct_episode_step` | 同阶段ID执行before_update/capture correction，旧版corrected并写revises；新head重新绑定确切关联 | 先登记无正文privacy intent并清错误派生/状态依据；重复无变化不增版本 |
+| `episode` | 受信只读投影，逐版ACL，固定脱敏查询审计 | 缺口不从旧版本恢复正文/结果；不增加置信度或写人物状态 |
+
+阶段原句、when/precision、来源事件及认识性质均保存在原Schema8记忆/版本结构；root不缓存一份可绕过来源的“当前结果”。同请求及最新阶段相同原句/类型/时间幂等；audit处理回执仅有ID/序号/操作，不复制私人正文。根删除沿原memory_links清阶段及其历史/派生；阶段来源撤销与共享撤回继续用原保守权限及清理机制。完整接口、时间与限额见[C3-B](M1-B2-C3-B-continuous-events.md)。

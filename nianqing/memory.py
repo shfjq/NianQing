@@ -352,6 +352,95 @@ class MemoryStore:
             self._evidence, owner, scope, memory_id, request_event, run_id, limit
         )
 
+    async def start_episode(
+        self, owner, scope, topic, statement, *, request_event, run_id, when=None
+    ):
+        from .memory_episodes import write_episode
+
+        return await asyncio.to_thread(
+            write_episode,
+            self,
+            "start",
+            owner,
+            scope,
+            topic,
+            statement,
+            None,
+            None,
+            request_event,
+            run_id,
+            "start",
+            when,
+        )
+
+    async def append_episode(
+        self,
+        owner,
+        scope,
+        episode_id,
+        statement,
+        *,
+        request_event,
+        run_id,
+        kind="progress",
+        when=None,
+    ):
+        from .memory_episodes import write_episode
+
+        return await asyncio.to_thread(
+            write_episode,
+            self,
+            "append",
+            owner,
+            scope,
+            None,
+            statement,
+            episode_id,
+            None,
+            request_event,
+            run_id,
+            kind,
+            when,
+        )
+
+    async def correct_episode_step(
+        self,
+        owner,
+        scope,
+        episode_id,
+        step_id,
+        statement,
+        *,
+        request_event,
+        run_id,
+        kind="progress",
+        when=None,
+    ):
+        from .memory_episodes import write_episode
+
+        return await asyncio.to_thread(
+            write_episode,
+            self,
+            "correct",
+            owner,
+            scope,
+            None,
+            statement,
+            episode_id,
+            step_id,
+            request_event,
+            run_id,
+            kind,
+            when,
+        )
+
+    async def episode(self, owner, scope, episode_id, *, request_event, run_id, limit=20):
+        from .memory_episodes import read_episode
+
+        return await asyncio.to_thread(
+            read_episode, self, owner, scope, episode_id, request_event, run_id, limit
+        )
+
     async def confirm_claim(self, owner, scope, claim_id, statement, *, request_event, run_id):
         """Trusted message pipeline only; never exposed as a model tool."""
         from .memory_evidence import confirm

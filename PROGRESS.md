@@ -1,8 +1,22 @@
 # 念晴开发进度
 
-更新日期：2026-11-13（Asia/Shanghai）。本轮基线`15d966f`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-A受信证据查询及派生版本关联。当前v0.6.0a20 / Schema8。T0/T1-A/B1/B2-A/B2-B成果保留，按新指令暂停T1-C/D/E。
+更新日期：2026-11-13（Asia/Shanghai）。本轮基线`af848a8`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-B连续事件记忆基础与进展关联。交付v0.6.0a21 / Schema8。T0/T1-A/B1/B2-A/B2-B及C3-A保留；T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 C3-A 受信证据与派生版本查询
+## 当前交付：Memory V2.1 C3-B 连续事件与进展
+
+- 新增memory_episodes及MemoryStore四个受信入口，经原ChatService事件命令创建独立逻辑事件、追加阶段、单阶段纠错及有界查询。必须匹配真实processing消息、owner/原scope/run；不注册LLM工具，不从关键词、昵称或时间邻近合并事件/人物。
+- 复用Schema8 memories/revisions/provenance/meta/links/associations/audit。不可变事件根+独立阶段稳定ID，阶段确切source_event及revision；root→stage硬依赖用于删除，typed derived_from锁定具体证据版本。无新表、迁移、数据库或依赖，旧ID/历史/人物状态不改写。
+- 本人受控句式记录reported意向/进行/结束/结果，非外部独立核验；第三方、推测、条件、愿望和证据不足保持pending，不覆盖当前已知状态。普通进展不纠错合法过去；显式纠错仅更正指定阶段、撤旧依据/派生，不重放情绪、信任、人格、目标或外部操作。
+- 日期精度、带时区UTC时刻、未知时间分开；真实事件时间不借legacy处理时间补造。已知时间顺序与录入顺序分别返回，未知或混合精度仅标最新本人陈述依据，不宣称现实先后或因果。失效最新阶段建立未知栅栏，pending不能使旧结果复活。
+- 当前及冻结历史ACL逐版复核；原场景分享不授跨群事件历史权限。隐私删除/来源撤销沿原版本、FTS、摘要、派生、状态及未执行任务清理，事件根删除传播全部阶段；删除后的审计仅存ID/序号等脱敏元数据。查询上限20条、阶段64条、正文6000字符，不存新正文缓存。
+
+实际测试：既有记忆/Schema迁移/版本/C1/C2/历史权限/独立删除登记与恢复预检组合325项通过；新增事件专项36项、真实AstrBot命令5项通过（专项重叠不累计）。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-c3b-full.xml`：**1402 passed、0 failed、0 skipped，144.62秒**，其中**196项真实AstrBot框架集成**。原1361项全部保留重跑，新增36项合成事件测试和5项框架测试，共41项。仅1条宿主audioop弃用警告。
+
+复审修复legacy occurred_at非空兼容、否定/转述/条件/愿望错误升真、异步重复请求和最新重复陈述幂等、按阶段等级错误推当前状态、来源删除后pending使旧状态复活、历史元数据未逐版核验及更正撤旧社会贡献边界；补对应回归。Ruff静态及格式103个Python文件通过；324个本地文档链接/围栏、运行源码AST、metadata/冻结lock版本一致及Git diff检查通过。最后仅格式调整，AST与完整测试时一致。除MemoryStore四个接线及ChatService受信管理命令外，43个原nianqing文件与af848a8逐字节相同（全部Schema/迁移、C1/C2/C3-A来源查询/版本/撤销、恢复/隐私、人格/社会/目标/活动及QQ/多模态边界）；main与全部原测试不改。无新依赖、表/列、迁移、配置开关或用户数据修改。使用隔离合成SQLite、真实AstrBot4.29.4和模型/QQ替身，未调用真实账号或付费API；这些结果不等于真实QQ、外部事实核查或Windows/SSD验收。
+
+细节见[C3-B交付](docs/memory-v2/M1-B2-C3-B-continuous-events.md)。范围是显式ID及受控本人句式，不是任意自然语言自动归并、跨场景事件融合、完整事件推理或多维召回。正式恢复激活仍关闭；可信跨设备删除登记/正式切换/Windows与SSD实机、Memory后续、D1—D5及P6—P8全部保留。下一建议先以独立小阶段核验现有记忆到事件的候选关联与人工/受信确认，不自动开发。提交推送main并核验远端一致、工作区干净后立即停止。
+
+## 历史交付：Memory V2.1 C3-A 受信证据与派生版本查询
 
 - 新增memory_query和MemoryStore.evidence，经原管理命令“记忆 依据 ID”使用真实消息owner/origin_scope/event/run权限；只返回有界版本/来源/状态元数据，无正文/确认JSON/媒体Provider路径，不注册LLM工具或调用模型。
 - 复用C2 proofs验证具体当前fact/claim、主补/录入角色、原始陈述与source_event、权限和独立性；同源事件去重，AI/转述/不确定不自动升事实。当前、已撤销、已纠正、待核实、历史、证据不足、重复及未绑定分别标识，旧证据不移植到新头。

@@ -340,9 +340,104 @@ class ChatService:
                     await self.tools._audit("tts_hook_failed_text_preserved")
             return reply
 
+    async def _episode_management(self, actor, scope, event_id, prompt):
+        """Explicit event IDs and authenticated messages, never model-selected links."""
+        parts = prompt.strip().split(maxsplit=2)
+        command = parts[1] if len(parts) > 1 else ""
+        rest = parts[2] if len(parts) > 2 else ""
+
+        def statement_time(body):
+            body = body.strip()
+            match = re.match(r"^\[([^\]]{1,80})\]\s*(.+)$", body, re.DOTALL)
+            if body.startswith("[") and not match:
+                raise ValueError("Invalid explicit event time")
+            return (match[2], match[1]) if match else (body, None)
+
+        try:
+            if command == "查看" and rest and " " not in rest:
+                report = await self.memory.episode(
+                    actor, scope, rest, request_event=event_id, run_id=self.run_id
+                )
+                if report["status"] != "available":
+                    return "当前场景没有可查看的事件，或来源权限不可用。"
+                lines = [
+                    f"事件 {report['episode_id']}：{report['topic']}",
+                    f"当前已知状态：{report['current_state']}；以下为本人陈述，非外部独立验证。",
+                ]
+                for entry in sorted(
+                    report["confirmed"] + report["uncertain"], key=lambda e: e["sequence"]
+                ):
+                    lines.append(
+                        f"#{entry['sequence']} [{entry['certainty']}/{entry['state']}] "
+                        f"{entry['when'] or '发生时间未知'}：{entry['statement']}\n"
+                        f"阶段 {entry['step_id']}，证据版本 {entry['revision_id']}"
+                    )
+                if report["invalidated"]:
+                    lines.append("部分阶段已删除或依据失效，未从旧版本恢复其内容。")
+                if report["truncated"]:
+                    lines.append("已达到本次查询上限；录入顺序不代表现实时间或因果关系。")
+                return "\n".join(lines)
+            if command == "新建":
+                topic, separator, body = rest.partition("|")
+                if not separator:
+                    raise ValueError("An event topic and statement are required")
+                statement, when = statement_time(body)
+                result = await self.memory.start_episode(
+                    actor,
+                    scope,
+                    topic.strip(),
+                    statement,
+                    request_event=event_id,
+                    run_id=self.run_id,
+                    when=when,
+                )
+            elif command in {"进展", "结束", "结果"}:
+                identifier, body = rest.split(maxsplit=1)
+                statement, when = statement_time(body)
+                result = await self.memory.append_episode(
+                    actor,
+                    scope,
+                    identifier,
+                    statement,
+                    request_event=event_id,
+                    run_id=self.run_id,
+                    kind={"进展": "progress", "结束": "end", "结果": "result"}[command],
+                    when=when,
+                )
+            elif command == "更正":
+                identifier, step_id, body = rest.split(maxsplit=2)
+                statement, when = statement_time(body)
+                result = await self.memory.correct_episode_step(
+                    actor,
+                    scope,
+                    identifier,
+                    step_id,
+                    statement,
+                    request_event=event_id,
+                    run_id=self.run_id,
+                    when=when,
+                )
+            else:
+                return (
+                    "事件命令：新建 主题 | [完整ISO日期，可省略] 本人陈述；"
+                    "进展/结束/结果 事件ID 本人陈述；更正 事件ID 阶段ID 本人陈述；查看 事件ID。"
+                )
+            if result["status"] == "denied":
+                return "事件未写入：请核对当前人物、场景、事件ID及来源状态。"
+            return (
+                f"事件 ID：{result['episode_id']}\n阶段 ID：{result['step_id']}\n"
+                f"证据版本：{result['revision_id']}\n记录状态：{result['status']}；未推断因果关系。"
+            )
+        except JournalError:
+            return "隐私登记不可用，本次事件更正未完成。"
+        except (ValueError, TypeError):
+            return "事件操作未完成：请检查ID、原句和完整ISO日期或带时区时间；未知时间请省略。"
+
     async def _management(
         self, actor: str, scope: str, event_id: str, prompt: str, is_admin: bool = False
     ) -> str | None:
+        if prompt.strip() == "事件" or prompt.strip().startswith("事件 "):
+            return await self._episode_management(actor, scope, event_id, prompt)
         if prompt.strip().startswith("表情 查找 "):
             matches = await self.vision.search_emotes(
                 prompt.strip().split(maxsplit=2)[2], actor=actor, scope=scope, event_id=event_id

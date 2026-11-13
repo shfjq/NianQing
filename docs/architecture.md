@@ -1,8 +1,24 @@
 # 念晴架构与边界
 
-本轮完成[Memory V2.1 C3-A受信证据查询与派生版本关联](memory-v2/M1-B2-C3-A-trusted-evidence-query.md)，v0.6.0a20 / Schema8。MemoryStore.evidence由原受信消息入口调用，复用C2 proofs及当前/冻结ACL，返回有界版本/来源元数据和失效派生，不导出历史正文或注册LLM工具。新摘要在原事务内绑定形成时的确切来源revision；旧摘要不回填，不重算人格/社会/目标状态。原T1解耦路径全部保留，T1-C/D/E暂停；Memory V2.1后续、D1—D5、P6—P8及恢复安全待办保留，正式恢复激活关闭。
+本轮完成[Memory V2.1 C3-B连续事件基础与进展关联](memory-v2/M1-B2-C3-B-continuous-events.md)，v0.6.0a21 / Schema8。`memory_episodes.py`通过原MemoryStore和受信消息命令组织显式事件ID、独立阶段及精确证据版本；不新增表或迁移，不自动按关键词/昵称合并，不修改QQ边界。当前状态为可用阶段的有界投影，来源失效留下无正文缺口；普通进展与单阶段纠错分开，不重放人格/社会/目标。T1-C/D/E暂停，Memory V2.1其他任务、D1—D5、P6—P8及恢复安全待办保留，正式恢复激活关闭。
 
-当前完成[Memory V2 M1-B2-C2-B](memory-v2/M1-B2-C2-B-evidence-reassessment.md)，Schema仍8。复用C1/C2-A，memory_support以严格结构化原句和具体版本区分主要/补充证据，原memory_evidence事务内重评撤销/纠正：有效独立依据保留同ID认知，否则降待核实。重评处理事件与实际本人证据事件分别追踪，不重放社会/成长/目标或外部行为；普通删除仍保守清全部关联历史及派生。本人陈述只形成reported，不是外部核验；来源ACL与历史权限继续有效。正式恢复关闭，[V2.1长期目标](memory-v2/Memory-V2.1-long-term-plan.md)和未完成安全事项不因此算完成。
+上一轮完成[Memory V2.1 C3-A受信证据查询与派生版本关联](memory-v2/M1-B2-C3-A-trusted-evidence-query.md)，v0.6.0a20 / Schema8。MemoryStore.evidence由原受信消息入口调用，复用C2 proofs及当前/冻结ACL，返回有界版本/来源元数据和失效派生，不导出历史正文或注册LLM工具。新摘要在原事务内绑定形成时的确切来源revision；旧摘要不回填，不重算人格/社会/目标状态。原T1解耦路径全部保留。
+
+此前完成[Memory V2 M1-B2-C2-B](memory-v2/M1-B2-C2-B-evidence-reassessment.md)，Schema仍8。复用C1/C2-A，memory_support以严格结构化原句和具体版本区分主要/补充证据，原memory_evidence事务内重评撤销/纠正：有效独立依据保留同ID认知，否则降待核实。重评处理事件与实际本人证据事件分别追踪，不重放社会/成长/目标或外部行为；普通删除仍保守清全部关联历史及派生。本人陈述只形成reported，不是外部核验；来源ACL与历史权限继续有效。正式恢复关闭，[V2.1长期目标](memory-v2/Memory-V2.1-long-term-plan.md)和未完成安全事项不因此算完成。
+
+```mermaid
+flowchart LR
+    M[受信消息 / actor / 原scope / run] --> E[显式事件ID与受控阶段校验]
+    E --> R[不可变身份memory与revision]
+    E --> S[独立阶段memory与具体revision]
+    R -->|硬删除依赖 root到stage| S
+    R -->|derived_from / evidence_revision| S
+    R --> Q[当前与冻结ACL / 来源 / exact head核验]
+    S --> Q
+    Q --> V[有界阶段 / 未知时间 / 当前状态 / 失效缺口]
+```
+
+C3-B的identity writer为`memory.episode_identity`，阶段writer为`memory.episode_step`；真实进展追加独立记忆，明确更正保同阶段ID并追加corrected/revises历史。日期不填午夜，具体时间转UTC，无时间保未知；录入顺序不等于现实或因果顺序。查询最多20阶段/6000字符，每事件最多64阶段，不持久化第二份结果正文。当前共享不授予原私聊事件历史权限；根删除和阶段撤销沿原依赖传播，脱敏审计仅留标识与序号。自动归并、跨场景/多人事件、完整证据推理、多维检索及自然遗忘尚未实现。
 
 本文保留既有架构演进：第十二节为P6.1工具基础，第十三节为P6.2-A视觉模式，第十四节为P6.2-B视觉适配与授权发送，第十五节为P6.3-A语音识别基础，第十六节为P6.3-B1固定音色TTS生成，第十七节为P6.3-B2受控QQ语音发送，第十八节为本轮P6.3-B3保守语音选择。更复杂的语音策略、声音克隆、绘画、音乐、视频、完整管理和SSD实现未进入本轮；未来范围见[路线图](roadmap.md)，验证见[进度](../PROGRESS.md)。
 

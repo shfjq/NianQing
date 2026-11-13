@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，受信证据查询与派生认知版本关联。
-version: v0.6.0a20
+desc: 念晴角色系统，受信连续事件记忆与进展版本关联。
+version: v0.6.0a21
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'
