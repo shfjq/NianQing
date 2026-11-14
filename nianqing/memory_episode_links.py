@@ -68,6 +68,9 @@ def _usable(view, row, head):
 
 
 def _rows(view, endpoint):
+    reader = getattr(view, "authorized_link_rows", None)
+    if reader is not None:
+        return reader(endpoint)
     return view.conn.execute(
         """SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id
         WHERE l.source_id=? AND m.owner=? AND m.origin_scope=?

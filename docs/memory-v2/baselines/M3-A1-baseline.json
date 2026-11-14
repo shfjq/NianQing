@@ -1,0 +1,363 @@
+{
+  "format": 1,
+  "benchmark": "M3-A1 finite lexical/structured candidates",
+  "synthetic_only": true,
+  "seed": 6790840,
+  "noise_rows": 1000,
+  "repeats": 5,
+  "gold_sha256": "ece49f01c71e308536832e12912fd6a68797aa91338e6603b148243446959aff",
+  "query_count": 22,
+  "query_families": {
+    "keyword": 15,
+    "history": 2,
+    "person": 1,
+    "event": 2,
+    "time": 2
+  },
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 5,
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "storage": "temporary local SQLite WAL; underlying disk/SSD type not measured"
+  },
+  "source_manifest": {
+    "git_head": "679ec405f42fe1ed3a151a90dd42f0f52b590b50",
+    "sha256": {
+      "nianqing/storage.py": "2737ec03ef0d782bfbfefcd7528fc751c8610a9b307899be438efa300bcbeb51",
+      "nianqing/memory.py": "0573b1a816c3c95d1c704a1fe9b5d4ce5a58c2c9442a1d9eb2c67e703a2360d5",
+      "nianqing/memory_candidates.py": "94e206ba8458182b87135d8200c7f14715952030fc74fc7b9d1f82d1d2b0a4c2",
+      "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+      "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+      "nianqing/memory_evidence.py": "2e91b933ab96265c4d58517ad127e8c76c04116367d3170a8a3a04866224e86f",
+      "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+      "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+      "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+      "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+      "scripts/benchmark_memory_candidates.py": "585f42093841102fb11753d9fb3e907d5ab84a5fb80ad5ea065c3d7a11672183",
+      "tests/fixtures/memory_candidates_gold.json": "ece49f01c71e308536832e12912fd6a68797aa91338e6603b148243446959aff"
+    },
+    "note": "Source hashes include uncommitted implementation changes; no repository mutation is performed."
+  },
+  "schema": 8,
+  "counts": {
+    "memories": 1024,
+    "memory_revisions": 1027,
+    "memory_links": 530,
+    "events": 1025
+  },
+  "build_ms": 1225.459491,
+  "cold_jieba": {
+    "module_import_ms": 112.310328,
+    "cold_first_tokenize_ms": 591.704985,
+    "definition": "fresh Python process, first jieba call; OS/dictionary cache not flushed"
+  },
+  "warm_tokenize": {
+    "count": 20,
+    "p50_ms": 0.02643,
+    "p95_ms": 0.08677,
+    "pmax_ms": 0.112889
+  },
+  "metric_definitions": {
+    "Recall@5": "unique exact (memory_id,revision_id) hits in first five / hand-labelled relevant count; undefined for empty gold",
+    "Precision@5": "unique exact hits in first five / actual returned count capped at five; undefined for zero returns (not divided by 5)",
+    "negative_queries": "empty-gold queries scored by expected_empty_passes; excluded from mean Recall@5",
+    "latency": "instrumented perf_counter wall time including thread dispatch, SQLite, ACL, C3 progress, SQL trace and VM observer; same observer for candidate and baseline; request claim/finish and scoring excluded; one full warmup pass",
+    "sql_latency": "use implementation diagnostics if present; wall time is not substituted for its SQL-only 750ms budget",
+    "VM": "external progress-handler callback sampled lower bound; residual work accumulates across statements/handler resets; no exact instruction count or tight total-error bound is claimed",
+    "baseline": "old prepare(limit=5,turns=0), keyword family only, same corpus/query/gold, including prepare's existing recency fallback when FTS returns nothing; no history/person/event/time comparisons or requirements for new candidate-only C3 metadata fields",
+    "unauthorized_leaks": "number of forbidden corpus aliases whose exact memory/revision ID or unique secret marker appears anywhere in a response, including event progress, summed over scored queries/repeats"
+  },
+  "configured_budgets": {
+    "per_route_candidates": 32,
+    "total_candidates": 96,
+    "output": 20,
+    "acl_versions": 512,
+    "vm_steps": 2000000,
+    "sql_ms": 750
+  },
+  "limitations": [
+    "Synthetic prefixes isolate lexical intent; no semantic retrieval or reranking quality claim.",
+    "Noise is inserted before labelled rows; recency/person-route recall is workload-dependent.",
+    "No OS cache flush, real SSD characterization, 100k scale, live QQ/API, or real user data.",
+    "A low score is retained; gold is never rewritten to match implementation output.",
+    "The 520-dependency fanout case can be denied by the older 128-dependency closure fence before using 512 ACL-version checks; actual counters are reported."
+  ],
+  "summary": {
+    "latency": {
+      "count": 110,
+      "p50_ms": 4.594599,
+      "p95_ms": 16.77076,
+      "pmax_ms": 20.705337
+    },
+    "hits_at_5": 105,
+    "returned_at_5": 105,
+    "relevant_total": 105,
+    "micro_recall_at_5": 1.0,
+    "micro_precision_at_5_returned_denominator": 1.0,
+    "macro_recall_at_5_positive_queries": 1.0,
+    "macro_precision_at_5_nonempty_returns": 1.0,
+    "expected_empty_queries": 35,
+    "expected_empty_passes": 35,
+    "violations": {},
+    "unauthorized_leaks": 0,
+    "fact_state_unchanged": true,
+    "probe_max_vm_steps_lower_bound": 361000,
+    "probe_write_statements": 0,
+    "single_connection_every_call": false,
+    "single_read_transaction_every_call": true,
+    "query_only_enabled_every_call": true,
+    "budget_usage": {
+      "reported_metrics_count": 110,
+      "maxima": {
+        "per_route_candidates": 5,
+        "pool_candidates": 5,
+        "acl_checks": 10,
+        "vm_steps_sampled": 361000
+      },
+      "sql_latency": {
+        "count": 110,
+        "p50_ms": 3.3878239992191084,
+        "p95_ms": 15.542061999440193,
+        "pmax_ms": 19.38516199879814
+      },
+      "budget_exhausted_calls": 0,
+      "limits_satisfied_when_reported": {
+        "per_route_candidates": true,
+        "pool_candidates": true,
+        "acl_checks": true,
+        "vm_steps_sampled": true,
+        "sql_latency": true
+      }
+    },
+    "source_unchanged_during_run": true
+  },
+  "by_family": {
+    "event": {
+      "latency": {
+        "count": 10,
+        "p50_ms": 13.496326,
+        "p95_ms": 20.705337,
+        "pmax_ms": 20.705337
+      },
+      "hits_at_5": 40,
+      "returned_at_5": 40,
+      "relevant_total": 40,
+      "micro_recall_at_5": 1.0,
+      "micro_precision_at_5_returned_denominator": 1.0,
+      "macro_recall_at_5_positive_queries": 1.0,
+      "macro_precision_at_5_nonempty_returns": 1.0,
+      "expected_empty_queries": 0,
+      "expected_empty_passes": 0,
+      "violations": {}
+    },
+    "history": {
+      "latency": {
+        "count": 10,
+        "p50_ms": 3.159251,
+        "p95_ms": 6.901028,
+        "pmax_ms": 6.901028
+      },
+      "hits_at_5": 5,
+      "returned_at_5": 5,
+      "relevant_total": 5,
+      "micro_recall_at_5": 1.0,
+      "micro_precision_at_5_returned_denominator": 1.0,
+      "macro_recall_at_5_positive_queries": 1.0,
+      "macro_precision_at_5_nonempty_returns": 1.0,
+      "expected_empty_queries": 5,
+      "expected_empty_passes": 5,
+      "violations": {}
+    },
+    "keyword": {
+      "latency": {
+        "count": 75,
+        "p50_ms": 3.746539,
+        "p95_ms": 11.871062,
+        "pmax_ms": 16.77076
+      },
+      "hits_at_5": 45,
+      "returned_at_5": 45,
+      "relevant_total": 45,
+      "micro_recall_at_5": 1.0,
+      "micro_precision_at_5_returned_denominator": 1.0,
+      "macro_recall_at_5_positive_queries": 1.0,
+      "macro_precision_at_5_nonempty_returns": 1.0,
+      "expected_empty_queries": 30,
+      "expected_empty_passes": 30,
+      "violations": {}
+    },
+    "person": {
+      "latency": {
+        "count": 5,
+        "p50_ms": 4.973218,
+        "p95_ms": 8.603648,
+        "pmax_ms": 8.603648
+      },
+      "hits_at_5": 5,
+      "returned_at_5": 5,
+      "relevant_total": 5,
+      "micro_recall_at_5": 1.0,
+      "micro_precision_at_5_returned_denominator": 1.0,
+      "macro_recall_at_5_positive_queries": 1.0,
+      "macro_precision_at_5_nonempty_returns": 1.0,
+      "expected_empty_queries": 0,
+      "expected_empty_passes": 0,
+      "violations": {}
+    },
+    "time": {
+      "latency": {
+        "count": 10,
+        "p50_ms": 8.693182,
+        "p95_ms": 9.029959,
+        "pmax_ms": 9.029959
+      },
+      "hits_at_5": 10,
+      "returned_at_5": 10,
+      "relevant_total": 10,
+      "micro_recall_at_5": 1.0,
+      "micro_precision_at_5_returned_denominator": 1.0,
+      "macro_recall_at_5_positive_queries": 1.0,
+      "macro_precision_at_5_nonempty_returns": 1.0,
+      "expected_empty_queries": 0,
+      "expected_empty_passes": 0,
+      "violations": {}
+    }
+  },
+  "keyword_fair_comparison": {
+    "candidates": {
+      "latency": {
+        "count": 75,
+        "p50_ms": 3.746539,
+        "p95_ms": 11.871062,
+        "pmax_ms": 16.77076
+      },
+      "hits_at_5": 45,
+      "returned_at_5": 45,
+      "relevant_total": 45,
+      "micro_recall_at_5": 1.0,
+      "micro_precision_at_5_returned_denominator": 1.0,
+      "macro_recall_at_5_positive_queries": 1.0,
+      "macro_precision_at_5_nonempty_returns": 1.0,
+      "expected_empty_queries": 30,
+      "expected_empty_passes": 30,
+      "violations": {}
+    },
+    "prepare_baseline": {
+      "latency": {
+        "count": 75,
+        "p50_ms": 1.962682,
+        "p95_ms": 4.89434,
+        "pmax_ms": 5.195652
+      },
+      "hits_at_5": 35,
+      "returned_at_5": 175,
+      "relevant_total": 45,
+      "micro_recall_at_5": 0.7777777777777778,
+      "micro_precision_at_5_returned_denominator": 0.2,
+      "macro_recall_at_5_positive_queries": 0.7777777777777778,
+      "macro_precision_at_5_nonempty_returns": 0.4666666666666667,
+      "expected_empty_queries": 30,
+      "expected_empty_passes": 0,
+      "violations": {
+        "unauthorized:revoked": 5
+      }
+    }
+  },
+  "pressure_budget_usage": {
+    "reported_metrics_count": 3,
+    "maxima": {
+      "per_route_candidates": 0,
+      "pool_candidates": 0,
+      "acl_checks": 512,
+      "vm_steps_sampled": 1752000
+    },
+    "sql_latency": {
+      "count": 3,
+      "p50_ms": 150.07940999930725,
+      "p95_ms": 169.4216059986502,
+      "pmax_ms": 169.4216059986502
+    },
+    "budget_exhausted_calls": 2,
+    "limits_satisfied_when_reported": {
+      "per_route_candidates": true,
+      "pool_candidates": true,
+      "acl_checks": true,
+      "vm_steps_sampled": true,
+      "sql_latency": true
+    }
+  },
+  "logical_state_sha256_before": "adf5336406783ef18374a8c3ef34d21449afd629da68d56b296661ccb28d5e36",
+  "logical_state_sha256_after": "adf5336406783ef18374a8c3ef34d21449afd629da68d56b296661ccb28d5e36",
+  "report_kind": "aggregate baseline; full per-call trace regenerated by scripts/benchmark_memory_candidates.py",
+  "pressure": [
+    {
+      "query_id": "broad-keyword-1000-plus",
+      "elapsed_ms": 153.392291,
+      "error": null,
+      "returned_count": 0,
+      "output_bound_satisfied": true,
+      "safe_dependency_rejection": null,
+      "status": "budget_exhausted",
+      "metrics": {
+        "acl_checks": 512,
+        "vm_steps_sampled": 1752000,
+        "sql_elapsed_ms": 150.07940999930725
+      }
+    },
+    {
+      "query_id": "combined-routes",
+      "elapsed_ms": 173.392328,
+      "error": null,
+      "returned_count": 0,
+      "output_bound_satisfied": true,
+      "safe_dependency_rejection": null,
+      "status": "budget_exhausted",
+      "metrics": {
+        "acl_checks": 512,
+        "vm_steps_sampled": 1752000,
+        "sql_elapsed_ms": 169.4216059986502
+      }
+    },
+    {
+      "query_id": "dependency-fanout-520",
+      "elapsed_ms": 3.008143,
+      "error": null,
+      "returned_count": 0,
+      "output_bound_satisfied": true,
+      "safe_dependency_rejection": true,
+      "status": "available",
+      "metrics": {
+        "route_candidates": {
+          "keyword": 0
+        },
+        "pool_candidates": 0,
+        "acl_checks": 1,
+        "vm_steps_sampled": 12000,
+        "sql_elapsed_ms": 1.6158190010173712
+      }
+    },
+    {
+      "query_id": "invalid-output-over-20",
+      "elapsed_ms": 0.184898,
+      "error": "ValidationError",
+      "returned_count": 0,
+      "output_bound_satisfied": true,
+      "safe_dependency_rejection": null,
+      "status": "rejected",
+      "metrics": {}
+    },
+    {
+      "query_id": "invalid-more-than-two-episodes",
+      "elapsed_ms": 0.255765,
+      "error": "ValidationError",
+      "returned_count": 0,
+      "output_bound_satisfied": true,
+      "safe_dependency_rejection": null,
+      "status": "rejected",
+      "metrics": {}
+    }
+  ]
+}

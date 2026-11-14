@@ -1,5 +1,7 @@
 # Memory V2 长期记忆基准计划（M0设计，尚未实施）
 
+2026-11-14 M3-A1增量：已新增可复现本地词法/结构化候选基准入口与人工黄金集，范围见[第5节](#5-m3-a1本地候选基准)；标题及下文“尚未实施”保留为M0完整基准设计快照，不能据此覆盖本轮有限实现，也不把本轮小集等同于全部长期/规模验收。基线 `679ec40`（v0.6.0a23），交付v0.6.0a24 / Schema8，无新表、迁移或依赖；测试和正式指标只来自实际运行，见[进度](../../PROGRESS.md)。
+
 M1-B1进度：已增加自动版本/来源/幂等/隐私与真实schema7→8故障迁移测试，具体结果见[进度](../../PROGRESS.md)。这些专项不是下列全部规模、检索质量、冲突或遗忘基准已完成；M2—M4的黄金场景仍保留。
 
 C3-B增量：已新增合成事件阶段专项与真实AstrBot框架命令集成测试，范围见[连续事件交付](M1-B2-C3-B-continuous-events.md)，实际数量见进度。这是有限正确性回归，不代表以下千/万/十万规模、开放语义关联、检索质量或遗忘基准已经完成。
@@ -76,3 +78,35 @@ C3-D完整回归与合成隐私场景已通过，C3基础达到进入M3只读多
 M3黄金集需消费确切source revision及进展role/eligible/supports_current，保留conflict/pending/gap、未知时间和coverage/truncated/read_only；不能只用legacy current_state或association confirmed当真。正常长期记忆仍按各自权限与来源契约召回，background可作授权背景候选；进展资格不应被误作所有记忆的统一检索门槛。source_event_count不是独立来源质量或真实性分数。
 
 先冻结可复现词法基线与权限过滤断言，再比较只读多维候选；高级开放语义、多事件因果、复杂区间及全部writer重算留后续优化，不作为基础M3前无限追加C3的门槛。本轮不自动开发M3/巩固/遗忘，正式恢复及跨设备/Windows/SSD安全验收继续独立保留。
+
+## 5. M3-A1本地候选基准
+
+本轮的[`scripts/benchmark_memory_candidates.py`](../../scripts/benchmark_memory_candidates.py)读取人工预标注的[`tests/fixtures/memory_candidates_gold.json`](../../tests/fixtures/memory_candidates_gold.json)，默认1,000条合成噪声、22条黄金查询、5次计分重复。数据与期望在查询前确定，不由候选输出反推答案；固定seed，记录黄金JSON、实际源码、Python/SQLite/jieba及机器信息。只在临时合成SQLite库中构建语料，不使用真实私人聊天或真实QQ/Provider。
+
+仓库根目录复现入口：
+
+```bash
+uv run python scripts/benchmark_memory_candidates.py
+```
+
+`--noise 10000`等更大本地实验可单独运行并报告，不能将默认1k结果说成万/十万或SSD性能。默认原始输出为`/tmp/nianqing-m3a1-benchmark.json`，交付时精简保存的[正式报告](baselines/M3-A1-baseline.json)与进度记录真实数字；首轮smoke暴露结构化路线预算耗尽后，采用廉价维度MATERIALIZED选ID、最终权限先于LIMIT的修复，失败smoke及修复前中间结果不充当最终交付数字。
+
+| 指标 | 冻结口径 |
+| --- | --- |
+| Recall@5 | 前5条中唯一确切`(memory_id,revision_id)`黄金命中数 / 人工标注相关版本数；空黄金不混入正例均值 |
+| Precision@5 | 前5条唯一命中数 / 实际返回条数（最多5）；不是固定除以5，空返回不填虚构精度 |
+| 负例 | 空黄金独立检查expected-empty；权限/删除/撤销负例不靠提高正例均值抵消 |
+| 延迟 | 同一观察方式、预热后5次计分，记录p50/p95；含线程调度、SQLite、ACL、C3及观察开销，claim/finish和评分排除；jieba冷启动另记 |
+| SQL与资源 | 路线/池候选、唯一版本ACL、实现SQL执行耗时、外部SQLite VM进度采样；采样值不是精确总指令数 |
+| 权限 | 响应含event progress在内检查无权记忆/版本ID及唯一secret marker；记录实际发现数，验收要求新增泄露为0 |
+| 无写 | 检索前后逻辑表内容/状态摘要核对，不只检查主表行数；合法请求claim/finish与fixture构建另计，不归因于候选查询 |
+
+数据包含关键词、显式旧版元数据、实际本人、两场同名但不同ID的事件、day/instant闭区间、pending/conflict标签、跨人物/私群、删除和来源撤销。附加压力检查覆盖宽关键词、人物/事件/时间路线、过大输出请求、预算与依赖扇出；512 ACL版本预算和既有128依赖闭包栅栏各有作用，不能把先由旧栅栏拒绝的案例误报成精确触发512次ACL限额。
+
+基准保留旧`prepare(limit=5, turns=0)`在同语料、同查询、同黄金的keyword子集参考，其原有FTS无命中后recent fallback差异须明示；历史/人物/事件/时间专有查询和新增C3字段不强加给旧prepare。该比较只说明该合成工作负载的词法结果，不证明语义超越、生产总体质量改善或跨场景效果。低分照实保留，不删除难例或改黄金迁就实现。
+
+正式运行保留一个旧prepare反例：直接把source事件设为`model_failed`但保留memory行，旧入口5次重复仍返回该记录。正常delete/revoke_source API仍执行原物理删除闭环，不能把此合成状态等同于正常撤销路径；新candidates通过前置来源过滤也不能说明旧自动聊天已有同等保护。M3-A2消费接线前须解决旧prepare来源过滤及近期fallback质量缺口，本轮只记录并冻结边界，不替换聊天召回。
+
+候选每路32、总池96、输出1—20、512唯一候选/版本ACL、约2M步SQLite进度采样、750ms执行预算与实际观测分别列出；750ms不含jieba冷启动、线程调度或原Storage._connect最长10秒锁等待，二次核验连接等待也不在其中，不能把p95或预算当端到端硬SLA。query_only+BEGIN读快照，预算耗尽或epoch/settings陈旧时items/events清空；最终零泄露与无写结论只覆盖实际测试，不宣称所有未来并发或外部调用已验证。
+
+该小集冻结M3-A1基础，不验收开放语义、全量事件推理、万/十万规模、压缩、巩固或自然遗忘。下一仅建议M3-A2候选质量、基线、受控融合及消费边界，须新指令；正式恢复关闭、T1-C/D/E暂停、D1—D5及P6—P8/Windows/SSD安全工作继续保留。

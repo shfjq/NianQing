@@ -1,5 +1,9 @@
 # 需求追踪与阶段路线图
 
+2026-11-14新增[Memory V2.1 M3-A1](memory-v2/M3-A1-candidate-retrieval.md)，基线 `679ec40`（v0.6.0a23），交付 v0.6.0a24 / Schema8：统一受信 `MemoryStore.candidates` 与显式本地只读管理入口，提供FTS关键词、实际本人类型化关联、准确事件、同精度已知发生时间及显式历史元数据路线。结构化ID先廉价筛选，最终逐版权限先于排序/LIMIT；每路32、总96、输出1—20，去重轮转且不语义重排、不提升可信度。原prepare/自动聊天召回未接线，无新表、迁移、依赖或Provider。查询快照只读，预算耗尽或epoch/settings陈旧清空候选与事件结论；750ms是连接后的执行预算，不含jieba冷启动和原锁等待，不作为端到端SLA。实际回归与1k噪声/22黄金/5重复基准结果见[进度](../PROGRESS.md)，不从旧prepare词法参考推导语义超越。
+
+本轮只交付M3-A1基础；下一建议为M3-A2候选质量、基线、受控融合与消费边界，必须用户新指令才实施。正式恢复关闭、T1-C/D/E暂停，D1—D5、P6—P8及跨设备/Windows/SSD安全待办不变。下列C3-B/C/D“本轮”“未实施M3”与阶段建议保留为历史快照，M3当前增量以本段及后面的M3-A1小节为准。
+
 本轮为[Memory V2.1 M1-B2-C3-D](memory-v2/M1-B2-C3-D-progress-evidence.md)，基线5855c89，交付v0.6.0a23 / Schema8：原事务只读report.progress，区分成员、背景、进展、确切纠错、结果冲突与依据缺口，分开四类时间并保留未知。C3-B原current_state/fence保兼容，不新增阶段、事实writer、表或迁移；真实验收结果见[进度](../PROGRESS.md)。本轮完整回归与合成隐私场景已通过，C3基础达到进入M3只读多维候选、权限过滤及词法基准的最低条件；不表示M3质量、规模性能或跨场景已过，也不自动实现M3。
 
 此前完成[Memory V2.1 M1-B2-C3-C](memory-v2/M1-B2-C3-C-candidate-links.md)，v0.6.0a22 / Schema8：有限FTS候选发现、本人受信成员确认/明确不同/撤销、精确来源版本及事件查询关联状态。候选不自动合并，不提升原记忆可信度或推进C3-B结果；T1-C/D/E暂停，后续检索/巩固/遗忘、D1—D5、P6—P8及正式恢复/跨设备安全待办保留。
@@ -29,7 +33,7 @@ T0保留原规划快照，T1-A/B1/B2-A/B2-B按独立小阶段交付；完成本�
 | M0 | 现状对照、依赖图、兼容结构、时间/冲突/隐私风险、M1—M4及基准计划 | 已交付48e8cc2文档 |
 | M1 | 同库元数据/版本底座、全writer登记、迁移副本与旧契约测试 | M1-A/B1/B2-A/B2-B1/B2-B2-A/C1/C2-A/C2-B/C3-A/B/C已交付；本轮C3-D补只读关联进展、时间/纠错/冲突边界；其他状态writer投影、正式切换/跨设备可信根仍待后续 |
 | M2（原M0历史规划） | 时间历史、冲突、类型关联、历史ACL、不可变证据 | B2-A受信历史、C1受控分类及C3有限事件基础逐步交付；C3-D不等于完整事件/时间推理或全部证据投影，整个M2未整体完成 |
-| M3 | SQLite多路候选、过滤/重排、冲突检查、上下文压缩 | 尚未实施；C3-D完整回归与合成隐私场景已通过，基础具备进入只读多维候选/权限过滤/词法基准的最低条件；质量、规模及跨场景须独立验收 |
+| M3 | SQLite多路候选、过滤/重排、冲突检查、上下文压缩 | M3-A1交付本地只读多维候选、权限前置过滤及可复现词法基准入口；未替换prepare。语义重排、压缩、质量改进、万/十万规模及跨场景消费仍须后续独立验收 |
 | M4 | 分类巩固/降权/归档、隐私删除闭环与备份恢复对账 | 未开发 |
 
 ### C3-B范围与下一小阶段门槛
@@ -51,6 +55,16 @@ T0保留原规划快照，T1-A/B1/B2-A/B2-B按独立小阶段交付；完成本�
 M3消费事件当前状态/进展时必须保留source确切版、role/eligible/supports_current、conflict/pending/gap、未知时间及read_only/coverage/truncated。正常长期记忆按各自权限与证据检索，background仍可作为授权背景候选，不要求所有记忆都eligible进展；source_event_count只是不同实际消息数，不是独立可信来源评分。先建立可复现词法基线，再验多维候选与权限过滤；尚无检索质量、万/十万规模或跨场景验收。
 
 高级开放语义、多事件因果、复杂时间区间及全部状态writer重算保留后续优化，不作为基础M3前必须无限追加的C3工作。上述C3-B/C建议保留为各阶段历史；本轮仅落实已授权的只读证据边界，不自动实施M3或遗忘。正式恢复激活关闭、T1-C/D/E暂停，Memory后续、D1—D5、P6—P8和跨设备/Windows/SSD安全待办不变。
+
+### M3-A1交付与下一小阶段
+
+显式命令为`记忆 检索 TOPIC / 检索人物 TOPIC / 检索事件 E [TOPIC] / 检索时间 SINCE UNTIL [TOPIC] / 检索历史 TOPIC`。API统一核对实际processing actor/原scope/run；person仅实际owner的person-kind或active about_person确切当前版，event最多两个准确UUID，time只取同精度day或带时区UTC instant的有效发生时间闭区间，history显式开启且无旧snippet。无query及结构化维度不recent fallback，不猜昵称、日期或事件归属。
+
+每路32、总96、输出1—20，512唯一候选/版本ACL、约2M步进度采样及750ms执行预算；预算不含jieba冷启动和原_connect锁等待，耗尽fail closed。query_only+BEGIN内不写audit/事实/状态，返回epoch后二连接/settings校验陈旧清空；不宣称未来并发或云出站已永久安全。C3完整有界证据内部索引保留公开20条之外的冲突，多事件conflict/pending/gap保守累积；episode_ids仅confirmed归属，possible关系单列，不借其召回已confirmed其他事件的来源。仅有效当前reported/observed纯文本有<=240字符snippet，去不可打印控制符但保留换行/制表，root/媒体JSON/pending/invalid/history不回显正文。正常背景、当前事实和进展证据保留各自资格，不因相关性提高confidence。
+
+基准由`scripts/benchmark_memory_candidates.py`和人工黄金JSON复现1k合成噪声、22查询、5次重复，报告R@5、以实际返回数为分母的P@5、p50/p95、权限与无写检查；正式数字仅取实际运行，不倒改黄金答案或以旧prepare参考宣称公平语义超越。下一仅建议M3-A2候选质量/基线/受控融合与消费边界，等待新指令，不自动进入巩固、遗忘、完整事件推理或后续P阶段。
+
+M3-A2消费接线前须解决旧prepare来源过滤与recent fallback质量缺口：正式合成反例直接将source事件设为model_failed但保留memory，旧入口5次重复仍返回该行；正常delete/revoke_source仍物理清理。本轮只读候选通过不代表旧聊天入口已修复，不越界替换聊天。
 
 ## 阶段与完成门槛
 

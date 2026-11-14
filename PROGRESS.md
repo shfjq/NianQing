@@ -1,8 +1,27 @@
 # 念晴开发进度
 
-更新日期：2026-11-14（Asia/Shanghai）。本轮基线`5855c89`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-D事件关联证据边界、冲突处理与只读进展视图。交付v0.6.0a23 / Schema8，C3-A/B/C及原QQ解耦保持，T1-C/D/E暂停。
+更新日期：2026-11-14（Asia/Shanghai）。本轮基线`679ec40`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M3-A1多维候选基础与权限前置过滤。交付v0.6.0a24 / Schema8，原C3与QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 C3-D 只读事件进展与证据边界
+## 当前交付：Memory V2.1 M3-A1 只读多维候选
+
+- 新增memory_candidates、显式MemoryStore.candidates及五类原管理命令；FTS5/jieba关键词、实际actor人物/当前about_person、准确事件、明确发生时间及显式历史元数据召回，多路并集轮转，按memory_id+revision去重。原prepare与自动聊天未替换，未实现语义重排/新模型调用。
+- 当前/冻结ACL、来源、硬依赖、媒体及C2权限在每路最终WHERE中先核验后ORDER/LIMIT；廉价结构化维度先MATERIALIZED选择ID且不提前LIMIT，防无权高排名行挤占名额，也避免1k无关noise先耗ACL预算。原C3关联_rows新增受控view hook，默认旧行为不变；stage_summary抽原已有纯阶段算法两路复用，C3-D内部capture_entries索引避免公开20条截断冲突丢失，公开事件仍≤20。
+- 返回精确版本、当前/历史/背景/冲突/待核实/失效状态和C3 role/eligible/supports_current/conflict/pending/gap/coverage/truncated。episode_ids仅confirmed，possible/withdrawn等另列；已confirmed A的来源不作为相似B的item，旧B possible仍仅上下文元数据。snippet仅有效当前reported/observed纯文本≤240，pending/invalid/history/root容器/媒体JSON不回显正文；local_only不授云端上传权。
+- query_only+同一BEGIN快照只读无audit/facts写，返回epoch并以二连接+settings输出前核验，陈旧清空；512候选/版本ACL、约2M VM采样、750ms执行预算，每路32/总96/最终≤20/事件≤2。预算不足failclosed不交付部分事件结论；750ms不含冷分词、线程调度或原连接锁等待，不是端到端SLA。
+
+恢复记录：上轮使用额度耗尽发生在完整回归启动的自动审批阶段，命令未执行，未生成全套日志/XML。恢复时分支work、HEAD679ec40，六个运行代码文件（五个旧模块接线与新memory_candidates）、专项测试、基准、文档及v0.6.0a24全部保留；核验正式报告12项源码SHA256与当前文件一致。本次未重新开发或重跑已确认基准，只补全完整回归与保存交付。
+
+实际测试：已有候选专项40项、真实AstrBot框架5项通过；恢复后完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m3a1-full.xml`：**1532 passed、0 failed、0 skipped，149.95秒**，其中**211项真实AstrBot框架集成**。原1487项全部保留重跑，新增40项候选与5项框架共45项；专项与基准请求不叠加为测试数量。仅1条宿主audioop弃用警告。
+
+Ruff静态及格式113个Python文件、372个本地文档链接/围栏、源码AST、metadata/冻结lock版本一致与Git diff检查通过；恢复未发现中断残缺。43个原nianqing文件与679ec40逐字节一致，main与全部旧测试保持；Schema/迁移、恢复、人格/情绪/关系/目标和QQ/多模态没有新增写入或重构。仅保留本轮必要的MemoryStore接线、C3纯查询共用/截断前状态索引和管理入口，原prepare未替换，无新表/迁移/依赖或用户数据修改。全部验证使用合成SQLite与真实AstrBot4.29.4配模型/QQ替身，不代表真实QQ/付费Provider或Windows/SSD验收。
+
+基准：人工gold 22查询，固定seed6790840、1000noise（1024 live memories/1027 revisions），5重复。新入口Recall@5=105/105=100%、Precision@5=105/105=100%（按实际返回数分母，不是固定除5），35/35预期空集；测得wall p50/p95/max=4.595/16.771/20.705ms，SQL=3.388/15.542/19.385ms，冷jieba首调591.705ms另计。零新权限泄露、零SQL写、状态digest不变、源码hash运行中稳定。压力宽查询在ACL512耗尽时安全拒绝（SQL最大169.422ms），不是大规模质量/SSD承诺。正式聚合报告见[基线JSON](docs/memory-v2/baselines/M3-A1-baseline.json)，脚本和gold可复跑完整逐请求报告。
+
+重要边界：旧prepare未替换。相同keyword子集旧入口R35/45=.7778、P35/175=.2，包含其既有无匹配近期回退；直接把合成source事件置model_failed但memory仍残留的反例，旧入口5重复仍返回，新入口全部阻断。正常delete/revoke API的物理清理测试另完整回归，不将该合成反例说成真实账号泄露；M3-A2自动消费接线前须修旧入口来源过滤与回退质量，不能把新端点安全范围扩大为旧聊天也已修复。
+
+范围与后续见[M3-A1交付](docs/memory-v2/M3-A1-candidate-retrieval.md)。仅原人物/原场景、有限词法与结构化候选；无向量/图数据库、完整语义重排、压缩/巩固/遗忘或新QQ能力。下一入口建议M3-A2先评估候选质量与安全消费接线，须新指令。Memory其余、D1—D5、P6—P8、T1-C/D/E及安全恢复/SSD任务保留。提交推送原main、核验一致及工作区干净后停止。
+
+## 历史交付：Memory V2.1 C3-D 只读事件进展与证据边界
 
 - 新增memory_event_progress，在原MemoryStore.episode同一受信SQLite事务内返回report.progress，新增“事件 进展查看 ID”；保留C3-B顶层current_state、阶段和失效fence合同，原查看仅加进展摘要。无新表/迁移/依赖/数据库或Provider，不写阶段、结果、memory版本或关联。
 - 区分membership/progress/correction/background/conflict；confirmed成员仍须确切原source head、typed binding、原始evidence、来源/人物/场景与当前/冻结ACL全部有效。本人与system_observation窄句式可显示reported/observed；AI/第三方/未知/间接投影或不支持内容保持不足，不复制linked源正文/媒体JSON/路径/密钥。

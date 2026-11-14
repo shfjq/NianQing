@@ -482,6 +482,31 @@ def write_episode(
         conn.close()
 
 
+def stage_summary(stages):
+    """Shared legacy stage projection, distinct from verified reality."""
+    state, basis, fence, candidates = "unknown", "insufficient", False, []
+    for _, current in stages:
+        if current is None:
+            fence = True
+            candidates.clear()
+        elif current[2].certainty == "reported":
+            fence = False
+            candidates.append(current[2])
+        elif current[2].corrects_revision_id:
+            fence = True
+            candidates.clear()
+    if candidates and not fence:
+        precisions = {s.precision for s in candidates}
+        if len(precisions) == 1 and "unknown" not in precisions:
+            newest = max(s.when for s in candidates)
+            states = {s.state for s in candidates if s.when == newest}
+            state = next(iter(states)) if len(states) == 1 else "unknown"
+            basis = "reported_time" if len(states) == 1 else "conflicting_reports"
+        else:
+            state, basis = candidates[-1].state, "latest_self_report"
+    return state, basis, fence
+
+
 def read_episode(store, owner, scope, episode_id, request_event, run_id, limit):
     if type(limit) is not int or not 1 <= limit <= 20:
         raise ValueError("Episode query limit must be between 1 and 20")
@@ -498,15 +523,11 @@ def read_episode(store, owner, scope, episode_id, request_event, run_id, limit):
         receipts = _receipts(conn, episode_id)
         confirmed, uncertain, invalidated, entries = [], [], [], []
         progress_stages = []
-        state, state_basis, fence = "unknown", "insufficient", False
-        candidates = []
         for receipt in receipts:
             current = _read_step(view, root[1], receipt)
             progress_stages.append((receipt, current))
             if current is None:
                 entries.append(("invalidated", dict(receipt)))
-                fence = True
-                candidates.clear()
                 continue
             row, head, step = current
             entry = {
@@ -532,21 +553,7 @@ def read_episode(store, owner, scope, episode_id, request_event, run_id, limit):
                     )
             tag = "confirmed" if step.certainty == "reported" else "uncertain"
             entries.append((tag, entry))
-            if tag == "confirmed":
-                fence = False
-                candidates.append(step)
-            elif step.corrects_revision_id:
-                fence = True
-                candidates.clear()
-        if candidates and not fence:
-            precisions = {s.precision for s in candidates}
-            if len(precisions) == 1 and "unknown" not in precisions:
-                newest = max(s.when for s in candidates)
-                states = {s.state for s in candidates if s.when == newest}
-                state = next(iter(states)) if len(states) == 1 else "unknown"
-                state_basis = "reported_time" if len(states) == 1 else "conflicting_reports"
-            else:
-                state, state_basis = candidates[-1].state, "latest_self_report"
+        state, state_basis, fence = stage_summary(progress_stages)
         remaining = 6000
         for tag, entry in entries[-limit:]:
             if "statement" in entry:

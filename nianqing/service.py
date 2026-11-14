@@ -513,6 +513,45 @@ class ChatService:
         except (ValueError, TypeError):
             return "事件操作未完成：请检查ID、原句和完整ISO日期或带时区时间；未知时间请省略。"
 
+    async def _candidate_management(self, actor, scope, event_id, command, body):
+        options = {}
+        try:
+            if command == "检索人物":
+                options["person_id"] = actor
+            elif command == "检索事件":
+                identifier, _, body = body.partition(" ")
+                options["episode_ids"] = (identifier,)
+            elif command == "检索时间":
+                fields = body.split(maxsplit=2)
+                options["since"], options["until"] = fields[:2]
+                body = fields[2] if len(fields) == 3 else ""
+            elif command == "检索历史":
+                options["include_history"] = True
+            report = await self.memory.candidates(
+                actor, scope, body, request_event=event_id, run_id=self.run_id, **options
+            )
+        except (ValueError, TypeError):
+            return "候选检索未执行：请检查话题、准确事件ID或完整同精度日期/带时区时间；历史需显式请求。"
+        if report["status"] != "available":
+            return f"候选检索未交付：{report['status']}。权限、数据版本或预算不足时不返回部分事件结论。"
+        lines = ["本地只读记忆候选；相关性不等于真实性，尚未接入自动回复筛选。"]
+        for item in report["items"]:
+            lines.append(
+                f"{item['memory_id']} [{item['status']}/{item['role']}] "
+                f"版本 {item['revision_id']}；召回来源 {'/'.join(item['relevance_sources'])}"
+                + (f"\n{item['snippet']}" if item["snippet"] else "")
+            )
+        if not report["items"]:
+            lines.append("当前授权范围和检索预算内没有匹配候选。")
+        for event in report["events"]:
+            progress = event["progress"]
+            lines.append(
+                f"事件 {event['episode_id']}：{progress['current_state']} [{progress['state_basis']}]，结果 {progress['result_status']}。"
+            )
+        if report["truncated"]:
+            lines.append("本次结果有界或部分事件未展开，不代表检索了全部记忆。")
+        return "\n".join(lines)
+
     async def _management(
         self, actor: str, scope: str, event_id: str, prompt: str, is_admin: bool = False
     ) -> str | None:
@@ -601,6 +640,11 @@ class ChatService:
             return None
         parts = prompt.split(maxsplit=3)
         command = parts[1] if len(parts) > 1 else ""
+        if command in {"检索", "检索人物", "检索事件", "检索时间", "检索历史"}:
+            fields = prompt.split(maxsplit=2)
+            return await self._candidate_management(
+                actor, scope, event_id, command, fields[2] if len(fields) == 3 else ""
+            )
         try:
             if command == "确认" and len(parts) == 4:
                 result = await self.memory.confirm_claim(

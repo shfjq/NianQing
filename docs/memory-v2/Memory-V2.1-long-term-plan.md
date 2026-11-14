@@ -10,6 +10,8 @@
 
 2026-11-14本轮增量：[M1-B2-C3-D只读进展与证据边界](M1-B2-C3-D-progress-evidence.md)，基线5855c89，交付v0.6.0a23 / Schema8。原episode事务新增report.progress，在确切来源、当前/冻结ACL、原始evidence与有效来源核验后区分背景、进展、纠错、原子结果冲突及缺口，分开发生/陈述/实际接收/写入时间；原C3-B current_state/fence保兼容，不写新阶段或状态。完整回归与合成隐私场景已通过，C3基础达到进入M3只读多维候选、权限过滤和词法基准的最低条件；不表示已完成M3，也不倒改下文历史阶段范围，实际测试见进度。
 
+2026-11-14后续增量：[M3-A1多维候选基础与权限前置过滤](M3-A1-candidate-retrieval.md)，基线 `679ec40`（v0.6.0a23），交付 v0.6.0a24 / Schema8。新增统一受信、本地只读候选API及显式管理入口，不替换原prepare或接入聊天回复。FTS关键词、本人类型化关联、准确事件、同精度已知发生时间、显式历史元数据多路去重轮转，最终ACL先于ORDER/LIMIT，保留C3证据及冲突/缺口；无新表、迁移、依赖或语义重排。只读快照及预算/epoch/settings检查不能代替未来出站最终guard。下文六项对照和“未实施”保留各自历史基线，M3当前范围见新增第8节；正式测试与词法基准仅按实际记录报告。
+
 目标：以真实经历为核心，形成可追溯的连续事件与长期认知，根据证据修正认知，使记忆合理影响未来行为，同时保持人格连续性。
 
 ## 1. 六项能力与现有代码对照
@@ -92,3 +94,17 @@ C3-D补足有限事件关联的只读进展边界：confirmed成员仍需原sour
 在本轮全部必需检查通过且隐私零泄漏前提下，**C3基础达到进入M3只读多维候选、权限过滤和词法基准的最低条件**。M3使用事件当前状态/进展时须保留确切源版、role/eligible/supports_current、conflict/pending/gap、未知时间和read_only/coverage/truncated；只看legacy current_state或association confirmed不足以当真。background仍可作为授权背景检索，其他正常长期记忆也按各自证据契约召回，不以进展eligible为统一检索门槛。source_event_count只是不同实际消息事件数，不证明独立真实性或提高confidence。
 
 M3检索质量、大规模性能和跨场景尚待独立验收，本轮不自动实现。开放语义事件理解、多事件因果、复杂区间与全部状态writer重算是后续优化，不阻塞上述基础入口，也不要求无限扩充C3。M2—M4原规划、巩固/遗忘、正式恢复关闭、T1-C/D/E暂停、D1—D5及P6—P8/Windows/SSD安全工作全部保留。
+
+## 8. M3-A1有限候选与M3-A2入口
+
+M3-A1在统一`MemoryStore.candidates`中核对真实processing actor、原origin_scope及run，提供`记忆 检索/检索人物/检索事件/检索时间/检索历史`显式本地只读命令。原聊天prepare不变。人物只选实际owner的person-kind或当前head上的active about_person及同版evidence；最多两个准确事件UUID，不猜昵称或合并同题。时间只使用已知reported/observed发生时间，day与带时区UTC instant同精度闭区间，不取legacy/received兜底；历史显式开启，仅元数据无旧snippet。各路线形成并集，memory_id+revision_id去重轮转，不语义重排、不提高confidence。
+
+结构化路线先廉价MATERIALIZED ID选择且不LIMIT，最终WHERE逐版/当前ACL后才ORDER/LIMIT；复用C3 link读取也先权限再65行截断检测。每路32、总池96、输出1—20，512唯一候选/版本ACL评估、约2M步SQL进度采样及750ms执行预算有界；不含jieba冷启动、线程调度和原_connect最长10秒锁等待，不是端到端硬SLA。query_only+BEGIN快照不写audit/事实或状态，返回epoch并经二连接/settings重核，预算耗尽或陈旧清空items/events，不交付部分事件结论。无query及结构化维度不recent fallback。
+
+候选保留确切版、role/eligible/supports_current、conflict/pending/gap、未知时间及coverage/truncated/read_only。C3内部最多128-entry证据索引避免公开20条截断丢失冲突，多事件风险累积；episode_ids仅confirmed归属，possible/withdrawn/invalid关联单列，显式事件路线不借possible召回已confirmed其他事件的来源。背景仍可授权检索，pending/invalid不支持当前。仅有效当前reported/observed纯文本有最多240字符snippet，去不可打印控制符但保留换行/制表；root容器、媒体JSON、pending、invalid、历史无正文。local_only不是云可用许可，当前共享不授跨群冻结历史；未来消费必须再核权限和来源，不能把当前校验解释成永久并发保证。
+
+可复现基准由本地脚本及人工黄金集测1k合成噪声、22查询、5次重复，记录R@5、实际返回分母P@5、p50/p95、权限与无写检查，最终数字见进度/实际报告；旧prepare仅作相同关键词子集参考，不据新增结构化维度宣称公平语义超越。尚无万/十万规模、真实QQ/Provider或开放语义验收。
+
+正式基准还记录旧prepare在source事件直接设为model_failed、memory残留的合成反例中5次仍返回该记录；正常delete/revoke_source API仍沿原物理清理。本轮不把新候选过滤结论推广为旧自动聊天已修复，M3-A2消费接线前必须解决旧prepare来源过滤与recent fallback质量缺口。
+
+下一小阶段仅建议M3-A2：候选质量、可复现基线、受控融合与消费边界，须用户新指令才实施。普通语义重排、上下文压缩、巩固/自然遗忘、开放事件因果及全writer重算继续保留；正式恢复关闭、T1-C/D/E暂停、D1—D5和P6—P8/跨设备/Windows/SSD安全待办不变，不倒改C1—C3历史阶段范围。

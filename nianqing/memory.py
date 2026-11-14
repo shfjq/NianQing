@@ -352,6 +352,39 @@ class MemoryStore:
             self._evidence, owner, scope, memory_id, request_event, run_id, limit
         )
 
+    async def candidates(
+        self,
+        owner,
+        scope,
+        query="",
+        *,
+        request_event,
+        run_id,
+        person_id=None,
+        episode_ids=(),
+        since=None,
+        until=None,
+        include_history=False,
+        limit=10,
+    ):
+        from .memory_candidates import search
+
+        return await asyncio.to_thread(
+            search,
+            self,
+            owner,
+            scope,
+            query,
+            request_event,
+            run_id,
+            person_id=person_id,
+            episode_ids=episode_ids,
+            since=since,
+            until=until,
+            include_history=include_history,
+            limit=limit,
+        )
+
     async def start_episode(
         self, owner, scope, topic, statement, *, request_event, run_id, when=None
     ):

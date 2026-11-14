@@ -136,3 +136,19 @@ confirmed成员还须通过原始evidence、有效source_kind、reported/observe
 来源换版、撤销、权限及删除继续走原writer闭环；只读投影不修复或重建旧候选。已invalidated/已确认后withdrawn关联可留gap；物理删除candidate后不从audit恢复，阶段删除仅保留原ID与空版本占位。原fence和current_accessible_evidence_only/unknown/truncated/read_only必须保留到消费端。
 
 完整回归与合成隐私场景已通过，C3基础达到M3只读候选/权限过滤/词法基准最低入口；M3使用进展须遵守role/eligible/supports_current及conflict/pending/gap，不以legacy状态或关联替代证据。background仍能按授权作背景检索，这些进展字段不是所有长期记忆的统一资格；高级推理与全部writer重算留后续，不自动接入新写者或重放历史。
+
+## 13. M3-A1只读候选入口
+
+基线 `679ec40`（v0.6.0a23 / Schema8），交付v0.6.0a24 / Schema8。新增`memory_candidates.search`及统一`MemoryStore.candidates`，不是新增memory writer；无新表、迁移或依赖，不改M1-A的原writer登记或后续已接入的写事务。完整契约见[M3-A1交付](M3-A1-candidate-retrieval.md)。
+
+| 入口 | 读取与权限 | 写入及消费边界 |
+| --- | --- | --- |
+| `MemoryStore.candidates` | 真实processing actor/原origin_scope/run；关键词、本人类型化关联、准确事件、已知发生时间及显式历史版；最终逐版ACL先于ORDER/LIMIT | query_only+BEGIN快照，不写audit/memory/revision/association/状态；不注册LLM工具，不替换prepare |
+| `记忆 检索/检索人物/检索事件/检索时间/检索历史` | 当前真实actor；人物不猜昵称，事件API最多两个准确UUID，时间同精度闭区间且不取legacy/received，历史默认关闭 | 显式本地管理候选，不自动进入回复；媒体JSON、root容器、pending/invalid及旧版无snippet；原服务消息处理生命周期另行保持 |
+| 候选view对C3的读取hook | 原link rows在权限过滤后最多65行探测64上限；内部最多128-entry精确证据索引，公开progress仍20条 | 不重新发现/修复关联，不新增阶段或第二份事件结果；多事件conflict/pending/gap保守累积 |
+
+廉价结构化维度先MATERIALIZED选ID且不提前LIMIT，再最终WHERE核当前/冻结ACL、确切head与来源。每路32、总96、输出1—20，按memory_id+revision_id去重轮转；不语义重排、不增加confidence。512唯一候选/版本ACL、约2M步进度采样及750ms执行预算耗尽时清空items/events，不交付部分事件结论；750ms不含jieba冷启动、线程调度和原_connect的最长10秒锁等待，不是端到端SLA。
+
+返回读取epoch后二连接重核epoch/settings，陈旧清空；搜索不改人格、社会、目标、活动、QQ或其他状态计数，不重放事件。local_only不授云出站，当前共享不授跨群冻结历史；未来接线仍需最终来源/权限guard。原11处INSERT/4处UPDATE仅指M1-A历史基线，后续受控writer保持已登记范围，本阶段不新增写者。正式测试与基准数字见进度/实际报告；下一仅建议M3-A2候选质量、基线、受控融合和消费边界，须新指令，正式恢复及其他暂停/后续范围不变。
+
+正式基准的source事件直接改为model_failed、memory残留合成反例中，旧prepare仍返回该行；这未改动正常delete/revoke_source的原物理清理写路径。本轮不替换旧聊天读取，也不把新候选权限结论推广至旧入口；旧prepare来源过滤及近期fallback缺口留M3-A2消费接线前解决。

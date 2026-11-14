@@ -281,7 +281,7 @@ def _state(entries, conflicts, gap):
     return "unknown", "unordered_reports"
 
 
-def build_progress(view, root, stages, stage_state, stage_fence, limit):
+def build_progress(view, root, stages, stage_state, stage_fence, limit, *, capture_entries=None):
     """Called only inside the original authenticated event query transaction."""
     entries, segment = [], []
     for receipt, current in stages:
@@ -323,6 +323,8 @@ def build_progress(view, root, stages, stage_state, stage_fence, limit):
     count = len({e["source_event"] for e in entries if e["supports_current"]})
     conflicts = _conflicts(entries)
     state, basis = _state(entries, conflicts, stage_fence or gap or incomplete)
+    if capture_entries is not None:
+        capture_entries.extend(entries)
     visible = entries[-limit:]
     days = {}
     for entry in visible:

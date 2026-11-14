@@ -1,5 +1,17 @@
 # 念晴架构与边界
 
+2026-11-14增量为[Memory V2.1 M3-A1多维候选基础与权限前置过滤](memory-v2/M3-A1-candidate-retrieval.md)，基线 `679ec40`（v0.6.0a23），交付 v0.6.0a24 / Schema8。新增 `memory_candidates.py` 与统一 `MemoryStore.candidates`，通过显式本地只读管理命令召回关键词、当前本人类型化关联、准确事件、已知发生时间及显式历史版候选；无新表、迁移、依赖或Provider。原 `prepare` 与聊天召回暂不接线，实际测试和基准以[进度](../PROGRESS.md)为准。
+
+结构化路线先 `MATERIALIZED` 选择廉价维度 ID，不提前 LIMIT，再在最终 WHERE 做当前/逐版ACL及来源校验后排序限额；C3关联读取在view hook内同样先权限再取65行。每路32、总池96、输出1—20，以memory_id+revision_id去重轮转；不是语义重排，不增加confidence。人物只用实际owner的person-kind或当前head的active about_person证据，不猜昵称；事件最多两个准确ID，时间仅同精度reported/observed发生时间闭区间，历史默认关闭且仅元数据。无query及结构化维度时不回退recent。
+
+候选保留C3-D的精确版、role/eligible/supports_current、conflict/pending/gap及coverage/truncated；内部最多128条证据索引不依赖公开20条截断，多个事件风险保守累积。episode_ids仅confirmed归属，possible_episode_ids/association_states单列可能或失效关系；显式事件路线不借possible召回已confirmed其他事件的来源。snippet仅允许有效当前reported/observed纯文本，移除不可打印控制符但保留换行/制表，最多240字符；root容器、媒体JSON、pending/invalid及历史无正文。正常背景仍可授权检索，进展资格不成为全部记忆的统一门槛。
+
+查询使用query_only+BEGIN只读快照，不写audit、事实或状态；512个唯一候选/版本ACL、约2M步SQLite进度采样及750ms执行预算耗尽时清空候选和事件结论。750ms不含jieba冷启动、线程调度或原Storage._connect的最长10秒锁等待，不是端到端硬SLA。返回epoch并在第二连接与settings快照重核，陈旧则清空；未来消费仍须最终来源/出站guard，local_only不等于云可用，当前共享不授跨群冻结历史。默认1k合成噪声/22黄金查询/5次重复的本地基准单独记录R@5、实际返回分母P@5、p50/p95、权限与无写校验，不把旧prepare词法参考当语义超越。下一建议仅M3-A2候选质量、基线及受控融合/消费边界，须新指令；正式恢复关闭、T1-C/D/E暂停及D1—D5、P6—P8待办保留。
+
+正式基准的残留memory/source事件直接设为model_failed合成反例中，旧prepare仍返回该记录；正常delete/revoke_source继续物理清理。本轮不把新候选前置过滤推广为旧自动聊天已修复；旧prepare来源效力过滤与recent fallback质量缺口须在M3-A2消费接线前解决。
+
+以下C3及P阶段叙述保留各次交付时的范围；其中“本轮”“尚未实现多维检索”或“不自动实施M3”按该历史阶段理解，M3当前增量以上文及专项文档为准。
+
 本轮为[Memory V2.1 C3-D只读事件进展与证据边界](memory-v2/M1-B2-C3-D-progress-evidence.md)，基线5855c89，交付v0.6.0a23 / Schema8。`memory_event_progress.py`在原受信episode事务内增加report.progress，原C3-B顶层current_state和失效fence保兼容。只从有效确切阶段及C3-C已confirmed来源的原始evidence生成有界元数据；成员确认不自动成真、不写阶段/结果。无新表、迁移、依赖或模型调用，实际测试以[进度](../PROGRESS.md)为准。
 
 进展保留reported/observed、background、pending correction、原子结果conflict、缺口及未知时间；只对确切纠错目标采用新证据，不借旧body或今天head。分数/通过矛盾不按消息先后取真，同日不同阶段可时间歧义；发生/陈述/来源接收/写入时间分开，late仅用原source received。64阶段/64关联有限扫描，最多20条及8组冲突；物理删除candidate不从audit重建，删除阶段仅ID与空version占位。只写原固定查询审计，不重放社会/人格/目标/活动/QQ状态。
