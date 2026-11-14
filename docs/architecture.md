@@ -1,10 +1,14 @@
 # 念晴架构与边界
 
-2026-11-14当前增量为[Memory V2.1 M3-A2-A旧prepare安全修补](memory-v2/M3-A2-A-prepare-safety.md)，基线 `e1bab45`（v0.6.0a24 / 1532项通过），交付 v0.6.0a25 / Schema8。`memory_recall.RecallView`组合原EvidenceView/head、_matches、live_event、accessible及媒体规则，为实际聊天旧prepare核验确切当前版、原来源事件和硬依赖；不将M3-A1多路候选接入回复。普通@shared当前事实保留origin_scope和原显式共享语义，不授历史或公开发布权限；媒体依赖事实排除出通用召回，原opt-in语音历史/Provider路由guard保留。
+2026-11-14当前增量为[Memory V2.1 M3-A2-B受控融合](memory-v2/M3-A2-B-controlled-fusion.md)，基线`6dcf270`（v0.6.0a25 / 1586项通过），目标v0.6.0a26 / Schema8，无迁移。`memory_fusion_enabled=False`默认沿用旧prepare；人工启用时，`memory_fusion.py`通过真实processing event/run，将关键词、窄本人自指、准确事件及完整ISO时间候选与旧槽位/普通共享当前事实有界融合。旧结果也经C3分类，facts/evidence/events分段，pending/conflict/gap等无正文，保留未知时间及coverage/truncated；字符上限默认4000，历史沿原独立预算。
+
+原actor/scope/epoch/settings、确切head/硬依赖及有限历史检查继续生效，新增支持端点/关联边与事件投影签名，在模型前后、Provider路由await后和提交事务内重核，隐藏支持亦核验。技术失败清空长期资料、保留有效历史；stale/权限竞争中断。媒体及其后代无通用上传许可，原具体Provider及最终出站guard保留；旧dialogue完整读取依赖账本仍缺。合成gold20及原gold22质量、全回归与权限/资源门槛见[进度](../PROGRESS.md)，通过后仍须人工配置小范围启用，不自动开启。无语义重排/压缩、M3-B/C或M4；D/P/T及恢复安全任务保留。以下各轮“本轮”与下一步建议保留历史语义。
+
+2026-11-14历史增量为[Memory V2.1 M3-A2-A旧prepare安全修补](memory-v2/M3-A2-A-prepare-safety.md)，基线 `e1bab45`（v0.6.0a24 / 1532项通过），交付 v0.6.0a25 / Schema8。`memory_recall.RecallView`组合原EvidenceView/head、_matches、live_event、accessible及媒体规则，为实际聊天旧prepare核验确切当前版、原来源事件和硬依赖；不将M3-A1多路候选接入回复。普通@shared当前事实保留origin_scope和原显式共享语义，不授历史或公开发布权限；媒体依赖事实排除出通用召回，原opt-in语音历史/Provider路由guard保留。
 
 FTS与相关key标签补充均在SQL中先授权再ORDER/LIMIT，最多20词/20条，无匹配或空查询不回退近期事实；正常历史继续原轮数/字符预算，先验证历史再LIMIT。context_valid绑定actor/scope/epoch/settings、所选确切版本/硬依赖和有限历史，在读取后、service主模型前后、main Provider/媒体路由await后紧邻llm_generate前重核，commit在BEGIN IMMEDIATE中最终核验。变化时interrupted/privacy_revision_changed，固定撤回提示及无正文审计；模型后检查失败不再提取，事务拒绝陈旧提交。旧对话无完整读取依赖账本，直接来源失效可阻断该轮，不能据此保证任意历史引用依赖均已覆盖。实际测试与单独重跑基准见[进度](../PROGRESS.md)。
 
-本轮无表/迁移/依赖/Provider/配置变化，C3、独立候选、QQ及Schema8保持。下一建议M3-A2-B质量与受控融合，先满足权限、确切版本/依赖及媒体具体目的地guard，再独立验收；尚未实现融合、语义重排、压缩或M4巩固遗忘。正式恢复关闭、T1-C/D/E暂停、D1—D5和P6—P8及安全/SSD待办保留。以下M3-A1及C3各轮的“本轮”“旧prepare未修复”和阶段建议是历史快照，保留原失败证据。
+该轮无表/迁移/依赖/Provider/配置变化，C3、独立候选、QQ及Schema8保持。当时下一建议M3-A2-B质量与受控融合，先满足权限、确切版本/依赖及媒体具体目的地guard，再独立验收；当时尚未实现融合、语义重排、压缩或M4巩固遗忘。正式恢复关闭、T1-C/D/E暂停、D1—D5和P6—P8及安全/SSD待办保留。以下M3-A1及C3各轮的“本轮”“旧prepare未修复”和阶段建议是历史快照，保留原失败证据。
 
 2026-11-14历史增量为[Memory V2.1 M3-A1多维候选基础与权限前置过滤](memory-v2/M3-A1-candidate-retrieval.md)，基线 `679ec40`（v0.6.0a23），交付 v0.6.0a24 / Schema8。新增 `memory_candidates.py` 与统一 `MemoryStore.candidates`，通过显式本地只读管理命令召回关键词、当前本人类型化关联、准确事件、已知发生时间及显式历史版候选；无新表、迁移、依赖或Provider。原 `prepare` 与聊天召回暂不接线，实际测试和基准以[进度](../PROGRESS.md)为准。
 

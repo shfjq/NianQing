@@ -144,6 +144,8 @@ class ChatService:
                     self.settings.context_turns,
                     self.settings.context_max_chars,
                     include_speech=True,
+                    request_event=event_id,
+                    run_id=self.run_id,
                 )
                 context.input_prompt = input_prompt
                 if speech is not None:

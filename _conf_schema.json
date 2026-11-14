@@ -81,6 +81,18 @@
     "default": 6,
     "hint": "1—20；只检索当前人物和授权场景。"
   },
+  "memory_fusion_enabled": {
+    "description": "受控多维聊天记忆融合（渐进启用）",
+    "type": "bool",
+    "default": false,
+    "hint": "默认保留已修复的旧prepare；开启后仅日常受信消息使用多维候选。失败清空本轮长期资料，不补无关近期事实。"
+  },
+  "memory_fusion_max_chars": {
+    "description": "融合记忆提示字符上限",
+    "type": "int",
+    "default": 4000,
+    "hint": "256—12000；包括事实、事件证据和状态元数据。不是精确Token计数，历史仍沿原独立预算。"
+  },
   "affect_enabled": {
     "description": "启用持续情绪与关系",
     "type": "bool",

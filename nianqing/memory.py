@@ -79,6 +79,7 @@ class DialogueContext:
     epoch: int = 0
     memories: list[dict] = field(default_factory=list)
     recall_state: dict = field(default_factory=dict, repr=False)
+    retrieval: dict = field(default_factory=lambda: {"status": "legacy"})
 
 
 class MemoryContextChanged(Exception):
@@ -647,13 +648,39 @@ class MemoryStore:
             conn.close()
 
     async def prepare(
-        self, owner, scope, prompt, limit=6, turns=6, chars=8000, *, include_speech=False
+        self,
+        owner,
+        scope,
+        prompt,
+        limit=6,
+        turns=6,
+        chars=8000,
+        *,
+        include_speech=False,
+        request_event=None,
+        run_id=None,
+        fuse=None,
     ) -> DialogueContext:
         result = await asyncio.to_thread(
             self._prepare, owner, scope, prompt, limit, turns, chars, include_speech
         )
         if not await self.context_valid(owner, scope, result):
             raise MemoryContextChanged
+        enabled = (
+            (
+                getattr(self.settings, "memory_fusion_enabled", False)
+                and request_event is not None
+                and run_id is not None
+            )
+            if fuse is None
+            else fuse
+        )
+        if enabled:
+            from .memory_fusion import prepare
+
+            result = await prepare(self, owner, scope, prompt, result, limit, request_event, run_id)
+            if not await self.context_valid(owner, scope, result):
+                raise MemoryContextChanged
         return result
 
     def _context_valid(self, conn, owner, scope, context):
@@ -670,7 +697,9 @@ class MemoryStore:
             return False
         view = RecallView(conn, owner, scope, self.settings)
         for identifier, snapshot in state["memories"].items():
-            if not view.visible(identifier) or view.snapshot(identifier) != snapshot:
+            if (not state.get("fusion") and not view.visible(identifier)) or view.snapshot(
+                identifier
+            ) != snapshot:
                 return False
         for original in state["history"]:
             checked = view.dialogue(original["row"]["event_id"], state["include_speech"])
@@ -680,6 +709,10 @@ class MemoryStore:
                 or checked[2] != original["sources"]
             ):
                 return False
+        if state.get("fusion"):
+            from .memory_fusion import valid
+
+            return valid(conn, self, owner, scope, state["fusion"])
         return True
 
     def _check_context(self, owner, scope, context):

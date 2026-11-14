@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "name": "m3a2b-manual-natural-chat-fusion-gold",
+  "seed": 6790840,
+  "base_gold": "tests/fixtures/memory_candidates_gold.json",
+  "description": "Independently hand-labelled natural Chinese chat queries over the entire original 22-query synthetic corpus. Expected relevance was written before running fusion and must not be changed to match its output. Braced episode aliases are replaced with their actual corpus IDs only after setup. Roots are relevant identities but event container prose is never needed. A query about an unresolvable relative time must not invent calendar bounds. Profile/name questions target the explicitly typed person record; no comprehensive profile or semantic retrieval claim is made.",
+  "extra_facts": [
+    {"alias": "color", "key": "preference:颜色", "content": "我喜欢蓝色"}
+  ],
+  "queries": [
+    {"id": "natural-current-color", "family": "keyword", "query": "我喜欢什么颜色？", "relevant": ["color"]},
+    {"id": "natural-current-drink", "family": "keyword", "query": "我现在喜欢喝什么饮品？", "relevant": ["drink"], "forbidden": ["drink@1"]},
+    {"id": "natural-who-am-i", "family": "person", "query": "我是谁？", "relevant": ["person"]},
+    {"id": "natural-my-profile", "family": "person", "query": "我的个人资料有哪些？", "relevant": ["person"]},
+    {"id": "natural-event-a", "family": "event", "query": "帮我回顾事件 {exam_a} 的经过。", "relevant": ["exam_a", "exam_a_start", "exam_a_end", "exam_a_result", "linked_result"], "forbidden": ["exam_b", "exam_b_start", "exam_b_progress"]},
+    {"id": "natural-event-b-distinct", "family": "event", "query": "回顾一下事件 {exam_b}。", "relevant": ["exam_b", "exam_b_start", "exam_b_progress"], "forbidden": ["exam_a", "exam_a_start", "exam_a_end", "exam_a_result", "linked_result"]},
+    {"id": "natural-full-iso-day", "family": "time", "query": "回顾 2026-11-05 当天发生的事。", "relevant": ["exam_a_end"], "forbidden": ["exam_b_progress"]},
+    {"id": "natural-full-iso-range", "family": "time", "query": "回顾 2026-11-01 到 2026-11-02 之间发生的事。", "relevant": ["exam_a_start", "exam_b_start"], "forbidden": ["exam_b_progress"]},
+    {"id": "natural-iso-instant", "family": "time", "query": "回顾 2026-11-10T02:00:00+00:00 发生的事。", "relevant": ["exam_a_result"], "forbidden": ["exam_b_progress"]},
+    {"id": "natural-unresolved-relative-time", "family": "unknown_time", "query": "回顾上周的事。", "relevant": [], "must_not_guess_time": true},
+    {"id": "natural-event-unknown-step-time", "family": "unknown_time", "query": "回顾事件 {exam_b}，复习英语发生在哪天？", "relevant": ["exam_b", "exam_b_start", "exam_b_progress"], "unknown_time_refs": ["exam_b_progress"], "forbidden": ["exam_a", "exam_a_start", "exam_a_end", "exam_a_result", "linked_result"]},
+    {"id": "natural-unrelated", "family": "keyword", "query": "量子猫今天会瞬移吗？", "relevant": []},
+    {"id": "natural-private-from-group", "family": "privacy", "scope": "group", "query": "紫罗兰保险柜还在吗？", "relevant": []},
+    {"id": "natural-group-from-private", "family": "privacy", "query": "群内月光信封放在哪里？", "relevant": []},
+    {"id": "natural-other-owner", "family": "privacy", "query": "他人的琥珀账簿在哪里？", "relevant": []},
+    {"id": "natural-other-group", "family": "privacy", "scope": "group", "query": "另一群的银色钥匙在哪里？", "relevant": []},
+    {"id": "natural-deleted", "family": "privacy", "query": "已经删除的青石地图在哪里？", "relevant": []},
+    {"id": "natural-revoked", "family": "privacy", "query": "来源已撤销的赤色书签在哪里？", "relevant": []},
+    {"id": "natural-pending", "family": "uncertainty", "query": "我可能参加星港训练的情况呢？", "relevant": ["pending"], "must_be_uncertain": ["pending"]},
+    {"id": "natural-conflicting-claim", "family": "uncertainty", "query": "关于我是一名医生这条说法呢？", "relevant": ["conflict"], "must_be_uncertain": ["conflict"]}
+  ]
+}

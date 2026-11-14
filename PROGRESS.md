@@ -1,8 +1,24 @@
 # 念晴开发进度
 
-更新日期：2026-11-14（Asia/Shanghai）。本轮基线`e1bab45`（v0.6.0a24，1532项通过），仅执行Memory V2.1 M3-A2-A旧prepare自动召回安全修补，交付v0.6.0a25 / Schema8。原C3、独立候选与QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
+更新日期：2026-11-14（Asia/Shanghai）。本轮基线`6dcf270`（v0.6.0a25，1586项通过），执行Memory V2.1 M3-A2-B候选质量与受控融合，交付v0.6.0a26 / Schema8，无迁移。原C3、独立候选、旧prepare及QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 M3-A2-A 自动召回安全修补
+## 当前交付：Memory V2.1 M3-A2-B 候选质量与受控融合
+
+恢复记录：恢复时分支work、HEAD6dcf270，4个已修改文件和5个新增文件保留（配置、prepare/service接线、fusion、脚本/gold及专项测试）；M3-A2-B文档尚未保存，未发现已有代码成果丢失。旧日志确认90项兼容专项通过，上轮29项单元与10项框架是部分验证，不等于完整回归。此次沿现有实现补齐边界、固定黄金集评估及下述最终全套验收；没有重建项目或数据库。
+
+新增`memory_fusion.py`接入受信`prepare`消费，`memory_fusion_enabled=False`默认关闭、字符上限默认4000；人工启用后，ChatService传真实event/run，显式`fuse=True`同样要求匹配的processing请求。普通问题融合关键词与旧槽位/共享当前事实，旧结果也经C3分类；窄自指仅实际本人，事件仅准确32hex，时间仅完整ISO日期或带时区时刻，不猜相对日期/昵称/重名，混合或不支持强结构安全empty。共享原scope与本地同槽优先保持，无匹配不填近期事实。
+
+`facts/evidence/events`分段，context.memories仅普通有效当前事实；pending/conflict/invalid/gap/不完整覆盖等无正文，事件根/汇总仅元数据，保留未知时间、role/eligible/supports_current及coverage/truncated/read_only。epoch/settings、确切head/硬依赖、支持端点/关联边及事件投影签名在模型前后、Provider路由await后及commit事务内重核，隐藏支持也核验；无epoch变化的证据撤销/冲突仍能中断。媒体及其后代无通用上传许可，原语音历史及具体Provider guard保留。技术预算/异常/损坏报告清空长期资料、保留有效历史；stale/请求失效/隐私竞争中断，取消传播。
+
+实际测试：**1638 passed、0 failed、0 skipped，175.84秒；其中真实AstrBot4.29.4框架集成229项、其余本地自动化1409项。原1586项完整保留重跑，新增29项融合单元、13项边界及10项框架，共52项；重复专项/基准请求不累计。仅1条宿主audioop弃用警告**。保留原1586项完整回归；合成SQLite与真实AstrBot4.29.4配Provider/QQ替身分别报告，专项重复不累计。无真实QQ、付费模型或Windows/SSD验收。最终命令：`uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m3a2b-frozen-full.xml`。全仓Ruff、121份Python格式、锁文件离线、文档链接/围栏和版本差异检查通过。
+
+基准：新增独立人工gold20自然问题，复用原gold22及固定seed6790840、默认1000noise/3重复，显式比较同检出版本`fuse=False/True`、limit6/turns0。报告R/P@6（P以实际返回分母）、误召回、预期空集、分家族、p50/p95、字符量、隐私/无写与源码稳定；原22维持candidates原R/P@5，prepare仅全量风险探针和keyword子集公平质量比较。**千条合成噪声、自然gold20、3次重复：旧入口R@6=39/63=61.90%、P@6=39/102=38.24%、误召回63条，融合R@6=63/63=100%、P@6=63/63=100%、误召回0条；预期空集旧21/24、融合24/24，双方跨人物/私群泄露0。wall p50/p95旧4.794/37.657ms、融合17.413/78.797ms；提示字符p50/p95/max旧539/2765/2765、融合563/2335/3571（上限4000），平均旧808.20、融合875.15字符；字数/4估算平均202.05/218.79、最大691.25/892.75 Token，非实测Tokenizer。原gold22的candidates R/P@5=63/63=100%、21/21预期空集，全部66次prepare风险探针零违规；状态digest及源码hash稳定、Schema8保持。延迟含当前重核，未隔离同机完整回归负载，不是SLA；合成身份召回不等于真实聊天/事实准确率**，本轮报告见[M3-A2-B-baseline.json](docs/memory-v2/baselines/M3-A2-B-baseline.json)，原M3-A1/A2-A报告冻结。字数/4仅Token估算；合成小集不代表开放语义、生产或大规模性能。
+
+启用须先保存质量报告、同口径相关性不退化、完整回归通过，scope/media/privacy/确切版本及支持/事件竞争/资源门槛均过，再由人工配置小范围观察，不自动改默认。旧dialogue仍缺完整读取依赖账本，已开始的Provider调用不能追回。详见[M3-A2-B交付](docs/memory-v2/M3-A2-B-controlled-fusion.md)。本轮不扩M3-B/C、语义重排/压缩、M4、全writer重算或后续D/P/T与安全恢复任务。下列各轮范围、失败反例及下一步建议保留为历史。
+
+## 历史交付：Memory V2.1 M3-A2-A 自动召回安全修补
+
+本轮历史基线`e1bab45`（v0.6.0a24，1532项通过），交付v0.6.0a25 / Schema8。
 
 - 新增memory_recall.RecallView，组合既有EvidenceView/head、_matches、live_event、accessible和媒体规则；先核验当前head、原source event及最多128项硬依赖再召回。普通@shared当前事实保留原origin_scope与显式共享语义，不授历史权限；摘要不能借新版本补形成时的旧证据。
 - FTS和相关槽位标签均先在SQL中授权再排序/LIMIT；最多20词/20条，颜色/饮品及喜好/偏好标签保留短问题命中，居住地和明确近期经历请求按既有槽位/类别查询。无匹配、空查询和无有效词均不recent facts兜底；正常历史沿原轮数/字符预算，失效历史先过滤再LIMIT。媒体依赖事实排除出通用召回，原opt-in语音历史及Provider路由guard保留。

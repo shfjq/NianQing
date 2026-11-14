@@ -94,6 +94,8 @@ class Settings(BaseModel):
     context_turns: int = Field(default=6, ge=0, le=20)
     context_max_chars: int = Field(default=8000, ge=200, le=40000)
     recall_limit: int = Field(default=6, ge=1, le=20)
+    memory_fusion_enabled: bool = False
+    memory_fusion_max_chars: int = Field(default=4000, ge=256, le=12000)
     affect_enabled: bool = True
     llm_social_analysis: bool = False
     autonomy_enabled: bool = True
