@@ -6,6 +6,8 @@ C3-B增量：已新增合成事件阶段专项与真实AstrBot框架命令集成
 
 C3-C增量：新增有限候选发现、受信成员确认/不同/撤销、精确双方版本、同源与相似考试歧义、权限删除及重启正确性测试，范围见[候选关联交付](M1-B2-C3-C-candidate-links.md)，实际数量见进度。它不代表开放语义自动事件关联、规模检索质量或事件事实真实性已验收。
 
+C3-D本轮增量：基线5855c89，交付v0.6.0a23 / Schema8，专项覆盖只读关联进展、原句/来源门槛、背景/pending、精确纠错、原子结果冲突、四类时间与迟到、缺口/fence、同源去重、有界输出、权限删除与无状态重放，并增加真实AstrBot框架命令集成。范围见[进展证据交付](M1-B2-C3-D-progress-evidence.md)，最终真实数量、失败/跳过/未运行由主流程写入进度，不以历史数字代替。无新检索算法或规模基准结果。
+
 基线为v0.6.0a7/schema6。这里只定义未来数据集、断言与验收，不新增测试代码或给Memory V2打通过标记。原有测试继续保留，[M0设计](M0-review-and-upgrade-plan.md)定义阶段和兼容边界。
 
 ## 1. 数据与执行方式
@@ -49,6 +51,13 @@ C3-C增量：新增有限候选发现、受信成员确认/不同/撤销、精�
 | V26 | 本人确认绑定root/source/confirmation确切版；不同事件/撤销与重复幂等，当前源换版不得借新head继续确认 | C3-C专项及框架；外部真实性未验收 |
 | V27 | 单source跨事件竞争保守拒绝，同actual source_event多记录不造多份证据；确认成员不提升推测或自动推进结果 | C3-C专项；复杂独立性推理后续 |
 | V28 | 删除root/source/candidate任一所涉依赖闭包清候选历史/FTS/派生，撤关联保独立端点；跨人物/私群/媒体权限无旁路，无状态重放 | C3-C回归；跨设备/离线备份另验收 |
+| V29 | confirmed成员须另核exact source revision、原始evidence、有效source_kind及reported/observed；背景/pending/第三方/AI不推进，不写新stage/result | C3-D有限进展专项；开放语义与外部真实性未验收 |
+| V30 | 分数90/85或通过/没通过保留原子conflict/unknown，不按收到先后取真；不同合法阶段不当真假冲突，同日不同stage只标时间歧义 | C3-D专项；任意语义冲突后续 |
+| V31 | 发生/陈述/原source received/recorded分开；未知不补，混合精度及未知不同state保守unknown；late只取实际source received而非确认/写入/legacy occurred | C3-D有限时间专项；复杂区间后续 |
+| V32 | 独立“说错了”无确切target仅pending；Step.corrects或same memory previous corrected才支持当前纠错；新head重新确认，旧body不召回 | C3-D专项及框架；全writer历史重算后续 |
+| V33 | invalidated及曾confirmed后withdrawn可留gap；阶段删除仅ID/空version且保fence；已物理删candidate不从audit重建，coverage不冒充完整历史 | C3-D隐私/撤销专项；跨设备备份另验收 |
+| V34 | 同source_event重复不增加支持/confidence；source_event_count仅不同实际消息数；64stage/64link有限扫描、最多20条及8冲突组，未知时间/coverage/truncated/read_only传消费端 | C3-D有界正确性；大规模性能尚无实测 |
+| V35 | 进展读取及重启不新增memory/revision/association，不写社会/人格/goal/activity/QQ结果；跨人物/场景/分享/媒体权限拒绝且不泄露linked源正文或敏感JSON/路径 | C3-D专项及真实AstrBot配替身；真实QQ/Provider另验收 |
 
 ## 3. 指标、门槛与报告
 
@@ -59,3 +68,11 @@ C3-C增量：新增有限候选发现、受信成员确认/不同/撤销、精�
 性能指标：同一硬件/冷暖缓存条件的p50/p95延迟、候选数、关联访问跳数、SQL扫描/查询计划、写锁时长、峰值内存、数据库/FTS体积、摘要Token和模型尝试数。10万规模不得出现无界遍历或无权限全表装载；绝对毫秒与内存上限待硬件基线后设置，不编造SSD性能承诺。任何重排优化都不能以先泄漏再过滤换取速度。
 
 阶段报告必须分别列原测试、本阶段新增基准、真实框架、替身/真实Provider及QQ；给通过/失败/跳过/未运行、规模/版本/耗时、未决风险及提交号。M0只完成计划；M1—M4各自独立实现验收，不用历史913项替代新功能证据。
+
+## 4. C3基础至M3的准入判断
+
+C3-D完整回归与合成隐私场景已通过，C3基础达到进入M3只读多维候选、权限过滤与词法基准的最低条件。准入只说明可以开始独立检索验收：尚未测得M3 Recall/nDCG、规模p50/p95、跨场景效果，不把有限正确性测试标成这些指标已过。
+
+M3黄金集需消费确切source revision及进展role/eligible/supports_current，保留conflict/pending/gap、未知时间和coverage/truncated/read_only；不能只用legacy current_state或association confirmed当真。正常长期记忆仍按各自权限与来源契约召回，background可作授权背景候选；进展资格不应被误作所有记忆的统一检索门槛。source_event_count不是独立来源质量或真实性分数。
+
+先冻结可复现词法基线与权限过滤断言，再比较只读多维候选；高级开放语义、多事件因果、复杂区间及全部writer重算留后续优化，不作为基础M3前无限追加C3的门槛。本轮不自动开发M3/巩固/遗忘，正式恢复及跨设备/Windows/SSD安全验收继续独立保留。

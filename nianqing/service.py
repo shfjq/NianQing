@@ -399,15 +399,42 @@ class ChatService:
                     f"事件关联状态：{report['status']}；原因：{report.get('reason', 'recorded')}。"
                     "关联确认仅表示本人确认属于同一事件，不是外部独立验证；未重放情绪或关系。"
                 )
-            if command == "查看" and rest and " " not in rest:
+            if command in {"查看", "进展查看"} and rest and " " not in rest:
                 report = await self.memory.episode(
                     actor, scope, rest, request_event=event_id, run_id=self.run_id
                 )
                 if report["status"] != "available":
                     return "当前场景没有可查看的事件，或来源权限不可用。"
+                progress = report["progress"]
+                if command == "进展查看":
+                    lines = [
+                        f"事件 {report['episode_id']}：{report['topic']}",
+                        f"可核验进展：{progress['current_state']}；依据：{progress['state_basis']}；"
+                        f"结果：{progress['result_status']}。只读视图，本人陈述不等于外部核实。",
+                    ]
+                    for entry in progress["entries"]:
+                        time = entry["event_time"]
+                        lines.append(
+                            f"{entry['id']} [{entry['role']}/{entry['evidence_status']}] "
+                            f"{entry['state']}，{time['value'] or '发生时间未知'} [{time['precision']}]；"
+                            f"来源 {entry['source_kind'] or '不可用'}，版本 {entry['revision_id'] or '不可用'}"
+                            + ("；迟到记录" if entry["late"] else "")
+                        )
+                        if entry["corrects_revision_id"]:
+                            lines.append(
+                                f"更正版本：{entry['corrects_revision_id']}，旧版不作为当前依据。"
+                            )
+                    for conflict in progress["conflicts"]:
+                        lines.append(
+                            f"待解决冲突：{conflict['slot']} = {' / '.join(conflict['values'])}；未自动选取较晚消息。"
+                        )
+                    if progress["truncated"]:
+                        lines.append("本次显示已达到上限或部分依据不可核验，不代表完整事件历史。")
+                    return "\n".join(lines)
                 lines = [
                     f"事件 {report['episode_id']}：{report['topic']}",
                     f"当前已知状态：{report['current_state']}；以下为本人陈述，非外部独立验证。",
+                    f"进展视图：{progress['current_state']} [{progress['state_basis']}]；结果 {progress['result_status']}。",
                 ]
                 for entry in sorted(
                     report["confirmed"] + report["uncertain"], key=lambda e: e["sequence"]
@@ -472,7 +499,7 @@ class ChatService:
             else:
                 return (
                     "事件命令：新建 主题 | [完整ISO日期，可省略] 本人陈述；"
-                    "进展/结束/结果 事件ID 本人陈述；更正 事件ID 阶段ID 本人陈述；查看 事件ID；"
+                    "进展/结束/结果 事件ID 本人陈述；更正 事件ID 阶段ID 本人陈述；查看/进展查看 事件ID；"
                     "候选 记忆ID；关联查看 候选ID；关联确认/不同事件/撤销关联 候选ID 明确本人陈述。"
                 )
             if result["status"] == "denied":

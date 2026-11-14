@@ -1,6 +1,12 @@
 # 念晴架构与边界
 
-本轮完成[Memory V2.1 C3-C事件关联候选与受信确认](memory-v2/M1-B2-C3-C-candidate-links.md)，v0.6.0a22 / Schema8。新memory_episode_links经原MemoryStore与受信命令发现有界FTS候选，独立context/inferred关联记录锁定事件与来源具体版本；候选不自动成为正式关系，确认只表示本人确认成员归属，不提升原记忆真假或推进C3-B当前状态。无新表/迁移/Provider，不改QQ边界；T1-C/D/E暂停，Memory后续、D1—D5、P6—P8及安全恢复待办保留，正式恢复激活关闭。
+本轮为[Memory V2.1 C3-D只读事件进展与证据边界](memory-v2/M1-B2-C3-D-progress-evidence.md)，基线5855c89，交付v0.6.0a23 / Schema8。`memory_event_progress.py`在原受信episode事务内增加report.progress，原C3-B顶层current_state和失效fence保兼容。只从有效确切阶段及C3-C已confirmed来源的原始evidence生成有界元数据；成员确认不自动成真、不写阶段/结果。无新表、迁移、依赖或模型调用，实际测试以[进度](../PROGRESS.md)为准。
+
+进展保留reported/observed、background、pending correction、原子结果conflict、缺口及未知时间；只对确切纠错目标采用新证据，不借旧body或今天head。分数/通过矛盾不按消息先后取真，同日不同阶段可时间歧义；发生/陈述/来源接收/写入时间分开，late仅用原source received。64阶段/64关联有限扫描，最多20条及8组冲突；物理删除candidate不从audit重建，删除阶段仅ID与空version占位。只写原固定查询审计，不重放社会/人格/目标/活动/QQ状态。
+
+本轮完整回归与合成隐私场景已通过，C3基础达到进入M3只读多维候选、权限过滤及词法基准的最低条件。M3使用事件进展须保留确切来源、role/eligible/supports_current、conflict/pending/gap、未知时间及coverage/truncated/read_only；background仍可作为授权背景召回。source_event_count不是独立性或可信度分数，legacy current_state和成员关联不能单独作真值；检索质量/规模性能/跨场景尚未验收。高级语义、多事件因果、复杂区间与全部writer重算留后续，不无限扩C3、不自动实施M3。正式恢复关闭、T1-C/D/E暂停，Memory后续、D1—D5、P6—P8及SSD安全待办保留。
+
+此前完成[Memory V2.1 C3-C事件关联候选与受信确认](memory-v2/M1-B2-C3-C-candidate-links.md)，v0.6.0a22 / Schema8。新memory_episode_links经原MemoryStore与受信命令发现有界FTS候选，独立context/inferred关联记录锁定事件与来源具体版本；候选不自动成为正式关系，确认只表示本人确认成员归属，不提升原记忆真假或推进C3-B当前状态。无新表/迁移/Provider，不改QQ边界；T1-C/D/E暂停，Memory后续、D1—D5、P6—P8及安全恢复待办保留，正式恢复激活关闭。
 
 C3-C复用memory_links的“事件根→关联记录、独立来源→关联记录”删除汇点，避免删除事件时误删独立来源；candidate revision的derived_from锁双方版，正式root/source co_occurs以确认记录版为evidence。当前head、冻结ACL、原场景/人物、媒体权限及C2主要证据逐次核验；源换版不借新头，撤销只清关联与派生，不重放社会/成长/目标。候选最多12词/32事件扫描/5返回，每端最多64关联；查询只返回固定元数据，详见专项文档。
 

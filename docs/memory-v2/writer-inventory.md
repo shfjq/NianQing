@@ -121,3 +121,18 @@ C3-B新增 `memory_episodes.write_episode`，仅经真实processing消息及原�
 | `episode_link` / 原`episode` | 查询精确双方版、原source_event、decision_event及动态状态/原因；只写固定脱敏查询审计 | 元数据无正文；失效不换绑今天head，不绕隐私删除/媒体权限或跨场景限制 |
 
 撤销已确认关联沿原独立privacy intent、派生/人格/社会/目标与待执行任务清理器处理，保留原source与root；重复无变化不新增贡献或版本。隐私删除任一端沿两条hard依赖清候选历史、FTS及派生；分享/撤权可保守清候选，不自动重建。来源及事件本身的C1/C2/C3-A/C3-B写入路径不被本阶段替换，正式恢复激活仍关闭。
+
+## 12. M1-B2-C3-D 只读进展投影
+
+基线5855c89（v0.6.0a22 / Schema8），交付v0.6.0a23 / Schema8。新增 `memory_event_progress.build_progress`，由原 `memory_episodes.read_episode`在已认证的同一事务内调用；不是新的memory或状态writer，不新增表、迁移或依赖。详见[C3-D交付](M1-B2-C3-D-progress-evidence.md)。
+
+| 入口 | 读取与返回 | 写入边界 |
+| --- | --- | --- |
+| 原 `MemoryStore.episode` | 新增report.progress；读取最多64阶段/64关联，沿原limit最多20条，冲突最多8组；保留C3-B current_state/fence | 仅沿原固定episode_query/episode_inspected审计；不改阶段、来源、confidence或关联，不生成第二份结果 |
+| `事件 进展查看 ID` / 原 `事件 查看 ID` | 同processing/actor/原scope/run/租约及逐版ACL；progress仅有确切来源版本、角色、状态、时间、冲突与固定原因 | 不注册LLM工具，不复制linked源正文、媒体JSON、API Key或路径；不写社会/人格/goal/activity/QQ结果 |
+
+confirmed成员还须通过原始evidence、有效source_kind、reported/observed及来源效力核验，不能借确认成为进展或事实。背景与pending不推进；纠错只使用确切旧版target，结果冲突不按新旧消息选真。同源重复不增可信度，source_event_count只计不同实际消息数。发生/陈述/实际来源接收/写入分开，late不取确认或recorded/legacy时间。
+
+来源换版、撤销、权限及删除继续走原writer闭环；只读投影不修复或重建旧候选。已invalidated/已确认后withdrawn关联可留gap；物理删除candidate后不从audit恢复，阶段删除仅保留原ID与空版本占位。原fence和current_accessible_evidence_only/unknown/truncated/read_only必须保留到消费端。
+
+完整回归与合成隐私场景已通过，C3基础达到M3只读候选/权限过滤/词法基准最低入口；M3使用进展须遵守role/eligible/supports_current及conflict/pending/gap，不以legacy状态或关联替代证据。background仍能按授权作背景检索，这些进展字段不是所有长期记忆的统一资格；高级推理与全部writer重算留后续，不自动接入新写者或重放历史。

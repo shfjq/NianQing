@@ -497,10 +497,12 @@ def read_episode(store, owner, scope, episode_id, request_event, run_id, limit):
             return unavailable
         receipts = _receipts(conn, episode_id)
         confirmed, uncertain, invalidated, entries = [], [], [], []
+        progress_stages = []
         state, state_basis, fence = "unknown", "insufficient", False
         candidates = []
         for receipt in receipts:
             current = _read_step(view, root[1], receipt)
+            progress_stages.append((receipt, current))
             if current is None:
                 entries.append(("invalidated", dict(receipt)))
                 fence = True
@@ -586,6 +588,9 @@ def read_episode(store, owner, scope, episode_id, request_event, run_id, limit):
         from .memory_episode_links import episode_links
 
         response["associations"] = episode_links(view, episode_id)
+        from .memory_event_progress import build_progress
+
+        response["progress"] = build_progress(view, root, progress_stages, state, fence, limit)
         conn.execute(
             """INSERT INTO audit(at,category,event_id,outcome)
             SELECT ?,'episode_query',?,'episode_inspected' WHERE NOT EXISTS

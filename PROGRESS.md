@@ -1,8 +1,26 @@
 # 念晴开发进度
 
-更新日期：2026-11-14（Asia/Shanghai）。本轮基线`b6c409b`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-C事件关联候选发现与受信确认。交付v0.6.0a22 / Schema8，C3-A/B和原QQ解耦成果保留，T1-C/D/E仍暂停。
+更新日期：2026-11-14（Asia/Shanghai）。本轮基线`5855c89`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-D事件关联证据边界、冲突处理与只读进展视图。交付v0.6.0a23 / Schema8，C3-A/B/C及原QQ解耦保持，T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 C3-C 候选发现与受信确认
+## 当前交付：Memory V2.1 C3-D 只读事件进展与证据边界
+
+- 新增memory_event_progress，在原MemoryStore.episode同一受信SQLite事务内返回report.progress，新增“事件 进展查看 ID”；保留C3-B顶层current_state、阶段和失效fence合同，原查看仅加进展摘要。无新表/迁移/依赖/数据库或Provider，不写阶段、结果、memory版本或关联。
+- 区分membership/progress/correction/background/conflict；confirmed成员仍须确切原source head、typed binding、原始evidence、来源/人物/场景与当前/冻结ACL全部有效。本人与system_observation窄句式可显示reported/observed；AI/第三方/未知/间接投影或不支持内容保持不足，不复制linked源正文/媒体JSON/路径/密钥。
+- 发生、陈述、来源接收、写入时间分开；unknown留空，day不补午夜，instant转UTC。只以原source received识别迟到，同精度明确时间排序；混合/未知不同阶段不靠录入或确认顺序覆盖，同日阶段只标时间歧义、不自动判真假或推因果。
+- 原子score/通过与没通过结果矛盾保留conflict/unknown，不按较晚报告选真；无学科的分数原子小数最多4位、无舍入规范化，学科复合或超范围detail保留待核实。纠错需Step.corrects_revision_id或同memory的previous corrected版，新的独立“我说错”不自动撤另一ID；旧body不作为当前证据。
+- 撤销/失效关联及原phase fence留下保守gap，不从旧头补新依据。隐私删除沿原传播，只显示原已有C3-B ID安全占位；已物理删除的C3-C candidate不从audit重建。查询有限64阶段+64关联、输出≤20、冲突≤8组，coverage明确仅当前可访问依据；重复source_event不增加置信度，不重放社会、人格、目标、活动或QQ操作。
+
+实际测试：新增进展专项初次33项通过，补学科槽与分数精度6项后共39项通过；新增真实AstrBot框架命令5项通过（专项不重复累计）。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-c3d-full.xml`：**1487 passed、0 failed、0 skipped，150.53秒**，其中**206项真实AstrBot框架集成**。原1443项全部保留重跑，新增39项合成专项与5项框架测试，共44项。仅1条宿主audioop弃用警告。
+
+复审修复宽泛学科公布成绩被归同一score槽及Decimal全局精度可能舍入的问题；改为窄原子槽、最多4位小数及无舍入字符串规范化，未知学科复合和超范围数字保持pending。初期测试fixture改用新source_event遵守已有capture receipt、时间字符串按等价UTC时刻比较，不降低私聊/删除/版本/不重放断言。最终Ruff静态及格式109个Python文件、351个本地文档链接/围栏、源码AST、metadata/冻结lock版本一致及Git diff检查通过。
+
+除原read_episode增量读取接线与ChatService查询命令外，45个原nianqing文件与5855c89逐字节一致；main、全部旧测试、Schema/迁移、MemoryStore、C1/C2/C3-A/C3-C版本/来源/撤销、恢复/隐私、QQ/多模态、人格/社会/目标/活动保持。无新表/列、迁移、依赖、配置开关或用户数据修改；查询仅原固定审计，不生成新事实或重算数值。测试使用隔离合成SQLite及真实AstrBot4.29.4配模型/QQ替身，无真实QQ、付费API或外部事件真实性、Windows/SSD验收。
+
+M3准入评估：**已达到基础建设最低条件**。本轮完整回归及合成跨人/私群、撤权、纠错和删除场景全部通过，未观察到越权输出；这不是对所有真实环境的隐私或检索质量保证。现有稳定ID/精确版本、单SQLite/FTS5、受信成员关系、来源/删除/权限及有界只读进展已形成基础；M3消费事件状态须带role/eligible/supports_current/conflict/pending/gap/truncation，不可只把legacy current_state或关联confirmed当真。背景仍可作为授权背景检索。高级开放语义、多事件因果、复杂时间区间/跨场景融合与全部writer重算留后续，不无限扩C3。
+
+详见[C3-D交付](docs/memory-v2/M1-B2-C3-D-progress-evidence.md)。本轮不进入M3，Memory后续检索/巩固/遗忘、D1—D5、P6—P8、T1-C/D/E及安全恢复任务全保留；正式恢复激活仍关闭。下一入口建议为M3基础只读候选/权限先过滤和词法质量基准，须用户新指令。提交推送原GitHub main、核验一致与工作区干净后立即停止。
+
+## 历史交付：Memory V2.1 C3-C 候选发现与受信确认
 
 - 新增memory_episode_links及MemoryStore三入口，沿原受信命令提供“候选/关联查看/关联确认/不同事件/撤销关联”，原事件查询增加associations元数据。真实processing actor/origin_scope/run校验，无模型工具或新增LLM调用，不解释模型建议为操作授权。
 - 复用Schema8原memory/revisions/provenance/links/associations/audit；独立context/inferred候选仅存ID、版本、状态和固定原因，不复制原source正文。root/source→candidate两条硬删除依赖，候选derived_from双方确切版本；只有受信确认才root co_occurs source，并以确认记录当前版为evidence。原ID/表/迁移不变，无第二库或QQ改动。
