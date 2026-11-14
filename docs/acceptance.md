@@ -1,6 +1,16 @@
 # 测试与验收计划
 
-## 本轮：Memory V2.1 M3-A2-B 受控融合
+## 本轮：Memory V2.1 M3-A2-C 本地观察与回退
+
+基线2123c7d / v0.6.0a26 / 1638项通过，目标v0.6.0a27 / Schema8，默认`memory_fusion_enabled=False`保持。原gold20/gold22冻结并在当前版本重跑；新增8段/25计分查询的预标注多轮脚本，真实ChatService配固定本地Provider，关闭/开启各3重复。精确ID/版本相关性不能由history答案文本冒充；True→False→True控制序列不混入质量对照。观察覆盖人物/私群、变化纠正、事件冲突/pending、共享撤销/delete/history、重启；专项另核验社会/人格/目标不重放、失败/timeout/cancel不提交陈旧结果，回退保持事实/版本/FTS及登记。
+
+候选search await以`asyncio.timeout(min(memory_candidates.MAX_SECONDS, model_timeout_seconds))`限时，超时`candidate_timeout`进入已有fallback_empty保有效历史；迟到search结果不采用且只读，assemble不放入取消窗口。线程/SQL/连接等待、装配及重核不能被宣称为整条pipeline的0.75秒硬SLA。隐私/版本陈旧仍中断、外层取消传播，原媒体及具体Provider guard完整保留。新增本地单元/真实AstrBot框架与完整回归的实际数量、质量与静态结果见[进度](../PROGRESS.md)及[C报告](memory-v2/baselines/M3-A2-C-observation.json)，重复专项不累计。
+
+正式多轮质量门槛未达：询问已失效旧茶记录含通用词“记录”，两路每次重复均召回6条无关noise，预期空集失败；保留原gold及错误结果，不改答案/stopwords强凑通过。自动测试、权限/来源/版本/只读和回退通过均不能代替相关性/空集验收。当前未达到后续真实环境融合启用验收条件，暂不建议在真实QQ或模型上开，仍仅隔离本地观察、默认关闭。
+
+旧history read-ledger diagnostic单独报告风险：A raw source无epoch失效后，B旧reply引用A但无新memory时仍可能留在history；刻意绕过正常隐私API，不算修复或隐私通过，合法delete/revoke继续清owner history。下一M3-B前须解决通用词误召/无匹配空集，独立处理完整read-ledger风险及真实授权接口/具体目的地验收，保留本地fixtures/metrics、明确风险/回退及另行授权的受控真实非敏感观察要求，不提前开发。详见[C范围](memory-v2/M3-A2-C-observation-rollback.md)，不推进M3-B/C、M4、QQ、Schema或恢复激活，无真实账号/付费API验收。
+
+## 历史交付：Memory V2.1 M3-A2-B 受控融合
 
 基线6dcf270 / v0.6.0a25 / 1586项通过，本轮目标v0.6.0a26 / Schema8，无迁移。默认`memory_fusion_enabled=False`、字符预算4000，验证关闭/显式false保留旧prepare，开启及显式true只接收真实processing actor/scope/event/run。覆盖关键词与旧槽位/共享兼容、窄本人、准确事件隔离、完整ISO同精度时间、相对时间不猜和混合/不支持强结构安全empty；旧结果也须C3分类，事实/证据分段，风险无正文、未知时间与coverage/truncated保留。
 

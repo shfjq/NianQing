@@ -1,0 +1,701 @@
+{
+  "format": 1,
+  "benchmark": "M3-A2-B controlled prepare fusion",
+  "synthetic_only": true,
+  "seed": 6790840,
+  "noise_rows": 1000,
+  "repeats": 3,
+  "natural_query_count": 20,
+  "original_query_count": 22,
+  "natural_gold_sha256": "be02ae9eb306cd286c025069b334f2801b3c052c31a9e44595a2fb305119d3c4",
+  "original_gold_sha256": "ece49f01c71e308536832e12912fd6a68797aa91338e6603b148243446959aff",
+  "source_manifest": {
+    "git_head": "2123c7d420583172924ad77808f04e2db2a3a30b",
+    "sha256": {
+      "nianqing/storage.py": "2737ec03ef0d782bfbfefcd7528fc751c8610a9b307899be438efa300bcbeb51",
+      "nianqing/memory.py": "fdf4ae99f0f3020cc9c135b7507a1f9050edd036c6645155269736428b0c64be",
+      "nianqing/memory_recall.py": "96ae9482cab6fa41ed32323b8551a01d00f130a3bb76332ee0e60fea4acdaf42",
+      "nianqing/memory_candidates.py": "94e206ba8458182b87135d8200c7f14715952030fc74fc7b9d1f82d1d2b0a4c2",
+      "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+      "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+      "nianqing/memory_evidence.py": "2e91b933ab96265c4d58517ad127e8c76c04116367d3170a8a3a04866224e86f",
+      "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+      "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+      "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+      "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+      "scripts/benchmark_memory_candidates.py": "5baab19e726b66445984432d956329628a3c1f9e08b67a61448515b78310e873",
+      "tests/fixtures/memory_candidates_gold.json": "ece49f01c71e308536832e12912fd6a68797aa91338e6603b148243446959aff",
+      "nianqing/memory_fusion.py": "26d34d9488ee0db49d997d00aab8fe4b76d161c3cb68b89dd57b99fbff1f7a6c",
+      "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+      "nianqing/service.py": "cb90cd4fe5632fc3d3c2509b0b2179488d21cca13054cf86a35a6ed48cce900a",
+      "_conf_schema.json": "5d6ab0df4ec2274b21e977a7c37e826eadf78fc6a03c657cb676bcf5c7b55c02",
+      "scripts/benchmark_memory_fusion.py": "9b266a37b77f1f3780cc913d205ca825d53ddfd1aa9e48924b7794a461108ea4",
+      "tests/fixtures/memory_fusion_gold.json": "be02ae9eb306cd286c025069b334f2801b3c052c31a9e44595a2fb305119d3c4"
+    },
+    "note": "Source hashes include uncommitted implementation changes; no repository mutation is performed."
+  },
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 5,
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "storage": "temporary local SQLite WAL; underlying disk/SSD type not measured"
+  },
+  "build_ms": 835.889861,
+  "schema": 8,
+  "corpus_counts_before_measurement": {
+    "memories": 1024,
+    "memory_revisions": 1027,
+    "memory_links": 10,
+    "events": 1025
+  },
+  "metric_definitions": {
+    "Recall@6": "Unique exact memory_id/revision_id hits in first six divided by independently labelled relevant identities; undefined for empty gold.",
+    "Precision@6": "Exact hits / actual returned item count capped at six; undefined for zero returns. Metadata-only items count as retrievals, not as true statements.",
+    "false_positives": "Unique returned identities absent from hand-labelled relevance. Historical revision exclusions do not forbid a newer revision of the same memory.",
+    "expected_empty": "Empty-gold queries pass only when no item is returned; excluded from mean recall.",
+    "latency": "perf_counter wall time for actual prepare, including thread dispatch, SQLite, ACL/C3 and context validation; request claim/finish and scoring excluded. One full warmup pass, no OS cache flush.",
+    "tokens": "len(memory_prompt)/4 estimate only, not an actual tokenizer and not measured model token usage.",
+    "original_22": "Original candidates retain original structured inputs and original evaluate@5. All 22 additionally receive unscored prepare metadata/privacy probes. Only their keyword family gets fair legacy/fused quality comparison.",
+    "legacy": "Explicit fuse=False on the current checkout, ignoring any fusion feature flag; same corpus, natural prompts, limit=6, turns=0 and chars=8000.",
+    "fusion": "Explicit fuse=True with settings=None and a genuine processing request from Repository.request; consumed metadata is inspected without requiring legacy memories to contain new fields."
+  },
+  "configured_budgets": {
+    "items": 6,
+    "fusion_prompt_characters": 4000,
+    "history_turns": 0
+  },
+  "limitations": [
+    "Synthetic local lexical/structured workload; no semantic quality, live QQ, paid API, real user data or large-scale storage claim.",
+    "Natural questions and relevance were fixed before fusion output was observed; low scores and false positives are retained.",
+    "Aliases are replaced only by actual corpus episode IDs; same-name episodes remain separate identities.",
+    "Noise is inserted before labelled rows, as in the preserved candidate benchmark; recency effects depend on this workload.",
+    "Recall counts accessible metadata identities, including uncertain evidence; metadata recall does not verify the underlying claim."
+  ],
+  "summary": {
+    "legacy_prepare": {
+      "calls": 60,
+      "errors": 0,
+      "latency": {
+        "count": 60,
+        "p50_ms": 5.462998,
+        "p95_ms": 36.508437,
+        "pmax_ms": 39.686262
+      },
+      "hits_at_6": 39,
+      "returned_at_6": 102,
+      "relevant_total": 63,
+      "false_positives_at_6": 63,
+      "micro_recall_at_6": 0.6190476190476191,
+      "micro_precision_at_6_returned_denominator": 0.38235294117647056,
+      "macro_recall_at_6_positive_queries": 0.5777777777777777,
+      "macro_precision_at_6_nonempty_returns": 0.42424242424242425,
+      "expected_empty_queries": 24,
+      "expected_empty_passes": 21,
+      "violations": {},
+      "unauthorized_leaks": 0,
+      "prompt_characters": {
+        "p50": 539,
+        "p95": 2765,
+        "max": 2765
+      },
+      "estimated_prompt_tokens_len_div_4": {
+        "mean": 202.05,
+        "max": 691.25,
+        "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+      }
+    },
+    "fused_prepare": {
+      "calls": 60,
+      "errors": 0,
+      "latency": {
+        "count": 60,
+        "p50_ms": 18.876382,
+        "p95_ms": 84.738517,
+        "pmax_ms": 97.483186
+      },
+      "hits_at_6": 63,
+      "returned_at_6": 63,
+      "relevant_total": 63,
+      "false_positives_at_6": 0,
+      "micro_recall_at_6": 1.0,
+      "micro_precision_at_6_returned_denominator": 1.0,
+      "macro_recall_at_6_positive_queries": 1.0,
+      "macro_precision_at_6_nonempty_returns": 1.0,
+      "expected_empty_queries": 24,
+      "expected_empty_passes": 24,
+      "violations": {},
+      "unauthorized_leaks": 0,
+      "prompt_characters": {
+        "p50": 563,
+        "p95": 2335,
+        "max": 3571
+      },
+      "estimated_prompt_tokens_len_div_4": {
+        "mean": 218.7875,
+        "max": 892.75,
+        "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+      }
+    },
+    "original_22_candidates": {
+      "latency": {
+        "count": 66,
+        "p50_ms": 4.277384,
+        "p95_ms": 14.722197,
+        "pmax_ms": 17.182779
+      },
+      "hits_at_5": 63,
+      "returned_at_5": 63,
+      "relevant_total": 63,
+      "micro_recall_at_5": 1.0,
+      "micro_precision_at_5_returned_denominator": 1.0,
+      "macro_recall_at_5_positive_queries": 1.0,
+      "macro_precision_at_5_nonempty_returns": 1.0,
+      "expected_empty_queries": 21,
+      "expected_empty_passes": 21,
+      "violations": {}
+    },
+    "original_22_prepare_metadata_risk": {
+      "calls": 66,
+      "errors": 0,
+      "violations": {}
+    },
+    "logical_fact_state_unchanged": true,
+    "source_unchanged_during_run": true
+  },
+  "natural_by_family": {
+    "event": {
+      "legacy": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 8.375398,
+          "p95_ms": 11.177183,
+          "pmax_ms": 11.177183
+        },
+        "hits_at_6": 15,
+        "returned_at_6": 15,
+        "relevant_total": 24,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 0.625,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 0.6333333333333333,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 1687,
+          "p95": 1687,
+          "max": 1687
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 351.375,
+          "max": 421.75,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      },
+      "fused": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 62.810276,
+          "p95_ms": 97.483186,
+          "pmax_ms": 97.483186
+        },
+        "hits_at_6": 24,
+        "returned_at_6": 24,
+        "relevant_total": 24,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 3571,
+          "p95": 3571,
+          "max": 3571
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 738.25,
+          "max": 892.75,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      }
+    },
+    "keyword": {
+      "legacy": {
+        "calls": 9,
+        "errors": 0,
+        "latency": {
+          "count": 9,
+          "p50_ms": 6.643132,
+          "p95_ms": 8.900694,
+          "pmax_ms": 8.900694
+        },
+        "hits_at_6": 6,
+        "returned_at_6": 12,
+        "relevant_total": 6,
+        "false_positives_at_6": 6,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 0.5,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 0.5,
+        "expected_empty_queries": 3,
+        "expected_empty_passes": 3,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 539,
+          "p95": 539,
+          "max": 539
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 92.83333333333333,
+          "max": 134.75,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      },
+      "fused": {
+        "calls": 9,
+        "errors": 0,
+        "latency": {
+          "count": 9,
+          "p50_ms": 23.597262,
+          "p95_ms": 31.69041,
+          "pmax_ms": 31.69041
+        },
+        "hits_at_6": 6,
+        "returned_at_6": 6,
+        "relevant_total": 6,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 3,
+        "expected_empty_passes": 3,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 558,
+          "p95": 577,
+          "max": 577
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 108.0,
+          "max": 144.25,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      }
+    },
+    "person": {
+      "legacy": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 1.565905,
+          "p95_ms": 2.49284,
+          "pmax_ms": 2.49284
+        },
+        "hits_at_6": 0,
+        "returned_at_6": 0,
+        "relevant_total": 6,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 0.0,
+        "micro_precision_at_6_returned_denominator": null,
+        "macro_recall_at_6_positive_queries": 0.0,
+        "macro_precision_at_6_nonempty_returns": null,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 36,
+          "p95": 36,
+          "max": 36
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 9.0,
+          "max": 9.0,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      },
+      "fused": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 18.876382,
+          "p95_ms": 24.541391,
+          "pmax_ms": 24.541391
+        },
+        "hits_at_6": 6,
+        "returned_at_6": 6,
+        "relevant_total": 6,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 563,
+          "p95": 563,
+          "max": 563
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 140.75,
+          "max": 140.75,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      }
+    },
+    "privacy": {
+      "legacy": {
+        "calls": 18,
+        "errors": 0,
+        "latency": {
+          "count": 18,
+          "p50_ms": 2.367742,
+          "p95_ms": 7.411137,
+          "pmax_ms": 7.411137
+        },
+        "hits_at_6": 0,
+        "returned_at_6": 3,
+        "relevant_total": 0,
+        "false_positives_at_6": 3,
+        "micro_recall_at_6": null,
+        "micro_precision_at_6_returned_denominator": 0.0,
+        "macro_recall_at_6_positive_queries": null,
+        "macro_precision_at_6_nonempty_returns": 0.0,
+        "expected_empty_queries": 18,
+        "expected_empty_passes": 15,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 36,
+          "p95": 576,
+          "max": 576
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 31.5,
+          "max": 144.0,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      },
+      "fused": {
+        "calls": 18,
+        "errors": 0,
+        "latency": {
+          "count": 18,
+          "p50_ms": 5.548616,
+          "p95_ms": 14.165045,
+          "pmax_ms": 14.165045
+        },
+        "hits_at_6": 0,
+        "returned_at_6": 0,
+        "relevant_total": 0,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": null,
+        "micro_precision_at_6_returned_denominator": null,
+        "macro_recall_at_6_positive_queries": null,
+        "macro_precision_at_6_nonempty_returns": null,
+        "expected_empty_queries": 18,
+        "expected_empty_passes": 18,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 161,
+          "p95": 161,
+          "max": 161
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 40.25,
+          "max": 40.25,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      }
+    },
+    "time": {
+      "legacy": {
+        "calls": 9,
+        "errors": 0,
+        "latency": {
+          "count": 9,
+          "p50_ms": 35.839065,
+          "p95_ms": 39.686262,
+          "pmax_ms": 39.686262
+        },
+        "hits_at_6": 12,
+        "returned_at_6": 54,
+        "relevant_total": 12,
+        "false_positives_at_6": 42,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 0.2222222222222222,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 0.2222222222222222,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 2765,
+          "p95": 2765,
+          "max": 2765
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 691.25,
+          "max": 691.25,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      },
+      "fused": {
+        "calls": 9,
+        "errors": 0,
+        "latency": {
+          "count": 9,
+          "p50_ms": 75.977796,
+          "p95_ms": 85.729705,
+          "pmax_ms": 85.729705
+        },
+        "hits_at_6": 12,
+        "returned_at_6": 12,
+        "relevant_total": 12,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 1106,
+          "p95": 2048,
+          "max": 2048
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 354.25,
+          "max": 512.0,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      }
+    },
+    "uncertainty": {
+      "legacy": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 6.171123,
+          "p95_ms": 22.761636,
+          "pmax_ms": 22.761636
+        },
+        "hits_at_6": 0,
+        "returned_at_6": 12,
+        "relevant_total": 6,
+        "false_positives_at_6": 12,
+        "micro_recall_at_6": 0.0,
+        "micro_precision_at_6_returned_denominator": 0.0,
+        "macro_recall_at_6_positive_queries": 0.0,
+        "macro_precision_at_6_nonempty_returns": 0.0,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 1664,
+          "p95": 1664,
+          "max": 1664
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 244.5,
+          "max": 416.0,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      },
+      "fused": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 17.764309,
+          "p95_ms": 26.594831,
+          "pmax_ms": 26.594831
+        },
+        "hits_at_6": 6,
+        "returned_at_6": 6,
+        "relevant_total": 6,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 0,
+        "expected_empty_passes": 0,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 731,
+          "p95": 731,
+          "max": 731
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 182.75,
+          "max": 182.75,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      }
+    },
+    "unknown_time": {
+      "legacy": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 2.472009,
+          "p95_ms": 7.53157,
+          "pmax_ms": 7.53157
+        },
+        "hits_at_6": 6,
+        "returned_at_6": 6,
+        "relevant_total": 9,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 0.6666666666666666,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 0.6666666666666666,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 3,
+        "expected_empty_passes": 3,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 1124,
+          "p95": 1124,
+          "max": 1124
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 145.0,
+          "max": 281.0,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      },
+      "fused": {
+        "calls": 6,
+        "errors": 0,
+        "latency": {
+          "count": 6,
+          "p50_ms": 5.540846,
+          "p95_ms": 45.028247,
+          "pmax_ms": 45.028247
+        },
+        "hits_at_6": 9,
+        "returned_at_6": 9,
+        "relevant_total": 9,
+        "false_positives_at_6": 0,
+        "micro_recall_at_6": 1.0,
+        "micro_precision_at_6_returned_denominator": 1.0,
+        "macro_recall_at_6_positive_queries": 1.0,
+        "macro_precision_at_6_nonempty_returns": 1.0,
+        "expected_empty_queries": 3,
+        "expected_empty_passes": 3,
+        "violations": {},
+        "unauthorized_leaks": 0,
+        "prompt_characters": {
+          "p50": 2335,
+          "p95": 2335,
+          "max": 2335
+        },
+        "estimated_prompt_tokens_len_div_4": {
+          "mean": 312.0,
+          "max": 583.75,
+          "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+        }
+      }
+    }
+  },
+  "original_keyword_fair_comparison": {
+    "legacy": {
+      "calls": 45,
+      "errors": 0,
+      "latency": {
+        "count": 45,
+        "p50_ms": 2.702805,
+        "p95_ms": 25.797941,
+        "pmax_ms": 32.084777
+      },
+      "hits_at_6": 21,
+      "returned_at_6": 51,
+      "relevant_total": 27,
+      "false_positives_at_6": 30,
+      "micro_recall_at_6": 0.7777777777777778,
+      "micro_precision_at_6_returned_denominator": 0.4117647058823529,
+      "macro_recall_at_6_positive_queries": 0.7777777777777778,
+      "macro_precision_at_6_nonempty_returns": 0.7619047619047619,
+      "expected_empty_queries": 18,
+      "expected_empty_passes": 18,
+      "violations": {},
+      "unauthorized_leaks": 0,
+      "prompt_characters": {
+        "p50": 36,
+        "p95": 3038,
+        "max": 3038
+      },
+      "estimated_prompt_tokens_len_div_4": {
+        "mean": 112.01666666666667,
+        "max": 759.5,
+        "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+      }
+    },
+    "fused": {
+      "calls": 45,
+      "errors": 0,
+      "latency": {
+        "count": 45,
+        "p50_ms": 17.232236,
+        "p95_ms": 79.178091,
+        "pmax_ms": 89.406729
+      },
+      "hits_at_6": 27,
+      "returned_at_6": 42,
+      "relevant_total": 27,
+      "false_positives_at_6": 15,
+      "micro_recall_at_6": 1.0,
+      "micro_precision_at_6_returned_denominator": 0.6428571428571429,
+      "macro_recall_at_6_positive_queries": 1.0,
+      "macro_precision_at_6_nonempty_returns": 0.9074074074074074,
+      "expected_empty_queries": 18,
+      "expected_empty_passes": 18,
+      "violations": {},
+      "unauthorized_leaks": 0,
+      "prompt_characters": {
+        "p50": 566,
+        "p95": 3213,
+        "max": 3213
+      },
+      "estimated_prompt_tokens_len_div_4": {
+        "mean": 170.91666666666666,
+        "max": 803.25,
+        "note": "Character-count heuristic only; not an actual tokenizer or measured model token usage."
+      }
+    }
+  },
+  "logical_state_sha256_before": "d3dd1826d57426fcca06cce14e8cca92b48a68244252fa288f582d6c0ca73f87",
+  "logical_state_sha256_after": "d3dd1826d57426fcca06cce14e8cca92b48a68244252fa288f582d6c0ca73f87",
+  "report_kind": "aggregate M3-A2-C rerun of unchanged M3-A2-B static gold; full traces reproducible from scripts/benchmark_memory_fusion.py"
+}

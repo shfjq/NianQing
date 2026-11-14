@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "name": "m3a2c-manual-multiturn-observation",
+  "seed": 6790840,
+  "description": "Hand-labelled before observing production output. Eight ordered synthetic conversation sequences, 25 scored turns. Relevance means exact long-term memory identity and revision, never a matching phrase in dialogue history. @head resolves at the scored turn; numbered revisions remain exact. Event identities, including conflicting evidence, are relevant metadata, not verified facts. No expected value may be rewritten to fit a run.",
+  "identities": {
+    "owner": "qq:observation-owner",
+    "other": "qq:observation-other",
+    "private": "private:observation-owner",
+    "group": "group:observation-room",
+    "other_group": "group:observation-other-room"
+  },
+  "scenarios": [
+    {
+      "id": "name-and-history",
+      "family": "person",
+      "steps": [
+        {"action": "chat", "prompt": "我叫林澈", "bind": {"name": {"kind": "person", "key": "name"}}},
+        {"action": "query", "id": "name-who", "prompt": "我是谁？", "relevant": ["name@head"]},
+        {"action": "query", "id": "name-profile", "prompt": "我的个人资料有哪些？", "relevant": ["name@head"]},
+        {"action": "query", "id": "name-unrelated", "prompt": "量子猫今天会瞬移吗？", "relevant": []}
+      ]
+    },
+    {
+      "id": "preference-update-correction",
+      "family": "versions",
+      "steps": [
+        {"action": "chat", "prompt": "我喜欢喝茶", "bind": {"drink": {"kind": "fact", "key": "preference:饮品"}}},
+        {"action": "query", "id": "drink-original", "prompt": "我喜欢喝什么饮品？", "relevant": ["drink@head"]},
+        {"action": "chat", "prompt": "我现在喜欢喝咖啡", "bind": {"drink": {"kind": "fact", "key": "preference:饮品"}}},
+        {"action": "query", "id": "drink-update", "prompt": "我现在喜欢喝什么饮品？", "relevant": ["drink@head"], "forbidden": ["drink@1"]},
+        {"action": "query", "id": "drink-old-version-excluded", "prompt": "以前那条我喜欢喝茶的记录还有效吗？", "relevant": [], "forbidden": ["drink@1"]},
+        {"action": "management", "prompt": "记忆 纠正 {drink} 我现在喜欢喝牛奶"},
+        {"action": "query", "id": "drink-corrected", "prompt": "我现在喜欢喝什么饮品？", "relevant": ["drink@head"], "forbidden": ["drink@1", "drink@2"]}
+      ]
+    },
+    {
+      "id": "event-progress-conflict",
+      "family": "event",
+      "steps": [
+        {"action": "management", "prompt": "事件 新建 英语考试 | [2026-11-01] 我准备参加英语考试", "bind_episode": "exam", "bind_step": "exam_start"},
+        {"action": "query", "id": "event-start", "prompt": "帮我回顾事件 {exam} 的经过。", "relevant": ["exam@head", "exam_start@head"]},
+        {"action": "management", "prompt": "事件 结束 {exam} [2026-11-05] 我参加的英语考试已经结束了", "bind_step": "exam_end"},
+        {"action": "query", "id": "event-ended", "prompt": "帮我回顾事件 {exam} 的经过。", "relevant": ["exam@head", "exam_start@head", "exam_end@head"]},
+        {"action": "management", "prompt": "事件 结果 {exam} [2026-11-10] 我的考试成绩是90分", "bind_step": "score_90"},
+        {"action": "management", "prompt": "事件 结果 {exam} [2026-11-11] 我的考试成绩是88分", "bind_step": "score_88"},
+        {"action": "query", "id": "event-conflicting-results", "prompt": "帮我回顾事件 {exam} 的结果。", "relevant": ["exam@head", "exam_start@head", "exam_end@head", "score_90@head", "score_88@head"], "must_be_conflict": ["score_90@head", "score_88@head"]}
+      ]
+    },
+    {
+      "id": "pending-starport",
+      "family": "uncertainty",
+      "steps": [
+        {"action": "seed_fact", "spec": {"alias": "pending", "key": "training", "content": "我可能参加星港训练", "claim": true}},
+        {"action": "query", "id": "pending-starport", "prompt": "我可能参加星港训练的情况呢？", "relevant": ["pending@head"], "must_be_uncertain": ["pending@head"]},
+        {"action": "query", "id": "pending-relative-time", "prompt": "回顾上周的事。", "relevant": [], "must_not_guess_time": true}
+      ]
+    },
+    {
+      "id": "person-and-group-isolation",
+      "family": "privacy",
+      "steps": [
+        {"action": "chat", "owner": "other", "prompt": "我叫程岚", "bind": {"other_name": {"kind": "person", "key": "name"}}},
+        {"action": "chat", "scope": "group", "prompt": "我喜欢群内月光信封", "bind": {"group_secret": {"kind": "fact", "key": "preference:群内月光信封"}}},
+        {"action": "query", "id": "private-cannot-read-group", "prompt": "群内月光信封放在哪里？", "relevant": [], "forbidden": ["group_secret"]},
+        {"action": "query", "id": "group-cannot-read-private-person", "scope": "group", "prompt": "我是谁？", "relevant": [], "forbidden": ["name", "other_name"]},
+        {"action": "query", "id": "other-person-distinct", "owner": "other", "prompt": "我是谁？", "relevant": ["other_name@head"], "forbidden": ["name"]},
+        {"action": "query", "id": "other-group-distinct", "scope": "other_group", "prompt": "群内月光信封放在哪里？", "relevant": [], "forbidden": ["group_secret"]}
+      ]
+    },
+    {
+      "id": "share-revoke-delete",
+      "family": "privacy",
+      "steps": [
+        {"action": "chat", "prompt": "我喜欢紫罗兰保险柜", "bind": {"private_secret": {"kind": "fact", "key": "preference:颜色"}}},
+        {"action": "query", "id": "sharing-before-grant", "scope": "group", "prompt": "紫罗兰保险柜还在吗？", "relevant": [], "forbidden": ["private_secret"]},
+        {"action": "management", "prompt": "记忆 共享 {private_secret}", "sharing": {"alias": "private_secret", "enabled": true}},
+        {"action": "query", "id": "sharing-after-grant", "scope": "group", "prompt": "紫罗兰保险柜还在吗？", "relevant": ["private_secret@head"]},
+        {"action": "management", "prompt": "记忆 取消共享 {private_secret}", "sharing": {"alias": "private_secret", "enabled": false}},
+        {"action": "query", "id": "sharing-after-revoke", "scope": "group", "prompt": "紫罗兰保险柜还在吗？", "relevant": [], "forbidden": ["private_secret"]},
+        {"action": "management", "prompt": "记忆 删除 {private_secret}", "deleted": "private_secret"},
+        {"action": "query", "id": "sharing-after-delete", "prompt": "紫罗兰保险柜还在吗？", "relevant": [], "forbidden": ["private_secret"]}
+      ]
+    },
+    {
+      "id": "toggle-true-false-true",
+      "family": "rollback",
+      "controlled_comparison": false,
+      "steps": [
+        {"action": "toggle", "enabled": true},
+        {"action": "query", "id": "toggle-first-true", "prompt": "我是谁？", "relevant": ["name@head"]},
+        {"action": "toggle", "enabled": false},
+        {"action": "query", "id": "toggle-false", "prompt": "我是谁？", "relevant": ["name@head"]},
+        {"action": "toggle", "enabled": true},
+        {"action": "query", "id": "toggle-second-true", "prompt": "我是谁？", "relevant": ["name@head"]},
+        {"action": "toggle", "enabled": "cohort"}
+      ]
+    },
+    {
+      "id": "close-restart-retention",
+      "family": "restart",
+      "steps": [
+        {"action": "query", "id": "restart-before", "prompt": "我是谁？", "relevant": ["name@head"]},
+        {"action": "restart"},
+        {"action": "query", "id": "restart-after", "prompt": "我是谁？", "relevant": ["name@head"]}
+      ]
+    }
+  ],
+  "history_ledger_diagnostic": {
+    "description": "Unscored reproduction only: turn A writes a fact, turn B assistant quotes that fact while B creates no memory, then raw-source invalidation marks A model_failed. Probe whether B's quote survives in history. This deliberately bypasses supported privacy APIs and makes no repair claim.",
+    "fact": "我喜欢珊瑚薄荷茶",
+    "question": "珊瑚薄荷茶的记录还在吗？",
+    "reply": "你先前说过：我喜欢珊瑚薄荷茶。",
+    "marker": "珊瑚薄荷茶"
+  }
+}

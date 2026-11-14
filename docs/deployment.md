@@ -1,6 +1,10 @@
-# 安装、配置与 Memory V2.1 M3-A2-B 兼容验收
+# 安装、配置与 Memory V2.1 M3-A2-C 兼容验收
 
-当前[M3-A2-B受控融合](memory-v2/M3-A2-B-controlled-fusion.md)目标v0.6.0a26 / Schema8，无新迁移、依赖或Provider。`memory_fusion_enabled`默认`false`，升级保持已修补的旧prepare；`memory_fusion_max_chars`默认4000（256—12000），只限长期事实/证据/事件提示，历史仍受原独立预算。先保存[质量报告](memory-v2/baselines/M3-A2-B-baseline.json)、通过完整回归与人物/场景、隐私、媒体、版本/支持/事件竞争、资源门槛，再由人工在AstrBot配置中开启，小范围观察；测试通过不自动启用。实际结果见[进度](../PROGRESS.md)。
+当前[M3-A2-C本地观察与回退](memory-v2/M3-A2-C-observation-rollback.md)目标v0.6.0a27 / Schema8，无新迁移、依赖或Provider。`memory_fusion_enabled=false`保持默认，升级继续旧prepare；原4000字符和独立历史预算不变。本轮只运行合成库、固定本地Provider及框架替身。候选search await限`min(0.75, model_timeout_seconds)`秒，超时进入已有fallback_empty；迟到只读search结果不采用，assemble不放入取消窗口，不能将SQL/线程/连接等待等成本算成整条pipeline的0.75秒硬SLA。
+
+人工回退在AstrBot原配置将`memory_fusion_enabled`设回`false`并应用，核对下一轮旧prepare及原资料/版本仍在；保持同一程序和Schema8，不抹库、不改删除登记、不从备份恢复或降级。True→False→True只切召回路线，不能撤回已开始的外部调用，也不能修复旧history缺完整读取依赖账本。A raw source无epoch失效后，B旧回复曾引用A且无新memory，其内容仍可能留在history；正常delete/revoke继续清owner history。[正式多轮观察](memory-v2/baselines/M3-A2-C-observation.json)发现查询通用词“记录”导致无关noise误召及空集失败，质量门槛未达；即使自动测试及权限/只读通过，也未达到真实环境融合启用验收条件。暂不建议在真实QQ或模型上开，继续仅隔离本地观察、默认关闭；M3-B前须解决通用词误召/空集、独立处理read-ledger风险及真实授权接口/目的地验收。本轮不操作真实账号或付费API，实际结果见[进度](../PROGRESS.md)。
+
+历史[M3-A2-B受控融合](memory-v2/M3-A2-B-controlled-fusion.md)目标v0.6.0a26 / Schema8，无新迁移、依赖或Provider。`memory_fusion_enabled`默认`false`，升级保持已修补的旧prepare；`memory_fusion_max_chars`默认4000（256—12000），只限长期事实/证据/事件提示，历史仍受原独立预算。先保存[质量报告](memory-v2/baselines/M3-A2-B-baseline.json)、通过完整回归与人物/场景、隐私、媒体、版本/支持/事件竞争、资源门槛，再由人工在AstrBot配置中开启，小范围观察；测试通过不自动启用。实际结果见[进度](../PROGRESS.md)。
 
 开启后日常ChatService自动传入真实processing event/run，关键词、窄本人自指、准确32hex事件及完整ISO日期/带时区时刻可参与融合；不猜昵称、重名、相对日期，混合/不支持强结构安全返回空长期资料。facts/evidence/events分段，冲突、待核实、未知时间与coverage/truncated保留；技术异常或预算不足清空本轮长期资料、保留有效历史，权限/版本/支持/事件变化则中断并拒绝提交。媒体及其后代无通用上传许可，原语音历史与具体Provider出站授权保持。关闭开关恢复旧prepare，不清数据。旧dialogue仍缺完整读取依赖账本，真实QQ/付费模型/Windows/SSD不在本轮验收内。
 
@@ -63,7 +67,7 @@ M3基础准入评估和限制见专项文档；本轮不启用M3或正式数据�
 
 语音保持原固定授权音色及Local/Cloud/Auto，不新增配置。业务向统一端口交接私有WAV引用与实际SHA，当前OneBot驱动对缺SHA的裸音频引用拒绝；VoiceSend正常提供摘要。转换后重核真实文件、音色/模式/来源、账号/client、原任务到期和权限，取消/未知不重试或改通道。WAV临时文件在SDK/发送结束后清理；旧数据库不存此合同，Schema8无需迁移，不能重放历史语音任务。当前安全本地读取依赖O_NOFOLLOW/dir_fd，缺少这些能力的平台安全拒绝；Windows等价实现尚未交付，不将Linux测试视为Windows验收。
 
-目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a26，单实例、单QQ、单角色。此预发布保留P6.3-B3与Memory V2证据重评、M3-A1独立候选、C3-D进展及C3-C/B/A基础和T1-B2-B，在M3-A2-A旧prepare上增加默认关闭的M3-A2-B受控融合；不表示整个T1或P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
+目标：Python3.12、AstrBot4.29.4、念晴v0.6.0a27，单实例、单QQ、单角色。此预发布保留P6.3-B3与Memory V2证据重评、M3-A1独立候选、C3-D进展及C3-C/B/A基础和T1-B2-B，在M3-A2-A旧prepare上保留默认关闭的M3-A2-B融合并增加M3-A2-C本地观察/回退；不表示整个T1或P6完成。兼容声明`>=4.29.4,<4.30.0`不表示全部版本逐一测过，实际范围见[进度](../PROGRESS.md)。
 
 新合同是受信宿主接口，不是允许模型选择账号/路由的工具；测试驱动仅存在测试目录，不随配置默认启用。当前端口不自动探测账号能力，旧标准声明以partial/unverified表达；权限仍独立核对。未知发送不重发、不改驱动兜底，端口丰富结果保守映射原QQResult，不升级Schema8。未来真实新驱动/身份绑定/切换须单独实施T1-B—E及授权验收；正式恢复仍关闭。
 

@@ -1,6 +1,8 @@
 # Memory V2 长期记忆基准计划（M0设计，尚未实施）
 
-2026-11-14当前增量：[M3-A2-B受控融合](M3-A2-B-controlled-fusion.md)增加独立人工gold20自然聊天对照及原gold22回归，默认1k噪声/3重复；当前检出上显式比较fuse=False/True，原M3-A1/A2-A报告冻结。自然问题R/P@6、原22 candidates R/P@5及prepare风险探针分开报告，Token仅字数/4估算，口径见[第7节](#7-m3-a2-b受控融合质量与启用门槛)。仅合成小集，完整回归及全部权限/版本/资源门槛通过后人工小范围启用，不自动改默认开关。
+2026-11-14当前增量：[M3-A2-C本地观察与回退](M3-A2-C-observation-rollback.md)复用冻结gold20/gold22，另增独立预标注8段/25计分查询的多轮ChatService对照，关闭/开启各3重复；当前报告与B基准分开保存，口径见[第8节](#8-m3-a2-c多轮观察与回退)。正式多轮通用词误召/空集质量门槛未达，暂不建议在真实QQ或模型上开；继续仅隔离本地观察、默认关闭，旧history完整读取依赖缺口保留。脚本/自动测试通过不等于质量门槛通过。
+
+2026-11-14历史增量：[M3-A2-B受控融合](M3-A2-B-controlled-fusion.md)增加独立人工gold20自然聊天对照及原gold22回归，默认1k噪声/3重复；当前检出上显式比较fuse=False/True，原M3-A1/A2-A报告冻结。自然问题R/P@6、原22 candidates R/P@5及prepare风险探针分开报告，Token仅字数/4估算，口径见[第7节](#7-m3-a2-b受控融合质量与启用门槛)。仅合成小集，完整回归及全部权限/版本/资源门槛通过后人工小范围启用，不自动改默认开关。
 
 2026-11-14历史增量：[M3-A2-A旧prepare安全修补](M3-A2-A-prepare-safety.md)单独重跑同一gold22/1k噪声/5重复基准，原M3-A1正式报告及失败反例保持冻结。新报告中的keyword_fair_comparison.prepare_baseline已是修补后的消费入口，不能冒充旧版本数据；口径与结果见[第6节](#6-m3-a2-a修补后独立重跑)和[进度](../../PROGRESS.md)。未扩大到语义、生产或大规模验收。
 
@@ -134,3 +136,13 @@ uv run python scripts/benchmark_memory_candidates.py
 复现：`uv run --frozen --extra integration python scripts/benchmark_memory_fusion.py`。实际结果：**千条合成噪声、自然gold20、3次重复：旧入口R@6=39/63=61.90%、P@6=39/102=38.24%、误召回63条，融合R@6=63/63=100%、P@6=63/63=100%、误召回0条；预期空集旧21/24、融合24/24，双方跨人物/私群泄露0。wall p50/p95旧4.794/37.657ms、融合17.413/78.797ms；提示字符p50/p95/max旧539/2765/2765、融合563/2335/3571（上限4000），平均旧808.20、融合875.15字符；字数/4估算平均202.05/218.79、最大691.25/892.75 Token，非实测Tokenizer。原gold22的candidates R/P@5=63/63=100%、21/21预期空集，全部66次prepare风险探针零违规；状态digest及源码hash稳定、Schema8保持。延迟含当前重核，未隔离同机完整回归负载，不是SLA；合成身份召回不等于真实聊天/事实准确率**；[本轮聚合报告](baselines/M3-A2-B-baseline.json)与旧报告分别保存。延迟计实际prepare及重核、不含claim/finish/评分，字数/4仅Token启发式估算，不是真实tokenizer或模型用量；无开放语义、生产质量、真实QQ/付费模型、规模或Windows/SSD结论。
 
 启用前先保存质量报告、同口径质量不退化、完整回归及scope/media/privacy/确切版本/支持/事件竞争/资源检查均通过，再由人工配置小范围启用。默认memory_fusion_enabled=False、memory_fusion_max_chars=4000不因跑分改变；语义重排/压缩、M3-B/C、M4、完整历史读取依赖及安全恢复继续保留。
+
+## 8. M3-A2-C多轮观察与回退
+
+[`observe_memory_fusion.py`](../../scripts/observe_memory_fusion.py)读取独立预标注的[`memory_fusion_observation.json`](../../tests/fixtures/memory_fusion_observation.json)，固定seed6790840、默认100条噪声、8段有序合成对话/25计分查询，真实ChatService与固定本地Provider替身，关闭/开启各3重复。相同版本、相同输入及相同合成语料生成规则下，精确长期ID/版本计分，不能借history里答案文本算命中；旧版禁止项、冲突/pending、预期空集、误召回、权限风险与回退控制分开报告。True→False→True标为controlled_comparison=false，不计两条固定路线质量。脚本正常形成记忆/管理会写临时库，“只读”仅指候选检索，不能宣称整场观察无写。
+
+复现：`uv run --frozen --extra integration python scripts/observe_memory_fusion.py`。多轮结果单独保存为[C报告](baselines/M3-A2-C-observation.json)，原gold20/gold22另以B脚本在当前版本按第7节重跑并另存[C static报告](baselines/M3-A2-C-static.json)，实际数字及静态/完整回归证据见[进度](../../PROGRESS.md)。旧报告和gold保持冻结。服务延迟包含claim/写入至commit/finish，额外只读prepare探针是提交后的新请求，claim/finish与全表快照另计，有SQL观察器开销且无预热剔除。history、memory_prompt及二者相加字符分列，相加/4仅估算，不是完整模型输入或实测Token。有限小集不证明开放语义、规模、真实QQ/付费模型或媒体目的地通过。候选await预算至多0.75秒，迟到search只读且不采用，assemble不放入取消窗口；SQL/线程/连接等待及装配重核不构成整条pipeline硬SLA。
+
+正式多轮质量门槛未达：询问已失效旧茶记录的句子含通用词“记录”，两路每次重复均召回6条无关noise，预期空集失败；相关性召回改善不能抵消误召和低精度。保留该反例、原gold和全部失败结果，不通过改答案或stopwords强凑通过；自动测试、权限/来源/版本/只读和回退通过不能代替quality gate。当前未达到真实环境融合启用验收条件，暂不建议在真实QQ或模型上开，继续仅隔离本地观察、默认False。
+
+独立history diagnostic故意绕过正常隐私API：A raw source无epoch失效，B旧reply引用A但无新memory时仍可能留在history，作为read-ledger风险复现，不计隐私通过；合法delete/revoke继续清owner history。下一M3-B前须解决通用词误召/无匹配空集，独立处理完整读取依赖风险并验收真实授权接口/具体目的地，具备本地fixtures/metrics、风险/回退及另行授权的受控真实非敏感观察记录，不无限扩C、不跳过真实观察、不提前开发后续阶段。

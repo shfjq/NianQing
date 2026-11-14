@@ -1,8 +1,26 @@
 # 念晴开发进度
 
-更新日期：2026-11-14（Asia/Shanghai）。本轮基线`6dcf270`（v0.6.0a25，1586项通过），执行Memory V2.1 M3-A2-B候选质量与受控融合，交付v0.6.0a26 / Schema8，无迁移。原C3、独立候选、旧prepare及QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
+更新日期：2026-11-14（Asia/Shanghai）。本轮基线`2123c7d`（v0.6.0a26，1638项通过），执行Memory V2.1 M3-A2-C本地启用观察与安全回退，交付v0.6.0a27 / Schema8，无迁移。默认`memory_fusion_enabled=False`，原C3、独立候选、旧prepare及QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 M3-A2-B 候选质量与受控融合
+## 当前交付：Memory V2.1 M3-A2-C 本地启用观察与安全回退
+
+复用B开关、人工gold20及原gold22，新增真实ChatService配固定本地Provider的多轮脚本与独立预标注夹具：8段有序合成对话、25个计分查询，默认100条噪声、关闭/开启各重复3次。精确ID/版本命中与历史文本分开计分，True→False→True控制序列不混入质量对照；覆盖人物/私群、变化与纠正、事件冲突/pending、共享撤销/删除/history、重启及回退不抹数据。原黄金答案与B基准冻结，多轮单独保存为[M3-A2-C-observation.json](docs/memory-v2/baselines/M3-A2-C-observation.json)，gold20/gold22当前重跑另存[M3-A2-C-static.json](docs/memory-v2/baselines/M3-A2-C-static.json)。
+
+必要运行补丁只将候选search的await置于`asyncio.timeout(min(memory_candidates.MAX_SECONDS, model_timeout_seconds))`，当前最多0.75秒；`candidate_timeout`进入已有`fallback_empty`，保留有效历史，权限/版本竞争仍中断，外层取消传播。迟到search结果不采用且沿原只读事务；assemble不放入取消窗口，防late worker修改context。线程/SQL/连接锁等待、装配及重核仍有成本，不能把候选await预算称为整条pipeline的0.75秒硬SLA。
+
+独立read-ledger diagnostic保留可复现风险：A原始来源直接失效且无epoch变化后，B旧回复曾引用A、但B没有新memory，其引用仍可能留在history。该合成操作绕过正常隐私API，不是修复或隐私通过；合法delete/revoke继续沿owner history清理。完整读取依赖账本仍须独立任务，含私人资料或多媒体的生产QQ场景不建议启用；具体真实目的地也须独立验收。
+
+正式多轮观察揭示质量门槛未达：询问已失效的旧茶记录时，查询中的通用词“记录”让旧入口与融合入口每次重复均召回6条无关noise，预期空集失败。保留该误召、低精度及原gold，不改答案或临时增加stopwords强凑通过。脚本完成、自动测试与权限/来源/版本/只读检查通过，不能代替相关性和空集质量门槛；本轮未达到后续真实环境融合启用验收条件。
+
+实际测试：完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m3a2c-full.xml`：1659 passed、0 failed、0 skipped，179.33秒；其中真实AstrBot框架235项，其余本地自动化1424项。原1638项保留重跑，新增15项服务观察与6项框架测试；合并专项73项通过，重复与基准请求不累计。仅1条宿主audioop弃用警告。已知风险诊断通过只表示风险被复现，质量验收仍不通过
+
+当前gold20/gold22、多轮质量、回退及诊断：正式多轮：100噪声、8序列、关闭/开启各3重复，共150个计分回合；排除固定开关序列后每方66个受控回合。旧入口R@6=33/60=55.00%、P@6=33/57=57.89%、误召24；融合R@6=60/60=100%、P@6=60/78=76.92%、误召18；预期空集双方24/27。service.prepare p50/p95旧2.597/5.785ms、融合7.611/17.969ms；本地完整service.respond（含claim/写入、无网络/真实模型）p50/p95旧11.863/20.196ms、融合18.626/35.572ms。记忆+历史平均388.77/802.00字符、p95为1616/2704、最大2282/3631；仅两段字符之和/4启发式估算平均97.19/200.50 Token，非完整模型输入或真实Tokenizer。150次额外只读探针全表digest相同、SQL写0，6/6重启保持记忆/版本/来源、18个开关回退回合按实际模式返回；旧history ledger风险6/6复现。因此quality_gate=False、real_environment_ready=False，不建议真实启用。原gold20/22静态复跑融合R/P@6=63/63=100%、空集24/24，原candidates R/P@5=63/63=100%、空集21/21；该静态通过不能覆盖多轮误召与风险。全部是合成数据与本地替身，不宣称真实QQ/模型验收
+
+静态与版本/文档检查：全仓Ruff通过、124份Python格式一致，uv锁文件离线校验通过；53份Markdown/本地链接450项与围栏、版本一致、默认关闭、两个报告源码hash和Git diff检查通过。未改Schema8迁移、QQ适配、人格/社会引擎或正式恢复激活
+
+详见[M3-A2-C观察与回退](docs/memory-v2/M3-A2-C-observation-rollback.md)。当前暂不建议在真实QQ或模型上开启融合，继续仅隔离本地观察、默认关闭，不操作真实账号或付费API。下一M3-B前须解决通用词误召/无匹配空集，独立处理history read-ledger风险并验收真实授权接口；须具备本地fixtures/metrics、明确风险/回退及另行授权的受控真实非敏感观察记录，再独立确定范围，不提前开发。本轮不扩M3-B/C、M4、语义重排/压缩或read-ledger实现。Schema8、QQ、正式恢复关闭及其他D/P/T与跨设备/Windows/SSD待办保持。下列B及更早正文与数字保留为各轮历史。
+
+## 历史交付：Memory V2.1 M3-A2-B 候选质量与受控融合
 
 恢复记录：恢复时分支work、HEAD6dcf270，4个已修改文件和5个新增文件保留（配置、prepare/service接线、fusion、脚本/gold及专项测试）；M3-A2-B文档尚未保存，未发现已有代码成果丢失。旧日志确认90项兼容专项通过，上轮29项单元与10项框架是部分验证，不等于完整回归。此次沿现有实现补齐边界、固定黄金集评估及下述最终全套验收；没有重建项目或数据库。
 

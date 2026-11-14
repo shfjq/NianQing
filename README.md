@@ -1,8 +1,8 @@
 # 念晴（NianQing）
 
-当前交付[Memory V2.1 M3-A2-B候选质量与受控融合](docs/memory-v2/M3-A2-B-controlled-fusion.md)。`memory_fusion_enabled`默认关闭；人工启用后，受信聊天可融合关键词、本人、准确事件及明确时间候选，事实与事件证据分段，保留冲突、待核实、未知时间及覆盖限制。
+当前交付[Memory V2.1 M3-A2-C本地观察与回退](docs/memory-v2/M3-A2-C-observation-rollback.md)，复用B受控融合，增加多轮本地对照、候选await限时和开关回退验收。多轮观察发现通用词“记录”导致无关噪声误召，质量门槛未达；暂不建议在真实QQ或模型上启用，继续仅隔离本地观察，`memory_fusion_enabled=False`保持默认。旧history缺完整读取依赖账本的风险也保留，自动测试通过不等于启用验收通过。
 
-念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前 **v0.6.0a26 / Schema 8** 无新迁移，默认保留[M3-A2-A已修补的旧prepare](docs/memory-v2/M3-A2-A-prepare-safety.md)，保留[M3-A1独立本地候选接口](docs/memory-v2/M3-A1-candidate-retrieval.md)、[C3-D只读进展](docs/memory-v2/M1-B2-C3-D-progress-evidence.md)及原隐私、人格与QQ功能。启用融合时，确切版本、支持及事件投影在模型前后和提交事务内重核；技术失败清空长期资料、保留有效历史，权限竞争中断。媒体及其派生不获通用上传许可；旧历史仍缺完整读取依赖账本。[长期路线](docs/memory-v2/Memory-V2.1-long-term-plan.md)、D1—D5、P6—P8、T1-C/D/E及安全恢复待办保留；正式恢复激活仍关闭。实际测试、合成质量报告与小范围启用门槛见[阶段进度](PROGRESS.md)。
+念晴是 **AstrBot 插件**，目标是具有长期记忆、稳定人格、持续情绪、多维关系和自主成长能力的AI角色系统。当前 **v0.6.0a27 / Schema 8** 无新迁移，默认保留[M3-A2-A已修补的旧prepare](docs/memory-v2/M3-A2-A-prepare-safety.md)，保留[M3-A1独立本地候选接口](docs/memory-v2/M3-A1-candidate-retrieval.md)、[C3-D只读进展](docs/memory-v2/M1-B2-C3-D-progress-evidence.md)及原隐私、人格与QQ功能。启用融合时，确切版本、支持及事件投影在模型前后和提交事务内重核；技术失败清空长期资料、保留有效历史，权限竞争中断。媒体及其派生不获通用上传许可；旧历史仍缺完整读取依赖账本。[长期路线](docs/memory-v2/Memory-V2.1-long-term-plan.md)、D1—D5、P6—P8、T1-C/D/E及安全恢复待办保留；正式恢复激活仍关闭。实际测试、合成质量报告与小范围启用门槛见[阶段进度](PROGRESS.md)。
 
 ## 当前能力
 
@@ -26,7 +26,7 @@
 
 ## 使用
 
-目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a26**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
+目标为 **Python 3.12、AstrBot 4.29.4、念晴 v0.6.0a27**。兼容声明 `>=4.29.4,<4.30.0`，实际验证范围见[项目进度](PROGRESS.md)。
 
 1. 按[部署说明](docs/deployment.md)安装对应版本并启用插件。
 2. 在 AstrBot 原生配置中设置 Provider，可优先使用 DeepSeek；密钥只填宿主受保护配置，不填入念晴字段、仓库或聊天。

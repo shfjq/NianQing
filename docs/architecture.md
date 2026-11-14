@@ -1,6 +1,10 @@
 # 念晴架构与边界
 
-2026-11-14当前增量为[Memory V2.1 M3-A2-B受控融合](memory-v2/M3-A2-B-controlled-fusion.md)，基线`6dcf270`（v0.6.0a25 / 1586项通过），目标v0.6.0a26 / Schema8，无迁移。`memory_fusion_enabled=False`默认沿用旧prepare；人工启用时，`memory_fusion.py`通过真实processing event/run，将关键词、窄本人自指、准确事件及完整ISO时间候选与旧槽位/普通共享当前事实有界融合。旧结果也经C3分类，facts/evidence/events分段，pending/conflict/gap等无正文，保留未知时间及coverage/truncated；字符上限默认4000，历史沿原独立预算。
+2026-11-14当前增量为[Memory V2.1 M3-A2-C本地观察与回退](memory-v2/M3-A2-C-observation-rollback.md)，基线`2123c7d`（v0.6.0a26 / 1638项通过），目标v0.6.0a27 / Schema8。默认`memory_fusion_enabled=False`、原数据库/版本/权限与4000字符预算保持，无迁移。唯一必要运行补丁为候选search的await增加`asyncio.timeout(min(memory_candidates.MAX_SECONDS, model_timeout_seconds))`，超时以`candidate_timeout`进入已有fallback_empty；迟到只读search结果不采用，assemble保持在取消窗口外，避免late worker修改context。线程/SQL/连接等待与重核不受同一硬期限承诺，0.75秒不是整条pipeline SLA。
+
+多轮本地观察通过真实ChatService及固定Provider替身比较关闭/开启，回退只改原配置，不抹库或降级。正式观察发现通用词“记录”使无匹配旧茶查询召回无关noise，质量门槛未达；自动测试及权限/只读通过不等于质量通过，暂不建议在真实QQ或模型上开，继续仅隔离本地观察。独立诊断明确旧history缺完整read-dependency ledger：A raw source无epoch失效后，B旧reply引用A但无新memory时仍可能留在history；合法delete/revoke继续清owner history。M3-B前须解决通用词误召/空集，独立处理该读取依赖风险及真实授权接口验收，不在C中提前实现。实际证据见[进度](../PROGRESS.md)，原B及更早叙述保留历史语义。
+
+2026-11-14历史增量为[Memory V2.1 M3-A2-B受控融合](memory-v2/M3-A2-B-controlled-fusion.md)，基线`6dcf270`（v0.6.0a25 / 1586项通过），目标v0.6.0a26 / Schema8，无迁移。`memory_fusion_enabled=False`默认沿用旧prepare；人工启用时，`memory_fusion.py`通过真实processing event/run，将关键词、窄本人自指、准确事件及完整ISO时间候选与旧槽位/普通共享当前事实有界融合。旧结果也经C3分类，facts/evidence/events分段，pending/conflict/gap等无正文，保留未知时间及coverage/truncated；字符上限默认4000，历史沿原独立预算。
 
 原actor/scope/epoch/settings、确切head/硬依赖及有限历史检查继续生效，新增支持端点/关联边与事件投影签名，在模型前后、Provider路由await后和提交事务内重核，隐藏支持亦核验。技术失败清空长期资料、保留有效历史；stale/权限竞争中断。媒体及其后代无通用上传许可，原具体Provider及最终出站guard保留；旧dialogue完整读取依赖账本仍缺。合成gold20及原gold22质量、全回归与权限/资源门槛见[进度](../PROGRESS.md)，通过后仍须人工配置小范围启用，不自动开启。无语义重排/压缩、M3-B/C或M4；D/P/T及恢复安全任务保留。以下各轮“本轮”与下一步建议保留历史语义。
 

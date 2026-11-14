@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 
-from .memory_candidates import Budget, CandidateRequest, CandidateView, Recall
+from .memory_candidates import MAX_SECONDS, Budget, CandidateRequest, CandidateView, Recall
 from .memory_episode_links import _usable
 from .memory_episodes import _classify
 from .memory_evidence import trusted_request
@@ -555,9 +555,15 @@ async def prepare(store, owner, scope, prompt, context, limit, request_event, ru
         raise MemoryContextChanged
     try:
         spec, structured = route(prompt, owner)
-        report = await store.candidates(
-            owner, scope, **spec, request_event=request_event, run_id=run_id, limit=20
-        )
+        # Bound the new await as well as the underlying SQL work. A cancelled
+        # to_thread search may finish later; it is read-only and its result is
+        # discarded. Assembly mutates the prompt, so it is not cancelled here.
+        async with asyncio.timeout(
+            min(MAX_SECONDS, getattr(store.settings, "model_timeout_seconds", MAX_SECONDS))
+        ):
+            report = await store.candidates(
+                owner, scope, **spec, request_event=request_event, run_id=run_id, limit=20
+            )
         if isinstance(report, dict) and report.get("status") == "stale":
             raise MemoryContextChanged
         return await asyncio.to_thread(
@@ -578,6 +584,8 @@ async def prepare(store, owner, scope, prompt, context, limit, request_event, ru
         raise
     except MemoryContextChanged:
         raise
+    except TimeoutError:
+        return empty(context, request_event, run_id, "candidate_timeout")
     except Exception:
         # No unclassified legacy facts on a failed C3/candidate evaluation.
         return empty(context, request_event, run_id, "candidate_invalid_or_failed")
