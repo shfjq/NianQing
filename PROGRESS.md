@@ -1,8 +1,24 @@
 # 念晴开发进度
 
-更新日期：2026-11-13（Asia/Shanghai）。本轮基线`af848a8`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-B连续事件记忆基础与进展关联。交付v0.6.0a21 / Schema8。T0/T1-A/B1/B2-A/B2-B及C3-A保留；T1-C/D/E暂停。
+更新日期：2026-11-14（Asia/Shanghai）。本轮基线`b6c409b`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M1-B2-C3-C事件关联候选发现与受信确认。交付v0.6.0a22 / Schema8，C3-A/B和原QQ解耦成果保留，T1-C/D/E仍暂停。
 
-## 当前交付：Memory V2.1 C3-B 连续事件与进展
+## 当前交付：Memory V2.1 C3-C 候选发现与受信确认
+
+- 新增memory_episode_links及MemoryStore三入口，沿原受信命令提供“候选/关联查看/关联确认/不同事件/撤销关联”，原事件查询增加associations元数据。真实processing actor/origin_scope/run校验，无模型工具或新增LLM调用，不解释模型建议为操作授权。
+- 复用Schema8原memory/revisions/provenance/links/associations/audit；独立context/inferred候选仅存ID、版本、状态和固定原因，不复制原source正文。root/source→candidate两条硬删除依赖，候选derived_from双方确切版本；只有受信确认才root co_occurs source，并以确认记录当前版为evidence。原ID/表/迁移不变，无第二库或QQ改动。
+- FTS5/jieba最多12词、32个root候选扫描、输出最多5条，每端最多64关联，当前人物/原场景预过滤；主题、类型、同人物和同精度已知日期仅为弱线索，不自动合并。possible/insufficient/confirmed/different/withdrawn/invalidated分开，两个相似考试必须显式选定。
+- 确认绑定原始source_event和确切root/source/确认revision；本人确认不是外部核实，不提升原source置信度或自动推进C3-B状态。AI/第三方或不受支持来源保持不足；C2事实须实际原主证据有效，媒体仍核当前与冻结授权。同源消息不造多份已确认依据，重复及并发不重复写关系/版本。
+- 当前/冻结ACL及来源逐项核验，源换版不把今天head借给旧关系；旧依据失效标invalidated或按原保守清理消失。撤销只清关联派生及其状态依据，不删除独立端点；隐私删除任一端沿原闭包清当前/历史/FTS/派生/任务。无社会/人格/目标/活动或外部QQ状态重放，脱敏审计不保存私人源正文。
+
+实际测试：新增关联专项先33项通过，补媒体撤权、C2重投影证据与不同消息竞争后共36项通过；新增真实AstrBot命令5项通过。最终完整 `uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-c3c-full.xml`：**1443 passed、0 failed、0 skipped，146.37秒**，其中**201项真实AstrBot框架集成**。原1402项全部保留重跑，新加36项合成专项与5项框架测试共41项；专项重叠不累计。仅1条宿主audioop弃用警告。
+
+复审收紧确切版本/候选固定原句校验、失效候选禁止直接确认、同一来源事件查全有界关联防重复、时间线索只比较相同精度，均在最终全套前完成。Ruff静态及格式106个Python文件、338个本地文档链接/围栏、运行源码AST、metadata/冻结lock版本一致及Git diff检查通过。除MemoryStore三入口接线、C3-B查询增加三行关联投影及ChatService受信命令外，43个原nianqing文件与b6c409b逐字节一致；main、全部旧测试、Schema/迁移、C1/C2/C3-A证据/撤销/恢复、QQ/多模态、人格/社会/目标/活动不重写。无新依赖、表/列、迁移、配置开关或用户数据修改；正式恢复激活仍关闭。
+
+只使用隔离合成SQLite和真实AstrBot4.29.4配QQ/Provider替身，没有真实QQ/NapCat、付费API、外部事件真实性或Windows/SSD验收。候选是有界词法扫描，不是任意改写的语义召回；元数据查询不导出原source正文。显式授权/绑定变更可能保守清候选或留下invalidated，不自动重绑；原确切依据仍有效时须新的明确撤销/确认，否则重新发现新版本，不恢复失效私人内容。
+
+详见[C3-C交付](docs/memory-v2/M1-B2-C3-C-candidate-links.md)。限于有界词法线索、原人物/原场景、显式本人确认；无自动跨事件合并/跨群历史授权/复杂语义推理。确认成员不验证整条记忆为真；新事件进展仍用C3-B明确阶段。正式恢复激活保持关闭，安全切换/可信跨设备删除登记/Windows与SSD实机、Memory后续检索/巩固/遗忘、D1—D5、P6—P8及T1-C/D/E全部保留。下一建议先单独定义受信已确认关联到阶段投影的证据边界和冲突验收，不自动实施。提交推送main、核验远端一致及工作区干净后立即停止。
+
+## 历史交付：Memory V2.1 C3-B 连续事件与进展
 
 - 新增memory_episodes及MemoryStore四个受信入口，经原ChatService事件命令创建独立逻辑事件、追加阶段、单阶段纠错及有界查询。必须匹配真实processing消息、owner/原scope/run；不注册LLM工具，不从关键词、昵称或时间邻近合并事件/人物。
 - 复用Schema8 memories/revisions/provenance/meta/links/associations/audit。不可变事件根+独立阶段稳定ID，阶段确切source_event及revision；root→stage硬依赖用于删除，typed derived_from锁定具体证据版本。无新表、迁移、数据库或依赖，旧ID/历史/人物状态不改写。

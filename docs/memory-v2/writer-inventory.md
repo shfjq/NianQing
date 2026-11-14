@@ -109,3 +109,15 @@ C3-B新增 `memory_episodes.write_episode`，仅经真实processing消息及原�
 | `episode` | 受信只读投影，逐版ACL，固定脱敏查询审计 | 缺口不从旧版本恢复正文/结果；不增加置信度或写人物状态 |
 
 阶段原句、when/precision、来源事件及认识性质均保存在原Schema8记忆/版本结构；root不缓存一份可绕过来源的“当前结果”。同请求及最新阶段相同原句/类型/时间幂等；audit处理回执仅有ID/序号/操作，不复制私人正文。根删除沿原memory_links清阶段及其历史/派生；阶段来源撤销与共享撤回继续用原保守权限及清理机制。完整接口、时间与限额见[C3-B](M1-B2-C3-B-continuous-events.md)。
+
+## 11. M1-B2-C3-C 候选与成员确认入口
+
+新增writer `memory.episode_link`，仍是Schema8的context/inferred记忆，不写第二套事件/事实库或改变原source/root内容。完整契约见[C3-C交付](M1-B2-C3-C-candidate-links.md)。
+
+| 入口 | 原事务内处理 | 安全边界 |
+| --- | --- | --- |
+| `episode_candidates` | 有界FTS核验普通记忆与既有事件；新候选capture，按双方确切revision形成唯一键；candidate revision derived_from双方版 | 仅可能关联，root/source→candidate硬删除依赖；不复制源正文，不写正式co_occurs，不升事实 |
+| `decide_episode_link` | 本人带双方ID的明确confirm/reject/withdraw；before_update/capture追加候选版本及revises；确认才写root/source co_occurs，evidence为确认版 | 当前/冻结ACL与原source来源效力重核，同源/跨事件竞争与重复幂等；不改源confidence或重放状态 |
+| `episode_link` / 原`episode` | 查询精确双方版、原source_event、decision_event及动态状态/原因；只写固定脱敏查询审计 | 元数据无正文；失效不换绑今天head，不绕隐私删除/媒体权限或跨场景限制 |
+
+撤销已确认关联沿原独立privacy intent、派生/人格/社会/目标与待执行任务清理器处理，保留原source与root；重复无变化不新增贡献或版本。隐私删除任一端沿两条hard依赖清候选历史、FTS及派生；分享/撤权可保守清候选，不自动重建。来源及事件本身的C1/C2/C3-A/C3-B写入路径不被本阶段替换，正式恢复激活仍关闭。

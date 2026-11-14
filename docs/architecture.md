@@ -1,8 +1,12 @@
 # 念晴架构与边界
 
-本轮完成[Memory V2.1 C3-B连续事件基础与进展关联](memory-v2/M1-B2-C3-B-continuous-events.md)，v0.6.0a21 / Schema8。`memory_episodes.py`通过原MemoryStore和受信消息命令组织显式事件ID、独立阶段及精确证据版本；不新增表或迁移，不自动按关键词/昵称合并，不修改QQ边界。当前状态为可用阶段的有界投影，来源失效留下无正文缺口；普通进展与单阶段纠错分开，不重放人格/社会/目标。T1-C/D/E暂停，Memory V2.1其他任务、D1—D5、P6—P8及恢复安全待办保留，正式恢复激活关闭。
+本轮完成[Memory V2.1 C3-C事件关联候选与受信确认](memory-v2/M1-B2-C3-C-candidate-links.md)，v0.6.0a22 / Schema8。新memory_episode_links经原MemoryStore与受信命令发现有界FTS候选，独立context/inferred关联记录锁定事件与来源具体版本；候选不自动成为正式关系，确认只表示本人确认成员归属，不提升原记忆真假或推进C3-B当前状态。无新表/迁移/Provider，不改QQ边界；T1-C/D/E暂停，Memory后续、D1—D5、P6—P8及安全恢复待办保留，正式恢复激活关闭。
 
-上一轮完成[Memory V2.1 C3-A受信证据查询与派生版本关联](memory-v2/M1-B2-C3-A-trusted-evidence-query.md)，v0.6.0a20 / Schema8。MemoryStore.evidence由原受信消息入口调用，复用C2 proofs及当前/冻结ACL，返回有界版本/来源元数据和失效派生，不导出历史正文或注册LLM工具。新摘要在原事务内绑定形成时的确切来源revision；旧摘要不回填，不重算人格/社会/目标状态。原T1解耦路径全部保留。
+C3-C复用memory_links的“事件根→关联记录、独立来源→关联记录”删除汇点，避免删除事件时误删独立来源；candidate revision的derived_from锁双方版，正式root/source co_occurs以确认记录版为evidence。当前head、冻结ACL、原场景/人物、媒体权限及C2主要证据逐次核验；源换版不借新头，撤销只清关联与派生，不重放社会/成长/目标。候选最多12词/32事件扫描/5返回，每端最多64关联；查询只返回固定元数据，详见专项文档。
+
+此前完成[Memory V2.1 C3-B连续事件基础与进展关联](memory-v2/M1-B2-C3-B-continuous-events.md)，v0.6.0a21 / Schema8。`memory_episodes.py`通过原MemoryStore和受信消息命令组织显式事件ID、独立阶段及精确证据版本；不新增表或迁移，不自动按关键词/昵称合并，不修改QQ边界。当前状态为可用阶段的有界投影，来源失效留下无正文缺口；普通进展与单阶段纠错分开，不重放人格/社会/目标。T1-C/D/E暂停，Memory V2.1其他任务、D1—D5、P6—P8及恢复安全待办保留，正式恢复激活关闭。
+
+此前完成[Memory V2.1 C3-A受信证据查询与派生版本关联](memory-v2/M1-B2-C3-A-trusted-evidence-query.md)，v0.6.0a20 / Schema8。MemoryStore.evidence由原受信消息入口调用，复用C2 proofs及当前/冻结ACL，返回有界版本/来源元数据和失效派生，不导出历史正文或注册LLM工具。新摘要在原事务内绑定形成时的确切来源revision；旧摘要不回填，不重算人格/社会/目标状态。原T1解耦路径全部保留。
 
 此前完成[Memory V2 M1-B2-C2-B](memory-v2/M1-B2-C2-B-evidence-reassessment.md)，Schema仍8。复用C1/C2-A，memory_support以严格结构化原句和具体版本区分主要/补充证据，原memory_evidence事务内重评撤销/纠正：有效独立依据保留同ID认知，否则降待核实。重评处理事件与实际本人证据事件分别追踪，不重放社会/成长/目标或外部行为；普通删除仍保守清全部关联历史及派生。本人陈述只形成reported，不是外部核验；来源ACL与历史权限继续有效。正式恢复关闭，[V2.1长期目标](memory-v2/Memory-V2.1-long-term-plan.md)和未完成安全事项不因此算完成。
 

@@ -583,6 +583,9 @@ def read_episode(store, owner, scope, episode_id, request_event, run_id, limit):
             "truncated": len(entries) > limit
             or len(visible) + len(invalidated) < min(limit, len(entries)),
         }
+        from .memory_episode_links import episode_links
+
+        response["associations"] = episode_links(view, episode_id)
         conn.execute(
             """INSERT INTO audit(at,category,event_id,outcome)
             SELECT ?,'episode_query',?,'episode_inspected' WHERE NOT EXISTS

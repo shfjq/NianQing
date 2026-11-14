@@ -354,6 +354,51 @@ class ChatService:
             return (match[2], match[1]) if match else (body, None)
 
         try:
+            if command in {"候选", "关联查看"} and rest and " " not in rest:
+                if command == "候选":
+                    report = await self.memory.episode_candidates(
+                        actor, scope, rest, request_event=event_id, run_id=self.run_id
+                    )
+                    entries = report.get("items", [])
+                else:
+                    report = await self.memory.episode_link(
+                        actor, scope, rest, request_event=event_id, run_id=self.run_id
+                    )
+                    entries = [report["item"]] if report["status"] == "available" else []
+                if report["status"] != "available":
+                    return "当前人物、场景或来源权限下没有可核验的事件关联。"
+                lines = ["候选仅表示可能相关；确认关联不等于外部事实核实，也不自动推进事件结果。"]
+                for entry in entries:
+                    lines.append(
+                        f"候选 {entry['candidate_id']} [{entry['status']}/{entry['reason']}]\n"
+                        f"记忆 {entry['memory_id']}，事件 {entry['episode_id']}\n"
+                        f"来源版本 {entry['source_revision_id']}，关联版本 {entry['revision_id']}"
+                    )
+                    if entry["status"] == "possible":
+                        lines.append(
+                            f"核对后可用：事件 关联确认 {entry['candidate_id']} "
+                            f"我确认记忆 {entry['memory_id']} 属于事件 {entry['episode_id']}"
+                        )
+                if not entries:
+                    lines.append("本次有限范围内没有找到可核验候选，未自动创建正式关联。")
+                if report.get("truncated"):
+                    lines.append("已达到本次候选预算，不代表已遍历全部记忆。")
+                return "\n".join(lines)
+            if command in {"关联确认", "不同事件", "撤销关联"}:
+                identifier, statement = rest.split(maxsplit=1)
+                report = await self.memory.decide_episode_link(
+                    actor,
+                    scope,
+                    identifier,
+                    {"关联确认": "confirm", "不同事件": "reject", "撤销关联": "withdraw"}[command],
+                    statement,
+                    request_event=event_id,
+                    run_id=self.run_id,
+                )
+                return (
+                    f"事件关联状态：{report['status']}；原因：{report.get('reason', 'recorded')}。"
+                    "关联确认仅表示本人确认属于同一事件，不是外部独立验证；未重放情绪或关系。"
+                )
             if command == "查看" and rest and " " not in rest:
                 report = await self.memory.episode(
                     actor, scope, rest, request_event=event_id, run_id=self.run_id
@@ -376,6 +421,13 @@ class ChatService:
                     lines.append("部分阶段已删除或依据失效，未从旧版本恢复其内容。")
                 if report["truncated"]:
                     lines.append("已达到本次查询上限；录入顺序不代表现实时间或因果关系。")
+                for link in report["associations"]["items"]:
+                    lines.append(
+                        f"关联 {link['candidate_id']} [{link['status']}/{link['reason']}]："
+                        f"记忆 {link['memory_id']}，来源版本 {link['source_revision_id']}"
+                    )
+                if report["associations"]["truncated"]:
+                    lines.append("关联清单已达到本次上限。")
                 return "\n".join(lines)
             if command == "新建":
                 topic, separator, body = rest.partition("|")
@@ -420,7 +472,8 @@ class ChatService:
             else:
                 return (
                     "事件命令：新建 主题 | [完整ISO日期，可省略] 本人陈述；"
-                    "进展/结束/结果 事件ID 本人陈述；更正 事件ID 阶段ID 本人陈述；查看 事件ID。"
+                    "进展/结束/结果 事件ID 本人陈述；更正 事件ID 阶段ID 本人陈述；查看 事件ID；"
+                    "候选 记忆ID；关联查看 候选ID；关联确认/不同事件/撤销关联 候选ID 明确本人陈述。"
                 )
             if result["status"] == "denied":
                 return "事件未写入：请核对当前人物、场景、事件ID及来源状态。"

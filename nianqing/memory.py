@@ -441,6 +441,29 @@ class MemoryStore:
             read_episode, self, owner, scope, episode_id, request_event, run_id, limit
         )
 
+    async def episode_candidates(self, owner, scope, memory_id, *, request_event, run_id, limit=5):
+        from .memory_episode_links import discover
+
+        return await asyncio.to_thread(
+            discover, self, owner, scope, memory_id, request_event, run_id, limit
+        )
+
+    async def decide_episode_link(
+        self, owner, scope, candidate_id, action, statement, *, request_event, run_id
+    ):
+        from .memory_episode_links import decide
+
+        return await asyncio.to_thread(
+            decide, self, owner, scope, candidate_id, action, statement, request_event, run_id
+        )
+
+    async def episode_link(self, owner, scope, candidate_id, *, request_event, run_id):
+        from .memory_episode_links import inspect
+
+        return await asyncio.to_thread(
+            inspect, self, owner, scope, candidate_id, request_event, run_id
+        )
+
     async def confirm_claim(self, owner, scope, claim_id, statement, *, request_event, run_id):
         """Trusted message pipeline only; never exposed as a model tool."""
         from .memory_evidence import confirm
