@@ -1,5 +1,7 @@
 # Memory V2 长期记忆基准计划（M0设计，尚未实施）
 
+2026-11-14当前增量：[M3-A2-A旧prepare安全修补](M3-A2-A-prepare-safety.md)单独重跑同一gold22/1k噪声/5重复基准，原M3-A1正式报告及失败反例保持冻结。新报告中的keyword_fair_comparison.prepare_baseline已是修补后的消费入口，不能冒充旧版本数据；口径与结果见[第6节](#6-m3-a2-a修补后独立重跑)和[进度](../../PROGRESS.md)。未扩大到语义、生产或大规模验收。
+
 2026-11-14 M3-A1增量：已新增可复现本地词法/结构化候选基准入口与人工黄金集，范围见[第5节](#5-m3-a1本地候选基准)；标题及下文“尚未实施”保留为M0完整基准设计快照，不能据此覆盖本轮有限实现，也不把本轮小集等同于全部长期/规模验收。基线 `679ec40`（v0.6.0a23），交付v0.6.0a24 / Schema8，无新表、迁移或依赖；测试和正式指标只来自实际运行，见[进度](../../PROGRESS.md)。
 
 M1-B1进度：已增加自动版本/来源/幂等/隐私与真实schema7→8故障迁移测试，具体结果见[进度](../../PROGRESS.md)。这些专项不是下列全部规模、检索质量、冲突或遗忘基准已完成；M2—M4的黄金场景仍保留。
@@ -81,6 +83,8 @@ M3黄金集需消费确切source revision及进展role/eligible/supports_current
 
 ## 5. M3-A1本地候选基准
 
+本节保留M3-A1交付时的实现与失败记录，尤其旧prepare反例及当时下一阶段建议；当前修补见第6节，不倒改[冻结报告](baselines/M3-A1-baseline.json)。
+
 本轮的[`scripts/benchmark_memory_candidates.py`](../../scripts/benchmark_memory_candidates.py)读取人工预标注的[`tests/fixtures/memory_candidates_gold.json`](../../tests/fixtures/memory_candidates_gold.json)，默认1,000条合成噪声、22条黄金查询、5次计分重复。数据与期望在查询前确定，不由候选输出反推答案；固定seed，记录黄金JSON、实际源码、Python/SQLite/jieba及机器信息。只在临时合成SQLite库中构建语料，不使用真实私人聊天或真实QQ/Provider。
 
 仓库根目录复现入口：
@@ -110,3 +114,11 @@ uv run python scripts/benchmark_memory_candidates.py
 候选每路32、总池96、输出1—20、512唯一候选/版本ACL、约2M步SQLite进度采样、750ms执行预算与实际观测分别列出；750ms不含jieba冷启动、线程调度或原Storage._connect最长10秒锁等待，二次核验连接等待也不在其中，不能把p95或预算当端到端硬SLA。query_only+BEGIN读快照，预算耗尽或epoch/settings陈旧时items/events清空；最终零泄露与无写结论只覆盖实际测试，不宣称所有未来并发或外部调用已验证。
 
 该小集冻结M3-A1基础，不验收开放语义、全量事件推理、万/十万规模、压缩、巩固或自然遗忘。下一仅建议M3-A2候选质量、基线、受控融合及消费边界，须新指令；正式恢复关闭、T1-C/D/E暂停、D1—D5及P6—P8/Windows/SSD安全工作继续保留。
+
+## 6. M3-A2-A修补后独立重跑
+
+沿用同一脚本、人工黄金集、seed6790840、1000noise、22查询和5重复，在新的临时合成SQLite中独立运行，不修改黄金或M3-A1-baseline.json。实际结果：**旧prepare同keyword子集R@5=35/45=77.78%（保持），实际返回分母P@5从35/175=20%升至35/75=46.67%；预期空集由0/30变为30/30，来源停用负例5次均不再泄露。修补后旧入口wall p50/p95=2.285/28.402ms（原1.963/4.894ms，新增安全核验有开销）。独立candidates保持R/P@5=105/105=100%、35/35空集、零泄露和零SQL写，wall p50/p95=4.589/14.730ms，SQL p50/p95=3.355/13.480ms；状态digest与源码hash稳定。聚合报告见[M3-A2-A-baseline.json](baselines/M3-A2-A-baseline.json)**。完整回归及消费竞态专项另见进度，基准请求不累计为pytest测试。
+
+新报告的`keyword_fair_comparison.prepare_baseline`调用本轮修补后的prepare；与冻结旧报告比较时，只用相同keyword子集及原P@5实际返回分母、空集和停用来源断言，不拿结构化候选专有样例宣称公平语义超越。无匹配事实为空，不代表正常有限历史也必须为空；基准仍用turns=0隔离事实召回。旧来源失败残留反例保留历史结论，新运行单独判断是否阻断，不能覆盖旧数据。
+
+本轮基准不能证明完整历史引用依赖保护、任意异步竞争或真实外部目的地均已验收。下一M3-A2-B质量与受控融合另行确定门槛，仍须权限、确切版本/硬依赖、C3状态和媒体具体目的地guard；语义重排/压缩、M4及其他安全恢复工作保留。

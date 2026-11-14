@@ -12,6 +12,8 @@
 
 2026-11-14后续增量：[M3-A1多维候选基础与权限前置过滤](M3-A1-candidate-retrieval.md)，基线 `679ec40`（v0.6.0a23），交付 v0.6.0a24 / Schema8。新增统一受信、本地只读候选API及显式管理入口，不替换原prepare或接入聊天回复。FTS关键词、本人类型化关联、准确事件、同精度已知发生时间、显式历史元数据多路去重轮转，最终ACL先于ORDER/LIMIT，保留C3证据及冲突/缺口；无新表、迁移、依赖或语义重排。只读快照及预算/epoch/settings检查不能代替未来出站最终guard。下文六项对照和“未实施”保留各自历史基线，M3当前范围见新增第8节；正式测试与词法基准仅按实际记录报告。
 
+2026-11-14当前增量：[M3-A2-A旧prepare自动召回安全修补](M3-A2-A-prepare-safety.md)，基线 `e1bab45`（v0.6.0a24 / 1532项通过），交付 v0.6.0a25 / Schema8。实际聊天先校验当前版、来源/硬依赖和权限再LIMIT，取消无匹配近期事实回退；相关key标签保留短问题命中，正常有限历史继续原预算。actor/scope/epoch/settings、所选确切版本/依赖与历史在检索后、模型前后、Provider路由await后和提交事务内重核，陈旧中断。原M3-A1多路候选仍未融合，旧报告的失败反例继续作为历史证据；当前范围和下一M3-A2-B门槛见第9节。
+
 目标：以真实经历为核心，形成可追溯的连续事件与长期认知，根据证据修正认知，使记忆合理影响未来行为，同时保持人格连续性。
 
 ## 1. 六项能力与现有代码对照
@@ -95,7 +97,7 @@ C3-D补足有限事件关联的只读进展边界：confirmed成员仍需原sour
 
 M3检索质量、大规模性能和跨场景尚待独立验收，本轮不自动实现。开放语义事件理解、多事件因果、复杂区间与全部状态writer重算是后续优化，不阻塞上述基础入口，也不要求无限扩充C3。M2—M4原规划、巩固/遗忘、正式恢复关闭、T1-C/D/E暂停、D1—D5及P6—P8/Windows/SSD安全工作全部保留。
 
-## 8. M3-A1有限候选与M3-A2入口
+## 8. M3-A1有限候选与当轮M3-A2入口（历史）
 
 M3-A1在统一`MemoryStore.candidates`中核对真实processing actor、原origin_scope及run，提供`记忆 检索/检索人物/检索事件/检索时间/检索历史`显式本地只读命令。原聊天prepare不变。人物只选实际owner的person-kind或当前head上的active about_person及同版evidence；最多两个准确事件UUID，不猜昵称或合并同题。时间只使用已知reported/observed发生时间，day与带时区UTC instant同精度闭区间，不取legacy/received兜底；历史显式开启，仅元数据无旧snippet。各路线形成并集，memory_id+revision_id去重轮转，不语义重排、不提高confidence。
 
@@ -108,3 +110,13 @@ M3-A1在统一`MemoryStore.candidates`中核对真实processing actor、原origi
 正式基准还记录旧prepare在source事件直接设为model_failed、memory残留的合成反例中5次仍返回该记录；正常delete/revoke_source API仍沿原物理清理。本轮不把新候选过滤结论推广为旧自动聊天已修复，M3-A2消费接线前必须解决旧prepare来源过滤与recent fallback质量缺口。
 
 下一小阶段仅建议M3-A2：候选质量、可复现基线、受控融合与消费边界，须用户新指令才实施。普通语义重排、上下文压缩、巩固/自然遗忘、开放事件因果及全writer重算继续保留；正式恢复关闭、T1-C/D/E暂停、D1—D5和P6—P8/跨设备/Windows/SSD安全待办不变，不倒改C1—C3历史阶段范围。
+
+## 9. M3-A2-A修补与M3-A2-B入口
+
+本轮仅收紧旧prepare的实际消费契约，复用EvidenceView/head、_matches、live_event、accessible和媒体检查；普通@shared当前事实保留原来源场景与显式共享语义，缺失/失效head、来源或硬依赖拒绝召回。无关键词/相关标签命中时返回空事实，不借近期记录伪造相关性。泛用事实入口排除媒体依赖，既有显式语音历史及目标Provider路由guard继续保留。
+
+context_valid对检索时所选确切版本、依赖、历史与策略进行多次重核，BEGIN IMMEDIATE内最终拒绝陈旧提交；模型后失效不再提取，固定privacy_revision_changed审计不带正文。正常隐私操作清理owner对话，直接源事件失效阻断该轮；旧dialogue没有完整读取依赖账本，因此不能保证任意历史回复的所有更早引用支持均已核验。已开始的外部调用不可追回，离散检查不授未来永久使用权。
+
+下一建议M3-A2-B候选质量、基线与受控融合，须另行授权；融合必须按原人物/场景权限核验确切版本/硬依赖，保留C3 role/eligible/supports_current/conflict/pending/gap/coverage，媒体消费须具备具体Provider/目的地授权及最终出站guard。候选相关性不提升confidence，事件进展资格也不是普通事实的统一门槛。
+
+M3-A1冻结报告不改，本轮重跑独立记录；小型词法质量不等于开放语义或规模验收。语义重排、压缩、M4分类型巩固/降权/归档/自然遗忘、开放事件因果与全writer重算继续保留。无新表/迁移/依赖/配置，C3/QQ/Schema8保持；正式恢复关闭、T1-C/D/E暂停，D1—D5、P6—P8和安全恢复/跨设备/Windows/SSD任务不变。

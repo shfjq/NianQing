@@ -1,8 +1,22 @@
 # 念晴开发进度
 
-更新日期：2026-11-14（Asia/Shanghai）。本轮基线`679ec40`，启动工作区干净，原GitHub main与基线一致；仅执行Memory V2.1 M3-A1多维候选基础与权限前置过滤。交付v0.6.0a24 / Schema8，原C3与QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
+更新日期：2026-11-14（Asia/Shanghai）。本轮基线`e1bab45`（v0.6.0a24，1532项通过），仅执行Memory V2.1 M3-A2-A旧prepare自动召回安全修补，交付v0.6.0a25 / Schema8。原C3、独立候选与QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 M3-A1 只读多维候选
+## 当前交付：Memory V2.1 M3-A2-A 自动召回安全修补
+
+- 新增memory_recall.RecallView，组合既有EvidenceView/head、_matches、live_event、accessible和媒体规则；先核验当前head、原source event及最多128项硬依赖再召回。普通@shared当前事实保留原origin_scope与显式共享语义，不授历史权限；摘要不能借新版本补形成时的旧证据。
+- FTS和相关槽位标签均先在SQL中授权再排序/LIMIT；最多20词/20条，颜色/饮品及喜好/偏好标签保留短问题命中，居住地和明确近期经历请求按既有槽位/类别查询。无匹配、空查询和无有效词均不recent facts兜底；正常历史沿原轮数/字符预算，失效历史先过滤再LIMIT。媒体依赖事实排除出通用召回，原opt-in语音历史及Provider路由guard保留。
+- context_valid绑定actor/scope/epoch/settings、所选确切版本/依赖及历史，在检索后、service主模型前后、main Provider/媒体路由await后紧邻llm_generate前重核，commit在BEGIN IMMEDIATE内最终检查。检出陈旧时interrupted/privacy_revision_changed，仅固定审计和撤回提示；模型后失效不再提取，最终提交失败不写事实/历史或社会联动，不触发外部动作。
+
+实际测试：**1586 passed、0 failed、0 skipped，166.27秒；其中真实AstrBot框架集成219项、其余本地自动化1367项。保留原1532项并新增46项合成来源安全与8项框架测试，重复专项不累计**。验证使用合成SQLite与真实AstrBot4.29.4配Provider/QQ替身，不代表真实QQ、付费模型或Windows/SSD验收。全仓Ruff及116份Python格式检查通过；51份Markdown/393项本地链接与围栏、uv冻结锁文件离线检查、版本及差异检查通过。仅1条宿主audioop弃用警告。完整命令：`uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m3a2a-final.xml`。回归中修复了明确居住地/近期经历查询与旧Schema6合成夹具兼容；旧测试不再要求无关话题填近期事实，视觉撤权接受提前安全撤回。
+
+基准：沿用原gold22查询、seed6790840、1000noise、5重复，旧[M3-A1基线JSON](docs/memory-v2/baselines/M3-A1-baseline.json)保持不改；本轮单独重跑结果：**旧prepare同keyword子集R@5=35/45=77.78%（保持），实际返回分母P@5从35/175=20%升至35/75=46.67%；预期空集由0/30变为30/30，来源停用负例5次均不再泄露。修补后旧入口wall p50/p95=2.285/28.402ms（原1.963/4.894ms，新增安全核验有开销）。独立candidates保持R/P@5=105/105=100%、35/35空集、零泄露和零SQL写，wall p50/p95=4.589/14.730ms，SQL p50/p95=3.355/13.480ms；状态digest与源码hash稳定。聚合报告见[M3-A2-A-baseline.json](docs/memory-v2/baselines/M3-A2-A-baseline.json)**。新报告的keyword_fair_comparison.prepare_baseline是修补后入口，不冒充旧版本基线；只在同keyword子集按原口径比较，不推导开放语义或规模性能。
+
+历史限制：旧dialogue没有完整读取依赖账本。正常隐私操作沿owner epoch清理对话，直接源事件失效阻断该轮，但无法证明任意旧回复引用的所有更早资料都仍有效；已开始的Provider调用也不能追回已上传资料。详见[M3-A2-A交付](docs/memory-v2/M3-A2-A-prepare-safety.md)。
+
+下一入口建议M3-A2-B候选质量与受控融合，须另行授权；消费需保留权限、确切版本/硬依赖、C3证据状态及具体媒体目的地检查。本轮无新表/迁移/依赖/Provider/配置、候选融合、语义重排、压缩或M4巩固遗忘。D1—D5、P6—P8、T1-C/D/E及安全恢复/跨设备/Windows/SSD任务保留。下列M3-A1失败结果与后续建议保留为当轮历史，不倒改为本轮结果。
+
+## 历史交付：Memory V2.1 M3-A1 只读多维候选
 
 - 新增memory_candidates、显式MemoryStore.candidates及五类原管理命令；FTS5/jieba关键词、实际actor人物/当前about_person、准确事件、明确发生时间及显式历史元数据召回，多路并集轮转，按memory_id+revision去重。原prepare与自动聊天未替换，未实现语义重排/新模型调用。
 - 当前/冻结ACL、来源、硬依赖、媒体及C2权限在每路最终WHERE中先核验后ORDER/LIMIT；廉价结构化维度先MATERIALIZED选择ID且不提前LIMIT，防无权高排名行挤占名额，也避免1k无关noise先耗ACL预算。原C3关联_rows新增受控view hook，默认旧行为不变；stage_summary抽原已有纯阶段算法两路复用，C3-D内部capture_entries索引避免公开20条截断冲突丢失，公开事件仍≤20。

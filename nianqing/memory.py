@@ -78,6 +78,11 @@ class DialogueContext:
     speech_sources: list[str] = field(default_factory=list)
     epoch: int = 0
     memories: list[dict] = field(default_factory=list)
+    recall_state: dict = field(default_factory=dict, repr=False)
+
+
+class MemoryContextChanged(Exception):
+    """The permissions or evidence of a prepared model prompt have changed."""
 
 
 def tokenize(text: str) -> str:
@@ -522,64 +527,84 @@ class MemoryStore:
         chars: int,
         include_speech=False,
     ):
-        from .memory_evidence import accessible
+        from .memory_recall import RecallView, policy
 
-        terms = list(dict.fromkeys(tokenize(prompt).split()))[:20]
-        query = " OR ".join('"' + term.replace('"', '""') + '"' for term in terms if len(term) >= 2)
+        terms = [term for term in dict.fromkeys(tokenize(prompt).split()) if len(term) >= 2][:20]
+        query = " OR ".join('"' + term.replace('"', '""') + '"' for term in terms)
         conn = self.store._connect()
         try:
             conn.execute("BEGIN")
+            view = RecallView(conn, owner, scope, self.settings)
+            conn.create_function("recall_visible", 1, view.visible)
+            conn.create_function(
+                "recall_dialogue",
+                1,
+                lambda event: view.dialogue(event, include_speech) is not None,
+            )
+            limit = max(0, min(limit, 20))
+            # Validate the current ACL, source and exact version before LIMIT.
+            bounds = """m.owner=? AND m.scope IN (?,?)
+                AND m.epistemic IN ('reported','observed') AND recall_visible(m.id)
+                AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local
+                  WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind
+                    AND local.key=m.key AND recall_visible(local.id)))"""
+            args = (owner, scope, SHARED, SHARED, scope)
             memories = []
-            if query:
+            if query and limit:
                 memories = [
                     dict(row)
                     for row in conn.execute(
-                        "SELECT m.* FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND m.owner=? AND m.scope IN (?,?) AND m.epistemic IN ('reported','observed') AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind AND local.key=m.key)) ORDER BY bm25(memory_fts), m.updated_at DESC LIMIT ?",
-                        (query, owner, scope, SHARED, SHARED, scope, limit),
+                        "SELECT m.* FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id "
+                        "WHERE memory_fts MATCH ? AND "
+                        + bounds
+                        + " ORDER BY bm25(memory_fts), m.updated_at DESC LIMIT ?",
+                        (query, *args, limit),
                     )
                 ]
-            if not memories:
-                # Recent authorized facts provide bounded fallback for short/anaphoric questions.
-                memories = [
-                    dict(row)
-                    for row in conn.execute(
-                        "SELECT m.* FROM memories m WHERE m.owner=? AND m.scope IN (?,?) AND m.epistemic IN ('reported','observed') AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind AND local.key=m.key)) ORDER BY m.updated_at DESC LIMIT ?",
-                        (owner, scope, SHARED, SHARED, scope, limit),
-                    )
-                ]
-            memories = [row for row in memories if accessible(conn, owner, scope, row["id"])]
+            # Existing slot labels keep short questions (颜色/饮品/喜好)
+            # relevant without filling the prompt with unrelated recent facts.
+            if terms and len(memories) < limit:
+                matches = ["instr(m.key,?)>0" for _ in terms]
+                if {"喜好", "偏好"}.intersection(terms):
+                    matches.append("m.key LIKE 'preference:%'")
+                if re.search(r"居住地|住哪里|住哪|住所", prompt):
+                    matches.append("m.key IN ('residence','person:residence','fact:residence')")
+                if "近期经历" in prompt:
+                    matches.append("m.kind IN ('recent_event','self_experience')")
+                seen = {row["id"] for row in memories}
+                for row in conn.execute(
+                    "SELECT m.* FROM memories m WHERE ("
+                    + " OR ".join(matches)
+                    + ") AND "
+                    + bounds
+                    + " ORDER BY m.updated_at DESC,m.id LIMIT ?",
+                    (*terms, *args, limit),
+                ):
+                    if row["id"] not in seen:
+                        memories.append(dict(row))
+                        seen.add(row["id"])
+                    if len(memories) == limit:
+                        break
             history = []
             speech_sources = []
+            history_state = []
             used = 0
             if turns:
                 for row in conn.execute(
-                    "SELECT event_id,prompt,response FROM dialogue WHERE owner=? AND scope=? ORDER BY at DESC,event_id DESC LIMIT ?",
+                    "SELECT event_id,prompt,response FROM dialogue WHERE owner=? AND scope=? "
+                    "AND recall_dialogue(event_id) ORDER BY at DESC,event_id DESC LIMIT ?",
                     (owner, scope, turns),
                 ):
-                    # Visual replies can quote local-only image interpretations.
-                    # Keep them out of later generic/cloud prompts rather than
-                    # silently changing their source permission into plain text.
-                    if conn.execute(
-                        "SELECT 1 FROM memories WHERE owner=? AND source_event=? AND kind='context' AND key LIKE 'vision:%'",
-                        (owner, row["event_id"]),
-                    ).fetchone():
+                    checked = view.dialogue(row["event_id"], include_speech)
+                    if checked is None:
                         continue
-                    sources = [
-                        r[0]
-                        for r in conn.execute(
-                            "SELECT id FROM memories WHERE owner=? AND origin_scope=? AND source_event=? AND kind='context' AND key LIKE 'speech:%'",
-                            (owner, scope, row["event_id"]),
-                        )
-                    ]
-                    # Generic autonomous snapshots must not upload local speech through
-                    # dialogue history. Only the guarded chat path opts in.
-                    if sources and not include_speech:
-                        continue
+                    _, sources, source_state = checked
                     size = len(row["prompt"]) + len(row["response"])
                     if used + size > chars:
                         break
                     used += size
                     speech_sources.extend(sources)
+                    history_state.append({"row": dict(row), "sources": source_state})
                     history[0:0] = [
                         {"role": "user", "content": row["prompt"]},
                         {"role": "assistant", "content": row["response"]},
@@ -607,6 +632,14 @@ class MemoryStore:
                 epoch=self._epoch(conn, owner),
                 memories=recall,
                 speech_sources=speech_sources,
+                recall_state={
+                    "owner": owner,
+                    "scope": scope,
+                    "policy": policy(self.settings),
+                    "memories": {row["id"]: view.snapshot(row["id"]) for row in memories},
+                    "history": history_state,
+                    "include_speech": include_speech,
+                },
             )
             conn.commit()
             return result
@@ -616,18 +649,72 @@ class MemoryStore:
     async def prepare(
         self, owner, scope, prompt, limit=6, turns=6, chars=8000, *, include_speech=False
     ) -> DialogueContext:
-        return await asyncio.to_thread(
+        result = await asyncio.to_thread(
             self._prepare, owner, scope, prompt, limit, turns, chars, include_speech
         )
+        if not await self.context_valid(owner, scope, result):
+            raise MemoryContextChanged
+        return result
+
+    def _context_valid(self, conn, owner, scope, context):
+        from .memory_recall import RecallView, policy
+
+        state = context.recall_state
+        if (
+            not state
+            or state["owner"] != owner
+            or state["scope"] != scope
+            or self._epoch(conn, owner) != context.epoch
+            or state["policy"] != policy(self.settings)
+        ):
+            return False
+        view = RecallView(conn, owner, scope, self.settings)
+        for identifier, snapshot in state["memories"].items():
+            if not view.visible(identifier) or view.snapshot(identifier) != snapshot:
+                return False
+        for original in state["history"]:
+            checked = view.dialogue(original["row"]["event_id"], state["include_speech"])
+            if (
+                checked is None
+                or checked[0] != original["row"]
+                or checked[2] != original["sources"]
+            ):
+                return False
+        return True
+
+    def _check_context(self, owner, scope, context):
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN")
+            return self._context_valid(conn, owner, scope, context)
+        finally:
+            conn.close()
+
+    async def context_valid(self, owner, scope, context):
+        """Recheck a legacy prompt immediately before/after an async consumer."""
+        return await asyncio.to_thread(self._check_context, owner, scope, context)
 
     def _commit_turn(
-        self, owner, scope, event_id, prompt, response, drafts, epoch, turns, chars, on_commit=None
+        self,
+        owner,
+        scope,
+        event_id,
+        prompt,
+        response,
+        drafts,
+        epoch,
+        turns,
+        chars,
+        on_commit=None,
+        context=None,
     ):
         conn = self.store._connect()
         privacy_intents = []
         try:
             conn.execute("BEGIN IMMEDIATE")
-            if self._epoch(conn, owner) != epoch:
+            if self._epoch(conn, owner) != epoch or (
+                context is not None and not self._context_valid(conn, owner, scope, context)
+            ):
                 conn.rollback()
                 return False
             now = utc_now()
@@ -825,6 +912,7 @@ class MemoryStore:
         turns=6,
         chars=8000,
         on_commit=None,
+        context=None,
     ):
         return await asyncio.to_thread(
             self._commit_turn,
@@ -838,6 +926,7 @@ class MemoryStore:
             turns,
             chars,
             on_commit,
+            context,
         )
 
     def _delete(self, owner, scope, memory_id, *, source_revoked=False):

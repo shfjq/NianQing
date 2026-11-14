@@ -122,7 +122,7 @@ async def test_p62_revoking_cloud_after_analysis_prevents_cloud_reply(loaded_plu
     results = await runtime.dispatch(event)
     cloud = runtime.providers.providers["configured-model"]
     assert len(cloud.vision_calls) == 1 and cloud.calls == []
-    assert "未完成" in results[0]
+    assert "未完成" in results[0] or "本次结果已撤回" in results[0]
     actor, scope = dialogue_keys(event)
     assert await plugin.service.memory.list(actor, scope) == []
 

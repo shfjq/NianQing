@@ -641,7 +641,7 @@ async def test_p3_all_dialogue_layers_reach_official_provider_and_change_reply(l
 
     provider.responder = combined_response
     scheduler = await official_pipeline(runtime)
-    reply_event = runtime.event("/念晴 谢谢你，我们接着聊", message_id="p3-combined-reply")
+    reply_event = runtime.event("/念晴 谢谢你，我们接着聊乌龙茶", message_id="p3-combined-reply")
     reply_event.is_at_or_wake_command = False
     await scheduler.execute(reply_event)
     assert reply_event.sent_texts == [

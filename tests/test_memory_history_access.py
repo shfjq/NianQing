@@ -132,7 +132,9 @@ async def test_ordinary_prepare_never_recalls_authorized_historical_content(repo
     context = await repository.memory.prepare(OWNER, PRIVATE, SECRET)
     assert SECRET not in context.memory_prompt
     assert SECRET not in str(context.history)
-    assert "咖啡" in context.memory_prompt
+    assert context.memories == []  # No unrelated current fact replaces an old-secret match.
+    current = await repository.memory.prepare(OWNER, PRIVATE, "咖啡")
+    assert "咖啡" in current.memory_prompt and SECRET not in current.memory_prompt
 
 
 async def test_history_permissions_and_versions_persist_across_restart(repository):

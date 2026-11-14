@@ -15,6 +15,7 @@ from .emote_send import EmoteSendService
 from .memory import (
     DialogueContext,
     Extraction,
+    MemoryContextChanged,
     MemoryDraft,
     MemoryStore,
     ambiguous_statement,
@@ -186,6 +187,8 @@ class ChatService:
                 visual = await inspect_visual(context) if inspect_visual is not None else None
                 if visual is not None:
                     context.visual_prompt = self.vision.prompt(visual)
+                if not await self.memory.context_valid(actor, scope, context):
+                    raise MemoryContextChanged
                 async with asyncio.timeout(self.settings.model_timeout_seconds):
                     if generate_contextual is not None:
                         reply = Reply(text=await generate_contextual(context)).text
@@ -193,6 +196,10 @@ class ChatService:
                         reply = Reply(text=await generate()).text
                     else:
                         raise ValueError("No model adapter")
+                # Do not upload stale known_memories to extraction, nor commit
+                # a reply whose evidence was withdrawn during generation.
+                if not await self.memory.context_valid(actor, scope, context):
+                    raise MemoryContextChanged
                 drafts = []
                 if self.settings.automatic_extraction:
                     drafts = rule_extract(prompt)
@@ -304,10 +311,14 @@ class ChatService:
                     self.settings.context_turns,
                     self.settings.context_max_chars,
                     on_commit=commit_social,
+                    context=context,
                 )
                 if not committed:
                     await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
                     return "记忆权限或内容已变化，本次结果已撤回，请重新发送。"
+            except MemoryContextChanged:
+                await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
+                return "记忆权限或内容已变化，本次结果已撤回，请重新发送。"
             except asyncio.CancelledError:
                 await self.store.finish(event_id, "interrupted", "cancelled_no_replay")
                 raise

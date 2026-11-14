@@ -590,6 +590,7 @@ def source_manifest():
     paths = (
         "nianqing/storage.py",
         "nianqing/memory.py",
+        "nianqing/memory_recall.py",
         "nianqing/memory_candidates.py",
         "nianqing/memory_versions.py",
         "nianqing/memory_query.py",
@@ -866,7 +867,7 @@ async def benchmark(args):
                 "latency": "instrumented perf_counter wall time including thread dispatch, SQLite, ACL, C3 progress, SQL trace and VM observer; same observer for candidate and baseline; request claim/finish and scoring excluded; one full warmup pass",
                 "sql_latency": "use implementation diagnostics if present; wall time is not substituted for its SQL-only 750ms budget",
                 "VM": "external progress-handler callback sampled lower bound; residual work accumulates across statements/handler resets; no exact instruction count or tight total-error bound is claimed",
-                "baseline": "old prepare(limit=5,turns=0), keyword family only, same corpus/query/gold, including prepare's existing recency fallback when FTS returns nothing; no history/person/event/time comparisons or requirements for new candidate-only C3 metadata fields",
+                "baseline": "installed legacy prepare(limit=5,turns=0), keyword family only, same corpus/query/gold; M3-A2-A removes its unrelated recency fallback and adds source/version checks (the archived M3-A1 report predates this repair); no history/person/event/time comparisons or requirements for new candidate-only C3 metadata fields",
                 "unauthorized_leaks": "number of forbidden corpus aliases whose exact memory/revision ID or unique secret marker appears anywhere in a response, including event progress, summed over scored queries/repeats",
             },
             "configured_budgets": {

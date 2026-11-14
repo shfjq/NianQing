@@ -18,6 +18,7 @@ from .nianqing.audio import AudioPolicy, AudioRejected, bounded_qq_audio_fetch, 
 from .nianqing.config import Settings
 from .nianqing.host_bridge import TrustedMessageBridge
 from .nianqing.images import ImagePolicy, ImageRejected, bounded_qq_fetch, extract_images
+from .nianqing.memory import MemoryContextChanged
 from .nianqing.service import ChatService
 from .nianqing.speech import AstrBotSpeechBackend, SpeechUnavailable
 from .nianqing.storage import Storage
@@ -424,6 +425,8 @@ class NianQingPlugin(Star):
                 source_ids=dialogue.speech_sources,
             ):
                 raise SpeechUnavailable("speech_history_route_denied")
+            if not await self.service.memory.context_valid(actor, scope, dialogue):
+                raise MemoryContextChanged
             response = await self.context.llm_generate(
                 chat_provider_id=provider_id,
                 prompt=dialogue.input_prompt or str(question),
