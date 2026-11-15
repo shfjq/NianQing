@@ -295,7 +295,7 @@ async def test_owner_scope_deleted_and_revoked_sources_stay_isolated_after_resta
     assert fact_ids(context) == retrieved_ids(context) == {own}
     assert not {deleted, revoked} & retrieved_ids(context)
     with reopened.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         integrity_check(conn)
 
 

@@ -16,7 +16,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import uuid4
 
-from . import memory_v2, memory_versions
+from . import dialogue_reads, memory_v2, memory_versions
 from .memory import MemoryStore
 from .privacy_journal import JournalError
 from .privacy_registry import binding, ensure
@@ -82,13 +82,17 @@ def _verify_database(path, ledger_id):
     conn = _connect_readonly(path)
     try:
         conn.row_factory = sqlite3.Row
-        if conn.execute("PRAGMA user_version").fetchone()[0] != 8:
+        schema = conn.execute("PRAGMA user_version").fetchone()[0]
+        if schema not in {8, 9}:
             raise RecoveryError("backup_schema_unsupported")
         memory_v2.integrity_check(conn, check_capture_scope=False)
         memory_versions.integrity_check(conn)
+        if schema == 9:
+            dialogue_reads.integrity_check(conn)
         _fts_check(conn)
         if binding(conn) != ledger_id:
             raise RecoveryError("backup_lineage_mismatch")
+        return schema
     finally:
         conn.close()
 
@@ -117,10 +121,10 @@ class RecoveryManager:
             conn.execute("BEGIN IMMEDIATE")
             ledger_id = ensure(conn, self.store.privacy_journal)
             self.store._backup(destination)
-            _verify_database(destination, ledger_id)
+            schema = _verify_database(destination, ledger_id)
             with destination.open("rb") as stream:
                 os.fsync(stream.fileno())
-            record = self.store.privacy_journal.backup(_digest(destination), schema=8)
+            record = self.store.privacy_journal.backup(_digest(destination), schema=schema)
             manifest = {
                 "format": 1,
                 "backup_id": record["event_id"],
@@ -176,7 +180,8 @@ class RecoveryManager:
         created_at = datetime.fromisoformat(manifest["created_at"])
         if created_at > datetime.now(UTC) + timedelta(minutes=5):
             raise RecoveryError("backup_creation_time_in_future")
-        _verify_database(backup, trusted_checkpoint["ledger_id"])
+        if _verify_database(backup, trusted_checkpoint["ledger_id"]) != manifest["schema"]:
+            raise RecoveryError("backup_schema_metadata_mismatch")
         return manifest
 
     def _prepare_restore(self, backup, destination, trusted_checkpoint):

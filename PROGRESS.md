@@ -1,8 +1,26 @@
 # 念晴开发进度
 
-更新日期：2026-11-15（Asia/Shanghai）。本轮基线`5bdca21`（v0.6.0a27，1659项通过），执行Memory V2.1 M3-A2-D1通用词误召与相关性准入修补，交付v0.6.0a28 / Schema8，无迁移。默认`memory_fusion_enabled=False`，显式`fuse=False`及原旧prepare行为保持，正式恢复关闭，T1-C/D/E暂停。
+更新日期：2026-11-15（Asia/Shanghai）。本轮基线`101c5f6`（v0.6.0a28 / Schema8，完整回归1707项通过），仅执行Memory V2.1 M3-A2-D2-A聊天历史读取依赖账本基础，交付v0.6.0a29 / Schema9。融合继续默认关闭，正式恢复激活关闭，T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 M3-A2-D1 相关性准入修补
+## 当前交付：Memory V2.1 M3-A2-D2-A 读取依赖账本基础
+
+新增`dialogue_reads.py`与三张同库元数据表：`dialogue_read_receipts`绑定回复event/人物/scope/状态/UTC提交时间及覆盖缺口，`dialogue_memory_reads`记录实际提交记忆与确切revision/source event及direct、hard_dependency、event_evidence、inherited角色，`dialogue_history_reads`绑定实际消费历史event及其已有账本状态。只保存ID/状态等必要元数据，不复制正文、媒体、路径、API Key或模型推理；RAM内上下文绑定摘要不落库。
+
+`MemoryStore.capture_reads`在生成前冻结已通过原权限/版本检查的上下文，ChatService在调用上下文适配器前接线，`commit_turn`在原事务中保存回执与回复；本轮更新记忆后仍保留生成时旧revision，不在提交时猜当前head。`turns=0`或回复超历史保留预算仍可登记；重复事件沿原turn receipt幂等，失败事务不留下独立账本。最终选入资料与事件投影依据分别记录，未选/超预算候选不登记为直接读取。实际使用仅指交给生成适配器，不证明模型内部注意力或引用；无context的`generate()`及未观测提交不假定使用全部prepare候选。
+
+Schema9仅追加账本，不修改已发布7/8迁移；升级前复用可靠SQLite备份与完整性核验，异常回滚，旧程序拒读新Schema。原dialogue逐条标`legacy_unknown`且不补造依赖，不清空历史/事实/版本。当前有限历史消费仍沿原机制；可确认上游版本以`inherited/via_event`保存，未知、缺失或部分依赖明确保留，尚未进行上游完整实时重核。persona/social/activity/vision/speech等渲染输入尚无完整精确回执时记`auxiliary_inputs_untracked`，整体为`partial`，不能声称全系统读取链完整。
+
+实际测试：**1767 passed、0 failed、0 skipped，211.57秒；其中真实AstrBot4.29.4框架集成249项，其余本地自动化1518项。原1707项完整保留重跑，新增31项读取账本、9项真实Schema8→9迁移、12项备份/删除登记兼容及8项框架，共60项；专项与重复复验不叠加为全套数量。仅1条既有audioop弃用警告**。全套命令：`uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-d2a-final-full.xml`。专项组合168项、后续4个旧夹具与恢复专项16项另过；早期中断及非最终全套不冒充完整通过。
+
+完整回归先发现4个旧Schema重建夹具仍留有新增表，现只在共用测试teardown移除9扩展，生产迁移未因此改写；既有测试仅适配当前Schema断言、未知未来版本负例，原事实/权限/状态断言与三份黄金答案保持。原D2已知风险测试及观察脚本逐字节保留：其通过只表示仍可复现，不是安全修复。所有新增数据库、媒体与身份均为合成，框架配Provider/QQ替身，无真实QQ、付费服务或Windows/SSD验收。
+
+检查：全仓Ruff及132份Python格式、uv冻结锁文件离线校验、AST、版本a29/default-off、55份Markdown/481项本地链接及围栏与git差异检查通过。旧Schema1—8迁移正文、C3/RecallView/fusion、人格/情绪/关系/目标及QQ适配运行代码保持；原gold与历史基准不覆盖，本轮未重新测量D1质量/延迟，不把历史指标当新跑数。
+
+原C/D1黄金集与基准不改，原D2风险复现测试和脚本保留：A raw source无epoch失效后，B引用A却无新memory的旧回复仍可能进入history；本轮登记不等于全面失效传播。正常delete/revoke的既有清理与原source/epoch/确切版本/隐私/媒体guard保留；风险仍可复现不能记作隐私验收通过。下一优先仅建议独立M3-A2-D2-B：读取依赖闭包当前核验、未知旧历史保守拒绝/过滤、纠错/撤销/隐私删除传播、并发与恢复兼容及无新memory引用场景。详细范围见[D2-A交付与D2-B门槛](docs/memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)。无真实QQ、付费模型或Windows/SSD验收；不默认开启融合，不启用正式恢复，不进入D2-B、M3-B/C或M4。原D1—D5、P6—P8、T1-C/D/E与安全恢复计划继续保留。以下D1及更早正文与数字保留历史语义。
+
+D1历史记录：更新日期：2026-11-15（Asia/Shanghai）。本轮基线`5bdca21`（v0.6.0a27，1659项通过），执行Memory V2.1 M3-A2-D1通用词误召与相关性准入修补，交付v0.6.0a28 / Schema8，无迁移。默认`memory_fusion_enabled=False`，显式`fuse=False`及原旧prepare行为保持，正式恢复关闭，T1-C/D/E暂停。
+
+## 历史交付：Memory V2.1 M3-A2-D1 相关性准入修补
 
 新增纯词法模块`memory_relevance.py`，逐请求将“记录/资料/信息”等包装弱词与具体主题、引号/书名号中的字面名称、原槽位和类别分开。相邻主题保留完整词组，组内分词证据合取、多独立主题之间取并集，不把整个问题强制改成全词AND；任意free-form key或容器UUID不作正文证据。`assess`区分`explicit/weak/insufficient`，只有明确相关准入，弱匹配和主题不足不填近期事实、不猜历史主题。“记录”不是全局子串黑名单，记录仪、历史学习、病历/实验记录和《记录》等真实主题或名称仍保留。纯颜色/饮品/居住地/喜好/近期经历短问继续兼容，带额外主题的偏好/槽位问题仍须主题证据。
 

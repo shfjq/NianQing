@@ -614,7 +614,7 @@ async def test_restart_preserves_exact_candidates_and_schema8(repository):
         after["events"], sort_keys=True
     )
     with restarted.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         integrity_check(conn)
 
 

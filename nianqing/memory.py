@@ -79,6 +79,7 @@ class DialogueContext:
     epoch: int = 0
     memories: list[dict] = field(default_factory=list)
     recall_state: dict = field(default_factory=dict, repr=False)
+    read_receipt: object = field(default=None, repr=False)
     retrieval: dict = field(default_factory=lambda: {"status": "legacy"})
 
 
@@ -737,6 +738,24 @@ class MemoryStore:
         """Recheck a legacy prompt immediately before/after an async consumer."""
         return await asyncio.to_thread(self._check_context, owner, scope, context)
 
+    def _capture_reads(self, owner, scope, context, contextual):
+        from .dialogue_reads import freeze
+
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN")
+            if not self._context_valid(conn, owner, scope, context):
+                raise MemoryContextChanged
+            context.read_receipt = freeze(
+                conn, owner, scope, context, contextual=contextual, settings=self.settings
+            )
+        finally:
+            conn.close()
+
+    async def capture_reads(self, owner, scope, context, *, contextual=True):
+        """Freeze submitted inputs, not candidates or inferred model attention."""
+        await asyncio.to_thread(self._capture_reads, owner, scope, context, contextual)
+
     def _commit_turn(
         self,
         owner,
@@ -770,6 +789,11 @@ class MemoryStore:
             if turn_seen(conn, event_id):
                 conn.commit()
                 return True
+            from .dialogue_reads import persist
+
+            # Freeze uses pre-generation versions; writes below can legitimately
+            # revise those same memories. This shares the reply's transaction.
+            persist(conn, owner, scope, event_id, context, now)
             conn.execute("INSERT OR IGNORE INTO persons VALUES(?,?)", (owner, now))
             corrected = False
             pending_ids = []

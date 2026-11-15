@@ -1,6 +1,10 @@
 # 念晴架构与边界
 
-2026-11-15当前增量为[Memory V2.1 M3-A2-D1相关性准入](memory-v2/M3-A2-D1-relevance-admission.md)，基线`5bdca21`（v0.6.0a27 / 1659项通过），交付v0.6.0a28 / Schema8。纯模块`memory_relevance.py`按请求拆分包装弱词、相邻主题词组、字面名称与旧slots/categories，主题组内证据合取、独立主题OR；仅`explicit`准入，`weak/insufficient`不填近期资料。任意key/容器UUID不作正文依据；通用词按查询角色处理，不全局封禁“记录”等子串，真实复合主题和字面名称保留。
+2026-11-15当前增量为[Memory V2.1 M3-A2-D2-A读取依赖账本基础](memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)，基线`101c5f6`（v0.6.0a28 / Schema8），交付v0.6.0a29 / Schema9。复用原MemoryStore精确快照、来源权限和事务，新增元数据回执、记忆版本读取及历史消息读取三表；生成前冻结实际交给上下文适配器的输入，随回复原子提交。候选池不等于实际读取，事件投影依据与正文读取分角色；无context适配器或未观测输入不伪记为完整。
+
+Schema9只追加迁移与索引，原表、ID、版本、权限和已发布迁移保留，升级前沿原机制备份/核验，失败回滚；旧dialogue标`legacy_unknown`且不补造来源。新历史依赖记录可继承可确认的精确版本，但未知上游和未具备回执的persona/social/activity/多模态渲染仍标`partial`。本轮不启用完整失效传播或旧历史过滤，不能称历史隐私问题已解决；原风险复现保留。D2-B须独立验收当前权限/精确版本闭包、旧数据保守消费、撤销删除传播、并发与恢复边界。实际测试见[进度](../PROGRESS.md)。融合默认关闭、QQ适配层不变、正式恢复关闭，M3-B/C、M4及原D/P/T安全待办保留。以下D1及更早范围是历史记录。
+
+2026-11-15历史增量为[Memory V2.1 M3-A2-D1相关性准入](memory-v2/M3-A2-D1-relevance-admission.md)，基线`5bdca21`（v0.6.0a27 / 1659项通过），交付v0.6.0a28 / Schema8。纯模块`memory_relevance.py`按请求拆分包装弱词、相邻主题词组、字面名称与旧slots/categories，主题组内证据合取、独立主题OR；仅`explicit`准入，`weak/insufficient`不填近期资料。任意key/容器UUID不作正文依据；通用词按查询角色处理，不全局封禁“记录”等子串，真实复合主题和字面名称保留。
 
 仅融合启用时先以主题检索候选和旧prepare补集，避免弱词占用有界名额；默认`memory_fusion_enabled=False`及显式`fuse=False`逐字保持原路线。纯短槽位继续兼容，额外主题不能仅凭偏好/槽位绕过准入。公开`retrieval.items`相关性级别/依据与当前请求拒绝计数仅说明词法相关性，不提高事实confidence；不新增query持久化或全局缓存。原来源/确切版本、epoch/settings、支持与事件投影、媒体目的地、C3和模型前后/commit guard保留，无新排序、语义推理、表或迁移。实际回归与独立报告见[进度](../PROGRESS.md)。
 

@@ -191,6 +191,9 @@ class ChatService:
                     context.visual_prompt = self.vision.prompt(visual)
                 if not await self.memory.context_valid(actor, scope, context):
                     raise MemoryContextChanged
+                await self.memory.capture_reads(
+                    actor, scope, context, contextual=generate_contextual is not None
+                )
                 async with asyncio.timeout(self.settings.model_timeout_seconds):
                     if generate_contextual is not None:
                         reply = Reply(text=await generate_contextual(context)).text

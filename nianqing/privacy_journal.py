@@ -66,7 +66,7 @@ class _Record(_Model):
     event_id: str = Field(pattern=_UUID_PATTERN)
     kind: Literal["intent", "completed", "backup", "backup_revoked"]
     at: str = Field(min_length=1, max_length=40)
-    schema_version: Literal[8] = Field(alias="schema")
+    schema_version: Literal[8, 9] = Field(alias="schema")
     owner: str = Field(max_length=1024)
     targets: list[_Target] = Field(max_length=1024)
     action: str = Field(pattern=r"^[a-z][a-z0-9_]{0,63}$")
@@ -199,7 +199,10 @@ class PrivacyJournal:
                     or intent["kind"] != "intent"
                     or event_id in completed
                     or record["details"]
-                    or any(record[key] != intent[key] for key in ("owner", "targets", "action"))
+                    or any(
+                        record[key] != intent[key]
+                        for key in ("owner", "targets", "action", "schema")
+                    )
                 ):
                     raise JournalError("Invalid completion metadata")
                 completed.add(event_id)
@@ -231,6 +234,7 @@ class PrivacyJournal:
                     or record["targets"]
                     or record["details"]
                     or record["action"] != "backup_revoked"
+                    or record["schema"] != backup["schema"]
                 ):
                     raise JournalError("Invalid backup revocation metadata")
                 revoked.add(event_id)
@@ -373,6 +377,7 @@ class PrivacyJournal:
                 owner=intent["owner"],
                 targets=intent["targets"],
                 action=intent["action"],
+                schema=intent["schema"],
             )
 
     def backup(self, sha256, schema=8) -> dict:
@@ -390,10 +395,17 @@ class PrivacyJournal:
         with self._lock:
             document = self._read()
             records = document["records"]
-            if not any(r["event_id"] == backup_id and r["kind"] == "backup" for r in records):
+            backup = next(
+                (r for r in records if r["event_id"] == backup_id and r["kind"] == "backup"), None
+            )
+            if backup is None:
                 raise JournalError("Unknown backup operation")
             if any(r["event_id"] == backup_id and r["kind"] == "backup_revoked" for r in records):
                 return
             self._append(
-                document, event_id=backup_id, kind="backup_revoked", action="backup_revoked"
+                document,
+                event_id=backup_id,
+                kind="backup_revoked",
+                action="backup_revoked",
+                schema=backup["schema"],
             )

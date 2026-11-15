@@ -55,6 +55,9 @@ def ensure(conn, journal):
 def intent(conn, journal, ids, owner, action):
     if not conn.in_transaction:
         raise JournalError("privacy_intent_requires_transaction")
+    schema = conn.execute("PRAGMA user_version").fetchone()[0]
+    if schema not in {8, 9}:
+        raise JournalError("privacy_schema_unsupported")
     ensure(conn, journal)
     targets = []
     for identifier in sorted(set(ids)):
@@ -63,7 +66,7 @@ def intent(conn, journal, ids, owner, action):
             targets.append({"memory_id": identifier, "owner": row[0]})
     if not targets:
         return None
-    event_id = journal.intent(owner, targets, action)
+    event_id = journal.intent(owner, targets, action, schema=schema)
     # This marker commits atomically with the existing deletion/state withdrawal.
     conn.execute(
         "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,'privacy_applied',?,?)",

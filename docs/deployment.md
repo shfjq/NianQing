@@ -1,6 +1,14 @@
-# 安装、配置与 Memory V2.1 M3-A2-D1 兼容验收
+# 安装、配置与 Memory V2.1 M3-A2-D2-A 兼容验收
 
-当前[M3-A2-D1相关性准入](memory-v2/M3-A2-D1-relevance-admission.md)目标v0.6.0a28 / Schema8，基线`5bdca21`（v0.6.0a27 / 1659项通过），无新配置、迁移、依赖或Provider。`memory_fusion_enabled=false`、原4000字符与独立历史预算保持；默认关闭及显式`fuse=False`走原旧prepare。仅人工开启融合时使用按请求分析的主题/字面名称/旧短槽位准入，包装弱词或主题不足返回空长期资料，相关性标记不提高事实置信度，也不授予新的来源或上传权限。
+当前[D2-A读取依赖账本基础](memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)交付v0.6.0a29 / Schema9，基线`101c5f6`。无新Provider、付费服务、QQ连接或配置开关；`memory_fusion_enabled=false`、原候选/提示/历史预算保持。新回复生成前捕获提交给上下文适配器的读取元数据，随回复事务提交；旧历史与其他无完整回执的输入不会被猜测补成确定依赖。
+
+升级现有数据库时，沿Storage原机制先取得已提交WAL内容的一致SQLite备份并做完整性/原Schema核验，再在同一升级事务追加Schema9账本。原记忆ID、来源、版本、FTS和旧dialogue保留，已有对话仅加`legacy_unknown`回执，不复制私人正文。备份或迁移核验异常应停止升级；旧程序不能安全读取Schema9，不能仅降低`user_version`回滚，需使用真正的升级前备份及匹配旧程序，并遵守独立删除登记和隔离恢复边界。正式恢复激活仍关闭，本轮没有授予覆盖生产库的入口。
+
+独立删除登记、privacy registry和隔离恢复仅兼容已知Schema8/9并按实际版本核验；Schema9隔离副本另核账本完整性，未知未来Schema拒绝。可信最新检查点和隔离标记不放宽，正式恢复切换仍关闭。
+
+账本的`recorded`只描述已观测长期资料/历史输入登记范围，不证明模型注意力、外部投递、事实真实性或所有辅助模块来源完整。`partial/legacy_unknown`须保留不确定性；D2-A尚未启用历史依赖全面重核/失效传播，原风险仍在，不能据此在真实QQ或私人/付费模型上开启融合。后续D2-B先验收未知历史保守消费和来源/版本闭包，再独立决定启用范围。回归及实际限制见[进度](../PROGRESS.md)，以下D1及更早说明保持为历史。
+
+历史[M3-A2-D1相关性准入](memory-v2/M3-A2-D1-relevance-admission.md)目标v0.6.0a28 / Schema8，基线`5bdca21`（v0.6.0a27 / 1659项通过），无新配置、迁移、依赖或Provider。`memory_fusion_enabled=false`、原4000字符与独立历史预算保持；默认关闭及显式`fuse=False`走原旧prepare。仅人工开启融合时使用按请求分析的主题/字面名称/旧短槽位准入，包装弱词或主题不足返回空长期资料，相关性标记不提高事实置信度，也不授予新的来源或上传权限。
 
 本轮仅隔离合成库和固定本地Provider/框架替身，复用冻结C与gold20/gold22，报告独立保存，原B/C报告及失败数字保留。实际回归与新报告见[进度](../PROGRESS.md)。C暴露的完整history读取依赖风险尚未修复，下一优先独立M3-A2-D2安全任务；相关性改善不代表真实启用就绪，`real_environment_ready=False`，暂不在真实QQ或模型上开启融合。原来源/确切版本/epoch/隐私/媒体/C3与模型前后/提交guard保持，候选await仍不构成端到端硬SLA。
 

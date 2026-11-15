@@ -136,7 +136,7 @@ async def test_schema7_to8_preserves_all_core_data_ids_acl_and_legacy_versions(s
     before_meta = rows(schema7, "memory_v2_meta")
     store = Storage(schema7)
     await store.initialize({})
-    assert version(schema7) == 8
+    assert version(schema7) == Storage.SCHEMA_VERSION
     assert core_snapshot(schema7) == before_core
     assert rows(schema7, "memory_revisions") == before_revisions
     assert rows(schema7, "memory_v2_meta") == before_meta
@@ -190,7 +190,7 @@ async def test_upgrade_backup_is_real_schema7_and_restore_copy_keeps_original_st
     assert "memory_revision_provenance" not in names(restored)
     # Forward-upgrading the restored copy must also be safe and repeatable.
     await Storage(restored).initialize({})
-    assert version(restored) == 8 and core_snapshot(restored) == before
+    assert version(restored) == Storage.SCHEMA_VERSION and core_snapshot(restored) == before
 
 
 @pytest.mark.parametrize("failure", ["install", "postcheck"])

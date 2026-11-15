@@ -411,6 +411,6 @@ async def test_c3d_source_revision_changes_and_privacy_delete_survive_real_reloa
     _, absent = await inspect_progress(runtime, captured, episode_id, "c3d-restart-absent")
     assert absent["status"] == "unavailable"
     with plugin.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
     assert model_calls(runtime) == calls and runtime.qq_bot.calls == []

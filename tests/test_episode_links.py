@@ -417,7 +417,7 @@ async def test_restart_preserves_confirmed_version_and_event_query_association(r
     )
     assert report["current_state"] == "planned"  # Membership is not a new outcome assertion.
     with reopened.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         integrity_check(conn)
 
 

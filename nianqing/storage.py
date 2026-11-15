@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
-from . import memory_v2, memory_versions
+from . import dialogue_reads, memory_v2, memory_versions
 
 
 def utc_now() -> str:
@@ -16,7 +16,7 @@ def utc_now() -> str:
 
 
 class Storage:
-    SCHEMA_VERSION = 8
+    SCHEMA_VERSION = 9
 
     def __init__(self, path: Path, *, privacy_journal_path: Path | None = None):
         self.path = path
@@ -172,6 +172,14 @@ class Storage:
                 )
             memory_v2.integrity_check(conn, check_capture_scope=False)
             memory_versions.integrity_check(conn)
+            if version < 9:
+                dialogue_reads.install(conn)
+                conn.execute("PRAGMA user_version=9")
+                conn.execute(
+                    "INSERT INTO audit(at,category,outcome) VALUES(?,'schema_migration',?)",
+                    (utc_now(), f"schema_{version}_to_9_read_ledger_verified"),
+                )
+            dialogue_reads.integrity_check(conn)
             from .privacy_registry import ensure
 
             ensure(conn, self.privacy_journal)

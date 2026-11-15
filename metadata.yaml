@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，主题证据准入与无匹配记忆质量优化。
-version: v0.6.0a28
+desc: 念晴角色系统，聊天历史读取依赖账本基础。
+version: v0.6.0a29
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

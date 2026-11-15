@@ -273,7 +273,7 @@ async def test_c3c_confirmed_membership_survives_reload_but_privacy_delete_erase
     )
     assert confirmed(report["associations"]["items"]) == []
     with plugin.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert not conn.execute(
             "SELECT 1 FROM memory_fts WHERE memory_id=?", (item["candidate_id"],)

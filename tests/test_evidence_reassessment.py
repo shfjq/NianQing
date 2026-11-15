@@ -83,7 +83,7 @@ def current_supports(repository, fact):
 
 def check_integrity(repository):
     with repository.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         integrity_check(conn)
 
 

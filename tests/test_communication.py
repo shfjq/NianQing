@@ -378,7 +378,7 @@ async def test_unknown_result_is_terminal_and_old_schema_and_task_survive_restar
     assert (await runtime.chat.qq.execute(identifier))["status"] == "unknown"
     assert len(runtime.port.calls) == 1
     with runtime.chat.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         assert tables == {
             r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")
         }

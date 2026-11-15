@@ -1802,7 +1802,7 @@ async def test_t1a_registered_onebot_port_uses_native_client_and_existing_queue(
     )
     assert incoming.privacy.actor_key == actor and incoming.privacy.scope_key == scope
     with plugin.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         row = conn.execute(
             "SELECT actor,scope,status FROM qq_operations WHERE id=?", (request.operation_id,)
         ).fetchone()

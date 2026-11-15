@@ -807,7 +807,7 @@ async def test_restart_preserves_progress_without_schema_migration(repository):
     after = (await query(reopened, episode["episode_id"], "after-restart"))["progress"]
     assert after == before
     with reopened.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         integrity_check(conn)
 
 

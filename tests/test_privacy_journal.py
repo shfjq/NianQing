@@ -148,7 +148,7 @@ def test_intent_only_state_is_retained_instead_of_silently_skipped(journal):
         lambda j: j.intent(OWNER, [], "privacy_delete"),
         lambda j: j.intent(OWNER, TARGETS, "contains private words"),
         lambda j: j.intent(OWNER, TARGETS + TARGETS, "privacy_delete"),
-        lambda j: j.intent(OWNER, TARGETS, "privacy_delete", schema=9),
+        lambda j: j.intent(OWNER, TARGETS, "privacy_delete", schema=999),
         lambda j: j.backup("not-a-file-digest"),
         lambda j: j.complete("missing-event"),
         lambda j: j.revoke_backup("missing-event"),

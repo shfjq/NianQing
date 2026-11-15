@@ -44,7 +44,7 @@ async def test_m3a2d1_default_and_explicit_false_keep_legacy_without_candidate_c
     plugin = await runtime.load({"data_path": "m3a2d1-framework-default"})
     assert plugin.settings.memory_fusion_enabled is False
     with plugin.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
     provider, owner, scope, tea = await introduce(runtime, plugin, "m3a2d1-default-source")
     candidates = watch_candidates(plugin, monkeypatch)
     legacy = await plugin.service.memory.prepare(owner, scope, "乌龙茶")

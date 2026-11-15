@@ -128,7 +128,7 @@ async def test_same_explicit_event_id_links_start_end_and_result(repository):
     assert len(repository.revisions(episode)) == 1  # Identity does not overwrite history.
     assert "90分" not in row(repository, episode)["content"]
     with repository.store._connect() as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == 8
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == 9
         integrity_check(conn)
 
 

@@ -1,6 +1,22 @@
 # 测试与验收计划
 
-## 本轮：Memory V2.1 M3-A2-D1 相关性准入与通用词误召修复
+## 本轮：Memory V2.1 M3-A2-D2-A 聊天历史读取依赖账本基础
+
+2026-11-15（Asia/Shanghai），基线`101c5f6` / v0.6.0a28 / Schema8，交付v0.6.0a29 / Schema9。专项使用合成SQLite与真实AstrBot框架配Provider/QQ替身，实际通过/失败/跳过与完整回归数量只见[进度](../PROGRESS.md)；不把历史1707项或部分专项当作本轮全套已通过。
+
+| 验收面 | 本轮要求与边界 |
+| --- | --- |
+| 实际提交 | 最终选入记忆的ID、确切revision及source event正确；未选/超预算候选不登记为直接使用，有限事件投影依据单独标记 |
+| 历史上游 | 实际历史event及其可确认原版本以inherited/via_event保存，未知/缺失/部分覆盖继续标明，不用当前head补造旧来源 |
+| 原子与幂等 | 回复/读账本同事务，重复event不重复登记；失败/取消/提交异常无孤立成功回执，turns=0仍可登记新回复 |
+| 权限与竞态 | actor/private/group隔离；沿既有source/确切版本/epoch及模型前后/commit重核，生成期间变更中断，不重放人格/社会/目标/QQ行为 |
+| 旧数据与迁移 | 真实Schema8向前升级9，原正文/ID/版本/FTS保留；旧dialogue仅标legacy_unknown，可靠原Schema备份、故障rollback、重复升级及旧程序拒新Schema |
+| 范围诚实 | 无context适配器、未知历史及无精确回执的辅助渲染为partial；只证明上下文提交，不证明模型内部引用或全部系统输入完整 |
+| 未修风险 | 保留原D2风险复现测试及脚本，风险仍可复现不能作隐私通过；默认融合关闭、正式恢复关闭、无真实QQ/付费模型验收 |
+
+下一阶段D2-B必须独立验收确切读取版本与历史闭包的当前权限重核、未知旧记录保守过滤/拒绝、纠错/撤销/隐私删除传播、并发与故障安全、恢复兼容以及无新memory引用旧内容的回复。不能因D2-A账本登记成功就把这些判为完成；详细设计见[D2-A与D2-B边界](memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)。本轮不提前进入D2-B、M3-B/C、M4或后续P/T任务。
+
+## 历史：Memory V2.1 M3-A2-D1 相关性准入与通用词误召修复
 
 2026-11-15（Asia/Shanghai），基线 `5bdca21` / v0.6.0a27 / 1659项通过，目标 v0.6.0a28 / Schema8。默认 `memory_fusion_enabled=False`，显式 `fuse=False` 与关闭时仍沿原旧prepare；本轮仅改开启融合时的词法相关性准入及其候选查询，不增加表、迁移、Provider、排序模型或语义推理。实际测试与正式质量、静态结果统一见[进度](../PROGRESS.md)，范围见[D1说明](memory-v2/M3-A2-D1-relevance-admission.md)。
 
