@@ -1,6 +1,12 @@
 # 念晴架构与边界
 
-2026-11-14当前增量为[Memory V2.1 M3-A2-C本地观察与回退](memory-v2/M3-A2-C-observation-rollback.md)，基线`2123c7d`（v0.6.0a26 / 1638项通过），目标v0.6.0a27 / Schema8。默认`memory_fusion_enabled=False`、原数据库/版本/权限与4000字符预算保持，无迁移。唯一必要运行补丁为候选search的await增加`asyncio.timeout(min(memory_candidates.MAX_SECONDS, model_timeout_seconds))`，超时以`candidate_timeout`进入已有fallback_empty；迟到只读search结果不采用，assemble保持在取消窗口外，避免late worker修改context。线程/SQL/连接等待与重核不受同一硬期限承诺，0.75秒不是整条pipeline SLA。
+2026-11-15当前增量为[Memory V2.1 M3-A2-D1相关性准入](memory-v2/M3-A2-D1-relevance-admission.md)，基线`5bdca21`（v0.6.0a27 / 1659项通过），交付v0.6.0a28 / Schema8。纯模块`memory_relevance.py`按请求拆分包装弱词、相邻主题词组、字面名称与旧slots/categories，主题组内证据合取、独立主题OR；仅`explicit`准入，`weak/insufficient`不填近期资料。任意key/容器UUID不作正文依据；通用词按查询角色处理，不全局封禁“记录”等子串，真实复合主题和字面名称保留。
+
+仅融合启用时先以主题检索候选和旧prepare补集，避免弱词占用有界名额；默认`memory_fusion_enabled=False`及显式`fuse=False`逐字保持原路线。纯短槽位继续兼容，额外主题不能仅凭偏好/槽位绕过准入。公开`retrieval.items`相关性级别/依据与当前请求拒绝计数仅说明词法相关性，不提高事实confidence；不新增query持久化或全局缓存。原来源/确切版本、epoch/settings、支持与事件投影、媒体目的地、C3和模型前后/commit guard保留，无新排序、语义推理、表或迁移。实际回归与独立报告见[进度](../PROGRESS.md)。
+
+完整history读取依赖账本尚未补齐，C的独立风险复现保留；下一优先独立M3-A2-D2安全任务。相关性改善不代表可真实启用，`real_environment_ready=False`、融合默认关闭、正式恢复关闭及原D/P/T安全待办保持。以下C/B及更早范围和失败结论为历史记录。
+
+2026-11-14历史增量为[Memory V2.1 M3-A2-C本地观察与回退](memory-v2/M3-A2-C-observation-rollback.md)，基线`2123c7d`（v0.6.0a26 / 1638项通过），目标v0.6.0a27 / Schema8。默认`memory_fusion_enabled=False`、原数据库/版本/权限与4000字符预算保持，无迁移。唯一必要运行补丁为候选search的await增加`asyncio.timeout(min(memory_candidates.MAX_SECONDS, model_timeout_seconds))`，超时以`candidate_timeout`进入已有fallback_empty；迟到只读search结果不采用，assemble保持在取消窗口外，避免late worker修改context。线程/SQL/连接等待与重核不受同一硬期限承诺，0.75秒不是整条pipeline SLA。
 
 多轮本地观察通过真实ChatService及固定Provider替身比较关闭/开启，回退只改原配置，不抹库或降级。正式观察发现通用词“记录”使无匹配旧茶查询召回无关noise，质量门槛未达；自动测试及权限/只读通过不等于质量通过，暂不建议在真实QQ或模型上开，继续仅隔离本地观察。独立诊断明确旧history缺完整read-dependency ledger：A raw source无epoch失效后，B旧reply引用A但无新memory时仍可能留在history；合法delete/revoke继续清owner history。M3-B前须解决通用词误召/空集，独立处理该读取依赖风险及真实授权接口验收，不在C中提前实现。实际证据见[进度](../PROGRESS.md)，原B及更早叙述保留历史语义。
 

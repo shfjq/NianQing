@@ -1,6 +1,24 @@
 # 测试与验收计划
 
-## 本轮：Memory V2.1 M3-A2-C 本地观察与回退
+## 本轮：Memory V2.1 M3-A2-D1 相关性准入与通用词误召修复
+
+2026-11-15（Asia/Shanghai），基线 `5bdca21` / v0.6.0a27 / 1659项通过，目标 v0.6.0a28 / Schema8。默认 `memory_fusion_enabled=False`，显式 `fuse=False` 与关闭时仍沿原旧prepare；本轮仅改开启融合时的词法相关性准入及其候选查询，不增加表、迁移、Provider、排序模型或语义推理。实际测试与正式质量、静态结果统一见[进度](../PROGRESS.md)，范围见[D1说明](memory-v2/M3-A2-D1-relevance-admission.md)。
+
+`memory_relevance.analyse` 按请求区分弱包装词、相邻具体主题、引号/书名号中的字面名称和既有槽位/类别；一个主题内的词法证据合取，多独立主题保持并集，不能改成所有查询词都必须存在。`assess` 返回 `explicit`、`weak`、`insufficient`，仅明确相关准入；只有“记录/资料/有效”等包装词命中或缺少主题依据时保持空长期资料。融合候选和legacy补集先使用主题搜索词，避免弱词在准入前挤占LIMIT。相关性对象与评估表仅本次请求内存在，不保存用户查询到全局缓存。
+
+| 专项 | 验收要求 |
+| --- | --- |
+| 通用词与复合主题 | 无匹配旧茶记录不召回noise；具体茶名不能只凭公共后缀准入；行车记录仪、历史学习、病历和实验记录等真实主题保留 |
+| 字面名称与容器 | `《记录》`等明确命名按字面证据识别；任意free-form key、容器UUID及回执字段不能提供正文缺失的主题依据 |
+| 旧槽位与附加主题 | 纯颜色/饮品/居住地/喜好/近期经历短问兼容；带具体主题的偏好或槽位仍须相应主题证据 |
+| 证据与公开元数据 | `retrieval.items` 的 `relevance_level/relevance_basis` 只解释相关性，不能提升事实、可信度或 `confidence`；weak/insufficient仅汇总拒绝计数，pending/conflict/gap继续无正文 |
+| 安全与兼容 | 默认关闭和显式false行为保持；source、确切版本/硬依赖、人物/场景、当前与历史、媒体、C3、epoch/settings与模型前后/最终commit guard继续通过；只读查询不写事实或重放人格/社会/目标 |
+
+沿冻结C多轮夹具及原gold20/gold22原答案独立重跑，预期将通用词误召与空集改善归于融合路线；旧legacy路线的既有质量数字照实保留。新报告分别为 `baselines/M3-A2-D1-observation.json` 与 `baselines/M3-A2-D1-static.json`，旧B/C报告和gold不覆盖。精确ID/版本相关性仍不能借history文本冒充，R/P实际分母、误召、空集、延迟、字符、只读及开关回退分开判断。
+
+D1不实现完整history read-dependency ledger。C的合成诊断刻意绕过正常隐私API，A raw source无epoch失效后，B旧reply引用A但无新memory的风险仍须独立复现；合法delete/revoke继续清owner history。即使本轮词法质量改善，`real_environment_ready=False`，继续仅隔离本地观察、默认关闭，不进行真实QQ、付费模型或媒体目的地启用验收。下一优先为D2独立安全任务；M3-B/C、M4、正式恢复激活、T1-C/D/E、其他D1—D5、P6—P8及跨设备/Windows/SSD待办保留。以下C/B及更早章节均为当轮历史，不以D1结果倒改。
+
+## 历史交付：Memory V2.1 M3-A2-C 本地观察与回退
 
 基线2123c7d / v0.6.0a26 / 1638项通过，目标v0.6.0a27 / Schema8，默认`memory_fusion_enabled=False`保持。原gold20/gold22冻结并在当前版本重跑；新增8段/25计分查询的预标注多轮脚本，真实ChatService配固定本地Provider，关闭/开启各3重复。精确ID/版本相关性不能由history答案文本冒充；True→False→True控制序列不混入质量对照。观察覆盖人物/私群、变化纠正、事件冲突/pending、共享撤销/delete/history、重启；专项另核验社会/人格/目标不重放、失败/timeout/cancel不提交陈旧结果，回退保持事实/版本/FTS及登记。
 

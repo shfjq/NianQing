@@ -1,6 +1,8 @@
 # Memory V2 长期记忆基准计划（M0设计，尚未实施）
 
-2026-11-14当前增量：[M3-A2-C本地观察与回退](M3-A2-C-observation-rollback.md)复用冻结gold20/gold22，另增独立预标注8段/25计分查询的多轮ChatService对照，关闭/开启各3重复；当前报告与B基准分开保存，口径见[第8节](#8-m3-a2-c多轮观察与回退)。正式多轮通用词误召/空集质量门槛未达，暂不建议在真实QQ或模型上开；继续仅隔离本地观察、默认关闭，旧history完整读取依赖缺口保留。脚本/自动测试通过不等于质量门槛通过。
+2026-11-15当前增量：[M3-A2-D1相关性准入](M3-A2-D1-relevance-admission.md)，基线 `5bdca21`（v0.6.0a27 / 1659项通过），交付 v0.6.0a28 / Schema8。沿冻结C多轮及gold20/gold22原答案独立重跑，旧报告不覆盖；本轮只修开启融合时通用包装词误召及主题准入，口径见[第9节](#9-m3-a2-d1相关性准入独立重跑)。默认融合关闭，完整history读取依赖风险留D2独立处理，质量改善不等于可以真实启用。
+
+2026-11-14历史增量：[M3-A2-C本地观察与回退](M3-A2-C-observation-rollback.md)复用冻结gold20/gold22，另增独立预标注8段/25计分查询的多轮ChatService对照，关闭/开启各3重复；当前报告与B基准分开保存，口径见[第8节](#8-m3-a2-c多轮观察与回退)。正式多轮通用词误召/空集质量门槛未达，暂不建议在真实QQ或模型上开；继续仅隔离本地观察、默认关闭，旧history完整读取依赖缺口保留。脚本/自动测试通过不等于质量门槛通过。
 
 2026-11-14历史增量：[M3-A2-B受控融合](M3-A2-B-controlled-fusion.md)增加独立人工gold20自然聊天对照及原gold22回归，默认1k噪声/3重复；当前检出上显式比较fuse=False/True，原M3-A1/A2-A报告冻结。自然问题R/P@6、原22 candidates R/P@5及prepare风险探针分开报告，Token仅字数/4估算，口径见[第7节](#7-m3-a2-b受控融合质量与启用门槛)。仅合成小集，完整回归及全部权限/版本/资源门槛通过后人工小范围启用，不自动改默认开关。
 
@@ -146,3 +148,22 @@ uv run python scripts/benchmark_memory_candidates.py
 正式多轮质量门槛未达：询问已失效旧茶记录的句子含通用词“记录”，两路每次重复均召回6条无关noise，预期空集失败；相关性召回改善不能抵消误召和低精度。保留该反例、原gold和全部失败结果，不通过改答案或stopwords强凑通过；自动测试、权限/来源/版本/只读和回退通过不能代替quality gate。当前未达到真实环境融合启用验收条件，暂不建议在真实QQ或模型上开，继续仅隔离本地观察、默认False。
 
 独立history diagnostic故意绕过正常隐私API：A raw source无epoch失效，B旧reply引用A但无新memory时仍可能留在history，作为read-ledger风险复现，不计隐私通过；合法delete/revoke继续清owner history。下一M3-B前须解决通用词误召/无匹配空集，独立处理完整读取依赖风险并验收真实授权接口/具体目的地，具备本地fixtures/metrics、风险/回退及另行授权的受控真实非敏感观察记录，不无限扩C、不跳过真实观察、不提前开发后续阶段。
+
+## 9. M3-A2-D1相关性准入独立重跑
+
+本轮基线 `5bdca21`（v0.6.0a27 / Schema8，完整回归1659项通过），交付 v0.6.0a28 / Schema8。沿用第8节的固定seed6790840、100条noise、8序列/25计分查询、关闭/开启各3重复，以及第7节的原gold20/gold22、默认1000noise/3重复。C的黄金夹具、原答案、B/C及更早正式报告均冻结，不删除旧茶空集反例或将其改为相关。当前检出单独保存 `baselines/M3-A2-D1-observation.json` 与 `baselines/M3-A2-D1-static.json`，正式数字及完整回归/静态证据统一见[进度](../../PROGRESS.md)。
+
+独立复现入口，输出先写临时路径，再按实际运行保存本轮报告：
+
+```bash
+uv run --frozen --extra integration python scripts/observe_memory_fusion.py --noise 100 --repeats 3 --output /tmp/nianqing-m3a2d1-observation.json
+uv run --frozen --extra integration python scripts/benchmark_memory_fusion.py --noise 1000 --repeats 3 --output /tmp/nianqing-m3a2d1-static.json
+```
+
+修复只作用于开启融合时的查询及准入：`memory_relevance.analyse` 将弱包装词与相邻主题、字面名称、旧槽位/类别分开；主题内拆词是合取证据，多独立主题仍为并集，不能用全词AND要求合法新旧版本同时出现。`assess` 仅 `explicit` 准入，`weak` 与 `insufficient` 不注入。融合候选和legacy补集在LIMIT前使用主题词，避免noise靠“记录”等弱词占满候选；默认关闭或显式 `fuse=False` 继续旧路线，其既有误召、低分与空集失败必须保留为对照。
+
+专项还须确认：真实行车记录仪、历史学习、病历/实验记录和 `《记录》` 等字面名称可检索；具体名称不因公共拆词后缀匹配而放行，任意free-form key或容器UUID不作正文依据；有额外主题的偏好/槽位不能绕过主题证据，纯颜色/饮品/居住地/喜好/近期经历仍兼容。公开 `retrieval.items.relevance_level/relevance_basis` 仅说明词法相关性，`retrieval.relevance` 汇总weak/insufficient拒绝数；不提升事实真值、来源可信度或 `confidence`，不在全局缓存保存私人query。
+
+多轮继续按精确ID/版本计分，R/P使用原实际分母；误召、预期空集、家族分项、开关控制、重启、只读、字符与服务/prepare延迟分别报告。history文本不算长期记忆命中，True→False→True不混入固定质量对照，字数/4只是估算。原source/确切head/依赖、权限、epoch/settings、模型前后和commit核验、媒体/C3及当前与历史边界保持；不增加排序、语义推理、Schema或D2 ledger实现。
+
+C的history read-ledger diagnostic仍单独报告：A raw source无epoch失效后，B旧reply引用A但未新建memory仍可能留在history，这是风险复现，不能计作隐私通过；合法delete/revoke继续清owner history。融合相关性改善不改变 `real_environment_ready=False`，继续默认关闭、仅隔离本地观察。下一优先D2独立安全任务，完整读取依赖、真实授权接口/目的地及另行授权的非敏感观察仍是后续条件；M3-B/C、M4、其他D/P/T与跨设备/Windows/SSD安全工作不因此算完成。

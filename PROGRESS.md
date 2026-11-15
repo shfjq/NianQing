@@ -1,8 +1,26 @@
 # 念晴开发进度
 
-更新日期：2026-11-14（Asia/Shanghai）。本轮基线`2123c7d`（v0.6.0a26，1638项通过），执行Memory V2.1 M3-A2-C本地启用观察与安全回退，交付v0.6.0a27 / Schema8，无迁移。默认`memory_fusion_enabled=False`，原C3、独立候选、旧prepare及QQ解耦保留，正式恢复关闭，T1-C/D/E暂停。
+更新日期：2026-11-15（Asia/Shanghai）。本轮基线`5bdca21`（v0.6.0a27，1659项通过），执行Memory V2.1 M3-A2-D1通用词误召与相关性准入修补，交付v0.6.0a28 / Schema8，无迁移。默认`memory_fusion_enabled=False`，显式`fuse=False`及原旧prepare行为保持，正式恢复关闭，T1-C/D/E暂停。
 
-## 当前交付：Memory V2.1 M3-A2-C 本地启用观察与安全回退
+## 当前交付：Memory V2.1 M3-A2-D1 相关性准入修补
+
+新增纯词法模块`memory_relevance.py`，逐请求将“记录/资料/信息”等包装弱词与具体主题、引号/书名号中的字面名称、原槽位和类别分开。相邻主题保留完整词组，组内分词证据合取、多独立主题之间取并集，不把整个问题强制改成全词AND；任意free-form key或容器UUID不作正文证据。`assess`区分`explicit/weak/insufficient`，只有明确相关准入，弱匹配和主题不足不填近期事实、不猜历史主题。“记录”不是全局子串黑名单，记录仪、历史学习、病历/实验记录和《记录》等真实主题或名称仍保留。纯颜色/饮品/居住地/喜好/近期经历短问继续兼容，带额外主题的偏好/槽位问题仍须主题证据。
+
+仅融合启用时，候选关键词和旧prepare补集先用主题词查询，避免包装弱词先占有限候选名额；关闭及显式false保持原路线。融合公开`retrieval.items`增加`relevance_level/relevance_basis`，汇总仅记录本次已评估资料的weak/insufficient拒绝数；相关性不代表事实核实、信任或confidence。不新增query持久化或跨请求查询缓存，不修改全局tokenize/候选API、排序、Schema、来源/版本/隐私/媒体或C3合同；原epoch/settings、确切head/硬依赖、支持与事件投影、模型前后及commit重核保持。
+
+沿冻结C多轮夹具和gold20/gold22分别重跑，报告另存[M3-A2-D1-observation.json](docs/memory-v2/baselines/M3-A2-D1-observation.json)及[M3-A2-D1-static.json](docs/memory-v2/baselines/M3-A2-D1-static.json)。原B/C数字、报告和黄金答案保持，旧入口的通用词误召照实保留；仅统计长期资料精确ID/版本，history答案文本不冒充命中。该修补不做语义重排、压缩、模型推理或D2读取依赖账本。
+
+实际测试：**1707 passed、0 failed、0 skipped，191.29秒；其中真实AstrBot4.29.4框架集成241项、其余本地自动化1466项。原1659项完整保留，新增42项相关性单元与6项框架测试，共48项；最终专项105项另行通过，不重复累计。仅1条宿主audioop弃用警告**。全套命令：`uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-m3a2d1-final-full.xml`。所有新增资料为合成SQLite，框架配本地Provider/QQ捕获替身；无真实QQ、付费模型或Windows/SSD验收。
+
+冻结夹具多轮与gold20/gold22当前独立重跑：**C冻结多轮固定路线各66个计分turn（22问题×3，不含18个开关控制turn）：修前融合R@6=60/60=100%、P@6=60/78=76.92%、误召18、空集24/27；D1融合R/P@6=60/60=100%、误召0、空集27/27。当前关闭路线保持R=33/60=55%、P=33/57=57.89%、误召24、空集24/27**。修前/修后融合prepare p95=17.969/17.978ms，含本地Provider与claim写入的service.respond p95=35.572/38.696ms，memory+history平均802.00/687.05字符、p95=2704/2361、max均3631；当前旧路线prepare/service p95=9.899/25.966ms，平均388.77字符。只读额外probe共150次，零SQL写/全状态digest不变，6次重启保留ID/版本/依赖，18个开关控制turn符合实际flag。D2独立history缺口仍6/6复现；`quality_gate=True`只对本地融合主对照，`history_ledger_resolved=False`、`real_environment_ready=False`保持。
+
+**冻结gold20/1000noise/3重复：旧入口R=39/63=61.90%、P=39/102=38.24%、误召63、空集21/24；融合R/P=63/63=100%、误召0、空集24/24，与C静态基线质量相同。当前prepare p95旧47.583/融合89.637ms，提示平均808.20/875.15字符、p95=2765/2335、max=2765/3571，融合≤4000。原gold22 candidates R/P@5=63/63=100%、空集21/21、66次prepare风险探针零违规；其keyword公平子集仍R=27/27=100%、P=27/42=64.29%、误召15、空集18/18，与C相同，不宣称全场景零误召**。两份报告源码manifest分别22/20项核对一致、运行中稳定，Schema8与逻辑状态不变。延迟为当前机器并发完整回归/两个基准下的实测，非隔离性能提升或SLA；字数/4仅Token估算，不是完整模型输入或真实Tokenizer。黄金答案及历史报告逐字节保持，合成小集不能推导真实聊天准确率。
+
+静态、格式、冻结依赖、文档与版本检查：全仓Ruff及127份Python格式、uv冻结锁文件离线校验通过；三份冻结gold、旧B/C及更早基线、旧测试、Schema/迁移、候选/RecallView、C3/QQ与观察计分脚本保持；54份Markdown/472项本地链接与围栏、版本a28与git差异检查通过。仅新增主题准入及融合接线，基准脚本仅补源码manifest，未改打分或黄金答案。
+
+详见[M3-A2-D1相关性准入](docs/memory-v2/M3-A2-D1-relevance-admission.md)。C已知history read-ledger缺口保留：A raw source无epoch失效后，B旧reply引用A但无新memory仍可能留在history；合法delete/revoke继续清owner history。相关性改善不能代替隐私与真实启用验收，`real_environment_ready=False`，继续仅隔离本地观察、默认关闭，无真实QQ或付费API操作。下一优先为独立M3-A2-D2完整读取依赖账本安全任务，先冻结设计、失效传播与验收边界，不在D1顺手实现。M3-B/C、语义重排/压缩、M4、原D1—D5、P6—P8、T1-C/D/E、正式恢复激活与跨设备/Windows/SSD待办均保留。下列C及更早正文、数值、失败反例与阶段建议保留历史语义。
+
+## 历史交付：Memory V2.1 M3-A2-C 本地启用观察与安全回退
 
 复用B开关、人工gold20及原gold22，新增真实ChatService配固定本地Provider的多轮脚本与独立预标注夹具：8段有序合成对话、25个计分查询，默认100条噪声、关闭/开启各重复3次。精确ID/版本命中与历史文本分开计分，True→False→True控制序列不混入质量对照；覆盖人物/私群、变化与纠正、事件冲突/pending、共享撤销/删除/history、重启及回退不抹数据。原黄金答案与B基准冻结，多轮单独保存为[M3-A2-C-observation.json](docs/memory-v2/baselines/M3-A2-C-observation.json)，gold20/gold22当前重跑另存[M3-A2-C-static.json](docs/memory-v2/baselines/M3-A2-C-static.json)。
 

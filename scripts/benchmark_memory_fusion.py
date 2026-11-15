@@ -69,6 +69,7 @@ def source_manifest():
     result = candidate_source_manifest()
     for name in (
         "nianqing/memory_fusion.py",
+        "nianqing/memory_relevance.py",
         "nianqing/memory_recall.py",
         "nianqing/memory.py",
         "nianqing/config.py",

@@ -1,6 +1,12 @@
-# 安装、配置与 Memory V2.1 M3-A2-C 兼容验收
+# 安装、配置与 Memory V2.1 M3-A2-D1 兼容验收
 
-当前[M3-A2-C本地观察与回退](memory-v2/M3-A2-C-observation-rollback.md)目标v0.6.0a27 / Schema8，无新迁移、依赖或Provider。`memory_fusion_enabled=false`保持默认，升级继续旧prepare；原4000字符和独立历史预算不变。本轮只运行合成库、固定本地Provider及框架替身。候选search await限`min(0.75, model_timeout_seconds)`秒，超时进入已有fallback_empty；迟到只读search结果不采用，assemble不放入取消窗口，不能将SQL/线程/连接等待等成本算成整条pipeline的0.75秒硬SLA。
+当前[M3-A2-D1相关性准入](memory-v2/M3-A2-D1-relevance-admission.md)目标v0.6.0a28 / Schema8，基线`5bdca21`（v0.6.0a27 / 1659项通过），无新配置、迁移、依赖或Provider。`memory_fusion_enabled=false`、原4000字符与独立历史预算保持；默认关闭及显式`fuse=False`走原旧prepare。仅人工开启融合时使用按请求分析的主题/字面名称/旧短槽位准入，包装弱词或主题不足返回空长期资料，相关性标记不提高事实置信度，也不授予新的来源或上传权限。
+
+本轮仅隔离合成库和固定本地Provider/框架替身，复用冻结C与gold20/gold22，报告独立保存，原B/C报告及失败数字保留。实际回归与新报告见[进度](../PROGRESS.md)。C暴露的完整history读取依赖风险尚未修复，下一优先独立M3-A2-D2安全任务；相关性改善不代表真实启用就绪，`real_environment_ready=False`，暂不在真实QQ或模型上开启融合。原来源/确切版本/epoch/隐私/媒体/C3与模型前后/提交guard保持，候选await仍不构成端到端硬SLA。
+
+回退继续在AstrBot原配置将`memory_fusion_enabled`设回`false`并应用，核对下一轮旧prepare和有效资料/版本仍在；同一程序与Schema8保持，不抹库、降级或修改删除登记。开关不能撤回已开始的外部调用或补齐旧history账本。正式恢复关闭、原D1—D5、P6—P8、T1-C/D/E及安全待办保留。以下C/B与更早安装说明、质量失败及阶段门槛保留历史语义。
+
+历史[M3-A2-C本地观察与回退](memory-v2/M3-A2-C-observation-rollback.md)目标v0.6.0a27 / Schema8，无新迁移、依赖或Provider。`memory_fusion_enabled=false`保持默认，升级继续旧prepare；原4000字符和独立历史预算不变。本轮只运行合成库、固定本地Provider及框架替身。候选search await限`min(0.75, model_timeout_seconds)`秒，超时进入已有fallback_empty；迟到只读search结果不采用，assemble不放入取消窗口，不能将SQL/线程/连接等待等成本算成整条pipeline的0.75秒硬SLA。
 
 人工回退在AstrBot原配置将`memory_fusion_enabled`设回`false`并应用，核对下一轮旧prepare及原资料/版本仍在；保持同一程序和Schema8，不抹库、不改删除登记、不从备份恢复或降级。True→False→True只切召回路线，不能撤回已开始的外部调用，也不能修复旧history缺完整读取依赖账本。A raw source无epoch失效后，B旧回复曾引用A且无新memory，其内容仍可能留在history；正常delete/revoke继续清owner history。[正式多轮观察](memory-v2/baselines/M3-A2-C-observation.json)发现查询通用词“记录”导致无关noise误召及空集失败，质量门槛未达；即使自动测试及权限/只读通过，也未达到真实环境融合启用验收条件。暂不建议在真实QQ或模型上开，继续仅隔离本地观察、默认关闭；M3-B前须解决通用词误召/空集、独立处理read-ledger风险及真实授权接口/目的地验收。本轮不操作真实账号或付费API，实际结果见[进度](../PROGRESS.md)。
 

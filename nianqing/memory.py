@@ -661,20 +661,30 @@ class MemoryStore:
         run_id=None,
         fuse=None,
     ) -> DialogueContext:
-        result = await asyncio.to_thread(
-            self._prepare, owner, scope, prompt, limit, turns, chars, include_speech
-        )
-        if not await self.context_valid(owner, scope, result):
-            raise MemoryContextChanged
-        enabled = (
-            (
-                getattr(self.settings, "memory_fusion_enabled", False)
-                and request_event is not None
-                and run_id is not None
+        def fusion_enabled():
+            return (
+                (
+                    getattr(self.settings, "memory_fusion_enabled", False)
+                    and request_event is not None
+                    and run_id is not None
+                )
+                if fuse is None
+                else fuse
             )
-            if fuse is None
-            else fuse
+
+        enabled = fusion_enabled()
+        legacy_prompt = prompt
+        if enabled:
+            from .memory_relevance import analyse
+
+            # Topic-only legacy supplementation prevents generic OR hits from
+            # consuming the bounded pool before the fusion admission check.
+            legacy_prompt = " ".join((await asyncio.to_thread(analyse, prompt)).search_terms)
+        result = await asyncio.to_thread(
+            self._prepare, owner, scope, legacy_prompt, limit, turns, chars, include_speech
         )
+        if not await self.context_valid(owner, scope, result) or enabled != fusion_enabled():
+            raise MemoryContextChanged
         if enabled:
             from .memory_fusion import prepare
 
