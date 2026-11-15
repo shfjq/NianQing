@@ -61,7 +61,7 @@ class Runtime:
                 scope=scope,
                 actor=owner,
                 prompt=text,
-                generate=AsyncMock(return_value="我会认真对待这次交流。"),
+                generate_contextual=AsyncMock(return_value="我会认真对待这次交流。"),
             )
             == "我会认真对待这次交流。"
         )

@@ -211,7 +211,7 @@ class QQLedger:
             ]
         )
 
-    async def enqueue(self, data):
+    async def enqueue(self, data, *, guard=None):
         now = self.now()
         due = _time(data.get("due_at") or now)
         expires = _time(data.get("expires_at") or due + timedelta(hours=2))
@@ -227,6 +227,10 @@ class QQLedger:
             raise ValueError("A durable deduplication key is required")
 
         def insert(conn):
+            if guard is not None and not guard(conn):
+                from .memory import MemoryContextChanged
+
+                raise MemoryContextChanged
             old = conn.execute(
                 "SELECT id FROM qq_operations WHERE dedup_key=?", (data["dedup_key"],)
             ).fetchone()

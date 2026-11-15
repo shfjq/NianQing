@@ -190,12 +190,18 @@ class NianQingPlugin(Star):
             )
 
     async def _generate_social(self, snapshot: dict) -> str:
+        recalled = getattr(snapshot, "recalled", None)
+        if recalled is None:
+            raise MemoryContextChanged
+        actor, scope = recalled.recall_state["owner"], recalled.recall_state["scope"]
         provider_id = self.settings.provider_id.strip()
         if not provider_id:
             provider = await self.context.get_using_provider_async()
             if provider is None:
                 raise ValueError("No official provider for social composition")
             provider_id = provider.meta().id
+        if not await self.service.activity._context_current(actor, scope, snapshot):
+            raise MemoryContextChanged
         response = await self.context.llm_generate(
             chat_provider_id=provider_id,
             prompt=json.dumps(snapshot, ensure_ascii=False),
@@ -209,6 +215,8 @@ class NianQingPlugin(Star):
             ),
             contexts=[],
         )
+        if not await self.service.activity._context_current(actor, scope, snapshot):
+            raise MemoryContextChanged
         if response.role != "assistant" or response.tools_call_name:
             raise ValueError("Social composition requires assistant text without tools")
         return response.completion_text

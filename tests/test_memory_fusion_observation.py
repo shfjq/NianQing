@@ -468,24 +468,22 @@ async def test_permission_race_after_generation_withdraws_reply_and_never_commit
     assert event["status"] == "interrupted"
 
 
-async def test_known_legacy_history_quote_has_no_complete_read_dependency_ledger(chat):
-    """Known-risk diagnostic: raw source rejection bypasses normal privacy invalidation."""
+async def test_stale_history_quote_without_new_memory_is_blocked_by_read_ledger(chat):
+    """Original raw-source defect is now an explicit read-time safety assertion."""
     chat.settings.memory_fusion_enabled = True
     memory_id = await quoted_turns(chat)
     before = await observe(chat, "before-raw-rejection")
     assert memory_id in facts(before)
+    assert SECRET in str(before.history)
+    original = rows(chat.store, "dialogue")
     with chat.store._connect() as conn:
         conn.execute("UPDATE events SET status='failed' WHERE id='secret-source'")
     after = await observe(chat, "after-raw-rejection")
     assert after.epoch == before.epoch
     assert memory_id not in facts(after) and SECRET not in after.memory_prompt
-    # B has no canonical source memory. The old dialogue schema cannot prove
-    # that B's assistant text read A, so B's quote remains a known residual risk.
-    assert after.history == [
-        {"role": "user", "content": "请再说一遍我的饮品偏好"},
-        {"role": "assistant", "content": "你喜欢喝" + SECRET + "。"},
-    ]
+    assert after.history == []
+    assert rows(chat.store, "dialogue") == original
     assert await chat.memory.context_valid(OWNER, PRIVATE, after)
     assert not await chat.memory.context_valid(OWNER, PRIVATE, before)
-    # The ordinary delete path clears this same retained quote and is covered
-    # separately; this diagnostic must never be reported as a privacy pass.
+    # Only model consumption is blocked here. Full deletion propagation and
+    # backup reconciliation remain separate D2-B2 work.

@@ -18,7 +18,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .appraisal import rule_appraise
 from .goals import GoalService
-from .memory import MemoryStore, ambiguous_statement, tokenize
+from .memory import MemoryContextChanged, MemoryStore, ambiguous_statement, tokenize
 from .memory_versions import capture, classify_statement
 from .qq_adapter import QQAdapter
 from .qq_ledger import QQLedger
@@ -428,6 +428,7 @@ class QQSocialService:
         dedup_key=None,
         due_at=None,
         expires_at=None,
+        read_context=None,
     ):
         """Trusted candidate API; no permission is granted merely by queueing."""
         route = dict(route)
@@ -484,6 +485,10 @@ class QQSocialService:
                     ensure_ascii=False,
                 ).encode()
             ).hexdigest()
+
+        def read_guard(conn):
+            return self.memory._context_valid(conn, route["actor"], route["scope"], read_context)
+
         return await self.ledger.enqueue(
             {
                 **route,
@@ -493,7 +498,8 @@ class QQSocialService:
                 "dedup_key": key,
                 "due_at": due_at,
                 "expires_at": expires_at,
-            }
+            },
+            guard=read_guard if read_context is not None else None,
         )
 
     async def execute(self, identifier):
@@ -741,6 +747,9 @@ class QQSocialService:
         if route["blocked"]:
             return None
         snapshot = await self.activity.context(route["actor"], route["scope"], "qq_social")
+        if not await self.activity._context_current(route["actor"], route["scope"], snapshot):
+            await self.ledger.audit("decision", "source_revision_changed")
+            return None
         relation, mood = snapshot["relationship"], snapshot["emotion"]
         severe = [
             e for e in relation["history"] if e["kind"] == "trust_breach" and e["importance"] >= 0.7
@@ -786,8 +795,16 @@ class QQSocialService:
                 await self.ledger.audit(kind, "model_budget_exhausted")
                 return None
             try:
+                if not await self.activity._context_current(
+                    route["actor"], route["scope"], snapshot
+                ):
+                    raise MemoryContextChanged
                 async with asyncio.timeout(self.settings.model_timeout_seconds):
                     text = await self.generate(snapshot)
+                if not await self.activity._context_current(
+                    route["actor"], route["scope"], snapshot
+                ):
+                    raise MemoryContextChanged
                 if isinstance(text, str) and not text.strip():
                     await self.ledger.audit(kind, "chosen_silence")
                     return None
@@ -800,6 +817,9 @@ class QQSocialService:
                 payload["text"] = text.strip()
             except asyncio.CancelledError:
                 raise
+            except MemoryContextChanged:
+                await self.ledger.audit(kind, "source_revision_changed")
+                return None
             except Exception:
                 await self.ledger.audit(kind, "generation_failed")
                 return None
@@ -953,10 +973,22 @@ class QQSocialService:
                 if (
                     await self.ledger.db(lambda conn, r=route: MemoryStore._epoch(conn, r["actor"]))
                     != snapshot["privacy_revision"]
+                ) or not await self.activity._context_current(
+                    route["actor"], route["scope"], snapshot
                 ):
                     await self.ledger.audit(kind, "source_revision_changed")
                     return {"status": "denied"}
-                identifier = await self.enqueue(route, kind, payload=payload, evidence=evidence)
+                try:
+                    identifier = await self.enqueue(
+                        route,
+                        kind,
+                        payload=payload,
+                        evidence=evidence,
+                        read_context=snapshot.recalled,
+                    )
+                except MemoryContextChanged:
+                    await self.ledger.audit(kind, "source_revision_changed")
+                    return {"status": "denied"}
                 operation = await self.ledger.operation(identifier)
                 if operation is None or operation["status"] != "pending":
                     await self.ledger.audit(kind, "terminal_candidate_skipped")

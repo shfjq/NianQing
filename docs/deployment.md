@@ -1,6 +1,17 @@
-# 安装、配置与 Memory V2.1 M3-A2-D2-A 兼容验收
+# 安装、配置与 Memory V2.1 M3-A2-D2-B1 兼容验收
 
-当前[D2-A读取依赖账本基础](memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)交付v0.6.0a29 / Schema9，基线`101c5f6`。无新Provider、付费服务、QQ连接或配置开关；`memory_fusion_enabled=false`、原候选/提示/历史预算保持。新回复生成前捕获提交给上下文适配器的读取元数据，随回复事务提交；旧历史与其他无完整回执的输入不会被猜测补成确定依赖。
+当前[D2-B1历史消费核验](memory-v2/M3-A2-D2-B1-history-validation.md)交付v0.6.0a30 / Schema9，基线`f11c6e4`。无新迁移、Provider、配置开关或QQ连接；`memory_fusion_enabled=false`保持默认。历史准入同时作用于原检索和受控融合，不需要开启融合才能进行证据核验。Schema9旧数据保留，升级不清空历史；legacy/missing/未知partial只从本轮模型输入过滤，不伪造账本或将旧记录标成已验证。
+
+请固定本版运行代码：Schema9未变，旧a29仍可能读取该库，却不会执行B1安全门，因此降级旧插件会重新暴露旧消费风险。安全回退是在本版保持融合关闭；过滤不清库，原有保留轮数/字符及显式隐私规则不变。
+
+今后新生成的回复可在既有coverage JSON列表保存`auxiliary_v1`受信manifest；实体ID、版本、来源和状态hash是受保护用户元数据，不是完整提示正文，也不等于匿名或加密。原D2-A回执不因升级自动获得辅助来源许可。辅助快照Invalid或Unavailable（含预算/特殊consent来源链不可追踪）均只在当前请求回退核心人格和空社交/目标提示；static仍无法验证则中断，不改持久状态。当前voice/vision仍partial，旧未知/辅助partial不追认，生成期间来源变化继续中断。预算拒绝可能减少历史召回，是保守消费而不是删库。
+
+保留原SQLite一致备份、独立删除登记、8/9隔离核验与未知未来Schema拒绝；关闭融合只切召回策略，不关闭历史准入，也不需恢复旧备份、降Schema或重放消息。正式恢复激活关闭、无真实QQ/付费模型验收。全面删除传播、离线备份与未覆盖writer仍待D2-B2，实际结果见[进度](../PROGRESS.md)，以下D2-A及更早说明为历史记录。
+
+
+本人reported/unconfirmed的canonical友好原句只证明收到过真实用户陈述，沿原RecallView信任规则，不重标为AI推断，也不提升为外部确认事实；C2核实路径另验primary proofs。当前STT接收/识别/回复保持；旧未完整媒体读取依赖的语音history过滤。未实际读取音频的后续普通文字不继承虚假媒体标记，可由已授权文字Provider处理，但不能借此收到旧音频或转写；具体真实Provider路由及媒体授权检查保留，不宣称完整媒体历史已启用。
+
+历史[D2-A读取依赖账本基础](memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)交付v0.6.0a29 / Schema9，基线`101c5f6`。无新Provider、付费服务、QQ连接或配置开关；`memory_fusion_enabled=false`、原候选/提示/历史预算保持。新回复生成前捕获提交给上下文适配器的读取元数据，随回复事务提交；旧历史与其他无完整回执的输入不会被猜测补成确定依赖。
 
 升级现有数据库时，沿Storage原机制先取得已提交WAL内容的一致SQLite备份并做完整性/原Schema核验，再在同一升级事务追加Schema9账本。原记忆ID、来源、版本、FTS和旧dialogue保留，已有对话仅加`legacy_unknown`回执，不复制私人正文。备份或迁移核验异常应停止升级；旧程序不能安全读取Schema9，不能仅降低`user_version`回滚，需使用真正的升级前备份及匹配旧程序，并遵守独立删除登记和隔离恢复边界。正式恢复激活仍关闭，本轮没有授予覆盖生产库的入口。
 

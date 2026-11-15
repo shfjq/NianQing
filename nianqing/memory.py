@@ -80,6 +80,7 @@ class DialogueContext:
     memories: list[dict] = field(default_factory=list)
     recall_state: dict = field(default_factory=dict, repr=False)
     read_receipt: object = field(default=None, repr=False)
+    auxiliary_receipt: dict | None = field(default=None, repr=False)
     retrieval: dict = field(default_factory=lambda: {"status": "legacy"})
 
 
@@ -592,21 +593,26 @@ class MemoryStore:
             history_state = []
             used = 0
             if turns:
+                from .history_validation import MAX_SCAN
+
                 for row in conn.execute(
-                    "SELECT event_id,prompt,response FROM dialogue WHERE owner=? AND scope=? "
-                    "AND recall_dialogue(event_id) ORDER BY at DESC,event_id DESC LIMIT ?",
-                    (owner, scope, turns),
+                    "SELECT event_id,prompt,response FROM (SELECT event_id,prompt,response,at "
+                    "FROM dialogue WHERE owner=? AND scope=? ORDER BY at DESC,event_id DESC LIMIT ?) "
+                    "WHERE recall_dialogue(event_id) ORDER BY at DESC,event_id DESC LIMIT ?",
+                    (owner, scope, MAX_SCAN, max(0, min(turns, 20))),
                 ):
                     checked = view.dialogue(row["event_id"], include_speech)
                     if checked is None:
                         continue
-                    _, sources, source_state = checked
+                    _, sources, source_state, read_state = checked
                     size = len(row["prompt"]) + len(row["response"])
                     if used + size > chars:
                         break
                     used += size
                     speech_sources.extend(sources)
-                    history_state.append({"row": dict(row), "sources": source_state})
+                    history_state.append(
+                        {"row": dict(row), "sources": source_state, "reads": read_state}
+                    )
                     history[0:0] = [
                         {"role": "user", "content": row["prompt"]},
                         {"role": "assistant", "content": row["response"]},
@@ -707,6 +713,16 @@ class MemoryStore:
         ):
             return False
         view = RecallView(conn, owner, scope, self.settings)
+        if context.auxiliary_receipt is not None:
+            from .dialogue_auxiliary import validate
+            from .dialogue_reads import auxiliary_projection
+
+            if context.auxiliary_receipt["projection"] != auxiliary_projection(
+                context
+            ) or not validate(
+                conn, owner, scope, self.settings, context.auxiliary_receipt["manifest"]
+            ):
+                return False
         for identifier, snapshot in state["memories"].items():
             if (not state.get("fusion") and not view.visible(identifier)) or view.snapshot(
                 identifier
@@ -718,6 +734,7 @@ class MemoryStore:
                 checked is None
                 or checked[0] != original["row"]
                 or checked[2] != original["sources"]
+                or checked[3] != original.get("reads")
             ):
                 return False
         if state.get("fusion"):
@@ -755,6 +772,38 @@ class MemoryStore:
     async def capture_reads(self, owner, scope, context, *, contextual=True):
         """Freeze submitted inputs, not candidates or inferred model attention."""
         await asyncio.to_thread(self._capture_reads, owner, scope, context, contextual)
+
+    def _auxiliary_snapshot(self, owner, scope):
+        from .dialogue_auxiliary import InvalidAuxiliary, UnavailableAuxiliary, snapshot
+
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN")
+            try:
+                return snapshot(conn, owner, scope, self.settings)
+            except (InvalidAuxiliary, UnavailableAuxiliary):
+                # Do not reintroduce a filtered source through derived prompts.
+                try:
+                    return snapshot(conn, owner, scope, self.settings, static_only=True)
+                except (InvalidAuxiliary, UnavailableAuxiliary):
+                    raise MemoryContextChanged from None
+        finally:
+            conn.close()
+
+    async def auxiliary_snapshot(self, owner, scope):
+        return await asyncio.to_thread(self._auxiliary_snapshot, owner, scope)
+
+    async def bind_auxiliary(self, owner, scope, context, before):
+        from .dialogue_reads import auxiliary_projection
+
+        after = await self.auxiliary_snapshot(owner, scope)
+        if before != after:
+            raise MemoryContextChanged
+        if before is not None:
+            context.auxiliary_receipt = {
+                "manifest": before,
+                "projection": auxiliary_projection(context),
+            }
 
     def _commit_turn(
         self,

@@ -152,8 +152,14 @@ class ChatService:
                     if context.epoch != speech["revision"]:
                         raise SpeechUnavailable("speech_source_revision_changed")
                     context.speech_prompt = self.speech.prompt(speech)
-                context.persona_prompt = await self.persona.render(owner=actor, scope=scope)
-                context.activity_prompt = await self.activity.render(actor, scope)
+                auxiliary = await self.memory.auxiliary_snapshot(actor, scope)
+                static_only = auxiliary is not None and auxiliary.get("mode") == "static_only"
+                context.persona_prompt = await self.persona.render(
+                    owner=None if static_only else actor, scope=None if static_only else scope
+                )
+                context.activity_prompt = (
+                    "" if static_only else await self.activity.render(actor, scope)
+                )
                 appraisal = Appraisal()
                 analysis_outcome = "rules"
                 if self.settings.affect_enabled:
@@ -183,9 +189,11 @@ class ChatService:
                             raise
                         except Exception:
                             analysis_outcome = "analysis_failed_rules_preserved"
-                    context.social_prompt = await self.social.preview(
-                        actor, scope, appraisal, event_id
-                    )
+                    if not static_only:
+                        context.social_prompt = await self.social.preview(
+                            actor, scope, appraisal, event_id
+                        )
+                await self.memory.bind_auxiliary(actor, scope, context, auxiliary)
                 visual = await inspect_visual(context) if inspect_visual is not None else None
                 if visual is not None:
                     context.visual_prompt = self.vision.prompt(visual)

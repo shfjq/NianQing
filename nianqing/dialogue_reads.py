@@ -21,6 +21,7 @@ class ReadReceipt:
     coverage: tuple[str, ...]
     memories: tuple[tuple[str, str, str, str, str], ...]
     history: tuple[tuple[str, str], ...]
+    auxiliary: str | None = None
 
     @property
     def status(self):
@@ -200,8 +201,9 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
         ).fetchone()
         status = prior["status"] if prior else "missing"
         histories.add((history_id, status))
-        flags.add("upstream_validity_not_revalidated")
-        if status != "recorded":
+        if not original.get("reads"):
+            flags.add("upstream_validity_not_revalidated")
+        if status != "recorded" and not original.get("reads"):
             flags.add("upstream_unknown_or_partial")
         if prior:
             inherited = conn.execute(
@@ -230,6 +232,16 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
             for mid, revision_id, _ in snapshot or ():
                 add(mid, revision_id, "inherited", history_id)
 
+    auxiliary = None
+    bound = getattr(context, "auxiliary_receipt", None)
+    if bound is not None:
+        from .dialogue_auxiliary import validate
+
+        if bound["projection"] != auxiliary_projection(context) or not validate(
+            conn, owner, scope, settings, bound["manifest"]
+        ):
+            raise ValueError("Auxiliary input sources changed")
+        auxiliary = json.dumps(bound["manifest"], ensure_ascii=False, sort_keys=True)
     for field in (
         "persona_prompt",
         "social_prompt",
@@ -238,7 +250,8 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
         "speech_prompt",
     ):
         if getattr(context, field, ""):
-            flags.add("auxiliary_inputs_untracked")
+            if auxiliary is None or field in {"visual_prompt", "speech_prompt"}:
+                flags.add("auxiliary_inputs_untracked")
     return ReadReceipt(
         owner,
         scope,
@@ -246,7 +259,17 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
         tuple(sorted(flags)),
         tuple(sorted(reads)),
         tuple(sorted(histories)),
+        auxiliary,
     )
+
+
+def auxiliary_projection(context):
+    return hashlib.sha256(
+        json.dumps(
+            [context.persona_prompt, context.social_prompt, context.activity_prompt],
+            ensure_ascii=False,
+        ).encode()
+    ).hexdigest()
 
 
 def persist(conn, owner, scope, event_id, context, at):
@@ -261,9 +284,19 @@ def persist(conn, owner, scope, event_id, context, at):
     ):
         raise ValueError("Submitted dialogue context changed")
     flags = receipt.coverage if receipt else (COVERAGE, "submission_unobserved")
+    coverage = list(flags)
+    if receipt and receipt.auxiliary:
+        coverage.append({"auxiliary_v1": json.loads(receipt.auxiliary)})
     conn.execute(
         "INSERT INTO dialogue_read_receipts VALUES(?,?,?,?,?,?)",
-        (event_id, owner, scope, receipt.status if receipt else "partial", at, json.dumps(flags)),
+        (
+            event_id,
+            owner,
+            scope,
+            receipt.status if receipt else "partial",
+            at,
+            json.dumps(coverage),
+        ),
     )
     if receipt:
         conn.executemany(

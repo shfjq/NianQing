@@ -107,6 +107,16 @@ def comparison_corpus(store):
 
 def source_manifest():
     result = fusion_source_manifest()
+    for name in (
+        "dialogue_reads.py",
+        "dialogue_auxiliary.py",
+        "history_validation.py",
+        "activity.py",
+    ):
+        filename = "nianqing/" + name
+        result["sha256"][filename] = hashlib.sha256((ROOT / filename).read_bytes()).hexdigest()
+    for filename in ("nianqing/qq.py", "nianqing/qq_ledger.py", "main.py"):
+        result["sha256"][filename] = hashlib.sha256((ROOT / filename).read_bytes()).hexdigest()
     names = [
         "scripts/observe_memory_fusion.py",
         "tests/fixtures/memory_fusion_observation.json",
@@ -539,7 +549,18 @@ async def history_diagnostic(repository, gold):
     b = await repository.respond(
         {"action": "query", "prompt": spec["question"]}, diagnostic_reply=spec["reply"]
     )
+    before_fault = await repository.readonly({"prompt": "量子猫今天会瞬移吗？"})
+    previously_admitted = any(
+        item.get("role") == "assistant" and item.get("content") == spec["reply"]
+        for item in before_fault["context"]["history"]
+    )
     with repository.store._connect() as conn:
+        consumed_a = bool(
+            conn.execute(
+                "SELECT 1 FROM dialogue_memory_reads WHERE event_id=? AND source_event=? AND role='direct'",
+                (b["event_id"], a["event_id"]),
+            ).fetchone()
+        )
         b_memories = conn.execute(
             "SELECT COUNT(*) FROM memories WHERE source_event=?", (b["event_id"],)
         ).fetchone()[0]
@@ -552,8 +573,8 @@ async def history_diagnostic(repository, gold):
         b_dialogue = conn.execute(
             "SELECT response FROM dialogue WHERE event_id=?", (b["event_id"],)
         ).fetchone()
-        # Deliberately bypass supported invalidation APIs to reproduce the
-        # pre-existing raw-source/history dependency issue in synthetic data.
+        # Preserve the original raw-source fault injection, now checked as an
+        # explicit read-time block, separately from physical deletion.
         conn.execute("UPDATE events SET status='model_failed' WHERE id=?", (a["event_id"],))
     probe = await repository.readonly({"prompt": "量子猫今天会瞬移吗？"})
     history = probe["context"]["history"]
@@ -570,8 +591,16 @@ async def history_diagnostic(repository, gold):
         "b_new_revisions": b_revisions,
         "b_new_memory_write_receipts": b_write_receipts,
         "b_quote_survives_raw_a_invalidation": quote_survives,
+        "b_observed_a_dependency": consumed_a,
+        "b_previously_admitted": previously_admitted,
         "reproduced": b_memories == b_revisions == b_write_receipts == 0 and quote_survives,
-        "repair_claim": False,
+        "stored_quote_retained": bool(b_dialogue and b_dialogue[0] == spec["reply"]),
+        "known_quote_path_blocked": b_memories == b_revisions == b_write_receipts == 0
+        and consumed_a
+        and previously_admitted
+        and bool(b_dialogue and b_dialogue[0] == spec["reply"])
+        and not quote_survives,
+        "repair_claim": "read_time_filter_only; full deletion propagation remains separate",
         "context_after_raw_invalidation": probe["context"],
         "readonly_all_tables_unchanged": probe["all_tables_unchanged"],
     }
@@ -776,6 +805,7 @@ async def observe(args):
             record["readonly_probe"]["sql_probe"]["write_statements"] for record in records
         ),
         "history_ledger_diagnostic_reproductions": sum(item["reproduced"] for item in diagnostics),
+        "known_quote_path_blocks": sum(item["known_quote_path_blocked"] for item in diagnostics),
         "same_corpus_across_flag_cohorts": all(
             len({canonical(item[stage]) for item in corpora if item["repeat"] == repeat}) == 1
             for repeat in range(args.repeats)
@@ -837,9 +867,10 @@ async def observe(args):
         "readonly_zero_writes_and_unchanged_all_state_tables": readonly_gate,
         "quality_gate": quality_gate,
         "history_ledger_resolved": False,
+        "known_quote_path_blocked": all(item["known_quote_path_blocked"] for item in diagnostics),
         "real_environment_ready": False,
         "recommendation": "isolated_local_observation_only; keep the production default off",
-        "note": "Successful script execution is not acceptance. This harness reproduces the known history-ledger issue and contains no repair; no real-environment activation is supported.",
+        "note": "The original quote path is checked as a read-time block while retaining raw history. Full deletion/backup propagation and all auxiliary writer provenance remain outside this acceptance; production fusion stays off.",
     }
     return {
         "format": 1,
@@ -874,7 +905,7 @@ async def observe(args):
             "All replies are fixed local '收到。' with no personal facts, except the explicitly unscored history-ledger reproduction's prescribed assistant quote.",
             "Pending 星港 is seeded with the existing real MemoryStore.commit_turn helper because conservative service rules do not extract uncertain statements. All other labelled user facts and event/privacy commands use real ChatService.respond.",
             "The pending helper uses turns=0 and clears this owner's current-scope dialogue at that setup step, equally in both cohorts; supported correction/sharing/privacy commands also invalidate dialogue according to their real APIs.",
-            "Raw-source history diagnostic bypasses supported privacy APIs; reproduction is reported separately and does not assert a repair or affect quality scores.",
+            "Raw-source history fault injection bypasses supported privacy APIs; known_quote_path_blocked asserts read-time safety, not physical deletion or complete history privacy. It is excluded from quality scores.",
             "No correctness threshold is inferred from these few scenarios; misses, false positives and existing safety failures remain in the report.",
         ],
         "summary": summary,

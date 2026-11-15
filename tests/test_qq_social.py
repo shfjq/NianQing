@@ -110,7 +110,7 @@ class Runtime:
                 actor=event.actor,
                 scope=event.scope,
                 prompt=event.text,
-                generate=AsyncMock(return_value="我会尊重你的想法。"),
+                generate_contextual=AsyncMock(return_value="我会尊重你的想法。"),
             )
             == "我会尊重你的想法。"
         )

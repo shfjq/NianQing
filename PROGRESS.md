@@ -1,8 +1,33 @@
 # 念晴开发进度
 
-更新日期：2026-11-15（Asia/Shanghai）。本轮基线`101c5f6`（v0.6.0a28 / Schema8，完整回归1707项通过），仅执行Memory V2.1 M3-A2-D2-A聊天历史读取依赖账本基础，交付v0.6.0a29 / Schema9。融合继续默认关闭，正式恢复激活关闭，T1-C/D/E暂停。
+更新日期：2026-11-16（Asia/Shanghai）。本轮基线`f11c6e4`（v0.6.0a29 / Schema9，完整回归1767项通过），仅执行Memory V2.1 M3-A2-D2-B1历史消费核验，交付v0.6.0a30 / Schema9。无新迁移，融合继续默认关闭，正式恢复激活关闭，QQ接入层不变。
 
-## 当前交付：Memory V2.1 M3-A2-D2-A 读取依赖账本基础
+## 当前交付：Memory V2.1 M3-A2-D2-B1 受信历史准入与读取图重核
+
+新增`history_validation.py`，由`RecallView.dialogue`集中准入有限历史，普通和融合路线复用同一gate。legacy/missing及仍有未知覆盖的partial不进入模型，只过滤不删原数据库记录；已知partial只有在允许的上游标记被完整闭包重核后才可能准入，不一律追认。复用owner/scope、live source、当前精确head及snapshot、支持/关联图状态，并冻结读取图签名；原模型前后、Provider路由及commit检查继续重核，无epoch变化的源或图变动也不得凭旧准备结果继续提交。
+
+历史DAG按event去重，环、深度16、节点64、依赖1024、0.25秒验证预算或最多128条近期扫描不足时保守拒绝；这是单次受控验证/扫描预算，不是SQLite锁等待、线程调度、Provider调用或整条pipeline的端到端SLA。缺少完整读取账本的旧记录不猜测补账，合法过去版本也不会因历史查询而自动获准作为当前模型输入。
+
+新增`dialogue_auxiliary.py`为今后新回复的原人格/社交/目标渲染收集有界受信manifest，渲染前后须同一状态；Schema9原coverage JSON列表追加`{'auxiliary_v1':manifest}`，不新增表或修改旧迁移。manifest保存实体ID、确切记忆版本、来源及状态hash，不存完整提示正文/媒体/密钥；该hash是状态指纹，不是匿名化或保密保证。旧`auxiliary_inputs_untracked`不反向补造，当前音频/图片输入仍partial，旧未知或辅助partial不追认。辅助快照遇Invalid或Unavailable（包括预算或不可追踪特殊consent）都只在当前reply回退核心人格及空social/activity提示；static仍无法验证则中断，不改持久人格、关系或目标，生成过程中来源变化也中断。人格manifest只绑定当时核心hash和已捕获change行id/hash/refs，value_hash用于生成前后对比，不要求后续完整当前PersonaState不变；合法新增兴趣不自动否定旧history。自主活动增加只读历史快照、planner前后及enqueue guard，但不宣称所有writer隐式来源链已完备。
+
+实际测试：**1850 passed、0 failed、0 skipped，230.37秒；其中真实AstrBot4.29.4框架集成259项，其余本地自动化1591项。原1767项保留回归并按新历史安全合同适配必要旧夹具/断言，新增41项历史闭包、21项辅助来源、7项自主活动、4项QQ合成、9项聊天框架与1项主动社交框架，共83项；专项与中间复跑不重复累计。仅1条既有audioop弃用警告**。最终全套命令：`uv run --frozen --extra integration pytest -q --tb=short --junitxml=/tmp/nianqing-b1-handoff-full.xml`。
+
+恢复现场：分支work、HEAD f11c6e4，原5个已修改运行文件与2个新模块/4个新测试文件均保留；没有重建项目或数据库。中断前38项闭包、14项旧辅助专项日志存在，后者早于静态回退补丁，不冒充全部验收；恢复后补齐兼容修复、全部新专项及最终整套回归。原无context/generate()与裸INSERT历史夹具不能作为完整回执，已改用真实新生成contextual交接，未对旧未知历史补账；unknown旧历史测试现在明确过滤且保留原文。合法新增兴趣不误杀旧安全历史，真实reported/unconfirmed友好原句不当作AI推断；C2核实仍检查primary proof。当前STT识别/回复保持，未完整追踪的媒体历史拒绝，未实际读取音频的后续文字不伪造媒体依赖。
+
+沿冻结C夹具100noise、关闭/开启各1次独立安全复跑：B确实读取A，失效前可召回，B新memory/revision/write receipt均0；A raw source无epoch失效后，原文留库而进入模型的B引用被阻断，两条路线2/2成立，原缺陷0/2复现。只读探针零SQL写/状态digest不变，29项源码hash与最终代码一致、运行中稳定。聚合报告为[M3-A2-D2-B1-history-gate.json](docs/memory-v2/baselines/M3-A2-D2-B1-history-gate.json)，旧黄金答案及历史报告未覆盖；本轮单次合成复验不宣称D1三重复检索性能提升、完整隐私闭环或真实环境通过。旧检索的误召和C3元数据差异仍留在报告，quality gate仅评融合cohort，已知引用路径安全分别验证两种模式。
+
+静态与兼容：全仓Ruff、140份Python格式、uv冻结依赖离线校验、AST、a30版本/default-off、56份Markdown/497项本地链接与围栏及git差异检查通过。依赖锁仅root版本变化；Schema9/已发布迁移/恢复关闭机制、人物身份、QQ通信驱动/契约、人格/社会/目标权威引擎及冻结gold/旧基线保持。主聊天、自主planner及主动社交只追加读取核验；不更换适配器/队列/权限，不在payload保存RAM回执。无真实QQ、未经授权的付费模型或Windows/SSD验收。
+
+原D2风险场景保留合成输入与源失效条件，验收改为“危险引用已被历史准入阻断”的安全断言，不能继续将风险仍可复现算成功；观察脚本亦需按实际阻断结果报告。历史D2-A/D1/C测试数字、黄金答案和旧基准不倒改。当前修复范围仅历史消费门与已覆盖渲染来源核验，未完成全面delete/revoke物理清理、备份删除闭包、所有辅助writer来源与恢复激活，不能声称全部历史隐私风险已解决。
+
+详细范围见[D2-B1历史核验](docs/memory-v2/M3-A2-D2-B1-history-validation.md)。下一独立入口建议D2-B2：全面删除/撤销闭包、离线与隔离备份对账、未覆盖辅助writer来源及其并发/恢复验收；本轮完成后停止，不自动进入D2-B2、M3-B/C或M4。无真实QQ、付费模型或Windows/SSD验收；原D1—D5、P6—P8、T1-C/D/E与其他安全恢复计划全部保留。以下D2-A及更早正文、数字和当轮后续建议保留历史语义。
+
+
+本人reported/unconfirmed的canonical友好原句只证明收到过真实用户陈述，沿原RecallView信任规则，不重标为AI推断，也不提升为外部确认事实；C2核实路径另验primary proofs。当前STT接收/识别/回复保持；旧未完整媒体读取依赖的语音history过滤。未实际读取音频的后续普通文字不继承虚假媒体标记，可由已授权文字Provider处理，但不能借此收到旧音频或转写；具体真实Provider路由及媒体授权检查保留，不宣称完整媒体历史已启用。
+
+D2-A历史记录：更新日期：2026-11-15（Asia/Shanghai）。本轮基线`101c5f6`（v0.6.0a28 / Schema8，完整回归1707项通过），仅执行Memory V2.1 M3-A2-D2-A聊天历史读取依赖账本基础，交付v0.6.0a29 / Schema9。融合继续默认关闭，正式恢复激活关闭，T1-C/D/E暂停。
+
+## 历史交付：Memory V2.1 M3-A2-D2-A 读取依赖账本基础
 
 新增`dialogue_reads.py`与三张同库元数据表：`dialogue_read_receipts`绑定回复event/人物/scope/状态/UTC提交时间及覆盖缺口，`dialogue_memory_reads`记录实际提交记忆与确切revision/source event及direct、hard_dependency、event_evidence、inherited角色，`dialogue_history_reads`绑定实际消费历史event及其已有账本状态。只保存ID/状态等必要元数据，不复制正文、媒体、路径、API Key或模型推理；RAM内上下文绑定摘要不落库。
 

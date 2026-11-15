@@ -15,7 +15,7 @@ from uuid import uuid4
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .goals import LEVELS, GoalDraft, GoalService
-from .memory import MemoryStore, ambiguous_statement, tokenize
+from .memory import MemoryContextChanged, MemoryStore, ambiguous_statement, tokenize
 from .memory_versions import capture, classify_statement
 from .timeline import Timeline, to_utc
 
@@ -60,6 +60,14 @@ class ActivityProposal(BaseModel):
     @classmethod
     def unique(cls, values):
         return list(dict.fromkeys(values))
+
+
+class ActivityContext(dict):
+    """Planner data plus a RAM-only read guard excluded from JSON serialization."""
+
+    def __init__(self, values, recalled):
+        super().__init__(values)
+        self.recalled = recalled
 
 
 class ActivityEngine:
@@ -301,6 +309,7 @@ class ActivityEngine:
         await self._db(record)
 
     async def context(self, owner, scope, trigger="timer"):
+        auxiliary = await self.memory.auxiliary_snapshot(owner, scope)
         recalled = await self.memory.prepare(
             owner,
             scope,
@@ -334,14 +343,23 @@ class ActivityEngine:
                 )
             ]
         )
+
+        def current_source(conn, identifier):
+            from .memory_recall import RecallView
+
+            view = RecallView(conn, owner, scope, self.settings)
+            if not view.visible(identifier):
+                return None
+            return dict(view.memory(identifier)), view.snapshot(identifier)
+
         for mid in seeds:
             if mid not in {m["id"] for m in recalled.memories}:
-                source = await self._db(
-                    lambda conn, identifier=mid: MemoryStore._visible(
-                        conn, owner, scope, identifier
-                    )
+                checked = await self._db(
+                    lambda conn, identifier=mid: current_source(conn, identifier)
                 )
-                if source is not None:
+                if checked is not None:
+                    source, binding = checked
+                    recalled.recall_state["memories"][mid] = binding
                     recalled.memories.append(
                         {
                             key: source[key]
@@ -360,10 +378,10 @@ class ActivityEngine:
         for goal in goals:
             for memory_id in goal.evidence_ids:
                 if memory_id not in {m["id"] for m in recalled.memories}:
-                    extra = await self._db(
-                        lambda conn, mid=memory_id: MemoryStore._visible(conn, owner, scope, mid)
-                    )
-                    if extra is not None:
+                    checked = await self._db(lambda conn, mid=memory_id: current_source(conn, mid))
+                    if checked is not None:
+                        extra, binding = checked
+                        recalled.recall_state["memories"][memory_id] = binding
                         recalled.memories.append(
                             {
                                 k: extra[k]
@@ -387,6 +405,11 @@ class ActivityEngine:
                 required.index(m["id"]) if m["id"] in required else 0,
             ),
         )[:16]
+        recalled.recall_state["memories"] = {
+            mid: binding
+            for mid, binding in recalled.recall_state["memories"].items()
+            if mid in {row["id"] for row in recalled.memories}
+        }
         completed = await self._db(
             lambda conn: [
                 dict(r)
@@ -402,25 +425,56 @@ class ActivityEngine:
         relationship_data = relation.model_dump(mode="json")
         relationship_data["history"] = relationship_data["history"][-12:]
         relationship_data["important_events"] = relationship_data["important_events"][-12:]
-        return {
-            "persona": persona,
-            "memories": recalled.memories,
-            "history": recalled.history,
-            "emotion": emotion_data,
-            "relationship": relationship_data,
-            "goals": [g.model_dump(mode="json") for g in goals],
-            "interests": persona.get("evolving", {}).get("interests", [])
-            + persona.get("short_term", {}).get("temporary_interests", []),
-            "time": {
-                "utc": now.isoformat(),
-                "local": self.timeline.local_time(now).isoformat(),
-                "timezone": self.settings.timezone,
+        # Planner/social consumers use these same sources, but JSON receives
+        # only the original public snapshot, never this RAM read certificate.
+        recalled.persona_prompt = json.dumps(persona, ensure_ascii=False)
+        recalled.social_prompt = json.dumps([emotion_data, relationship_data], ensure_ascii=False)
+        recalled.activity_prompt = json.dumps(
+            [g.model_dump(mode="json") for g in goals], ensure_ascii=False
+        )
+        try:
+            if (
+                auxiliary is None
+                or auxiliary["mode"] != "normal"
+                or ({g.id for g in goals} != {g["id"] for g in auxiliary["goals"]})
+            ):
+                raise MemoryContextChanged
+            await self.memory.bind_auxiliary(owner, scope, recalled, auxiliary)
+        except MemoryContextChanged:
+            from .dialogue_reads import auxiliary_projection
+
+            # Retain raw state for trusted inspection, but no model/queue may
+            # consume an unverified derived projection, including old goals.
+            recalled.auxiliary_receipt = {
+                "manifest": None,
+                "projection": auxiliary_projection(recalled),
+            }
+        return ActivityContext(
+            {
+                "persona": persona,
+                "memories": recalled.memories,
+                "history": recalled.history,
+                "emotion": emotion_data,
+                "relationship": relationship_data,
+                "goals": [g.model_dump(mode="json") for g in goals],
+                "interests": persona.get("evolving", {}).get("interests", [])
+                + persona.get("short_term", {}).get("temporary_interests", []),
+                "time": {
+                    "utc": now.isoformat(),
+                    "local": self.timeline.local_time(now).isoformat(),
+                    "timezone": self.settings.timezone,
+                },
+                "trigger": trigger,
+                "activity_history": completed,
+                "privacy_revision": recalled.epoch,
+                "event_ids": seen_events,
             },
-            "trigger": trigger,
-            "activity_history": completed,
-            "privacy_revision": recalled.epoch,
-            "event_ids": seen_events,
-        }
+            recalled,
+        )
+
+    async def _context_current(self, owner, scope, snapshot):
+        recalled = getattr(snapshot, "recalled", None)
+        return recalled is not None and await self.memory.context_valid(owner, scope, recalled)
 
     async def render(self, owner, scope):
         goals = await self.goals.list(owner, scope)
@@ -649,7 +703,15 @@ class ActivityEngine:
         )
 
     async def enqueue(
-        self, owner, scope, proposal, source_event=None, due_at=None, expires_at=None
+        self,
+        owner,
+        scope,
+        proposal,
+        source_event=None,
+        due_at=None,
+        expires_at=None,
+        *,
+        read_context=None,
     ):
         proposal = ActivityProposal.model_validate(
             proposal.model_dump() if isinstance(proposal, ActivityProposal) else proposal
@@ -695,6 +757,11 @@ class ActivityEngine:
         def insert(conn):
             if not self._run_guard(conn):
                 raise ValueError("Runtime cannot accept new activities")
+            for recalled in (snapshot.recalled, read_context):
+                if recalled is not None and not self.memory._context_valid(
+                    conn, owner, scope, recalled
+                ):
+                    raise MemoryContextChanged
             old = conn.execute("SELECT id FROM activities WHERE dedup_key=?", (key,)).fetchone()
             if old:
                 return old[0]
@@ -767,6 +834,9 @@ class ActivityEngine:
                 )
                 return result
             proposal = self._default(snapshot, target.get("topic", ""))
+            if not await self._context_current(owner, scope, snapshot):
+                await self._decision(owner, scope, trigger, blank, "source_revision_changed")
+                return {"status": "deferred", "reason": "source_revision_changed"}
             if self.settings.llm_activity_planning:
                 if self.planner is None or not await self._reserve(model=True):
                     await self._decision(
@@ -793,7 +863,7 @@ class ActivityEngine:
             if (
                 await self._db(lambda conn: MemoryStore._epoch(conn, owner))
                 != snapshot["privacy_revision"]
-            ):
+            ) or not await self._context_current(owner, scope, snapshot):
                 await self._decision(owner, scope, trigger, blank, "source_revision_changed")
                 return {"status": "deferred", "reason": "source_revision_changed"}
             if proposal.kind not in ALLOWED or not set(proposal.evidence_ids) <= set(evidence):
@@ -808,10 +878,15 @@ class ActivityEngine:
                 await self._ack_event(target.get("event_id"))
                 return {"status": "rest", "reason": "chosen_rest"}
             try:
-                activity_id = await self.enqueue(owner, scope, proposal)
+                activity_id = await self.enqueue(
+                    owner, scope, proposal, read_context=snapshot.recalled
+                )
                 result = await self._execute(activity_id)
             except asyncio.CancelledError:
                 raise
+            except MemoryContextChanged:
+                await self._decision(owner, scope, trigger, blank, "source_revision_changed")
+                return {"status": "deferred", "reason": "source_revision_changed"}
             except Exception:
                 await self._decision(
                     owner, scope, trigger, proposal, "execution_failed", evidence=evidence

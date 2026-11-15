@@ -23,6 +23,7 @@ async def gardening_note(plugin, owner, scope, identifier, statement):
     assert await plugin.store.claim(event, scope, owner, plugin.service.run_id)
     await plugin.store.finish(event, "generated", "local_precision_fixture")
     context = await plugin.service.memory.prepare(owner, scope, statement, fuse=False)
+    await plugin.service.memory.capture_reads(owner, scope, context)
     key = "gardening:" + identifier
     assert await plugin.service.memory.commit_turn(
         owner,
@@ -32,6 +33,7 @@ async def gardening_note(plugin, owner, scope, identifier, statement):
         "收到这项园艺记录。",
         [MemoryDraft(key=key, content=statement, evidence=statement)],
         context.epoch,
+        context=context,
     )
     return next(row for row in await plugin.service.memory.list(owner, scope) if row["key"] == key)
 
@@ -101,8 +103,8 @@ async def test_m3a2d1_old_tea_question_excludes_generic_gardening_from_system_pr
     assert all(note["content"] not in call["system_prompt"] for note in notes)
     assert old_revision not in str(payload)
     assert "我喜欢喝乌龙茶" not in call["system_prompt"]
-    # D1 filters long-term admission. Authorized recent dialogue remains available;
-    # this assertion deliberately does not claim a D2 dialogue-selection fix.
+    # Valid, source-backed synthetic dialogue remains available under the B1
+    # history gate; generic long-term matches still do not enter the system prompt.
     assert "我记录园艺" in str(call["contexts"])
     assert "今天午后阳光很好" in str(call["contexts"])
     assert "本地正常回复。" in str(call["contexts"])

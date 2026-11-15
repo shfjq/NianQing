@@ -20,6 +20,7 @@ class RecallView(EvidenceView):
     def __init__(self, *args):
         super().__init__(*args)
         self.checked = {}
+        self.history_validators = {}
         self.versioned = self.conn.execute("PRAGMA user_version").fetchone()[0] >= 8
 
     def snapshot(self, identifier, *, media=False):
@@ -135,11 +136,17 @@ class RecallView(EvidenceView):
         ).fetchone()
         if row is None:
             return None
+        from .history_validation import HistoryValidator
+
+        if include_speech not in self.history_validators:
+            self.history_validators[include_speech] = HistoryValidator(self, include_speech)
+        receipt = self.history_validators[include_speech].validate(event_id)
+        if receipt is None:
+            return None
         speech = []
         source_state = []
         # Validate retained source records of this turn, not just direct speech.
-        # Older dialogue has no complete read-dependency ledger; normal privacy
-        # operations also invalidate dialogue via the existing owner epoch.
+        # Unknown old receipts are filtered, never guessed or deleted.
         for source in self.conn.execute(
             "SELECT id,kind,key FROM memories WHERE owner=? AND source_event=?",
             (self.owner, event_id),
@@ -153,7 +160,7 @@ class RecallView(EvidenceView):
             elif not self.snapshot(source["id"]):
                 return None
             source_state.append(self.snapshot(source["id"], media=True))
-        return dict(row), speech, tuple(sorted(source_state))
+        return dict(row), speech, tuple(sorted(source_state)), receipt
 
 
 def policy(settings):

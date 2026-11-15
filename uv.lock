@@ -357,7 +357,7 @@ wheels = [
 
 [[package]]
 name = "astrbot-plugin-nianqing"
-version = "0.6.0a29"
+version = "0.6.0a30"
 source = { virtual = "." }
 dependencies = [
     { name = "jieba" },

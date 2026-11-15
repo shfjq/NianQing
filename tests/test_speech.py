@@ -265,7 +265,9 @@ async def test_transcript_persists_uncertain_and_can_be_deleted_without_recall(t
     chat = ChatService(settings, Storage(path))
     await chat.start()
     context = await chat.memory.prepare("person", "private", "茶", include_speech=True)
-    assert context.history and not context.memories
+    # Media routing permission does not fill a missing reply read ledger.
+    assert not context.history and not context.memories
+    assert await chat.memory.list("person", "private")  # Filter, not deletion.
     other = await chat.memory.prepare("person", "group", "茶")
     assert not other.history and not other.memories
     assert await chat.memory.delete("person", "private", row["id"])

@@ -1,6 +1,23 @@
 # 测试与验收计划
 
-## 本轮：Memory V2.1 M3-A2-D2-A 聊天历史读取依赖账本基础
+## 本轮：Memory V2.1 M3-A2-D2-B1 历史消费核验
+
+2026-11-16（Asia/Shanghai），基线`f11c6e4` / v0.6.0a29 / Schema9 / 1767项通过，交付v0.6.0a30 / Schema9，无迁移。专项与完整回归实际数量只见[进度](../PROGRESS.md)，不以历史或部分测试冒充本轮全套。
+
+| 验收面 | 本轮边界 |
+| --- | --- |
+| 历史集中准入 | 原prepare与融合共用RecallView gate；legacy/missing及未知覆盖拒绝，原数据库历史/账本不删除，不推定缺失依赖 |
+| 精确读取图 | 当前owner/scope、live source、确切head/snapshot和关联图状态有效；上游DAG去重，环/深度16/节点64/依赖1024/0.25秒及扫描128耗尽保守拒绝，非端到端SLA |
+| 最后重核 | 模型前后及commit重核读取图签名；无epoch变更的来源失效/关联变化也阻断陈旧提交，不重放情绪/关系/目标/QQ动作 |
+| 新辅助manifest | 今后新reply渲染前后同一人格/社交/目标来源manifest，coverage JSON追加auxiliary_v1；保存有界ID/版本/来源/状态hash，不存完整prompt，不追认旧partial |
+| 保守继续 | 辅助快照Invalid/Unavailable（含预算、特殊consent不可追踪）均仅本轮core-only及空social/activity；static仍不能验证则中断。当前voice/vision仍partial，旧未知/辅助partial不追认，不修改持久角色状态 |
+| 已知风险 | 原raw source失效、B无新增memory的引用场景改为阻断安全断言，脚本实际报告blocked；不能再以仍可复现作安全通过 |
+| 来源与STT兼容 | 已收本人reported/unconfirmed原句仍按RecallView原信任处理，不升级为外部事实，C2额外核primary proofs；当前STT识别/回复继续，旧媒体history过滤，后续text不继承未读媒体来源，也不能把音频/转写送普通未授权Provider |
+| 保留限制 | 活动只读快照、planner前后和enqueue均有局部guard，全面删除/撤销/备份闭包与未覆盖writer仍独立验收；融合默认false、正式恢复off、无真实QQ/付费服务 |
+
+原黄金答案及D2-A/D1/C历史报告不改。详细范围见[D2-B1设计](memory-v2/M3-A2-D2-B1-history-validation.md)，下一D2-B2需独立验收全面删除传播、备份对账、未覆盖辅助writer与并发恢复，不自动开发。
+
+## 历史：Memory V2.1 M3-A2-D2-A 聊天历史读取依赖账本基础
 
 2026-11-15（Asia/Shanghai），基线`101c5f6` / v0.6.0a28 / Schema8，交付v0.6.0a29 / Schema9。专项使用合成SQLite与真实AstrBot框架配Provider/QQ替身，实际通过/失败/跳过与完整回归数量只见[进度](../PROGRESS.md)；不把历史1707项或部分专项当作本轮全套已通过。
 

@@ -83,11 +83,18 @@ def gold_fact(alias, index=-1):
 
 async def retained_history(repository):
     repository.source("retained-turn")
-    with repository.store._connect() as conn:
-        conn.execute(
-            "INSERT INTO dialogue VALUES(?,?,?,?,?,?)",
-            ("retained-turn", OWNER, PRIVATE, "保留的问题", "保留的回答", "2026-11-14T00:00:00Z"),
-        )
+    context = await repository.memory.prepare(OWNER, PRIVATE, "保留的问题", turns=0)
+    await repository.memory.capture_reads(OWNER, PRIVATE, context)
+    assert await repository.memory.commit_turn(
+        OWNER,
+        PRIVATE,
+        "retained-turn",
+        "保留的问题",
+        "保留的回答",
+        [],
+        context.epoch,
+        context=context,
+    )
 
 
 def assert_empty_fallback(context):

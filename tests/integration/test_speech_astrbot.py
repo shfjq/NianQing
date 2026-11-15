@@ -284,7 +284,7 @@ async def test_p63_private_transcript_is_not_visible_in_other_group(loaded_plugi
     )
 
 
-async def test_p63_speech_history_stays_local_when_followup_provider_changes(
+async def test_p63_unverified_speech_history_is_filtered_before_followup_provider_selection(
     loaded_plugin, monkeypatch
 ):
     runtime = loaded_plugin.runtime
@@ -298,19 +298,22 @@ async def test_p63_speech_history_stays_local_when_followup_provider_changes(
     await (await official_pipeline(runtime)).execute(followup)
     text_provider = runtime.providers.providers["session-model"]
     assert len(local.calls) == 1 and len(text_provider.calls) == 2
-    assert "蓝色茶杯" in str(text_provider.calls[-1]["contexts"])
+    assert "蓝色茶杯" not in str(text_provider.calls[-1]["contexts"])
     assert followup.sent_texts
 
     plugin.settings.provider_id = "configured-model"
     blocked = runtime.event("念晴 接着说", message_id="history-block-cloud")
     await (await official_pipeline(runtime)).execute(blocked)
     cloud_provider = runtime.providers.providers["configured-model"]
-    assert cloud_provider.calls == cloud_provider.extraction_calls == []
+    # The new text-only reply never consumed the filtered recording, so an
+    # explicitly configured text provider may handle it without receiving audio.
+    assert len(cloud_provider.calls) == 1
+    assert "蓝色茶杯" not in str(cloud_provider.calls)
     assert len(text_provider.calls) == 2
     assert blocked.sent_texts and "蓝色茶杯" not in "".join(blocked.sent_texts)
 
 
-async def test_p63_autonomous_context_excludes_voice_and_dependent_followups(
+async def test_p63_autonomous_context_excludes_voice_but_keeps_untainted_followups(
     loaded_plugin, monkeypatch
 ):
     runtime = loaded_plugin.runtime
@@ -326,12 +329,13 @@ async def test_p63_autonomous_context_excludes_voice_and_dependent_followups(
     followup = runtime.event("念晴 继续", message_id="activity-dependent-text")
     await (await official_pipeline(runtime)).execute(followup)
     assert len(provider.calls) == 2
+    assert provider.calls[-1]["contexts"] == []
     actor, scope = dialogue_keys(event)
     context = await plugin.service.activity.context(actor, scope)
     serialized = json.dumps(context, ensure_ascii=False)
-    for sensitive in ("秘密火星研究", "语音派生回复独特标记", "后续派生回复独特标记"):
+    for sensitive in ("秘密火星研究", "语音派生回复独特标记"):
         assert sensitive not in serialized
-    assert context["history"] == []
+    assert "后续派生回复独特标记" in serialized
 
 
 async def test_p63_disabled_voice_cannot_fall_through_to_global_host_stt(

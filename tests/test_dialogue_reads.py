@@ -306,15 +306,13 @@ async def test_untracked_old_dialogue_is_never_claimed_to_have_complete_reads(re
         )
     original = repository.rows("dialogue")
     context = await prepare(repository, "reply", "继续", turns=6)
-    assert context.history
+    assert context.history == []
     await repository.memory.capture_reads(OWNER, PRIVATE, context)
 
     assert await commit(repository, "reply", context)
 
-    assert receipt(repository, "reply")["status"] == "partial"
-    (history,) = rows(repository, "dialogue_history_reads", "reply")
-    assert history["history_event_id"] == "legacy"
-    assert history["status"] in {"legacy_unknown", "missing"}
+    assert receipt(repository, "reply")["status"] == "recorded"
+    assert rows(repository, "dialogue_history_reads", "reply") == []
     assert rows(repository, "dialogue_memory_reads", "reply") == []
     assert original[0] in repository.rows("dialogue")
     assert not rows(repository, "dialogue_read_receipts", "legacy")

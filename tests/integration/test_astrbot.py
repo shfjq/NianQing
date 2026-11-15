@@ -1445,9 +1445,10 @@ async def test_p5_proactive_composition_uses_official_provider_without_tool_call
     )
     provider = runtime.providers.providers["configured-model"]
     provider.responder = lambda call: "最近我们聊到天文学，想继续交流吗？有空再聊就好。"
-    result = await plugin.service.qq.generate(
-        {"persona": {"core": {"name": "念晴"}}, "memories": [], "relationship": {"actor": "test"}}
-    )
+    # The official composition adapter accepts the same trusted read snapshot
+    # as the real social path, rather than an unverified hand-built dictionary.
+    snapshot = await plugin.service.activity.context("test", "private:test", "composition-test")
+    result = await plugin.service.qq.generate(snapshot)
     assert result == "最近我们聊到天文学，想继续交流吗？有空再聊就好。"
     assert len(provider.calls) == 1
     assert "[NIANQING_QQ_SOCIAL]" in provider.calls[0]["system_prompt"]

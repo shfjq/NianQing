@@ -1,6 +1,12 @@
 # 念晴架构与边界
 
-2026-11-15当前增量为[Memory V2.1 M3-A2-D2-A读取依赖账本基础](memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)，基线`101c5f6`（v0.6.0a28 / Schema8），交付v0.6.0a29 / Schema9。复用原MemoryStore精确快照、来源权限和事务，新增元数据回执、记忆版本读取及历史消息读取三表；生成前冻结实际交给上下文适配器的输入，随回复原子提交。候选池不等于实际读取，事件投影依据与正文读取分角色；无context适配器或未观测输入不伪记为完整。
+2026-11-16当前增量为[Memory V2.1 M3-A2-D2-B1历史消费核验](memory-v2/M3-A2-D2-B1-history-validation.md)，基线`f11c6e4`（v0.6.0a29 / Schema9，1767项通过），交付v0.6.0a30 / Schema9，无迁移。`history_validation.HistoryValidator`接入原RecallView/MemoryStore，按当前人物/场景、live source、确切head/snapshot和关联图状态核验已有读取账本及有界历史DAG；legacy/missing/未知partial过滤，不删库或补造依赖。读取图签名在原模型前后和commit guard中重核，环或深度/节点/依赖/时间/扫描预算不足时拒绝。
+
+今后新回复的原人格/社交/目标渲染以`dialogue_auxiliary`的同一渲染前后manifest绑定，存入Schema9既有coverage JSON的`auxiliary_v1`项，保留有界实体ID、确切版本/来源和状态hash，不存完整prompt或私人正文；旧partial不追认。当前voice/vision输入仍partial，旧未知/辅助partial不追认。辅助来源Invalid或Unavailable（含预算/特殊consent不可追踪）均只使本轮退至核心人格和空社交/目标提示；static也不能验证则中断，不改持久状态，生成期间变更同样中断。人格验证只绑定当时核心hash与已捕获change行/refs，value_hash用于生成前后比较，合法新增兴趣不自动使旧history失效。活动增加只读快照、planner前后和enqueue局部guard，不扩大为全writer安全证明。
+
+实际测试、预算边界及剩余风险见[进度](../PROGRESS.md)和专项设计。全面隐私删除/备份闭包与未覆盖来源留D2-B2独立验收，融合默认关闭、QQ接入及正式恢复关闭保持；不提前推进M3-B/C、M4或原D/P/T计划。以下D2-A及更早叙述为历史记录。
+
+2026-11-15历史增量为[Memory V2.1 M3-A2-D2-A读取依赖账本基础](memory-v2/M3-A2-D2-A-dialogue-read-ledger.md)，基线`101c5f6`（v0.6.0a28 / Schema8），交付v0.6.0a29 / Schema9。复用原MemoryStore精确快照、来源权限和事务，新增元数据回执、记忆版本读取及历史消息读取三表；生成前冻结实际交给上下文适配器的输入，随回复原子提交。候选池不等于实际读取，事件投影依据与正文读取分角色；无context适配器或未观测输入不伪记为完整。
 
 Schema9只追加迁移与索引，原表、ID、版本、权限和已发布迁移保留，升级前沿原机制备份/核验，失败回滚；旧dialogue标`legacy_unknown`且不补造来源。新历史依赖记录可继承可确认的精确版本，但未知上游和未具备回执的persona/social/activity/多模态渲染仍标`partial`。本轮不启用完整失效传播或旧历史过滤，不能称历史隐私问题已解决；原风险复现保留。D2-B须独立验收当前权限/精确版本闭包、旧数据保守消费、撤销删除传播、并发与恢复边界。实际测试见[进度](../PROGRESS.md)。融合默认关闭、QQ适配层不变、正式恢复关闭，M3-B/C、M4及原D/P/T安全待办保留。以下D1及更早范围是历史记录。
 

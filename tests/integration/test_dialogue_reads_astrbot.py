@@ -60,8 +60,13 @@ async def test_d2a_actual_astrbot_prompt_records_selected_exact_revision_and_dup
     saved = reads(plugin, event)
     (receipt,) = saved["dialogue_read_receipts"]
     assert (receipt["owner"], receipt["scope"]) == (owner, scope)
-    # Other rendered system blocks do not yet expose their complete read receipts.
-    assert receipt["status"] == "partial"
+    # B1 certifies the actual new auxiliary inputs; old partial receipts are
+    # never retroactively promoted.
+    assert receipt["status"] == "recorded"
+    assert any(
+        isinstance(item, dict) and "auxiliary_v1" in item
+        for item in json.loads(receipt["coverage"])
+    )
     selected = [row for row in saved["dialogue_memory_reads"] if row["role"] == "direct"]
     assert len(selected) == 1
     assert (selected[0]["memory_id"], selected[0]["revision_id"], selected[0]["source_event"]) == (
@@ -103,7 +108,7 @@ async def test_d2a_history_inherits_known_prior_prompt_dependencies_without_new_
     assert any(
         row["history_event_id"] == event_key(first) for row in saved["dialogue_history_reads"]
     )
-    assert saved["dialogue_read_receipts"][0]["status"] == "partial"
+    assert saved["dialogue_read_receipts"][0]["status"] == "recorded"
     assert reads(plugin, first) == first_reads
     with plugin.store._connect() as conn:
         assert (

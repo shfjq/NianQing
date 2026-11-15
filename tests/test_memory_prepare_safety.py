@@ -75,8 +75,9 @@ def ids(context):
 async def dialogue(repository, identifier, prompt, response, *, owner=OWNER, scope=PRIVATE):
     repository.source(identifier, owner=owner, scope=scope)
     context = await repository.memory.prepare(owner, scope, prompt)
+    await repository.memory.capture_reads(owner, scope, context)
     assert await repository.memory.commit_turn(
-        owner, scope, identifier, prompt, response, [], context.epoch
+        owner, scope, identifier, prompt, response, [], context.epoch, context=context
     )
 
 
@@ -232,13 +233,9 @@ async def test_history_source_set_and_exact_heads_are_frozen_without_an_epoch_ch
     repository, change
 ):
     memory_id = await repository.put("tea", "我喜欢山茶", key="tea")
-    # Repository.put intentionally prunes dialogue (turns=0); install a
-    # retained synthetic turn without replaying its already committed event.
-    with repository.store._connect() as conn:
-        conn.execute(
-            "INSERT INTO dialogue VALUES(?,?,?,?,?,?)",
-            ("tea", OWNER, PRIVATE, "我喜欢山茶", "记住了山茶", "2026-11-14T00:00:00+00:00"),
-        )
+    # A retained turn needs a real submitted-input receipt, never a guessed
+    # ledger retroactively attached to Repository.put's unobserved adapter.
+    await dialogue(repository, "retained-tea", "我喜欢山茶", "记住了山茶")
     context = await repository.memory.prepare(OWNER, PRIVATE, "量子纠缠")
     assert context.history and not context.memories
     if change == "revised":
