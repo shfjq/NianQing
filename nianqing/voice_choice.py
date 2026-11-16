@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict
 
+from . import queued_reads
 from .memory import MemoryStore, ambiguous_statement, tokenize
 from .memory_versions import before_update, capture, seen_event
 from .qq import QQInbound
@@ -284,6 +285,20 @@ class VoiceChoiceService:
         def prepare(conn):
             if not self.activity._run_guard(conn):
                 return False
+            row = conn.execute("SELECT * FROM qq_operations WHERE id=?", (identifier,)).fetchone()
+            if (
+                row is None
+                or row["status"] != "pending"
+                or any(
+                    row[key] != (route.get(key) or "")
+                    for key in ("platform_id", "self_id", "user_id", "group_id", "actor", "scope")
+                )
+                or not queued_reads.validate(
+                    conn, route["actor"], route["scope"], row["payload"], self.settings
+                )
+                or queued_reads.body(row["payload"]) != queued_reads.body(payload)
+            ):
+                return False
             conn.execute(
                 "INSERT OR IGNORE INTO events VALUES(?,?,?,'generated',?,?,?)",
                 (source, route["scope"], route["actor"], at, at, self.activity.run_id),
@@ -315,20 +330,36 @@ class VoiceChoiceService:
         if generated.status != "generated":
             await self.qq.ledger.audit("voice_choice", "text_fallback_before_qq", source)
             return await self.qq.execute(identifier)
-        cancelled = await self.qq.ledger.db(
-            lambda conn: (
-                conn.execute(
-                    "UPDATE qq_operations SET status='cancelled',finished_at=?,result=? WHERE id=? AND status='pending'",
-                    (
-                        self.activity.now().isoformat(),
-                        '{"status":"cancelled","error":"voice_selected"}',
-                        identifier,
-                    ),
-                ).rowcount
-            )
-        )
+
+        def choose_voice(conn):
+            row = conn.execute("SELECT * FROM qq_operations WHERE id=?", (identifier,)).fetchone()
+            if (
+                not self.activity._run_guard(conn)
+                or row is None
+                or row["status"] != "pending"
+                or any(
+                    row[key] != (route.get(key) or "")
+                    for key in ("platform_id", "self_id", "user_id", "group_id", "actor", "scope")
+                )
+                or not queued_reads.validate(
+                    conn, route["actor"], route["scope"], row["payload"], self.settings
+                )
+            ):
+                return False
+            return conn.execute(
+                "UPDATE qq_operations SET status='cancelled',finished_at=?,result=? WHERE id=? AND status='pending'",
+                (
+                    self.activity.now().isoformat(),
+                    '{"status":"cancelled","error":"voice_selected"}',
+                    identifier,
+                ),
+            ).rowcount
+
+        cancelled = await self.qq.ledger.db(choose_voice)
         if not cancelled:
             return {"status": "unknown", "reason": "candidate_already_claimed"}
-        outcome = await sender.send(backend, generated, route=live, proactive=True)
+        outcome = await sender.send(
+            backend, generated, route=live, proactive=True, read_operation_id=identifier
+        )
         await self.qq.ledger.audit("voice_choice", "voice_attempt_no_second_message", source)
         return {"status": outcome.status, "transport": "voice", "reason": outcome.reason}

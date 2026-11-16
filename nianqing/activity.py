@@ -14,6 +14,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from . import queued_reads
 from .goals import LEVELS, GoalDraft, GoalService
 from .memory import MemoryContextChanged, MemoryStore, ambiguous_statement, tokenize
 from .memory_versions import capture, classify_statement
@@ -82,6 +83,7 @@ class ActivityEngine:
         self._lock = asyncio.Lock()
         self._closing = False
         self._current_activity_id = None
+        self._current_activity_event_id = None
 
     def now(self):
         return to_utc(self.clock())
@@ -136,12 +138,25 @@ class ActivityEngine:
 
     def _transaction_guard(self):
         activity_id, run_id = self._current_activity_id, self.run_id
+        event_id = self._current_activity_event_id
 
         def guard(conn):
-            row = conn.execute(
-                "SELECT status FROM activities WHERE id=?", (activity_id,)
-            ).fetchone()
-            return self._run_guard(conn, run_id) and row is not None and row[0] == "running"
+            row = conn.execute("SELECT * FROM activities WHERE id=?", (activity_id,)).fetchone()
+            return (
+                self._run_guard(conn, run_id)
+                and row is not None
+                and row["status"] == "running"
+                and queued_reads.validate(
+                    conn,
+                    row["owner"],
+                    row["scope"],
+                    row["payload"],
+                    self.settings,
+                    goal_updates={row["goal_id"]: event_id}
+                    if row["goal_id"] and event_id
+                    else None,
+                )
+            )
 
         return guard
 
@@ -765,6 +780,17 @@ class ActivityEngine:
             old = conn.execute("SELECT id FROM activities WHERE dedup_key=?", (key,)).fetchone()
             if old:
                 return old[0]
+            payload = proposal.model_dump()
+            payload[queued_reads.KEY] = queued_reads.bind(
+                conn,
+                owner,
+                scope,
+                contexts=(snapshot.recalled, read_context),
+                evidence=proposal.evidence_ids,
+                settings=self.settings,
+            )
+            if not queued_reads.validate(conn, owner, scope, payload, self.settings):
+                raise MemoryContextChanged
             if (
                 conn.execute("SELECT count(*) FROM activities WHERE status='pending'").fetchone()[0]
                 >= 24
@@ -784,7 +810,7 @@ class ActivityEngine:
                     expires.isoformat(),
                     source_event,
                     json.dumps(proposal.evidence_ids),
-                    proposal.model_dump_json(),
+                    json.dumps(payload, ensure_ascii=False),
                     "{}",
                     proposal.reason,
                     key,
@@ -934,6 +960,22 @@ class ActivityEngine:
             row = conn.execute("SELECT * FROM activities WHERE id=?", (activity_id,)).fetchone()
             if row is None or row["status"] != "pending":
                 return None
+            if not queued_reads.validate(
+                conn, row["owner"], row["scope"], row["payload"], self.settings
+            ):
+                conn.execute(
+                    "UPDATE activities SET status='cancelled',finished_at=?,result=? WHERE id=?",
+                    (
+                        now.isoformat(),
+                        '{"status":"cancelled","reason":"queued_dependency_unavailable"}',
+                        activity_id,
+                    ),
+                )
+                conn.execute(
+                    "INSERT INTO audit(at,category,outcome) VALUES(?,?,?)",
+                    (now.isoformat(), "queue_dependency", "queued_dependency_unavailable"),
+                )
+                return None
             if to_utc(datetime.fromisoformat(row["expires_at"])) <= now:
                 conn.execute(
                     "UPDATE activities SET status='expired',finished_at=? WHERE id=?",
@@ -957,9 +999,11 @@ class ActivityEngine:
             }
         owner, scope = row["owner"], row["scope"]
         self._current_activity_id = activity_id
-        proposal = ActivityProposal.model_validate_json(row["payload"])
+        self._current_activity_event_id = None
+        proposal = ActivityProposal.model_validate(queued_reads.body(row["payload"]))
         try:
             event_id = await self._event(owner, scope)
+            self._current_activity_event_id = event_id
             async with asyncio.timeout(self.settings.activity_max_runtime_seconds):
                 if not await self._permitted():
                     raise RuntimeError("Stopped")
@@ -1268,12 +1312,7 @@ class ActivityEngine:
     async def _guard_activity(self):
         if not await self._permitted():
             raise RuntimeError("Autonomy stopped")
-        active = await self._db(
-            lambda conn: conn.execute(
-                "SELECT status FROM activities WHERE id=?", (self._current_activity_id,)
-            ).fetchone()
-        )
-        if active is None or active[0] != "running":
+        if not await self._db(self._transaction_guard()):
             raise RuntimeError("Activity cancelled or source withdrawn")
 
     async def _complete(self, row, event_id, outcome):
@@ -1281,10 +1320,20 @@ class ActivityEngine:
         owner, scope = row["owner"], row["scope"]
 
         def complete(conn):
-            current = conn.execute(
-                "SELECT status FROM activities WHERE id=?", (row["id"],)
-            ).fetchone()
-            if not self._run_guard(conn) or current is None or current[0] != "running":
+            current = conn.execute("SELECT * FROM activities WHERE id=?", (row["id"],)).fetchone()
+            if (
+                not self._run_guard(conn)
+                or current is None
+                or current["status"] != "running"
+                or not queued_reads.validate(
+                    conn,
+                    owner,
+                    scope,
+                    current["payload"],
+                    self.settings,
+                    goal_updates={current["goal_id"]: event_id} if current["goal_id"] else None,
+                )
+            ):
                 return {"status": "cancelled", "activity_id": row["id"]}
             evidence = json.loads(row["evidence"])
             if not GoalService._evidence(conn, evidence, owner, scope):

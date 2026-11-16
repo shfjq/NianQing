@@ -1,5 +1,16 @@
 # 念晴架构与边界
 
+2026-11-16当前交付为[Memory V2.1 M3-A2-D2-B2-A在线闭包](memory-v2/M3-A2-D2-B2-A-online-closure.md)，基线`2dd9d06`（v0.6.0a30 / Schema9 / 历史1850项通过），交付v0.6.0a31 / Schema9。先计划有界依赖影响，再在原事务中区分普通失效和隐私清理；原始来源turn、精确读取版本、反向历史链及已覆盖辅助manifest都必须纳入。排队任务只增加受信读取元数据与执行重核，不替换调度器或QQ通信驱动。D2-B1实时历史门继续生效，不因清理成功跳过来源/权限验证。
+
+`dependency_impact.plan/apply`在同一写连接先规划再处理，单次规划1024记忆/4096回执/16384行/4MiB/1秒受控预算超限拒绝；普通失效固定partial标记并保留正文，隐私清理删受影响正文、子边、辅助hash并留固定墓碑。`_invalidate`仅推进epoch；硬依赖/明确派生writer才扩散新记忆，不将同turn本人独立逐字陈述因回复读取A就猜为派生。现有任务payload增加服务端`_read_dependencies_v1`，active未知停止执行，隐私清草稿；已证命中终态脱敏保留实际status，无可证命中且来源未知终态只报`unknown_terminal`待B2-B。全局人格字段不能按scope安全拆分时保守清受影响字段，不承诺原scope所有派生状态原样保留。
+
+目标自更新按`goal_history` rowid水位核对后续全部变更属于本活动可信事件；QQ `_receipt`在写体验的原事务核对当前operation的status/结果/cap/epoch/run，防止删除后迟到回执重建。已完成活动通过完整已知cap引用扩到`activity.complete`与活动新建目标，不仅依赖前16条evidence；隐私清派生目标、普通取消未完成计划，独立目标只脱敏受影响历史解释，不重算实际progress。临时媒体文件及已外发Provider内容不属于SQLite在线逻辑删除覆盖。
+
+完成活动事件须内部completion审计，不接受入队来源冒充实际活动事件；成功QQ操作cap精确映射`qq-operation:<id>`及`qq.receipt`，隐私清派生体验而普通失效保留实际操作经历。Schema9未改，a30等同Schema旧程序仍可打开库却无a31新增门；需固定a31代码与受控队列，不能依赖Schema拒绝降级或降级后继续执行新任务。
+
+最终完整回归1943 passed、0 failed、0 skipped，其中真实AstrBot4.29.4框架262项、本地1681项，较基线净增93；150文件manifest在运行前后一致。[验收报告](memory-v2/baselines/M3-A2-D2-B2-A-online-closure.json)与[进度](../PROGRESS.md)记录命令、恢复现场和静态检查，上次1885 passed/11 failed未作验收，专项不重复累计。提交号及远端同步结果见最终Git核验和交付汇报。未知来源不猜测，普通失效不等于隐私删除；不删除全部人物历史，也不重放状态事件。独立删除登记可能留下待对账intent，不能宣称跨文件完全rollback。在线逻辑清理不等于WAL/空闲页/离线副本擦除，离线/跨设备及未覆盖writer留D2-B2-B。融合默认false、正式恢复激活off、Schema9和已发布迁移保持，其他M/D/P/T计划全部保留。以下D2-B1及更早范围为历史记录。
+
+
 2026-11-16当前增量为[Memory V2.1 M3-A2-D2-B1历史消费核验](memory-v2/M3-A2-D2-B1-history-validation.md)，基线`f11c6e4`（v0.6.0a29 / Schema9，1767项通过），交付v0.6.0a30 / Schema9，无迁移。`history_validation.HistoryValidator`接入原RecallView/MemoryStore，按当前人物/场景、live source、确切head/snapshot和关联图状态核验已有读取账本及有界历史DAG；legacy/missing/未知partial过滤，不删库或补造依赖。读取图签名在原模型前后和commit guard中重核，环或深度/节点/依赖/时间/扫描预算不足时拒绝。
 
 今后新回复的原人格/社交/目标渲染以`dialogue_auxiliary`的同一渲染前后manifest绑定，存入Schema9既有coverage JSON的`auxiliary_v1`项，保留有界实体ID、确切版本/来源和状态hash，不存完整prompt或私人正文；旧partial不追认。当前voice/vision输入仍partial，旧未知/辅助partial不追认。辅助来源Invalid或Unavailable（含预算/特殊consent不可追踪）均只使本轮退至核心人格和空社交/目标提示；static也不能验证则中断，不改持久状态，生成期间变更同样中断。人格验证只绑定当时核心hash与已捕获change行/refs，value_hash用于生成前后比较，合法新增兴趣不自动使旧history失效。活动增加只读快照、planner前后和enqueue局部guard，不扩大为全writer安全证明。

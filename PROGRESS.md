@@ -1,8 +1,31 @@
 # 念晴开发进度
 
+更新日期：2026-11-16（Asia/Shanghai）。本轮基线`2dd9d06`（v0.6.0a30 / Schema9，历史完整回归1850项通过），完成Memory V2.1 M3-A2-D2-B2-A在线权威库依赖闭包，交付v0.6.0a31 / Schema9，不修改已发布迁移。融合默认关闭、正式恢复激活关闭，QQ通信架构不变。
+
+## 当前交付：M3-A2-D2-B2-A 在线失效与隐私删除闭包
+
+本轮复用既有版本、独立删除登记、来源失效与D2-B1历史消费安全门，补齐受控的有界影响计划、精确历史处理及排队任务读取依据。不同操作继续区分：普通纠错/撤销只使失效依据不得消费，隐私删除清理已知闭包正文与可恢复派生元数据；共享撤销保留原scope合法使用，真实状态变化不否定合法历史。不通过删除该人物全部历史规避精确传播，也不重放人格、情绪、关系或目标影响。
+
+新增`dependency_impact.py`按当前/历史确切版本、来源turn、已知派生和聊天反向读取链计划，单次规划1024记忆/4096回执/16384扫描行/4MiB/1秒受控预算不足拒绝，不静默截断。普通失效保留原文并固定标`dependency_invalidated`，隐私清理留下`privacy_erased`最小墓碑并清子读取边和辅助hash；`_invalidate`仅推进epoch。同turn用户的独立逐字陈述不因回复读取A或共享来源事件就猜为派生，已纳入本轮回归。`queued_reads.py`复用既有payload中的服务端`_read_dependencies_v1`，active未知任务拒执行、隐私清草稿；已证命中终态只脱敏并保留实际status，无可证命中且来源未知终态才按`unknown_terminal`报告留B2-B。主动语音继承原QQ任务cap，合成前后与派发重核；自身活动仅允许自身目标状态改变，其他确切来源仍须有效。全局人格字段无法按scope拆分时可能保守清该字段，不承诺所有原scope派生原样保留。独立journal失败可留pending intent导致启动拒绝，须可信对账。
+
+目标自更新例外冻结`goal_history` rowid水位，水位后变更只能来自本活动可信事件，外部pause/revise拒绝；QQ派生体验在原写事务重核当前operation的status/结果/cap/epoch/run，阻断finish与receipt之间删除后late回执复活。已完成活动的完整已知cap引用追到`activity.complete`和活动新建目标，不只前16条evidence；派生目标隐私清理/普通取消，独立原目标只擦受影响历史解释，不重算实际progress。上述边界均纳入最终合成回归。
+
+成功QQ操作的完整已知cap精确映射`qq-operation:<id>`及`qq.receipt`，隐私清派生体验、普通失效保留实际操作经历；完成活动须有内部completion审计，不能把enqueue来源冒充活动输出事件。Schema9未改，a30等同Schema旧程序仍可能打开本库，但不具a31新增门；部署须固定a31代码与受控队列，不能降级后继续执行这些新任务，也不宣称Schema会阻止此类降级。
+
+实际测试：**1943 passed、0 failed、0 skipped，CLI 237.29秒（XML 237.25秒）；其中真实AstrBot4.29.4框架集成262项，其余本地自动化1681项，较基线1850项净增93项。仅1条既有audioop弃用警告**。专项及中间复跑与最终全套不重复累计。最终命令：`uv run --frozen --extra integration pytest -q --tb=short -o faulthandler_timeout=45 --junitxml=/tmp/nianqing-b2a-final-full.xml`。机器可读验收、资源上限、风险和150文件源码manifest见[本轮报告](docs/memory-v2/baselines/M3-A2-D2-B2-A-online-closure.json)。
+
+恢复现场：保留上次中断留下的代码、新测试和文档草稿，未重建项目或数据库。上次1885 passed、11 failed仅是未完成现场，不作为本次验收；本次补完同turn独立陈述、精确证据保护、目标历史水位、迟到QQ回执及完整排队cap输出闭包等相关修复，再运行最终整套。原1850项没有因失败被删去；三项旧测试按精确清理合同改名并保留回归，其余旧测试无缺失。
+
+静态与兼容：最终回归前后150文件manifest哈希一致，其中147份Python AST通过；全仓Ruff及150份Python格式、uv冻结依赖离线校验和git差异检查通过。Schema9及已发布迁移、D2-B1门、QQ通信驱动/契约和冻结黄金答案/历史报告保持。提交号及远端同步结果见最终Git核验和交付汇报。
+
+设计与隐私覆盖清单见[M3-A2-D2-B2-A在线闭包](docs/memory-v2/M3-A2-D2-B2-A-online-closure.md)。本轮只处理在线SQL可访问的已知依赖，不承诺WAL/空闲页/SSD取证擦除或所有离线副本删除；临时媒体文件及已外发Provider内容不在SQLite逻辑清理覆盖。未知来源继续保守过滤，不猜测全部清理；跨设备可信根、离线备份对账及未覆盖辅助writer留D2-B2-B独立验收。完成本轮后停止，M3-B/C、M4、D1—D5、P6—P8、T1-C/D/E及其他安全恢复计划全部保留。
+
+以下D2-B1及更早阶段的正文、数字和当轮后续建议保留历史语义。
+
+
 更新日期：2026-11-16（Asia/Shanghai）。本轮基线`f11c6e4`（v0.6.0a29 / Schema9，完整回归1767项通过），仅执行Memory V2.1 M3-A2-D2-B1历史消费核验，交付v0.6.0a30 / Schema9。无新迁移，融合继续默认关闭，正式恢复激活关闭，QQ接入层不变。
 
-## 当前交付：Memory V2.1 M3-A2-D2-B1 受信历史准入与读取图重核
+## 历史交付：Memory V2.1 M3-A2-D2-B1 受信历史准入与读取图重核
 
 新增`history_validation.py`，由`RecallView.dialogue`集中准入有限历史，普通和融合路线复用同一gate。legacy/missing及仍有未知覆盖的partial不进入模型，只过滤不删原数据库记录；已知partial只有在允许的上游标记被完整闭包重核后才可能准入，不一律追认。复用owner/scope、live source、当前精确head及snapshot、支持/关联图状态，并冻结读取图签名；原模型前后、Provider路由及commit检查继续重核，无epoch变化的源或图变动也不得凭旧准备结果继续提交。
 

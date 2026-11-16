@@ -20,6 +20,8 @@ from .storage import utc_now
 
 WRITER = "memory.claim_confirmation"
 LIFECYCLE_WRITER = "memory.claim_lifecycle"
+MAX_PRIVACY_CLOSURE_NODES = 2048
+MAX_PRIVACY_COPY_EDGES = 8192
 
 
 def trusted_request(conn, owner, scope, event_id, run_id):
@@ -137,23 +139,50 @@ def privacy_closure(store, conn, identifiers):
     Withdrawn C2 links still identify historical copies needing erasure.
     """
     affected = set(store._dependent_ids(conn, identifiers))
+    if len(affected) > MAX_PRIVACY_CLOSURE_NODES:
+        raise RuntimeError("privacy_closure_budget_exceeded")
+    if not affected:
+        return []
+    owners = {
+        conn.execute("SELECT owner FROM memories WHERE id=?", (identifier,)).fetchone()[0]
+        for identifier in affected
+    }
+    if len(owners) != 1:
+        raise RuntimeError("privacy_closure_owner_mismatch")
+    owner = next(iter(owners))
     if conn.execute("PRAGMA user_version").fetchone()[0] < 8:
         return sorted(affected)
-    pairs = conn.execute(
-        """SELECT s.memory_id,t.memory_id FROM memory_associations a
-        JOIN memory_revisions s ON s.id=a.source_revision
-        JOIN memory_revisions t ON t.id=a.target_revision
-        JOIN memory_revision_provenance p ON p.revision_id=s.id
-        WHERE a.relation_type='supports' AND p.writer=?""",
-        (WRITER,),
-    ).fetchall()
-    while True:
-        expanded = affected | {b for a, b in pairs if a in affected}
-        expanded |= {a for a, b in pairs if b in affected}
-        expanded = set(store._dependent_ids(conn, list(expanded)))
-        if expanded == affected:
-            return sorted(affected)
-        affected = expanded
+    # Only walk the reachable C2 copies. A global scan makes one unrelated
+    # user's history consume another user's deletion budget, and can hide a
+    # malformed cross-owner edge in an otherwise legitimate privacy request.
+    inspected = set()
+    edge_count = 0
+    while pending := affected - inspected:
+        identifier = min(pending)
+        inspected.add(identifier)
+        pairs = conn.execute(
+            """SELECT s.memory_id,t.memory_id FROM memory_associations a
+            JOIN memory_revisions s ON s.id=a.source_revision
+            JOIN memory_revisions t ON t.id=a.target_revision
+            JOIN memory_revision_provenance p ON p.revision_id=s.id
+            WHERE a.relation_type='supports' AND p.writer=?
+              AND (s.memory_id=? OR t.memory_id=?) LIMIT ?""",
+            (WRITER, identifier, identifier, MAX_PRIVACY_COPY_EDGES - edge_count + 1),
+        ).fetchall()
+        edge_count += len(pairs)
+        if edge_count > MAX_PRIVACY_COPY_EDGES:
+            raise RuntimeError("privacy_closure_budget_exceeded")
+        new = {other for pair in pairs for other in pair} - affected
+        if new:
+            expanded = set(store._dependent_ids(conn, sorted(new)))
+            if len(affected | expanded) > MAX_PRIVACY_CLOSURE_NODES:
+                raise RuntimeError("privacy_closure_budget_exceeded")
+            for candidate in expanded:
+                row = conn.execute("SELECT owner FROM memories WHERE id=?", (candidate,)).fetchone()
+                if not row or row[0] != owner:
+                    raise RuntimeError("privacy_closure_owner_mismatch")
+            affected |= expanded
+    return sorted(affected)
 
 
 def accessible(conn, owner, scope, memory_id):
@@ -279,11 +308,21 @@ def confirm(store, owner, scope, identifier, statement, request_event, run_id):
             _audit(conn, request_event, "confirmation_pending_dependency_cycle")
             conn.commit()
             return {"status": "pending", "claim_id": identifier}
+        unchanged = (
+            old
+            and old["epistemic"] in {"reported", "observed"}
+            and (decision.reason.startswith("same_") or old["content"] == statement)
+        )
+        # A fresh supplementary statement does not invalidate the original
+        # independently reported fact, its source turn or its other copies.
         intent = store._privacy_intent(
             conn,
-            privacy_closure(store, conn, [identifier] + ([old["id"]] if old else [])),
+            [identifier]
+            if unchanged
+            else store._dependent_ids(conn, [identifier] + ([old["id"]] if old else [])),
             owner,
             "claim_confirmed",
+            protected_memory_ids=[old["id"]] if unchanged else (),
         )
         # Replace C1's old-fact -> comparison-candidate dependency. Keeping it
         # would erase the candidate on update and create a hard evidence cycle.
@@ -293,11 +332,6 @@ def confirm(store, owner, scope, identifier, statement, request_event, run_id):
                 (old["id"], identifier),
             )
         target = old["id"] if old else uuid4().hex
-        unchanged = (
-            old
-            and old["epistemic"] in {"reported", "observed"}
-            and (decision.reason.startswith("same_") or old["content"] == statement)
-        )
         if unchanged:
             remember_event(conn, target, request_event)
         elif old:
@@ -393,10 +427,7 @@ def confirm(store, owner, scope, identifier, statement, request_event, run_id):
         conn.close()
 
 
-def _retract_support(store, conn, identifier, event_id):
-    """Only retract the primary current evidence, never a newer independent fact."""
-    from .memory_support import primary, proofs, reproject
-
+def _supported_targets(conn, identifier):
     targets = conn.execute(
         """SELECT DISTINCT t.*,s.source_event AS supporting_event,s.id AS supporting_revision,
         v.current_revision_id FROM memory_associations a
@@ -405,9 +436,19 @@ def _retract_support(store, conn, identifier, event_id):
         JOIN memory_revisions t ON t.id=a.target_revision
         JOIN memories m ON m.id=t.memory_id
         JOIN memory_v2_meta v ON v.memory_id=m.id
-        WHERE s.memory_id=? AND a.relation_type='supports' AND p.writer=?""",
-        (identifier, WRITER),
+        WHERE s.memory_id=? AND a.relation_type='supports' AND p.writer=? LIMIT ?""",
+        (identifier, WRITER, MAX_PRIVACY_COPY_EDGES + 1),
     ).fetchall()
+    if len(targets) > MAX_PRIVACY_COPY_EDGES:
+        raise RuntimeError("evidence_reassessment_budget_exceeded")
+    return targets
+
+
+def _retract_support(store, conn, identifier, event_id):
+    """Only retract the primary current evidence, never a newer independent fact."""
+    from .memory_support import primary, proofs, reproject
+
+    targets = _supported_targets(conn, identifier)
     retained = []
     for target in targets:
         root = target["memory_id"]
@@ -481,8 +522,28 @@ def change_evidence(store, owner, scope, identifier, event_id, run_id, *, correc
                 remember_event(conn, identifier, event_id)
                 conn.commit()
                 return {"status": "pending", "claim_id": identifier}
+        from .memory_support import primary
+
+        targets = _supported_targets(conn, identifier)
+        primary_roots = {
+            target["memory_id"]
+            for target in targets
+            if target["id"] == target["current_revision_id"]
+            and primary(conn, target, target["supporting_revision"], target["supporting_event"])
+        }
+        protected = {target["memory_id"] for target in targets} - primary_roots
+        invalidated_versions = {
+            target["id"]
+            for target in targets
+            if primary(conn, target, target["supporting_revision"], target["supporting_event"])
+        }
         intent = store._privacy_intent(
-            conn, privacy_closure(store, conn, [identifier]), owner, "claim_evidence_revoked"
+            conn,
+            [identifier, *sorted(primary_roots)],
+            owner,
+            "claim_evidence_revoked",
+            protected_memory_ids=protected,
+            invalidated_revision_ids=invalidated_versions,
         )
         retained = _retract_support(store, conn, identifier, event_id)
         # Direct downstream claim summaries/state also lose their authority.

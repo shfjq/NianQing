@@ -1,5 +1,16 @@
 # Memory V2 M1-A：现有记忆写入入口登记
 
+2026-11-16当前补充：[D2-B2-A在线依赖闭包](M3-A2-D2-B2-A-online-closure.md)，基线`2dd9d06` / v0.6.0a30 / Schema9，交付v0.6.0a31。最终完整回归1943 passed、0 failed、0 skipped，净增93项；[验收报告](baselines/M3-A2-D2-B2-A-online-closure.json)记录命令、150文件manifest和边界。上次1885 passed/11 failed不作为验收，本次保留成果补完修复，三项旧测试按精确清理合同改名而未删测，专项不重复累计。提交号及远端同步结果见最终Git核验和交付汇报。主MemoryStore受控纠错/更新/共享撤销/隐私删除入口先取得有限影响计划，再在原事务处理精确历史与派生结果；D2-A回执及D2-B1辅助manifest是已知依赖，不等于任意writer来源都完整。排队活动/QQ操作新增受信元数据与执行重核，不能把调用方指定的来源或旧任务缺口追认为完整。
+
+读取闭包只从已知硬边、确切版本及明确派生writer传播；受污染回复所在turn中，`memory.commit_turn`本人独立逐字陈述不能因回复读取A或共享`source_event`就删除，已作为单独回归场景。该判断核对当前版本快照与明确登记的writer输入合同，不能凭writer前缀或`source_kind`猜测；污染turn遇未知writer/不可核验快照则规划拒绝。活动/QQ payload里的`_read_dependencies_v1`由服务端绑定；active未知任务拒执行，已证命中终态仅脱敏保留实际状态，无可证命中且来源未知终态只报`unknown_terminal`缺口。全局人格字段不可按scope拆分时可保守清该受影响字段，不把跨scope共享撤销描述为全部原scope状态毫无变化。
+
+本轮writer边界：`activity.complete`输出按已完成活动完整已知cap引用追踪，不只前16条evidence；活动事件派生的新目标及子目标隐私清理/普通取消，独立目标仅清受影响`goal_history`解释且保留实际progress。目标自更新例外要求冻结rowid水位后全部变更属于本活动可信事件。`qq.receipt`必须在写入事务中核对当前operation的status/结果/cap/epoch/run，不能让finish后隐私删除被late回执复活。临时媒体文件与已外发Provider内容不在SQL覆盖，不能由这些writer接线宣称所有副本或所有字节均已擦除。
+
+完成活动必须有内部`activity_result/internal_activity_verified`审计来证明输出事件，不能把enqueue.source_event当完成事件。成功QQ操作的完整已知cap精确映射`qq-operation:<id>`与`qq.receipt`输出，隐私清派生体验，普通失效保留实际操作经历。以上仍不覆盖未知旧终态writer，不把operation状态当成真实对方回应。
+
+本轮未覆盖writer、媒体/特殊授权完整链及所有备份的对账保留D2-B2-B。未知来源保守过滤，不宣称全量清除；不修改旧迁移、不批量重写历史或重放人格/社会/目标。实际落地路径与已覆盖/未覆盖清单按本轮专项及[进度](../../PROGRESS.md)最终实测报告；以下M1登记表和旧阶段说明保留原基线含义。
+
+
 基线：`48e8cc2`（运行代码v0.6.0a7/schema6）。本清单登记现有写入点与未来接入责任，不把登记等同于M1-B已实现全量版本化。M1-A不修改事实提取算法、不改变现有kind和14列memories/2列persons契约；精确行号指向基线，后续源码增加行数时按函数名定位。
 
 以上为 M1-A 登记基线；M1-B1（v0.6.0a9/schema8）的实际接入状态见第4节，不能用基线中的“后续”措辞判断当前实现。M0、M1-A 原阶段说明保持不变。

@@ -1,5 +1,10 @@
 # 需求追踪与阶段路线图
 
+2026-11-16当前交付[Memory V2.1 M3-A2-D2-B2-A在线依赖闭包](memory-v2/M3-A2-D2-B2-A-online-closure.md)，基线`2dd9d06`（v0.6.0a30 / Schema9 / 历史1850项通过），交付v0.6.0a31 / Schema9，最终1943 passed、0 failed、0 skipped，净增93项。仅补在线已知依赖的影响查询、纠错/撤销与隐私清理区分、精确历史处理及受控任务读取依据；保留D2-B1实时消费核验。[验收报告](memory-v2/baselines/M3-A2-D2-B2-A-online-closure.json)与[进度](../PROGRESS.md)记录实测、未知覆盖及恢复现场；上次1885 passed/11 failed未作验收，本次保留成果补完修复，专项不重复累计。提交号及远端同步结果见最终Git核验和交付汇报。
+
+本轮必须保留同turn用户独立逐字陈述，不能因助手回复读取失效事实就猜为派生。已证命中终态任务隐私脱敏保留真实status；无可证命中且来源未知终态只报`unknown_terminal`，留下一独立入口D2-B2-B治理。D2-B2-B另保留离线/隔离备份删除对账、整盘旧镜像和跨设备可信条件、未覆盖辅助writer及恢复一致性。独立journal的pending intent可导致启动拒绝，仍须可信对账；在线逻辑删除不是WAL/空闲页或SSD字节擦除。融合默认关闭、正式恢复激活关闭，不进入M3-B/C或M4；D1—D5、P6—P8、T1-C/D/E和其他安全恢复计划全部保留。以下D2-B1及更早阶段的正文、数字及建议保留历史语义。
+
+
 2026-11-16当前交付[Memory V2.1 M3-A2-D2-B1历史消费核验](memory-v2/M3-A2-D2-B1-history-validation.md)，基线`f11c6e4`（v0.6.0a29 / Schema9，1767项通过），交付v0.6.0a30 / Schema9。集中历史gate核验确切来源/版本/当前权限与有界上游读取图，未知旧记录只过滤不删库，模型前后/commit重核图签名。今后新回复可通过原coverage JSON登记受信人格/社交/目标manifest；旧partial不追认，当前voice/vision仍partial。新辅助快照失效或不可追踪/预算不足时回退当轮core-only与空social/activity；static仍不可验证则中断，不修改持久状态。
 
 下一独立D2-B2处理全面删除/撤销闭包、备份删除对账、未覆盖辅助writer及并发/恢复验收。本轮不宣称全历史隐私闭环完成，不自动进入D2-B2、M3-B/C或M4；融合默认关闭、正式恢复关闭、原QQ接入不变。原D1—D5、P6—P8、T1-C/D/E和跨设备/Windows/SSD安全计划全部保留。实际测试见[进度](../PROGRESS.md)，以下D2-A及更早交付、数字和阶段建议保持历史语义。

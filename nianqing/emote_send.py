@@ -13,6 +13,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import queued_reads
 from .emotes import EmoteCatalog
 from .qq_port import dispatch_qq
 from .tools import ToolBinding, ToolResult
@@ -137,14 +138,12 @@ class EmoteSendService:
                 "explicit_request": True,
                 "privacy_revision": epoch,
             }
-            operation_id = await self.qq.ledger.enqueue(
-                {
-                    **route,
-                    "kind": "emote_message",
-                    "payload": payload,
-                    "dedup_key": "emote:" + identifier,
-                    "evidence": [],
-                }
+            operation_id = await self.qq.enqueue(
+                route,
+                "emote_message",
+                payload=payload,
+                dedup_key="emote:" + identifier,
+                read_context=snapshot.recalled,
             )
 
             def guard(conn, reserved=False):
@@ -160,9 +159,13 @@ class EmoteSendService:
                 ):
                     return False
                 current = conn.execute(
-                    "SELECT status FROM qq_operations WHERE id=?", (operation_id,)
+                    "SELECT status,payload FROM qq_operations WHERE id=?", (operation_id,)
                 ).fetchone()
                 if current is None or current[0] != ("running" if reserved else "pending"):
+                    return False
+                if not queued_reads.validate(
+                    conn, route["actor"], route["scope"], current["payload"], self.settings
+                ):
                     return False
                 cutoff = (
                     self.activity.now() - timedelta(seconds=policy.emote_send_interval_seconds)

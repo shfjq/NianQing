@@ -276,6 +276,11 @@ class RecoveryManager:
                         ),
                     )
                 for owner in owners:
+                    # Preserve the pre-existing conservative quarantine replay
+                    # policy. Online invalidation is now precise, but an old
+                    # isolated snapshot still lacks provable historical reads.
+                    # This is not live activation or an offline replay upgrade.
+                    conn.execute("DELETE FROM dialogue WHERE owner=?", (owner,))
                     MemoryStore._invalidate(conn, owner)
                 # Candidate permissions and work queues stay stopped, including
                 # decisions that did not depend on a particular removed memory.

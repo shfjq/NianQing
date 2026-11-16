@@ -222,7 +222,7 @@ async def test_private_delete_clears_quoted_history_and_long_term_recall(chat):
         integrity_check(conn)
 
 
-async def test_shared_revocation_clears_group_quotes_and_keeps_only_private_permission(chat):
+async def test_shared_revocation_blocks_group_quotes_and_keeps_private_permission(chat):
     chat.settings.memory_fusion_enabled = True
     await say(chat, "private-tea", "我喜欢喝" + SECRET)
     memory_id = rows(chat.store, "memories")[0]["id"]
@@ -235,7 +235,9 @@ async def test_shared_revocation_clears_group_quotes_and_keeps_only_private_perm
     await say(chat, "group-quote", "我的饮品偏好", scope=GROUP, generate_contextual=quote)
     assert SECRET in retained(await observe(chat, "before-revoke", scope=GROUP))
     assert await chat.memory.share(OWNER, GROUP, memory_id, revoke=True) == memory_id
-    assert rows(chat.store, "dialogue") == []
+    # Permission withdrawal is not physical privacy deletion: the retained
+    # original quote must fail the live history gate on both retrieval paths.
+    assert any(row["event_id"] == "group-quote" for row in rows(chat.store, "dialogue"))
     for index, enabled in enumerate((True, False)):
         context = await observe(chat, f"revoked-{index}", scope=GROUP, fuse=enabled)
         assert context.memories == [] and context.history == []

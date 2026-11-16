@@ -145,9 +145,92 @@ class MemoryStore:
         self.store = store
         self.settings = settings
 
-    def _privacy_intent(self, conn, ids, owner, action):
+    def _privacy_intent(
+        self,
+        conn,
+        ids,
+        owner,
+        action,
+        *,
+        allowed_scope=None,
+        protected_memory_ids=(),
+        invalidated_revision_ids=(),
+    ):
+        from .dependency_impact import ImpactUnavailable, apply, plan
+
+        # Discover the entire known online closure before any destructive write.
+        # Journal intents remain durable if the SQLite transaction later fails;
+        # startup reconciliation must continue to reject that uncertain state.
+        private = action in {"privacy_deleted", "source_revoked"}
+        protected = () if private else tuple(protected_memory_ids)
+        original = set(ids)
+        impact = plan(
+            conn,
+            owner,
+            ids,
+            allowed_scope=allowed_scope,
+            protected_memory_ids=protected,
+            invalidated_revision_ids=() if private else invalidated_revision_ids,
+        )
+        if private:
+            from .memory_evidence import privacy_closure
+
+            for _ in range(16):
+                expanded = set(privacy_closure(self, conn, list(impact.memory_ids)))
+                if expanded <= set(impact.memory_ids):
+                    break
+                impact = plan(conn, owner, list(expanded), allowed_scope=allowed_scope)
+            else:
+                raise ImpactUnavailable("Online dependency closure budget exceeded")
         writer = getattr(self.store, "record_privacy", None)
-        return writer(conn, ids, owner, action) if writer is not None else None
+        intent = (
+            writer(conn, list(impact.memory_ids), owner, action) if writer is not None else None
+        )
+        apply(conn, impact, private=private, reason=action)
+        from .queued_reads import invalidate
+
+        queues = invalidate(conn, impact, private=private, reason=action)
+        self._invalidate_activity_goals(conn, impact, private=private)
+        # Existing callers handle their own roots (including independently
+        # supported facts). Newly discovered reply-derived records have no
+        # separate safe provenance and must not remain a current fallback.
+        extra = sorted(set(impact.memory_ids) - original)
+        if not private:
+            # An observed completed activity still happened. Its retained
+            # capsule remains a privacy-deletion path, not a new current fact
+            # about its former context or permission to rerun that activity.
+            extra = [
+                mid
+                for mid in extra
+                if not conn.execute(
+                    "SELECT 1 FROM memories m JOIN memory_v2_meta v ON v.memory_id=m.id "
+                    "JOIN memory_revision_provenance p ON p.revision_id=v.current_revision_id "
+                    "WHERE m.id=? AND m.kind='self_experience' AND m.epistemic='observed' "
+                    "AND p.writer IN ('activity.complete','qq.receipt')",
+                    (mid,),
+                ).fetchone()
+            ]
+        self._purge(conn, extra)
+        conn.execute(
+            "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,'dependency_impact',?,?)",
+            (
+                utc_now(),
+                intent,
+                json.dumps(
+                    {
+                        "action": action,
+                        "memories": len(impact.memory_ids),
+                        "versions": len(impact.revision_ids),
+                        "turns": len(impact.event_ids),
+                        "unknown_receipts": impact.unknown_receipts,
+                        "missing_receipts": impact.missing_receipts,
+                        "queues": queues,
+                    },
+                    sort_keys=True,
+                ),
+            ),
+        )
+        return intent
 
     def _privacy_complete(self, identifiers):
         complete = getattr(self.store, "complete_privacy", None)
@@ -161,7 +244,8 @@ class MemoryStore:
 
     @staticmethod
     def _invalidate(conn, owner: str) -> None:
-        conn.execute("DELETE FROM dialogue WHERE owner=?", (owner,))
+        # In-flight projections expire; online history is handled precisely by
+        # the read-dependency closure, not by erasing all of a person's chats.
         conn.execute(
             "INSERT INTO memory_epochs VALUES(?,1) ON CONFLICT(owner) DO UPDATE SET revision=revision+1",
             (owner,),
@@ -171,14 +255,24 @@ class MemoryStore:
     def _dependent_ids(conn, ids: list[str]) -> list[str]:
         if not ids:
             return []
+        ids = list(dict.fromkeys(ids))
+        if len(ids) > 1024:
+            raise RuntimeError("Memory dependency budget exceeded")
         marks = ",".join("?" for _ in ids)
-        return [
-            row[0]
-            for row in conn.execute(
-                f"WITH RECURSIVE affected(id) AS (SELECT id FROM memories WHERE id IN ({marks}) UNION SELECT l.derived_id FROM memory_links l JOIN affected a ON l.source_id=a.id) SELECT id FROM affected",
-                ids,
-            )
-        ]
+        owners = {
+            row[0] for row in conn.execute(f"SELECT owner FROM memories WHERE id IN ({marks})", ids)
+        }
+        if len(owners) > 1:
+            raise RuntimeError("Memory dependency identity mismatch")
+        rows = conn.execute(
+            f"WITH RECURSIVE affected(id) AS (SELECT id FROM memories WHERE id IN ({marks}) UNION SELECT l.derived_id FROM memory_links l JOIN affected a ON l.source_id=a.id LIMIT 1025) SELECT m.id,m.owner FROM memories m JOIN affected a ON m.id=a.id",
+            ids,
+        ).fetchall()
+        if len(rows) > 1024:
+            raise RuntimeError("Memory dependency budget exceeded")
+        if any(row["owner"] not in owners for row in rows):
+            raise RuntimeError("Memory dependency identity mismatch")
+        return [row["id"] for row in rows]
 
     @staticmethod
     def _purge(conn, ids: list[str]) -> None:
@@ -189,14 +283,17 @@ class MemoryStore:
             conn.executemany("DELETE FROM memories WHERE id=?", [(i,) for i in ids])
 
     @staticmethod
-    def _purge_growth(conn, ids: list[str], allowed_scope: str | None = None) -> None:
+    def _purge_growth(
+        conn, ids: list[str], allowed_scope: str | None = None, *, source_events=()
+    ) -> None:
         QQLedger.purge(conn, ids, allowed_scope)
         forgotten = set(ids)
         affected = []
-        for row in conn.execute("SELECT id,evidence,scope FROM goals"):
-            if forgotten.intersection(json.loads(row["evidence"])) and (
-                allowed_scope is None or row["scope"] != allowed_scope
-            ):
+        for row in conn.execute("SELECT id,evidence,scope,source_event FROM goals"):
+            if (
+                forgotten.intersection(json.loads(row["evidence"]))
+                or row["source_event"] in source_events
+            ) and (allowed_scope is None or row["scope"] != allowed_scope):
                 affected.append(row["id"])
         if affected:
             marks = ",".join("?" for _ in affected)
@@ -232,6 +329,76 @@ class MemoryStore:
             conn.executemany("DELETE FROM goals WHERE id=?", [(i,) for i in leaves])
             affected = [i for i in affected if i not in leaves]
         conn.executemany("DELETE FROM activity_triggers WHERE memory_id=?", [(i,) for i in ids])
+
+    @staticmethod
+    def _invalidate_activity_goals(conn, impact, *, private):
+        """Handle goals whose proven source is an affected autonomous activity.
+
+        User statements sharing a source turn are not inferred to be activity
+        outputs. Ordinary invalidation cancels open plans without replaying or
+        rewriting progress; explicit privacy removal clears their private body.
+        """
+        sources = impact.derived_activity_events
+        if not sources:
+            return
+        marks = ",".join("?" for _ in sources)
+        history = conn.execute(
+            f"SELECT h.id,g.owner,g.scope FROM goal_history h JOIN goals g ON g.id=h.goal_id "
+            f"WHERE h.event_id IN ({marks}) LIMIT 1025",
+            sources,
+        ).fetchall()
+        if len(history) > 1024 or any(row["owner"] != impact.owner for row in history):
+            raise RuntimeError("Activity goal history cannot be verified")
+        if private:
+            # Updating an independent goal does not make its original body or
+            # real numeric progress a derivative. Remove only the affected
+            # history explanation; do not replay or reverse completed actions.
+            conn.executemany(
+                "UPDATE goal_history SET change=? WHERE id=?",
+                [
+                    ('{"action":"source_removed"}', row["id"])
+                    for row in history
+                    if row["scope"] != impact.allowed_scope
+                ],
+            )
+        rows = conn.execute(
+            f"WITH RECURSIVE affected(id) AS (SELECT id FROM goals WHERE source_event IN ({marks}) "
+            "UNION SELECT g.id FROM goals g JOIN affected a ON g.parent_id=a.id LIMIT 1025) "
+            "SELECT g.* FROM goals g JOIN affected a ON a.id=g.id",
+            sources,
+        ).fetchall()
+        if len(rows) > 1024 or any(row["owner"] != impact.owner for row in rows):
+            raise RuntimeError("Activity goal dependency cannot be verified")
+        if private:
+            MemoryStore._purge_growth(conn, [], impact.allowed_scope, source_events=sources)
+            return
+        at = utc_now()
+        for row in rows:
+            if row["scope"] == impact.allowed_scope or row["status"] in {
+                "completed",
+                "failed",
+                "cancelled",
+            }:
+                continue
+            conn.execute(
+                "UPDATE goals SET status='cancelled',updated_at=? WHERE id=?", (at, row["id"])
+            )
+            conn.execute(
+                "INSERT INTO goal_history VALUES(?, ?, NULL, ?, ?)",
+                (
+                    uuid4().hex,
+                    row["id"],
+                    at,
+                    json.dumps(
+                        {"from": row["status"], "to": "cancelled", "reason": "source_invalidated"}
+                    ),
+                ),
+            )
+            conn.execute(
+                "UPDATE activities SET status='cancelled',finished_at=?,result='source_invalidated' "
+                "WHERE goal_id=? AND status IN ('pending','running')",
+                (at, row["id"]),
+            )
 
     @staticmethod
     def _withdraw_social(
@@ -1241,13 +1408,25 @@ class MemoryStore:
                 if revoke:
                     privacy_intents.append(
                         self._privacy_intent(
-                            conn, self._dependent_ids(conn, [memory_id]), owner, "sharing_revoked"
+                            conn,
+                            self._dependent_ids(conn, [memory_id]),
+                            owner,
+                            "sharing_revoked",
+                            allowed_scope=target,
                         )
                     )
                     self._purge_growth(conn, [memory_id], allowed_scope=target)
-                self._purge(
-                    conn, [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id]
-                )
+                descendants = [i for i in self._dependent_ids(conn, [memory_id]) if i != memory_id]
+                if revoke:
+                    # Losing a shared grant does not invalidate a private
+                    # summary whose exact sources remain legal at the origin.
+                    descendants = [
+                        i
+                        for i in descendants
+                        if conn.execute("SELECT scope FROM memories WHERE id=?", (i,)).fetchone()[0]
+                        != target
+                    ]
+                self._purge(conn, descendants)
                 PersonaService.purge_evidence(conn, [memory_id])
                 conn.execute(
                     "UPDATE memories SET scope=?,updated_at=? WHERE id=?",

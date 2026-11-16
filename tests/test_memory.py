@@ -78,7 +78,7 @@ async def test_restart_keeps_recall_and_person_identity(chat, events):
         await restarted.close()
 
 
-async def test_explicit_correction_clears_old_fts_summaries_and_history(chat, events):
+async def test_explicit_correction_clears_fts_summaries_and_blocks_retained_history(chat, events):
     await turn(chat, events, "我喜欢喝咖啡。")
     first = (await chat.memory.list("qq:1", "private:1"))[0]
     await turn(chat, events, "我叫小林。")
@@ -90,14 +90,15 @@ async def test_explicit_correction_clears_old_fts_summaries_and_history(chat, ev
     available = await chat.memory.list("qq:1", "private:1")
     assert summary not in {row["id"] for row in available}
     assert all("咖啡" not in row["content"] for row in available)
-    assert table(chat.store, "dialogue") == []
+    assert table(chat.store, "dialogue"), "ordinary correction retains permitted historical text"
     assert all("咖啡" not in row["tokens"] for row in table(chat.store, "memory_fts"))
     recalled = await chat.memory.prepare("qq:1", "private:1", "喜欢什么饮品")
     assert "绿茶" in recalled.memory_prompt
     assert "咖啡" not in recalled.memory_prompt
+    assert "咖啡" not in json.dumps(recalled.history, ensure_ascii=False)
 
 
-async def test_delete_removes_transitive_summaries_fts_all_owner_context_and_persona(chat, events):
+async def test_delete_removes_transitive_summaries_fts_related_context_and_persona(chat, events):
     await turn(chat, events, "我喜欢喝龙井茶。")
     source = (await chat.memory.list("qq:1", "private:1"))[0]
     await turn(chat, events, "我叫小明。")
@@ -115,7 +116,11 @@ async def test_delete_removes_transitive_summaries_fts_all_owner_context_and_per
     ids = {row["id"] for row in table(chat.store, "memories")}
     assert not {source["id"], summary1, summary2} & ids
     assert {row["memory_id"] for row in table(chat.store, "memory_fts")} == ids
-    assert all(row["owner"] != "qq:1" for row in table(chat.store, "dialogue"))
+    assert any(
+        row["owner"] == "qq:1" and row["scope"] == "group:A"
+        for row in table(chat.store, "dialogue")
+    )
+    assert "龙井茶" not in json.dumps(table(chat.store, "dialogue"), ensure_ascii=False)
     assert any(row["owner"] == "qq:2" for row in table(chat.store, "dialogue"))
     assert "龙井茶" not in (await chat.persona.get()).model_dump_json()
     context = await chat.memory.prepare("qq:1", "private:1", "龙井茶")
@@ -154,7 +159,9 @@ async def test_sharing_requires_explicit_owner_authorization_and_can_be_revoked(
     await turn(chat, events, "这一轮可能包含共享信息", scope="group:A")
     assert await chat.memory.share("qq:1", "group:A", memory_id, revoke=True) == memory_id
     after = await chat.memory.prepare("qq:1", "group:A", "红茶")
-    assert after.memories == [] and after.history == []
+    assert after.memories == []
+    assert "红茶" not in json.dumps(after.history, ensure_ascii=False)
+    assert any(turn["content"] == "这一轮可能包含共享信息" for turn in after.history)
     assert "红茶" in (await chat.memory.prepare("qq:1", "private:1", "红茶")).memory_prompt
 
 
@@ -279,8 +286,10 @@ async def test_same_slot_is_deduplicated_and_new_explicit_value_replaces_old(cha
     assert len(updated) == 1
     assert updated[0]["id"] == first[0]["id"]
     assert "绿茶" in updated[0]["content"] and "咖啡" not in updated[0]["content"]
-    # The just-generated reply used the pre-correction snapshot and may quote the old value.
-    assert table(chat.store, "dialogue") == []
+    # Old text is retained as legal history, but cannot re-enter current context.
+    assert table(chat.store, "dialogue")
+    context = await chat.memory.prepare("qq:1", "private:1", "饮品")
+    assert "咖啡" not in json.dumps(context.history, ensure_ascii=False)
 
 
 async def test_rule_and_model_label_disagreement_does_not_duplicate_the_same_evidence(chat, events):

@@ -548,15 +548,29 @@ async def test_deleting_real_source_removes_goals_activity_summaries_and_decisio
     assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
     runtime.advance()
     assert (await runtime.chat.activity.wake())["status"] == "completed"
+    queued = {row["id"]: row["dedup_key"] for row in runtime.rows("SELECT * FROM activities")}
     assert await runtime.chat.memory.delete(OWNER, PRIVATE, memory_id)
     assert await runtime.chat.goals.list(OWNER, PRIVATE, include_closed=True) == []
-    assert runtime.rows("SELECT * FROM activities") == []
-    assert runtime.rows("SELECT * FROM activity_decisions") == []
+    assert_private_activity_tombstones(runtime, queued)
     assert runtime.rows("SELECT * FROM goal_history") == []
     assert await runtime.chat.memory.list(OWNER, PRIVATE) == []
     assert "天文学" not in json.dumps(
         await runtime.chat.persona.project(OWNER, PRIVATE), ensure_ascii=False
     )
+
+
+def assert_private_activity_tombstones(runtime, queued):
+    # Keep an opaque dedup tombstone when precise read closure requires it;
+    # legal completed history must not be falsely relabelled as unexecuted.
+    for row in runtime.rows("SELECT * FROM activities"):
+        assert row["id"] in queued and row["dedup_key"] == queued[row["id"]]
+        assert row["status"] not in {"pending", "running"}
+        assert json.loads(row["payload"]) == {} and json.loads(row["evidence"]) == []
+        assert row["decision"] == ""
+        assert json.loads(row["result"])["status"] == "redacted"
+    for row in runtime.rows("SELECT * FROM activity_decisions"):
+        assert row["reason"] in {"source_withdrawn", "source_revision_changed"}
+        assert json.loads(row["evidence"]) == []
 
 
 async def test_deletion_while_planner_waits_cannot_recreate_source_or_decision_shadow(runtime):
@@ -612,11 +626,12 @@ async def test_planner_omitting_citations_cannot_leave_derived_activity_after_fo
     if when == "completed":
         assert (await asyncio.wait_for(wake, 2))["status"] == "completed"
         assert runtime.rows("SELECT * FROM activities")
+    queued = {row["id"]: row["dedup_key"] for row in runtime.rows("SELECT * FROM activities")}
     assert await runtime.chat.memory.delete(OWNER, PRIVATE, memory_id)
     release.set()
     if when == "planning":
         assert (await asyncio.wait_for(wake, 2))["status"] != "completed"
-    assert runtime.rows("SELECT * FROM activities") == []
+    assert_private_activity_tombstones(runtime, queued)
     assert await runtime.chat.memory.list(OWNER, PRIVATE) == []
     assert await runtime.chat.goals.list(OWNER, PRIVATE, include_closed=True) == []
     serialized = json.dumps(runtime.rows("SELECT * FROM activity_decisions"), ensure_ascii=False)

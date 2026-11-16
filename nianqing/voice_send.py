@@ -12,6 +12,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from . import queued_reads
 from .audio import AudioPolicy, AudioRejected, _read_local, validate_wav
 from .qq import QQInbound
 from .qq_port import binding_current, dispatch_qq
@@ -100,7 +101,7 @@ class VoiceSendService:
             conn, route, kind, {"explicit_request": not proactive}, [], reserved=reserved
         ).allowed
 
-    async def send(self, backend, result, *, route, proactive=False):
+    async def send(self, backend, result, *, route, proactive=False, read_operation_id=None):
         async def denied(reason):
             await self.qq.ledger.audit("voice", reason, getattr(result, "event_id", None))
             return ToolResult(status="denied", reason=reason)
@@ -164,7 +165,8 @@ class VoiceSendService:
                         "privacy_revision": result.revision,
                         "explicit_request": not proactive,
                     },
-                }
+                },
+                read_operation_id=read_operation_id,
             )
 
             def guard(conn, reserved=False):
@@ -183,9 +185,14 @@ class VoiceSendService:
                 ):
                     return False
                 current = conn.execute(
-                    "SELECT status,expires_at FROM qq_operations WHERE id=?", (operation_id,)
+                    "SELECT status,expires_at,payload FROM qq_operations WHERE id=?",
+                    (operation_id,),
                 ).fetchone()
                 if current is None or current[0] != ("running" if reserved else "pending"):
+                    return False
+                if not queued_reads.validate(
+                    conn, route["actor"], route["scope"], current["payload"], self.settings
+                ):
                     return False
                 try:
                     if (

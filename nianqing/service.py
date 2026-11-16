@@ -744,14 +744,14 @@ class ChatService:
             if command == "删除" and len(parts) == 3:
                 deleted = await self.memory.delete(actor, scope, parts[2])
                 return (
-                    "已删除记忆及其派生内容，相关上下文已清理。"
+                    "已删除记忆及已登记的派生内容和关联聊天。来源不明的旧历史继续禁止召回；离线备份不在本次清理范围内。"
                     if deleted
                     else "未找到当前场景有权操作的记忆。"
                 )
             if command == "撤销来源" and len(parts) == 3:
                 revoked = await self.memory.revoke_source(actor, scope, parts[2])
                 return (
-                    "已撤销来源并删除其全部历史及派生内容；重新使用需要新的真实事件。"
+                    "已撤销来源并清理已登记的历史及派生内容；重新使用需要新的真实事件。来源不明的旧历史和离线备份仍需单独核验。"
                     if revoked
                     else "未找到当前场景有权操作的来源。"
                 )
@@ -760,7 +760,7 @@ class ChatService:
                     actor, scope, parts[2], parts[3], event_id, parts[3]
                 )
                 return (
-                    "已纠正记忆并清理旧摘要和上下文。"
+                    "已纠正记忆，清理旧摘要并阻止受影响历史进入上下文；允许保留的历史仍然保留。"
                     if corrected
                     else "未找到当前场景有权操作的记忆，或纠错信息仍需核实；当前事实未修改。"
                 )

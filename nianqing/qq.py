@@ -16,6 +16,7 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from . import queued_reads
 from .appraisal import rule_appraise
 from .goals import GoalService
 from .memory import MemoryContextChanged, MemoryStore, ambiguous_statement, tokenize
@@ -60,7 +61,7 @@ class QQSocialService:
     def __init__(self, settings, store, memory, persona, social, activity):
         self.settings, self.store = settings, store
         self.memory, self.persona, self.social, self.activity = memory, persona, social, activity
-        self.ledger = QQLedger(store, clock=lambda: activity.now())
+        self.ledger = QQLedger(store, clock=lambda: activity.now(), settings=settings)
         self.adapters: dict[tuple[str, str], QQAdapter] = {}
         self.generate = None
         self.voice_choice = None
@@ -489,6 +490,8 @@ class QQSocialService:
         def read_guard(conn):
             return self.memory._context_valid(conn, route["actor"], route["scope"], read_context)
 
+        read_guard.read_context = read_context
+
         return await self.ledger.enqueue(
             {
                 **route,
@@ -526,6 +529,10 @@ class QQSocialService:
                 "SELECT * FROM qq_operations WHERE id=?", (identifier,)
             ).fetchone()
             if current is None or current["status"] != "pending":
+                return False
+            if not queued_reads.validate(
+                conn, row["actor"], row["scope"], current["payload"], self.settings
+            ):
                 return False
             if MemoryStore._epoch(conn, row["actor"]) != row["payload"].get("privacy_revision"):
                 return False
@@ -567,7 +574,7 @@ class QQSocialService:
                     ),
                 )
                 current = conn.execute(
-                    "SELECT status FROM qq_operations WHERE id=?", (identifier,)
+                    "SELECT status,payload FROM qq_operations WHERE id=?", (identifier,)
                 ).fetchone()
                 return current[0] if current else "missing"
 
@@ -609,12 +616,15 @@ class QQSocialService:
             # await sits between this permission fence and the transport invocation.
             def dispatch_guard(conn):
                 operation = conn.execute(
-                    "SELECT status FROM qq_operations WHERE id=?", (identifier,)
+                    "SELECT status,payload FROM qq_operations WHERE id=?", (identifier,)
                 ).fetchone()
                 valid = (
                     self.activity._run_guard(conn, expected_run)
                     and operation is not None
                     and operation[0] == "running"
+                    and queued_reads.validate(
+                        conn, row["actor"], row["scope"], operation["payload"], self.settings
+                    )
                     and MemoryStore._epoch(conn, row["actor"]) == payload.get("privacy_revision")
                     and (
                         not row["evidence"]
@@ -706,6 +716,48 @@ class QQSocialService:
         text = f"QQ 适配器确认 {row['kind']}，结果 {result['status']}；不代表对方已读或回应。"
 
         def record(conn):
+            # A private deletion can commit after finish() and before this write.
+            # The earlier transport result cannot authorize a new experience.
+            current = conn.execute(
+                "SELECT * FROM qq_operations WHERE id=?", (row["id"],)
+            ).fetchone()
+            if (
+                not self.activity._run_guard(conn, run_id)
+                or current is None
+                or current["status"] not in {"sent", "verified", "accepted"}
+                or current["status"] != result["status"]
+                or any(
+                    current[key] != row[key]
+                    for key in (
+                        "platform_id",
+                        "self_id",
+                        "user_id",
+                        "group_id",
+                        "actor",
+                        "scope",
+                        "kind",
+                    )
+                )
+                or not queued_reads.validate(
+                    conn, current["actor"], current["scope"], current["payload"], self.settings
+                )
+            ):
+                return
+            try:
+                payload, receipt = json.loads(current["payload"]), json.loads(current["result"])
+                evidence = json.loads(current["evidence"])
+                if (
+                    not isinstance(payload, dict)
+                    or not isinstance(receipt, dict)
+                    or receipt.get("status") != current["status"]
+                    or MemoryStore._epoch(conn, current["actor"]) != payload.get("privacy_revision")
+                    or not isinstance(evidence, list)
+                    or not all(isinstance(source, str) for source in evidence)
+                    or not GoalService._evidence(conn, evidence, current["actor"], current["scope"])
+                ):
+                    return
+            except (TypeError, ValueError):
+                return
             conn.execute(
                 "INSERT OR IGNORE INTO events VALUES(?,?,?,'generated',?,?,?)",
                 (identifier, row["scope"], row["actor"], now, now, run_id),
@@ -736,7 +788,7 @@ class QQSocialService:
                 "SELECT id FROM memories WHERE owner=? AND scope=? AND kind='self_experience' AND key=?",
                 (row["actor"], row["scope"], identifier),
             ).fetchone()[0]
-            for source in row["evidence"]:
+            for source in evidence:
                 if MemoryStore._visible(conn, row["actor"], row["scope"], source):
                     conn.execute("INSERT OR IGNORE INTO memory_links VALUES(?,?)", (source, mid))
             capture(conn, mid, writer="qq.receipt", source_kind="system_observation")

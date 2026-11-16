@@ -13,6 +13,7 @@ import re
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
+from . import queued_reads
 from .timeline import to_utc
 
 TERMINAL = {
@@ -53,9 +54,10 @@ def _record(row):
 
 
 class QQLedger:
-    def __init__(self, store, clock=None):
+    def __init__(self, store, clock=None, settings=None):
         self.store = store
         self.clock = clock or (lambda: datetime.now(UTC))
+        self.settings = settings
 
     def now(self):
         return to_utc(self.clock())
@@ -211,7 +213,7 @@ class QQLedger:
             ]
         )
 
-    async def enqueue(self, data, *, guard=None):
+    async def enqueue(self, data, *, guard=None, read_operation_id=None):
         now = self.now()
         due = _time(data.get("due_at") or now)
         expires = _time(data.get("expires_at") or due + timedelta(hours=2))
@@ -236,6 +238,46 @@ class QQLedger:
             ).fetchone()
             if old:
                 return old[0]
+            # Only this trusted insertion boundary issues the reserved receipt.
+            # A caller/model-supplied envelope is discarded, never accepted.
+            stored_payload = queued_reads.body(data.get("payload", {}))
+            if read_operation_id is not None:
+                prior = conn.execute(
+                    "SELECT * FROM qq_operations WHERE id=?", (read_operation_id,)
+                ).fetchone()
+                if (
+                    prior is None
+                    or prior["kind"] not in {"private_message", "group_message"}
+                    or prior["status"] != "cancelled"
+                    or json.loads(prior["result"]).get("error") != "voice_selected"
+                    or any(
+                        prior[key] != (data.get(key) or "")
+                        for key in (
+                            "platform_id",
+                            "self_id",
+                            "user_id",
+                            "group_id",
+                            "actor",
+                            "scope",
+                        )
+                    )
+                    or not queued_reads.validate(
+                        conn, data["actor"], data["scope"], prior["payload"], self.settings
+                    )
+                ):
+                    from .memory import MemoryContextChanged
+
+                    raise MemoryContextChanged
+                stored_payload[queued_reads.KEY] = json.loads(prior["payload"])[queued_reads.KEY]
+            else:
+                stored_payload[queued_reads.KEY] = queued_reads.bind(
+                    conn,
+                    data["actor"],
+                    data["scope"],
+                    contexts=(getattr(guard, "read_context", None),),
+                    evidence=evidence,
+                    settings=self.settings,
+                )
             if (
                 conn.execute(
                     "SELECT count(*) FROM qq_operations WHERE status='pending'"
@@ -255,7 +297,7 @@ class QQLedger:
                     data["actor"],
                     data["scope"],
                     data["kind"],
-                    payload,
+                    _json(stored_payload),
                     _json(evidence),
                     data.get("event_id"),
                     now.isoformat(),
@@ -314,6 +356,21 @@ class QQLedger:
                 (identifier, self.now().isoformat()),
             ).fetchone()
             if row is None or (guard is not None and not guard(conn)):
+                return None
+            # Standalone ledgers are storage primitives, not authorized senders.
+            # Production services always supply settings and their policy guard.
+            if self.settings is not None and not queued_reads.validate(
+                conn, row["actor"], row["scope"], row["payload"], self.settings
+            ):
+                conn.execute(
+                    "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
+                    (
+                        self.now().isoformat(),
+                        "queue_dependency",
+                        row["event_id"],
+                        "queued_dependency_unavailable",
+                    ),
+                )
                 return None
             conn.execute(
                 "UPDATE qq_operations SET status='running',started_at=? WHERE id=?",
