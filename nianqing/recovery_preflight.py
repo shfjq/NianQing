@@ -108,6 +108,8 @@ def _audit_rejection(manager):
 
 
 def preflight(manager, prepared, trusted_checkpoint):
+    from .recovery_privacy import inspect, replay_intents
+
     current = None
     candidate_conn = None
     try:
@@ -136,6 +138,7 @@ def preflight(manager, prepared, trusted_checkpoint):
             candidate_conn.execute("BEGIN IMMEDIATE")
             _verify_database(candidate, trusted_checkpoint["ledger_id"])
             _stopped(candidate_conn, records)
+            privacy_audit = inspect(candidate_conn, replay_intents(records, seal["backup_id"]))
             # Re-read path/marker and hash while the candidate writer lock holds.
             _candidate(manager, prepared, seal)
             manager.store.privacy_journal.verify(trusted_checkpoint)
@@ -169,6 +172,7 @@ def preflight(manager, prepared, trusted_checkpoint):
                 "quarantined": True,
                 "activation_enabled": False,
                 "requires_revalidation": True,
+                "privacy_audit": privacy_audit,
             }
     except (
         OSError,

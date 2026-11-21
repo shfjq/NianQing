@@ -1,5 +1,9 @@
 # 念晴架构与边界
 
+2026-11-21增量：[D2-B2-B1隔离恢复审计](memory-v2/M3-A2-D2-B2-B1-offline-recovery-audit.md)，基线`ca2eace`，交付v0.6.0a32 / Schema9，最终完整回归1962项通过。仅新增`recovery_privacy.py`：沿备份水位选择受信登记，复用Schema9在线依赖闭包清理隔离副本，在封存与锁内预检中只读检查已知目标残留和来源缺口。未知覆盖明确报告，拒绝已知残留和预算不足；不创建第二套权威库、迁移、运行人格或QQ接口。
+
+恢复结果仍为`quarantined=True`、`activation_enabled=False`。外部最新可信检查点、候选封存和最新登记检查保留；报告不是切换令牌。旧Schema8无读取账本，保持Schema原样；原隔离策略并非精确重建最新合法角色状态。媒体文件归属、未覆盖writer及跨回滚域信任只记录方案。以下a31及更早内容为既有能力/历史背景。
+
 2026-11-16当前交付为[Memory V2.1 M3-A2-D2-B2-A在线闭包](memory-v2/M3-A2-D2-B2-A-online-closure.md)，基线`2dd9d06`（v0.6.0a30 / Schema9 / 历史1850项通过），交付v0.6.0a31 / Schema9。先计划有界依赖影响，再在原事务中区分普通失效和隐私清理；原始来源turn、精确读取版本、反向历史链及已覆盖辅助manifest都必须纳入。排队任务只增加受信读取元数据与执行重核，不替换调度器或QQ通信驱动。D2-B1实时历史门继续生效，不因清理成功跳过来源/权限验证。
 
 `dependency_impact.plan/apply`在同一写连接先规划再处理，单次规划1024记忆/4096回执/16384行/4MiB/1秒受控预算超限拒绝；普通失效固定partial标记并保留正文，隐私清理删受影响正文、子边、辅助hash并留固定墓碑。`_invalidate`仅推进epoch；硬依赖/明确派生writer才扩散新记忆，不将同turn本人独立逐字陈述因回复读取A就猜为派生。现有任务payload增加服务端`_read_dependencies_v1`，active未知停止执行，隐私清草稿；已证命中终态脱敏保留实际status，无可证命中且来源未知终态只报`unknown_terminal`待B2-B。全局人格字段不能按scope安全拆分时保守清受影响字段，不承诺原scope所有派生状态原样保留。

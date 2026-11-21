@@ -1,4 +1,10 @@
-# 安装、配置与 Memory V2.1 M3-A2-D2-B2-A 兼容验收
+# 安装、配置与 Memory V2.1 恢复兼容验收
+
+当前D2-B2-B1交付v0.6.0a32 / Schema9，最终1962项完整回归通过，详见[离线恢复审计](memory-v2/M3-A2-D2-B2-B1-offline-recovery-audit.md)。本轮不增加配置向导、驱动、Provider、数据库或正式恢复入口；融合继续默认关闭。隔离恢复和预检必须使用a32的新残留核验，旧a31等同Schema程序并不会自动拒读，也没有该检查。
+
+仅向新目标生成带`.restore-quarantine`标记的隔离副本，不覆盖正在使用的数据库。必须提供独立可信的最新journal检查点；副本检查结果不是永久恢复许可。旧备份、pending intent和未知来源不能静默重签，已知残留或超预算就拒绝。即使预检返回，也不得手动删除marker来激活，候选及出站配置仍全部停用。对于同盘旧镜像回滚后的新鲜度、宿主媒体文件归属和最新权限配置对齐，本轮只记录风险与方案，未做跨设备实机验收。
+
+以下a31及更早版本说明保留历史语义，当前恢复要求以本节为准。
 
 当前[D2-B2-A在线依赖闭包](memory-v2/M3-A2-D2-B2-A-online-closure.md)基线`2dd9d06`（v0.6.0a30 / Schema9），交付v0.6.0a31 / Schema9，完整回归1943项通过。[验收报告](memory-v2/baselines/M3-A2-D2-B2-A-online-closure.json)保存实测命令、150文件manifest及风险；恢复现场与检查见[进度](../PROGRESS.md)，上次1885 passed/11 failed不作验收。提交号及远端同步结果见最终Git核验和交付汇报。无新Provider或QQ驱动，不增加数据库；已发布迁移不改。`memory_fusion_enabled=false`、正式恢复激活关闭保持。新逻辑不能保护仍在运行旧插件的进程，部署须固定已验收版本。
 

@@ -1,5 +1,7 @@
 # Memory V2.1 · M3-A2-D2-B2-A：在线依赖闭包与隐私清理
 
+2026-11-21后续范围见[D2-B2-B1离线恢复审计](M3-A2-D2-B2-B1-offline-recovery-audit.md)：只补隔离副本的已知来源清理、封存及预检残留核验；未知writer、宿主媒体文件、离线旧副本和跨设备信任仍不宣称全覆盖。以下a31说明与1943项结果保留当轮历史语义。
+
 2026-11-16（Asia/Shanghai）。实施基线`2dd9d06`，v0.6.0a30 / Schema9，历史完整回归1850项通过。本轮交付v0.6.0a31 / Schema9，只处理正在使用的单一SQLite权威库。最终完整回归1943 passed、0 failed、0 skipped，净增93项；实测与150文件manifest见[验收报告](baselines/M3-A2-D2-B2-A-online-closure.json)及[进度](../../PROGRESS.md)，不沿用1850项作为本轮结果。提交号及远端同步结果见最终Git核验和交付汇报。
 
 `memory_fusion_enabled=False`和正式数据库恢复激活关闭保持。无真实QQ、付费模型、Windows或SSD实机操作；T1-C/D/E及其他后续计划保留。

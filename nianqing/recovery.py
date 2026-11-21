@@ -185,6 +185,8 @@ class RecoveryManager:
         return manifest
 
     def _prepare_restore(self, backup, destination, trusted_checkpoint):
+        from .recovery_privacy import inspect, replay, replay_intents
+
         backup, destination = Path(backup), Path(destination)
         marker = destination.with_name(destination.name + ".restore-quarantine")
         if destination.exists() or marker.exists():
@@ -207,16 +209,7 @@ class RecoveryManager:
             if binding(current) != trusted_checkpoint["ledger_id"]:
                 raise RecoveryError("restore_lineage_mismatch")
             manifest = self._validated_manifest(backup, records, trusted_checkpoint)
-            completed = {r["event_id"] for r in records if r["kind"] == "completed"}
-            intents = [
-                r
-                for r in records
-                if r["kind"] == "intent"
-                and (
-                    r["sequence"] > manifest["snapshot_checkpoint"]["sequence"]
-                    or r["event_id"] not in completed
-                )
-            ]
+            intents = replay_intents(records, manifest["backup_id"])
             _json_file(
                 marker, {"state": "quarantined", "backup_id": manifest["backup_id"], "format": 1}
             )
@@ -258,14 +251,7 @@ class RecoveryManager:
                                 raise RecoveryError("restore_target_owner_mismatch")
                             ids.append(item["memory_id"])
                             owners.add(item["owner"])
-                    affected = MemoryStore._dependent_ids(conn, ids)
-                    for identifier in affected:
-                        owners.add(
-                            conn.execute(
-                                "SELECT owner FROM memories WHERE id=?", (identifier,)
-                            ).fetchone()[0]
-                        )
-                    MemoryStore._purge(conn, affected)
+                    replay(conn, record["owner"], ids, record["action"])
                     conn.execute(
                         "INSERT INTO audit(at,category,event_id,outcome) SELECT ?,'privacy_applied',?,? WHERE NOT EXISTS(SELECT 1 FROM audit WHERE category='privacy_applied' AND event_id=?)",
                         (
@@ -286,7 +272,10 @@ class RecoveryManager:
                 # decisions that did not depend on a particular removed memory.
                 conn.execute("UPDATE runtime_state SET halted=1")
                 conn.execute(
-                    "UPDATE activities SET status='cancelled',payload='{}',result='restore_quarantine' WHERE status IN ('pending','running')"
+                    "UPDATE activity_decisions SET reason='restore_quarantine' WHERE activity_id IN (SELECT id FROM activities WHERE status IN ('pending','running'))"
+                )
+                conn.execute(
+                    "UPDATE activities SET status='cancelled',payload='{}',decision='restore_quarantine',result='restore_quarantine' WHERE status IN ('pending','running')"
                 )
                 conn.execute(
                     "UPDATE qq_operations SET status=CASE WHEN status='running' THEN 'unknown' ELSE 'cancelled' END,payload='{}',evidence='[]',result='{}' WHERE status IN ('pending','running')"
@@ -301,6 +290,7 @@ class RecoveryManager:
                     (json.dumps(settings, ensure_ascii=False),),
                 )
                 after = conn.execute("SELECT count(*) FROM memories").fetchone()[0]
+                privacy_audit = inspect(conn, intents)
                 conn.commit()
             except BaseException:
                 conn.rollback()
@@ -350,6 +340,7 @@ class RecoveryManager:
                 "checkpoint": trusted_checkpoint,
                 "preparation_id": preparation_id,
                 "candidate_sha256": seal["candidate_sha256"],
+                "privacy_audit": privacy_audit,
             }
         except (
             OSError,

@@ -1,5 +1,13 @@
 # 测试与验收计划
 
+## 本轮：D2-B2-B1 隔离恢复与来源风险审计
+
+基线`ca2eace`、v0.6.0a31 / Schema9；交付v0.6.0a32 / Schema9。修改前两项残留测试确实失败，不能作为隐私通过。最终专项67项、完整回归1962项通过，0失败、0跳过；其中真实框架262项、本地1700项，较基线新增19项。测试全部使用合成库和本地替身，不删真实备份或媒体。[验收报告](memory-v2/baselines/M3-A2-D2-B2-B1-offline-recovery-audit.json)和[进度](../PROGRESS.md)保留命令、manifest及首轮2次框架安全门拒绝；原因未充分定位，独立8项和最终全套通过，未放宽校验。
+
+验收须检查实际读取边/辅助状态指纹及任务正文清除，原始备份仍保留旧内容、在线核心状态不变、未知历史不被提升为完整证据、旧封存副本重新核验、无根孤立读取拒绝、跨人物登记拒绝、预算不足回滚、Schema8原样隔离、pending intent不伪造在线对账，以及终态QQ草稿清理且无新派发。报告始终保留`all_writers_verified=False`、`media_files_scanned=False`及`activation_enabled=False`；不得把通过已知范围审计当作正式激活许可。详细覆盖和未解决风险见[D2-B2-B1](memory-v2/M3-A2-D2-B2-B1-offline-recovery-audit.md)。
+
+以下为已完成阶段的历史验收。
+
 ## 本轮：Memory V2.1 M3-A2-D2-B2-A 在线清理闭包
 
 基线`2dd9d06`、v0.6.0a30 / Schema9，历史1850项通过；交付v0.6.0a31 / Schema9。最终完整回归1943 passed、0 failed、0 skipped，CLI 237.29秒（XML 237.25秒），真实AstrBot4.29.4框架262项、本地1681项，净增93项；专项不重复累计，仅既有audioop警告。[验收报告](memory-v2/baselines/M3-A2-D2-B2-A-online-closure.json)保存命令、manifest及边界，恢复现场与静态检查见[进度](../PROGRESS.md)。上次1885 passed/11 failed不是验收；本次保留成果补完修复，原测试未缺失，三项旧名字按精确清理合同调整。仅使用隔离合成数据库和真实框架配本地替身，无真实QQ或付费模型验收。提交号及远端同步结果见最终Git核验和交付汇报。

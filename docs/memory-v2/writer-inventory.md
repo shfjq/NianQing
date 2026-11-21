@@ -1,5 +1,9 @@
 # Memory V2 M1-A：现有记忆写入入口登记
 
+2026-11-21补充：[D2-B2-B1](M3-A2-D2-B2-B1-offline-recovery-audit.md)，交付v0.6.0a32 / Schema9，专项67项及最终1962项完整回归通过。新增的`recovery_privacy`不是事实/人格writer：只在隔离候选的原事务复用受信删除和脱敏，随后只读扫描登记目标的残留。在线库仅沿原恢复审计写入，不写新隐私intent、伪造completed或重放社会事件。
+
+剩余来源登记仍不完整：legacy/missing/partial历史不补账；无完整cap终态明确报告；管理员配置及空evidence的通用辅助writer不能凭语义反推依赖。STT/发送自建临时目录的正常清理不覆盖断电/进程终止；AstrBot TTS Provider共享输出所有权及元数据摘要用途未全治理，不擅删文件或声称匿名化。配置层媒体目的地/云端授权撤销也并非都写入memory-ID journal，正式恢复前须另有最新权限对齐。相关重大方案留D2-B2-B2，所有旧writer契约与后续需求保留。
+
 2026-11-16当前补充：[D2-B2-A在线依赖闭包](M3-A2-D2-B2-A-online-closure.md)，基线`2dd9d06` / v0.6.0a30 / Schema9，交付v0.6.0a31。最终完整回归1943 passed、0 failed、0 skipped，净增93项；[验收报告](baselines/M3-A2-D2-B2-A-online-closure.json)记录命令、150文件manifest和边界。上次1885 passed/11 failed不作为验收，本次保留成果补完修复，三项旧测试按精确清理合同改名而未删测，专项不重复累计。提交号及远端同步结果见最终Git核验和交付汇报。主MemoryStore受控纠错/更新/共享撤销/隐私删除入口先取得有限影响计划，再在原事务处理精确历史与派生结果；D2-A回执及D2-B1辅助manifest是已知依赖，不等于任意writer来源都完整。排队活动/QQ操作新增受信元数据与执行重核，不能把调用方指定的来源或旧任务缺口追认为完整。
 
 读取闭包只从已知硬边、确切版本及明确派生writer传播；受污染回复所在turn中，`memory.commit_turn`本人独立逐字陈述不能因回复读取A或共享`source_event`就删除，已作为单独回归场景。该判断核对当前版本快照与明确登记的writer输入合同，不能凭writer前缀或`source_kind`猜测；污染turn遇未知writer/不可核验快照则规划拒绝。活动/QQ payload里的`_read_dependencies_v1`由服务端绑定；active未知任务拒执行，已证命中终态仅脱敏保留实际状态，无可证命中且来源未知终态只报`unknown_terminal`缺口。全局人格字段不可按scope拆分时可保守清该受影响字段，不把跨scope共享撤销描述为全部原scope状态毫无变化。
