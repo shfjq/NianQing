@@ -31,6 +31,14 @@ from .storage import Storage, utc_now
 
 jieba.setLogLevel(logging.WARNING)
 SHARED = "@shared"
+
+
+def _context_rejected(reason):
+    # Fixed categories only: no prompts, actor IDs, source text or credentials.
+    logging.getLogger(__name__).debug("memory_context_rejected:%s", reason)
+    return False
+
+
 MemoryKind = Literal[
     "context",
     "recent_event",
@@ -878,7 +886,7 @@ class MemoryStore:
             or self._epoch(conn, owner) != context.epoch
             or state["policy"] != policy(self.settings)
         ):
-            return False
+            return _context_rejected("binding_epoch_or_policy")
         view = RecallView(conn, owner, scope, self.settings)
         if context.auxiliary_receipt is not None:
             from .dialogue_auxiliary import validate
@@ -889,12 +897,12 @@ class MemoryStore:
             ) or not validate(
                 conn, owner, scope, self.settings, context.auxiliary_receipt["manifest"]
             ):
-                return False
+                return _context_rejected("auxiliary_projection_or_proof")
         for identifier, snapshot in state["memories"].items():
             if (not state.get("fusion") and not view.visible(identifier)) or view.snapshot(
                 identifier
             ) != snapshot:
-                return False
+                return _context_rejected("memory_version_or_permission")
         for original in state["history"]:
             checked = view.dialogue(original["row"]["event_id"], state["include_speech"])
             if (
@@ -903,7 +911,7 @@ class MemoryStore:
                 or checked[2] != original["sources"]
                 or checked[3] != original.get("reads")
             ):
-                return False
+                return _context_rejected("history_dependency")
         if state.get("fusion"):
             from .memory_fusion import valid
 
@@ -965,6 +973,7 @@ class MemoryStore:
 
         after = await self.auxiliary_snapshot(owner, scope)
         if before != after:
+            _context_rejected("auxiliary_render_changed")
             raise MemoryContextChanged
         if before is not None:
             context.auxiliary_receipt = {

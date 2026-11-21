@@ -92,9 +92,22 @@ async def old_database(tmp_path):
     person = next(row for row in available if row["kind"] == "person")
     assert await chat.memory.share(OWNER, PRIVATE, person["id"])
     summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
-    assert await chat.persona.change(
-        "short_term", "focus", ["读书"], [fact["id"]], owner=OWNER, scope=PRIVATE
-    )
+    # Freeze an actual legacy ID-only write, not today's versioned writer on a
+    # pre-version database. Do not fabricate exact evidence for this old row.
+    with old._connect() as conn:
+        value = json.loads(conn.execute("SELECT value FROM persona WHERE id=1").fetchone()[0])
+        value["short_term"]["focus"] = ["读书"]
+        conn.execute("UPDATE persona SET value=? WHERE id=1", (json.dumps(value),))
+        conn.execute(
+            "INSERT INTO persona_history VALUES(?,?,?,?,?)",
+            (
+                "legacy-persona-change",
+                "short_term",
+                "focus",
+                datetime.now(UTC).isoformat(),
+                json.dumps([fact["id"]]),
+            ),
+        )
     goal = await chat.goals.create(
         OWNER,
         PRIVATE,

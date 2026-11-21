@@ -7,6 +7,7 @@ retroactively added. Media and special-consent reply chains remain unverified.
 
 import hashlib
 import json
+import logging
 from time import monotonic
 
 from .goals import CLOSED, GoalService
@@ -135,6 +136,10 @@ class _Read:
                     for source in sources
                 ):
                     continue
+                from .persona_sources import valid
+
+                if not valid(self.conn, change, ids, self.owner, self.scope):
+                    raise InvalidAuxiliary("auxiliary_persona_source_unverified")
                 for identifier in ids:
                     self.memory(identifier)
                 changes.append(
@@ -183,6 +188,10 @@ class _Read:
                 return False
             ids = self.ids(row["evidence"])
             if ids != entry["refs"]:
+                return False
+            from .persona_sources import valid
+
+            if not valid(self.conn, row, ids, self.owner, self.scope):
                 return False
             for identifier in ids:
                 self.memory(identifier)
@@ -382,5 +391,11 @@ def validate(conn, owner, scope, settings, manifest):
             return False
         reader.check()
         return True
+    except (UnavailableAuxiliary, InvalidAuxiliary) as exc:
+        # The exception class is a fixed diagnostic category. Exception values
+        # and renderer inputs may be private and are never logged here.
+        logging.getLogger(__name__).debug("auxiliary_validation_rejected:%s", type(exc).__name__)
+        return False
     except Exception:
+        logging.getLogger(__name__).debug("auxiliary_validation_rejected:unavailable")
         return False

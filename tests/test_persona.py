@@ -7,23 +7,15 @@ from pydantic import ValidationError
 
 from nianqing.config import Settings
 from nianqing.persona import PersonaService, PersonaState
-from nianqing.storage import Storage
+from nianqing.storage import Storage, utc_now
 
 
 @pytest.fixture
 async def persona(tmp_path):
     store = Storage(tmp_path / "persona.sqlite3")
-    # Isolate the domain contract. Schema migration is covered by storage tests.
-    conn = store._connect()
-    try:
-        conn.executescript(
-            "CREATE TABLE persona(id INTEGER PRIMARY KEY CHECK(id=1),value TEXT NOT NULL);"
-            "CREATE TABLE persona_history(id TEXT PRIMARY KEY,layer TEXT NOT NULL,field TEXT NOT NULL,at TEXT NOT NULL,evidence TEXT NOT NULL);"
-            "CREATE TABLE events(id TEXT PRIMARY KEY,status TEXT NOT NULL);"
-            "CREATE TABLE memories(id TEXT PRIMARY KEY,source_event TEXT NOT NULL,epistemic TEXT NOT NULL,owner TEXT NOT NULL,scope TEXT NOT NULL);"
-        )
-    finally:
-        conn.close()
+    # Persona writes now use the real version/permission contract. Preserve all
+    # domain assertions while supplying actual migrated synthetic evidence.
+    store._initialize({})
     service = PersonaService(store)
     await service.ensure(Settings())
     return service
@@ -36,11 +28,37 @@ def evidence(
     try:
         with conn:
             event = event or f"event-{identifier}"
-            conn.execute("INSERT OR IGNORE INTO events VALUES(?,'generated')", (event,))
+            now = utc_now()
+            origin = "private:123" if scope == "@shared" else scope
+            run = conn.execute("SELECT id FROM runs LIMIT 1").fetchone()[0]
+            conn.execute("INSERT OR IGNORE INTO persons VALUES(?,?)", (owner, now))
             conn.execute(
-                "INSERT INTO memories VALUES(?,?,?,?,?)",
-                (identifier, event, epistemic, owner, scope),
+                "INSERT OR IGNORE INTO events VALUES(?,?,?,'generated',?,?,?)",
+                (event, origin, owner, now, now, run),
             )
+            conn.execute(
+                "INSERT INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    identifier,
+                    owner,
+                    scope,
+                    origin,
+                    "fact",
+                    identifier,
+                    "我喜欢" + identifier,
+                    "我喜欢" + identifier,
+                    event,
+                    0.7,
+                    epistemic,
+                    now,
+                    now,
+                    identifier,
+                ),
+            )
+            if epistemic != "fictional":
+                from nianqing.memory_versions import capture
+
+                capture(conn, identifier, writer="synthetic_fixture", source_kind="user_direct")
     finally:
         conn.close()
 

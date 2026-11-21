@@ -1,6 +1,8 @@
 # 念晴（NianQing）
 
-当前交付：[Memory V2.1 D2-B2-B1离线恢复审计](docs/memory-v2/M3-A2-D2-B2-B1-offline-recovery-audit.md)，**v0.6.0a32 / Schema9**。补齐隔离副本的已知读取来源清理和封存/预检残留核验；专项67项、最终完整回归1962项通过，0失败、0跳过。[验收报告](docs/memory-v2/baselines/M3-A2-D2-B2-B1-offline-recovery-audit.json)及[进度](PROGRESS.md)保留实测和首轮安全门拒绝记录。融合默认关闭，正式恢复激活继续关闭；未知来源、宿主媒体文件、离线旧副本及跨设备信任不自动视为已解决。提交号及远端同步结果见最终Git核验和交付汇报。
+当前交付：[D2-B2-B2-A writer来源审计与最小补强](docs/memory-v2/M3-A2-D2-B2-B2-A-writer-sources.md)，**v0.6.0a33 / Schema9**。仅补可信人格写入的精确来源版本及消费核验，复用原事务与隐私清理；其余writer按风险登记。专项306项、最终完整回归1990项通过，0失败、0跳过。测试与诊断见[本轮报告](docs/memory-v2/baselines/M3-A2-D2-B2-B2-A-writer-sources.json)和[进度](PROGRESS.md)。融合默认关闭、正式恢复关闭；在线pending intent、跨回滚域检查点及全部后续规划保留。
+
+上轮交付（历史记录）：[Memory V2.1 D2-B2-B1离线恢复审计](docs/memory-v2/M3-A2-D2-B2-B1-offline-recovery-audit.md)，**v0.6.0a32 / Schema9**。补齐隔离副本的已知读取来源清理和封存/预检残留核验；专项67项、最终完整回归1962项通过，0失败、0跳过。[验收报告](docs/memory-v2/baselines/M3-A2-D2-B2-B1-offline-recovery-audit.json)及[进度](PROGRESS.md)保留实测和首轮安全门拒绝记录。融合默认关闭，正式恢复激活继续关闭；未知来源、宿主媒体文件、离线旧副本及跨设备信任不自动视为已解决。提交号及远端同步结果见最终Git核验和交付汇报。
 
 以下a31为已完成在线基础的历史说明；本轮隔离恢复须使用a32审计，不能以旧程序/旧预检报告替代当前检查。
 

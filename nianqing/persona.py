@@ -151,6 +151,12 @@ class PersonaService:
             ):
                 conn.rollback()
                 return False
+            from . import persona_sources
+
+            sources = persona_sources.inputs(conn, ids, owner, scope)
+            if sources is None:
+                conn.rollback()
+                return False
             minimum = 3 if layer == "evolving" else 1
             if len({row["source_event"] for row in evidence}) < minimum:
                 conn.rollback()
@@ -159,13 +165,27 @@ class PersonaService:
             if row is None:
                 raise RuntimeError("Persona has not been initialized")
             data = PersonaState.model_validate_json(row["value"]).model_dump()
+            latest = conn.execute(
+                "SELECT * FROM persona_history WHERE layer=? AND field=? ORDER BY rowid DESC LIMIT 1",
+                (layer, field),
+            ).fetchone()
+            if (
+                data[layer][field] == values
+                and latest is not None
+                and json.loads(latest["evidence"]) == ids
+                and persona_sources.valid(conn, latest, ids, owner, scope)
+            ):
+                conn.rollback()
+                return True
             data[layer][field] = values
             state = PersonaState.model_validate(data)
             conn.execute("UPDATE persona SET value=? WHERE id=1", (state.model_dump_json(),))
+            history_id = uuid4().hex
             conn.execute(
                 "INSERT INTO persona_history(id,layer,field,at,evidence) VALUES(?,?,?,?,?)",
-                (uuid4().hex, layer, field, utc_now(), json.dumps(ids)),
+                (history_id, layer, field, utc_now(), json.dumps(ids)),
             )
+            persona_sources.record(conn, history_id, layer, field, owner, scope, sources)
             conn.commit()
             return True
         except BaseException:
@@ -205,7 +225,7 @@ class PersonaService:
             visible = {"core": state.core.model_dump(), "evolving": {}, "short_term": {}}
             if owner and scope:
                 changes = conn.execute(
-                    "SELECT layer,field,evidence FROM persona_history "
+                    "SELECT id,layer,field,evidence FROM persona_history "
                     "WHERE layer IN ('evolving','short_term') ORDER BY rowid DESC"
                 ).fetchall()
                 seen = set()
@@ -228,6 +248,10 @@ class PersonaService:
                         and item["epistemic"] in ("reported", "observed")
                         for item in evidence
                     ):
+                        from . import persona_sources
+
+                        if not persona_sources.valid(conn, change, ids, owner, scope):
+                            continue
                         value = getattr(getattr(state, change["layer"]), change["field"])
                         visible[change["layer"]][change["field"]] = value
             return visible
@@ -264,6 +288,9 @@ class PersonaService:
             if layer not in ("evolving", "short_term") or field not in data[layer]:
                 raise RuntimeError("Invalid persona change history")
             data[layer][field] = []
+            from .persona_sources import forget_field
+
+            forget_field(conn, layer, field)
             conn.execute("DELETE FROM persona_history WHERE layer=? AND field=?", (layer, field))
         state = PersonaState.model_validate(data)
         conn.execute("UPDATE persona SET value=? WHERE id=1", (state.model_dump_json(),))
