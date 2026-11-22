@@ -227,7 +227,10 @@ class HistoryValidator:
         ).fetchall()
         self.budget(reads=len(sources))
         source_bindings = []
-        for source in sources:
+        # Row order is not evidence. This bounded set has already passed the
+        # read budget; canonicalize it without changing source/ACL predicates
+        # or relying on a particular SQLite index/scan order.
+        for source in sorted(sources, key=lambda source: source["id"]):
             is_media = source["kind"] == "context" and source["key"].startswith(
                 ("vision:", "speech:")
             )

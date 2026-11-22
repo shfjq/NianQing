@@ -121,8 +121,8 @@ async def test_final_capture_and_revalidation_are_not_removed_by_optimization(re
     assert not await repo.memory.context_valid(OWNER, PRIVATE, context)
 
 
-async def test_compact_queue_manifest_gap_is_explicit_unfixed_limitation(repo):
-    """LIMITATION DEMO, not security success or a production fix."""
+async def test_compact_queue_manifest_revocation_is_rejected(repo):
+    """M4-B3 regression: the previously reproduced manifest gap is closed."""
     from nianqing.config import Settings
 
     repo.memory.settings = Settings()
@@ -143,8 +143,8 @@ async def test_compact_queue_manifest_gap_is_explicit_unfixed_limitation(repo):
         )
     assert not await repo.memory.context_valid(OWNER, PRIVATE, context)
     with repo.store._connect() as conn:
-        assert queued_reads.validate(conn, OWNER, PRIVATE, payload, repo.memory.settings)
-    assert "context_v1" not in json.dumps(cap)
+        assert not queued_reads.validate(conn, OWNER, PRIVATE, payload, repo.memory.settings)
+    assert "context_v1" in json.dumps(cap)
     finish(repo, "query")
 
 

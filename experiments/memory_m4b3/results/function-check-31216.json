@@ -1,0 +1,1596 @@
+{
+  "stage": "M4-B3 isolated SQL/performance",
+  "status": "completed",
+  "source_manifest": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/context_codec.py": "6ab2e284fba020cb9b9698989993602dbb3b810561a6b904b705cb887b51d913",
+    "nianqing/dependency_impact.py": "4630a48edc999e6b53466ebac76223516c2a9bc170b36c28cc888564a4282eca",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "4a4b6e852dbab2a7e923969d6c12f59b8bfb22cb4a3e1d0b1c6d927cab950b2a",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "2d655a8612872ef4d5f4cccbb11430175d10c5243d41b39f9860f39be622c2e7",
+    "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_context.py": "6227b66666852a53816ad2a01c89a1b0fcba96ec27d951ab13c0b5bd7f28b3be",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory_fusion.py": "3f10e72175d2da08eade5d1113a798cb6e30800abdea0761b3578d39d5ae38a5",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "1d5edbff1a77900f54abf3c1a639d7b6d3634df7f3f70799ac1b1a8f210c044e",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "experiments/memory_m4b3/benchmark.py": "2009c7c11216105e456901ee0ef08951a07ed04e2d04ddac01b65075160bd83c",
+    "experiments/memory_m4b3/pilot.py": "6848c93ed68e5cc4c2db08edb72a52268bd3155be5fd2e2517f80d7e3c14eda3",
+    "experiments/memory_m4b3/sql_lab.py": "03dcec7d59d8d6ba9db37a837c7977cf968b59f7ebbbe965724e491afb0641cd",
+    "experiments/memory_m4b3/stable_fts.py": "b44e121684419ae6dbce60102937938d3ff77442907ec951d6f82be7cb229d98",
+    "experiments/memory_m4b2/performance.py": "1d1974e2f57c50ee3cff7c464bb91b57f89be74012fc486fceb840885f47655e",
+    "experiments/memory_m4b2/sql_lab.py": "4ef517b46611ad1d93d9a23dd6f489583d9df45d502ae6b5afd44a64ee69bf15",
+    "experiments/memory_lifecycle_m4b/storage_probe.py": "a316876074625d2761e63fbdba755e53103c666a8383c58847e58225f50c3e51",
+    "experiments/memory_lifecycle_m4b/spec.json": "458f2c015b39569e487bfdd4277b39f71f22f83eecb4a57a5970aa32c01febf7",
+    "scripts/benchmark_memory_ranking_scale.py": "7b3040047a87c0b2fbbfe186e5445c82feae513c1a0775dfde927d2f94af63eb",
+    "scripts/benchmark_memory_candidates.py": "5baab19e726b66445984432d956329628a3c1f9e08b67a61448515b78310e873"
+  },
+  "sizes": [
+    {
+      "size": 1000,
+      "groups": {
+        "original": {
+          "statuses": {
+            "available": 10
+          },
+          "available_only": {
+            "samples": 10,
+            "p50_ms": 3.477070997178089,
+            "p95_ms": 74.42447300127242,
+            "max_ms": 74.42447300127242,
+            "percentile_method": "nearest rank"
+          },
+          "all_requests": {
+            "samples": 10,
+            "p50_ms": 3.477070997178089,
+            "p95_ms": 74.42447300127242,
+            "max_ms": 74.42447300127242,
+            "percentile_method": "nearest rank"
+          },
+          "per_case": {
+            "m4b-wide": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 74.42447300127242,
+                "p95_ms": 74.42447300127242,
+                "max_ms": 74.42447300127242,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-slot": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 2.6310880057280883,
+                "p95_ms": 2.6310880057280883,
+                "max_ms": 2.6310880057280883,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-sparse": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 1.721860004181508,
+                "p95_ms": 1.721860004181508,
+                "max_ms": 1.721860004181508,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-empty": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 1.9799189976765774,
+                "p95_ms": 1.9799189976765774,
+                "max_ms": 1.9799189976765774,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "broad-topic": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 74.3913020050968,
+                "p95_ms": 74.3913020050968,
+                "max_ms": 74.3913020050968,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "person": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 1.8559219970484264,
+                "p95_ms": 1.8559219970484264,
+                "max_ms": 1.8559219970484264,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "event": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 3.477070997178089,
+                "p95_ms": 3.477070997178089,
+                "max_ms": 3.477070997178089,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "time": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 7.145789997593965,
+                "p95_ms": 7.145789997593965,
+                "max_ms": 7.145789997593965,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "other-actor": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 40.0504209974315,
+                "p95_ms": 40.0504209974315,
+                "max_ms": 40.0504209974315,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "history": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 7.585110994114075,
+                "p95_ms": 7.585110994114075,
+                "max_ms": 7.585110994114075,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            }
+          },
+          "all_memory_bindings_equal": true,
+          "history_differences": 0,
+          "extra_recheck_rejections": 0
+        },
+        "b2_leaf": {
+          "statuses": {
+            "available": 10
+          },
+          "available_only": {
+            "samples": 10,
+            "p50_ms": 3.873688001476694,
+            "p95_ms": 12.755607996950857,
+            "max_ms": 12.755607996950857,
+            "percentile_method": "nearest rank"
+          },
+          "all_requests": {
+            "samples": 10,
+            "p50_ms": 3.873688001476694,
+            "p95_ms": 12.755607996950857,
+            "max_ms": 12.755607996950857,
+            "percentile_method": "nearest rank"
+          },
+          "per_case": {
+            "m4b-wide": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 12.107574999390636,
+                "p95_ms": 12.107574999390636,
+                "max_ms": 12.107574999390636,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-slot": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 3.04878599854419,
+                "p95_ms": 3.04878599854419,
+                "max_ms": 3.04878599854419,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-sparse": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 2.5835959968389943,
+                "p95_ms": 2.5835959968389943,
+                "max_ms": 2.5835959968389943,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-empty": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 2.380600999458693,
+                "p95_ms": 2.380600999458693,
+                "max_ms": 2.380600999458693,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "broad-topic": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 12.755607996950857,
+                "p95_ms": 12.755607996950857,
+                "max_ms": 12.755607996950857,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "person": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 2.4184080029954202,
+                "p95_ms": 2.4184080029954202,
+                "max_ms": 2.4184080029954202,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "event": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 3.873688001476694,
+                "p95_ms": 3.873688001476694,
+                "max_ms": 3.873688001476694,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "time": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 6.616082995606121,
+                "p95_ms": 6.616082995606121,
+                "max_ms": 6.616082995606121,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "other-actor": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 5.660704999172594,
+                "p95_ms": 5.660704999172594,
+                "max_ms": 5.660704999172594,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "history": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 5.292631998599973,
+                "p95_ms": 5.292631998599973,
+                "max_ms": 5.292631998599973,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            }
+          },
+          "all_memory_bindings_equal": true,
+          "history_differences": 0,
+          "extra_recheck_rejections": 0
+        },
+        "batch_join": {
+          "statuses": {
+            "available": 10
+          },
+          "available_only": {
+            "samples": 10,
+            "p50_ms": 3.4575509998830967,
+            "p95_ms": 12.337491003563628,
+            "max_ms": 12.337491003563628,
+            "percentile_method": "nearest rank"
+          },
+          "all_requests": {
+            "samples": 10,
+            "p50_ms": 3.4575509998830967,
+            "p95_ms": 12.337491003563628,
+            "max_ms": 12.337491003563628,
+            "percentile_method": "nearest rank"
+          },
+          "per_case": {
+            "m4b-wide": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 12.104178997105919,
+                "p95_ms": 12.104178997105919,
+                "max_ms": 12.104178997105919,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-slot": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 2.723071003856603,
+                "p95_ms": 2.723071003856603,
+                "max_ms": 2.723071003856603,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-sparse": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 1.968481003132183,
+                "p95_ms": 1.968481003132183,
+                "max_ms": 1.968481003132183,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "m4b-empty": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 2.7212230052100495,
+                "p95_ms": 2.7212230052100495,
+                "max_ms": 2.7212230052100495,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "broad-topic": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 12.337491003563628,
+                "p95_ms": 12.337491003563628,
+                "max_ms": 12.337491003563628,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "person": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 2.0673089966294356,
+                "p95_ms": 2.0673089966294356,
+                "max_ms": 2.0673089966294356,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "event": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 3.4575509998830967,
+                "p95_ms": 3.4575509998830967,
+                "max_ms": 3.4575509998830967,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "time": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 6.536212997161783,
+                "p95_ms": 6.536212997161783,
+                "max_ms": 6.536212997161783,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "other-actor": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 6.433148002543021,
+                "p95_ms": 6.433148002543021,
+                "max_ms": 6.433148002543021,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            },
+            "history": {
+              "latency": {
+                "samples": 1,
+                "p50_ms": 5.614225003228057,
+                "p95_ms": 5.614225003228057,
+                "max_ms": 5.614225003228057,
+                "percentile_method": "nearest rank"
+              },
+              "statuses": {
+                "available": 1
+              }
+            }
+          },
+          "all_memory_bindings_equal": true,
+          "history_differences": 0,
+          "extra_recheck_rejections": 0
+        }
+      },
+      "samples": [
+        {
+          "case": "m4b-wide",
+          "status": "available",
+          "ms": 74.42447300127242,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.9460780022200197
+        },
+        {
+          "case": "m4b-slot",
+          "status": "available",
+          "ms": 2.6310880057280883,
+          "facts": 1,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.0046509996755049
+        },
+        {
+          "case": "m4b-sparse",
+          "status": "available",
+          "ms": 1.721860004181508,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.6258810026338324
+        },
+        {
+          "case": "m4b-empty",
+          "status": "available",
+          "ms": 1.9799189976765774,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.6909899966558442
+        },
+        {
+          "case": "broad-topic",
+          "status": "available",
+          "ms": 74.3913020050968,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.8898330017691478
+        },
+        {
+          "case": "person",
+          "status": "available",
+          "ms": 1.8559219970484264,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.6736540017300285
+        },
+        {
+          "case": "event",
+          "status": "available",
+          "ms": 3.477070997178089,
+          "facts": 3,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.3420489995041862
+        },
+        {
+          "case": "time",
+          "status": "available",
+          "ms": 7.145789997593965,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 2.3945020002429374
+        },
+        {
+          "case": "other-actor",
+          "status": "available",
+          "ms": 40.0504209974315,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.4817890041740611
+        },
+        {
+          "case": "history",
+          "status": "available",
+          "ms": 7.585110994114075,
+          "facts": 1,
+          "history_messages": 8,
+          "variant": "original",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 3.3478070035926066
+        },
+        {
+          "case": "m4b-wide",
+          "status": "available",
+          "ms": 12.107574999390636,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.7434429973945953
+        },
+        {
+          "case": "m4b-slot",
+          "status": "available",
+          "ms": 3.04878599854419,
+          "facts": 1,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.967965999734588
+        },
+        {
+          "case": "m4b-sparse",
+          "status": "available",
+          "ms": 2.5835959968389943,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.7918310002423823
+        },
+        {
+          "case": "m4b-empty",
+          "status": "available",
+          "ms": 2.380600999458693,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.6419159981305711
+        },
+        {
+          "case": "broad-topic",
+          "status": "available",
+          "ms": 12.755607996950857,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.7732479973346926
+        },
+        {
+          "case": "person",
+          "status": "available",
+          "ms": 2.4184080029954202,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.6318410014500841
+        },
+        {
+          "case": "event",
+          "status": "available",
+          "ms": 3.873688001476694,
+          "facts": 3,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.2054239996359684
+        },
+        {
+          "case": "time",
+          "status": "available",
+          "ms": 6.616082995606121,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.8874600064009428
+        },
+        {
+          "case": "other-actor",
+          "status": "available",
+          "ms": 5.660704999172594,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.305372999922838
+        },
+        {
+          "case": "history",
+          "status": "available",
+          "ms": 5.292631998599973,
+          "facts": 1,
+          "history_messages": 8,
+          "variant": "b2_leaf",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 2.003664994845167
+        },
+        {
+          "case": "m4b-wide",
+          "status": "available",
+          "ms": 12.104178997105919,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.7505139985587448
+        },
+        {
+          "case": "m4b-slot",
+          "status": "available",
+          "ms": 2.723071003856603,
+          "facts": 1,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.9713510007713921
+        },
+        {
+          "case": "m4b-sparse",
+          "status": "available",
+          "ms": 1.968481003132183,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.6226769983186387
+        },
+        {
+          "case": "m4b-empty",
+          "status": "available",
+          "ms": 2.7212230052100495,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.8487669983878732
+        },
+        {
+          "case": "broad-topic",
+          "status": "available",
+          "ms": 12.337491003563628,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.7213989995070733
+        },
+        {
+          "case": "person",
+          "status": "available",
+          "ms": 2.0673089966294356,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 0.681866004015319
+        },
+        {
+          "case": "event",
+          "status": "available",
+          "ms": 3.4575509998830967,
+          "facts": 3,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.2617280008271337
+        },
+        {
+          "case": "time",
+          "status": "available",
+          "ms": 6.536212997161783,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 2.329584996914491
+        },
+        {
+          "case": "other-actor",
+          "status": "available",
+          "ms": 6.433148002543021,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.4648330034106039
+        },
+        {
+          "case": "history",
+          "status": "available",
+          "ms": 5.614225003228057,
+          "facts": 1,
+          "history_messages": 8,
+          "variant": "batch_join",
+          "repeat": 0,
+          "memory_binding_equal": true,
+          "history_binding_equal": true,
+          "final_valid": true,
+          "extra_recheck_ms": 1.9637039949884638
+        }
+      ],
+      "profiles": [
+        {
+          "variant": "original",
+          "status": "available",
+          "instrumented_ms": 87.92477099632379,
+          "sql_calls": {
+            "other": 854,
+            "fts_recall": 1,
+            "identity_lookup": 995,
+            "source_closure": 1796,
+            "source_events": 870,
+            "exact_versions": 1876,
+            "evidence_associations": 105,
+            "dialogue_and_reads": 2
+          },
+          "inclusive_sql_execute_ms": {
+            "other": 1.129071089962963,
+            "identity_lookup": 3.2903630490181968,
+            "source_closure": 37.12871421157615,
+            "source_events": 2.208694022556301,
+            "exact_versions": 7.345035002799705,
+            "evidence_associations": 0.7563790350104682,
+            "fts_recall": 81.12358899961691,
+            "dialogue_and_reads": 0.06843300070613623
+          },
+          "original_callback_calls": 983,
+          "callback_inclusive_ms": 77.90004477283219,
+          "plans": {
+            "SELECT m.* FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND m.owner=? AND m.scope IN (?,?)\n                AND m.epistemic IN ('reported','observed') AND recall_visible(m.id)\n                AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local\n                  WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind\n                    AND local.key=m.key AND recall_visible(local.id))) ORDER BY bm25(memory_fts), m.updated_at DESC LIMIT ?": [
+              [
+                8,
+                0,
+                0,
+                "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+              ],
+              [
+                13,
+                0,
+                0,
+                "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+              ],
+              [
+                33,
+                0,
+                0,
+                "CORRELATED SCALAR SUBQUERY 1"
+              ],
+              [
+                38,
+                33,
+                0,
+                "SEARCH local USING INDEX sqlite_autoindex_memories_2 (owner=? AND scope=? AND kind=? AND key=?)"
+              ],
+              [
+                81,
+                0,
+                0,
+                "USE TEMP B-TREE FOR ORDER BY"
+              ]
+            ]
+          },
+          "ledger": {
+            "freeze_ms": 2.800713999022264,
+            "persist_sql_ms": 0.20120300177950412,
+            "registered_reads_before_rollback": 12,
+            "registration_rolled_back": true
+          }
+        },
+        {
+          "variant": "b2_leaf",
+          "status": "available",
+          "instrumented_ms": 14.13160900119692,
+          "sql_calls": {
+            "other": 92,
+            "fts_recall": 1,
+            "identity_lookup": 37,
+            "source_closure": 80,
+            "source_events": 108,
+            "exact_versions": 352,
+            "evidence_associations": 105,
+            "dialogue_and_reads": 2
+          },
+          "inclusive_sql_execute_ms": {
+            "other": 0.33616596192587167,
+            "identity_lookup": 0.19200700626242906,
+            "source_closure": 1.5591259943903424,
+            "source_events": 0.42863102862611413,
+            "exact_versions": 1.5347019580076449,
+            "evidence_associations": 0.6806879537180066,
+            "fts_recall": 10.539355003857054,
+            "dialogue_and_reads": 0.05206900095799938
+          },
+          "original_callback_calls": 25,
+          "callback_inclusive_ms": 5.408494012954179,
+          "plans": {
+            "WITH hits AS MATERIALIZED (SELECT memory_id,bm25(memory_fts) AS score FROM memory_fts WHERE memory_fts MATCH ?) SELECT m.* FROM hits CROSS JOIN memories m ON m.id=hits.memory_id WHERE m.owner=? AND m.scope IN (?,?)\n                AND m.epistemic IN ('reported','observed') AND (CASE WHEN EXISTS (\n        SELECT 1 FROM memory_v2_meta v\n        JOIN memory_revisions r ON r.id=v.current_revision_id AND r.memory_id=m.id\n        JOIN memory_revision_provenance p ON p.revision_id=r.id\n        JOIN events e ON e.id=m.source_event\n        JOIN runs run ON run.id=e.run_id\n        WHERE v.memory_id=m.id AND r.status='current'\n          AND m.epistemic IN ('reported','observed')\n          AND r.owner_snapshot IS m.owner\n          AND r.origin_scope_snapshot IS m.origin_scope\n          AND r.content IS m.content AND r.evidence IS m.evidence\n          AND r.source_event IS m.source_event\n          AND r.epistemic IS m.epistemic AND r.confidence IS m.confidence\n          AND r.scope_at_capture IN (m.origin_scope,'@shared')\n          AND e.actor=m.owner AND e.scope=m.origin_scope\n          AND (e.status='generated' OR (e.status='processing' AND run.stopped_at IS NULL\n            AND NOT EXISTS (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))\n          AND p.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n          AND NOT (m.kind='context' AND substr(m.key,1,7) IN ('vision:','speech:'))\n          AND NOT EXISTS (SELECT 1 FROM memory_links l WHERE l.derived_id=m.id)\n        ) THEN lab_leaf_ok(m.id) ELSE recall_visible(m.id) END)\n                AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local\n                  WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind\n                    AND local.key=m.key AND (CASE WHEN EXISTS (\n        SELECT 1 FROM memory_v2_meta v\n        JOIN memory_revisions r ON r.id=v.current_revision_id AND r.memory_id=local.id\n        JOIN memory_revision_provenance p ON p.revision_id=r.id\n        JOIN events e ON e.id=local.source_event\n        JOIN runs run ON run.id=e.run_id\n        WHERE v.memory_id=local.id AND r.status='current'\n          AND local.epistemic IN ('reported','observed')\n          AND r.owner_snapshot IS local.owner\n          AND r.origin_scope_snapshot IS local.origin_scope\n          AND r.content IS local.content AND r.evidence IS local.evidence\n          AND r.source_event IS local.source_event\n          AND r.epistemic IS local.epistemic AND r.confidence IS local.confidence\n          AND r.scope_at_capture IN (local.origin_scope,'@shared')\n          AND e.actor=local.owner AND e.scope=local.origin_scope\n          AND (e.status='generated' OR (e.status='processing' AND run.stopped_at IS NULL\n            AND NOT EXISTS (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))\n          AND p.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n          AND NOT (local.kind='context' AND substr(local.key,1,7) IN ('vision:','speech:'))\n          AND NOT EXISTS (SELECT 1 FROM memory_links l WHERE l.derived_id=local.id)\n        ) THEN lab_leaf_ok(local.id) ELSE recall_visible(local.id) END))) ORDER BY hits.score, m.updated_at DESC LIMIT ?": [
+              [
+                3,
+                0,
+                0,
+                "MATERIALIZE hits"
+              ],
+              [
+                6,
+                3,
+                0,
+                "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+              ],
+              [
+                27,
+                0,
+                0,
+                "SCAN hits"
+              ],
+              [
+                29,
+                0,
+                0,
+                "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+              ],
+              [
+                44,
+                0,
+                0,
+                "CORRELATED SCALAR SUBQUERY 4"
+              ],
+              [
+                72,
+                44,
+                0,
+                "SEARCH r USING INDEX memory_revision_current (memory_id=?)"
+              ],
+              [
+                110,
+                44,
+                0,
+                "CORRELATED SCALAR SUBQUERY 3"
+              ],
+              [
+                114,
+                110,
+                0,
+                "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+              ],
+              [
+                124,
+                44,
+                0,
+                "SEARCH e USING INDEX sqlite_autoindex_events_1 (id=?)"
+              ],
+              [
+                139,
+                44,
+                0,
+                "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+              ],
+              [
+                174,
+                44,
+                0,
+                "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+              ],
+              [
+                186,
+                44,
+                0,
+                "SEARCH run USING INDEX sqlite_autoindex_runs_1 (id=?)"
+              ],
+              [
+                198,
+                44,
+                0,
+                "CORRELATED SCALAR SUBQUERY 2"
+              ],
+              [
+                202,
+                198,
+                0,
+                "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+              ],
+              [
+                229,
+                0,
+                0,
+                "CORRELATED SCALAR SUBQUERY 8"
+              ],
+              [
+                234,
+                229,
+                0,
+                "SEARCH local USING INDEX sqlite_autoindex_memories_2 (owner=? AND scope=? AND kind=? AND key=?)"
+              ],
+              [
+                246,
+                229,
+                0,
+                "CORRELATED SCALAR SUBQUERY 7"
+              ],
+              [
+                274,
+                246,
+                0,
+                "SEARCH r USING INDEX memory_revision_current (memory_id=?)"
+              ],
+              [
+                311,
+                246,
+                0,
+                "CORRELATED SCALAR SUBQUERY 6"
+              ],
+              [
+                315,
+                311,
+                0,
+                "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+              ],
+              [
+                325,
+                246,
+                0,
+                "SEARCH e USING INDEX sqlite_autoindex_events_1 (id=?)"
+              ],
+              [
+                339,
+                246,
+                0,
+                "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+              ],
+              [
+                374,
+                246,
+                0,
+                "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+              ],
+              [
+                386,
+                246,
+                0,
+                "SEARCH run USING INDEX sqlite_autoindex_runs_1 (id=?)"
+              ],
+              [
+                398,
+                246,
+                0,
+                "CORRELATED SCALAR SUBQUERY 5"
+              ],
+              [
+                402,
+                398,
+                0,
+                "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+              ],
+              [
+                454,
+                0,
+                0,
+                "USE TEMP B-TREE FOR ORDER BY"
+              ]
+            ]
+          },
+          "ledger": {
+            "freeze_ms": 2.630436996696517,
+            "persist_sql_ms": 0.1901360010378994,
+            "registered_reads_before_rollback": 12,
+            "registration_rolled_back": true
+          }
+        },
+        {
+          "variant": "batch_join",
+          "status": "available",
+          "instrumented_ms": 13.8845180044882,
+          "sql_calls": {
+            "other": 92,
+            "fts_recall": 1,
+            "identity_lookup": 37,
+            "source_closure": 80,
+            "source_events": 108,
+            "exact_versions": 352,
+            "evidence_associations": 105,
+            "dialogue_and_reads": 2
+          },
+          "inclusive_sql_execute_ms": {
+            "other": 0.35909702273784205,
+            "identity_lookup": 0.2607739588711411,
+            "source_closure": 1.425652990292292,
+            "source_events": 0.4166420112596825,
+            "exact_versions": 1.7534840590087697,
+            "evidence_associations": 0.7504189779865555,
+            "fts_recall": 10.109129005286377,
+            "dialogue_and_reads": 0.06068200309528038
+          },
+          "original_callback_calls": 25,
+          "callback_inclusive_ms": 5.401764974521939,
+          "plans": {
+            "WITH hits AS MATERIALIZED (SELECT memory_id,bm25(memory_fts) AS score FROM memory_fts WHERE memory_fts MATCH ?) SELECT m.* FROM hits CROSS JOIN memories m ON m.id=hits.memory_id  LEFT JOIN memory_v2_meta lv ON lv.memory_id=m.id\n    LEFT JOIN memory_revisions lr ON lr.id=lv.current_revision_id\n    LEFT JOIN memory_revision_provenance lp ON lp.revision_id=lr.id\n    LEFT JOIN events le ON le.id=m.source_event\n    LEFT JOIN runs lu ON lu.id=le.run_id  WHERE m.owner=? AND m.scope IN (?,?)\n                AND m.epistemic IN ('reported','observed') AND (CASE WHEN lr.memory_id=m.id AND lr.status='current'\n      AND m.epistemic IN ('reported','observed')\n      AND lr.owner_snapshot IS m.owner AND lr.origin_scope_snapshot IS m.origin_scope\n      AND lr.content IS m.content AND lr.evidence IS m.evidence\n      AND lr.source_event IS m.source_event AND lr.epistemic IS m.epistemic\n      AND lr.confidence IS m.confidence\n      AND lr.scope_at_capture IN (m.origin_scope,'@shared')\n      AND le.actor=m.owner AND le.scope=m.origin_scope AND lu.id IS NOT NULL\n      AND (le.status='generated' OR (le.status='processing' AND lu.stopped_at IS NULL\n        AND NOT EXISTS(SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=le.run_id)))\n      AND lp.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n      AND NOT(m.kind='context' AND substr(m.key,1,7) IN ('vision:','speech:'))\n      AND NOT EXISTS(SELECT 1 FROM memory_links l WHERE l.derived_id=m.id) THEN 1 ELSE recall_visible(m.id) END)\n                AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local\n                  WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind\n                    AND local.key=m.key AND (CASE WHEN EXISTS (\n        SELECT 1 FROM memory_v2_meta v\n        JOIN memory_revisions r ON r.id=v.current_revision_id AND r.memory_id=local.id\n        JOIN memory_revision_provenance p ON p.revision_id=r.id\n        JOIN events e ON e.id=local.source_event\n        JOIN runs run ON run.id=e.run_id\n        WHERE v.memory_id=local.id AND r.status='current'\n          AND local.epistemic IN ('reported','observed')\n          AND r.owner_snapshot IS local.owner\n          AND r.origin_scope_snapshot IS local.origin_scope\n          AND r.content IS local.content AND r.evidence IS local.evidence\n          AND r.source_event IS local.source_event\n          AND r.epistemic IS local.epistemic AND r.confidence IS local.confidence\n          AND r.scope_at_capture IN (local.origin_scope,'@shared')\n          AND e.actor=local.owner AND e.scope=local.origin_scope\n          AND (e.status='generated' OR (e.status='processing' AND run.stopped_at IS NULL\n            AND NOT EXISTS (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))\n          AND p.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n          AND NOT (local.kind='context' AND substr(local.key,1,7) IN ('vision:','speech:'))\n          AND NOT EXISTS (SELECT 1 FROM memory_links l WHERE l.derived_id=local.id)\n        ) THEN 1 ELSE recall_visible(local.id) END))) ORDER BY hits.score,m.updated_at DESC LIMIT ?": [
+              [
+                3,
+                0,
+                0,
+                "MATERIALIZE hits"
+              ],
+              [
+                6,
+                3,
+                0,
+                "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+              ],
+              [
+                37,
+                0,
+                0,
+                "SCAN hits"
+              ],
+              [
+                39,
+                0,
+                0,
+                "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+              ],
+              [
+                56,
+                0,
+                0,
+                "CORRELATED SCALAR SUBQUERY 7"
+              ],
+              [
+                61,
+                56,
+                0,
+                "SEARCH local USING INDEX sqlite_autoindex_memories_2 (owner=? AND scope=? AND kind=? AND key=?)"
+              ],
+              [
+                73,
+                56,
+                0,
+                "CORRELATED SCALAR SUBQUERY 6"
+              ],
+              [
+                101,
+                73,
+                0,
+                "SEARCH r USING INDEX memory_revision_current (memory_id=?)"
+              ],
+              [
+                138,
+                73,
+                0,
+                "CORRELATED SCALAR SUBQUERY 5"
+              ],
+              [
+                142,
+                138,
+                0,
+                "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+              ],
+              [
+                152,
+                73,
+                0,
+                "SEARCH e USING INDEX sqlite_autoindex_events_1 (id=?)"
+              ],
+              [
+                166,
+                73,
+                0,
+                "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+              ],
+              [
+                201,
+                73,
+                0,
+                "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+              ],
+              [
+                213,
+                73,
+                0,
+                "SEARCH run USING INDEX sqlite_autoindex_runs_1 (id=?)"
+              ],
+              [
+                225,
+                73,
+                0,
+                "CORRELATED SCALAR SUBQUERY 4"
+              ],
+              [
+                229,
+                225,
+                0,
+                "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+              ],
+              [
+                256,
+                0,
+                0,
+                "SEARCH lv USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?) LEFT-JOIN"
+              ],
+              [
+                264,
+                0,
+                0,
+                "SEARCH lr USING INDEX sqlite_autoindex_memory_revisions_1 (id=?) LEFT-JOIN"
+              ],
+              [
+                272,
+                0,
+                0,
+                "SEARCH lp USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?) LEFT-JOIN"
+              ],
+              [
+                280,
+                0,
+                0,
+                "SEARCH le USING INDEX sqlite_autoindex_events_1 (id=?) LEFT-JOIN"
+              ],
+              [
+                287,
+                0,
+                0,
+                "SEARCH lu USING INDEX sqlite_autoindex_runs_1 (id=?) LEFT-JOIN"
+              ],
+              [
+                347,
+                0,
+                0,
+                "CORRELATED SCALAR SUBQUERY 2"
+              ],
+              [
+                351,
+                347,
+                0,
+                "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+              ],
+              [
+                401,
+                0,
+                0,
+                "CORRELATED SCALAR SUBQUERY 3"
+              ],
+              [
+                405,
+                401,
+                0,
+                "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+              ],
+              [
+                464,
+                0,
+                0,
+                "USE TEMP B-TREE FOR ORDER BY"
+              ]
+            ]
+          },
+          "ledger": {
+            "freeze_ms": 2.803957999276463,
+            "persist_sql_ms": 0.28955499874427915,
+            "registered_reads_before_rollback": 12,
+            "registration_rolled_back": true
+          }
+        }
+      ],
+      "file_advisory_cold_samples": [
+        {
+          "case": "m4b-wide",
+          "status": "available",
+          "ms": 147.19751899974653,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "original",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "history",
+          "status": "available",
+          "ms": 29.841764000593685,
+          "facts": 1,
+          "history_messages": 8,
+          "variant": "original",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "m4b-empty",
+          "status": "available",
+          "ms": 5.496658995980397,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "original",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "m4b-wide",
+          "status": "available",
+          "ms": 47.51928699988639,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "history",
+          "status": "available",
+          "ms": 22.963661001995206,
+          "facts": 1,
+          "history_messages": 8,
+          "variant": "b2_leaf",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "m4b-empty",
+          "status": "available",
+          "ms": 14.603889001591597,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "b2_leaf",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "m4b-wide",
+          "status": "available",
+          "ms": 36.135872003796976,
+          "facts": 6,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "history",
+          "status": "available",
+          "ms": 13.461290000122972,
+          "facts": 1,
+          "history_messages": 8,
+          "variant": "batch_join",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        },
+        {
+          "case": "m4b-empty",
+          "status": "available",
+          "ms": 6.636373000219464,
+          "facts": 0,
+          "history_messages": 0,
+          "variant": "batch_join",
+          "eviction": {
+            "requested": true,
+            "physical_cold_verified": false,
+            "reason": "OS advisory only; temp filesystem/storage may retain pages"
+          },
+          "memory_binding_equal": true
+        }
+      ],
+      "temporary_index_bytes": {
+        "lab_links_derived": 4096,
+        "lab_memory_source": 57344,
+        "lab_meta_head": 77824
+      },
+      "read_state_fingerprint_unchanged": true,
+      "source_fingerprint": "f9f2ecfa53110ce10746130fd57717e96f114a496eb7ec4dbec0286043a7bbad",
+      "concurrent_four": {
+        "statuses": {
+          "available": 4
+        },
+        "latency": {
+          "samples": 4,
+          "p50_ms": 129.5667560043512,
+          "p95_ms": 141.08452400250826,
+          "max_ms": 141.08452400250826,
+          "percentile_method": "nearest rank"
+        }
+      },
+      "held_write_transaction_read": {
+        "case": "m4b-slot",
+        "status": "available",
+        "ms": 2.8983899974264205,
+        "facts": 1,
+        "history_messages": 0
+      },
+      "stable_docid_trigger_experiment": {
+        "old_trigger": {
+          "samples": 50,
+          "p50_ms": 0.25359099527122453,
+          "p95_ms": 0.435064997873269,
+          "max_ms": 0.5561670041061006,
+          "percentile_method": "nearest rank"
+        },
+        "old_delete_plan": [
+          [
+            3,
+            0,
+            0,
+            "SCAN memory_fts VIRTUAL TABLE INDEX 0:"
+          ]
+        ],
+        "stable_delete_plan": [
+          [
+            3,
+            0,
+            0,
+            "SCAN memory_fts VIRTUAL TABLE INDEX 0:="
+          ],
+          [
+            6,
+            0,
+            0,
+            "SCALAR SUBQUERY 1"
+          ],
+          [
+            10,
+            6,
+            0,
+            "SEARCH lab_fts_docids USING COVERING INDEX sqlite_autoindex_lab_fts_docids_1 (memory_id=?)"
+          ],
+          [
+            24,
+            0,
+            0,
+            "REUSE SUBQUERY 1"
+          ]
+        ],
+        "stable_docid_trigger": {
+          "samples": 50,
+          "p50_ms": 0.06570899859070778,
+          "p95_ms": 0.22004100173944607,
+          "max_ms": 0.700103999406565,
+          "percentile_method": "nearest rank"
+        },
+        "install_ms": 3.686156000185292,
+        "mapping_mismatches": 0,
+        "temporary_only": true,
+        "production_qualification": "NOT_QUALIFIED: new table/triggers need independent migration/privacy/recovery registry review"
+      },
+      "peak_process_rss_kib": 114644
+    }
+  ],
+  "repeats": 1,
+  "hardware": {
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41"
+  },
+  "no_production_SQL_schema_migration": true,
+  "no_mmap_or_cache_configuration": true,
+  "no_QQ_model_cloud_hardware": true,
+  "notes": [
+    "p50/p95 include public prepare and its existing validation; extra recheck measured separately.",
+    "SQLite callbacks/root execute timing overlaps and is inclusive; do not sum.",
+    "Safe refusals are not fast empty successes. Available-only metrics require status counts.",
+    "File-local fadvise is advisory, not verified physical cold cache or Windows/SSD qualification.",
+    "Original source event request bookkeeping excluded from business-state fingerprint."
+  ],
+  "source_unchanged": true
+}
