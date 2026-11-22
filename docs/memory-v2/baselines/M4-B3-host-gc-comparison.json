@@ -1,0 +1,26 @@
+{
+  "scope": "local synthetic real-AstrBot representative cases after host-ready GC, not production or live Actions",
+  "counts": {
+    "tests": "44",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "59.318"
+  },
+  "junit_sha256": "640d4600065d887c9b81f65716931a48b3440d819327460d8a47f3bf23228f84",
+  "raw_probe_sha256": "77b0e59b97177cafc74644e11fdb05fad6d7ff9c1406db6e0b1be95e2a9df3b7",
+  "gate_windows": 796,
+  "diagnostic_truncated": false,
+  "natural_clock_max_reader_age_ms": 2.363676998356823,
+  "natural_clock_gen2_overlap_count": 0,
+  "gen2_count": 106,
+  "gen2_max_ms": 293.041228,
+  "GC_thresholds": [
+    700,
+    10,
+    10
+  ],
+  "original_CI_root_cause_proven": false,
+  "automatic_GC_enable_thresholds_and_security_limits_unchanged": true,
+  "manual_host_ready_collect_added": true
+}

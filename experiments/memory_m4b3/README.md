@@ -2,6 +2,18 @@
 
 本目录不被插件导入，默认不启用任何生产功能。只创建TemporaryDirectory合成Schema9数据库，不接受现存数据库路径，不连接QQ/模型/云服务。既有M4-B2和gold20/gold22等数据、答案和报告不改。
 
+## 历史墙钟/GC独立诊断
+
+`history_gc_probe.py`是显式pytest插件，配合`tests/integration/history_diagnostics.py`观察真实AstrBot替身测试。它不接入生产，也不替换SQLite连接、调整GC阈值、主动触发GC、修改250ms预算或重算来源。按预算调用点记录线程/进程CPU、墙钟及GC区间，给出同进程其他线程触发的暂停与reader生命周期的重叠。
+
+```bash
+PYTHONPATH=tests/integration uv run --frozen --no-sync --extra integration pytest -p history_diagnostics -p experiments.memory_m4b3.history_gc_probe --history-diagnostics-json=/tmp/history-diagnostics.json --history-latency-json=/tmp/history-latency.json -q tests/integration/test_dialogue_reads_astrbot.py
+```
+
+正式精确环境仍按下方指定。最多10000窗口、20000 GC记录及每窗口4096检查点，超量显式diagnostic_truncated；不记录正文、事件/人物ID、SQL参数或digest值。fake-clock预算测试标`real_clock=False`，age和GC交叠不计入自然延迟；没有历史的原测试无需强制有窗口，但整次实际挂接必须有非零窗口/检查点。插件退出还原自身安装钩子和每轮包装，不作为新权限门。
+
+探针增加少量计数/字典开销，可能改变GC触发位置；即使本次捕获暂停重叠，也不能倒推原CI或先前无GC记录的失败。只记录GC停顿而没有验证窗口/重叠，不能当根因。SQL隔离计时仍由正式性能脚本负责，不从该GC探针声称SQL已无锁或物理I/O问题。
+
 ## 候选与安全等价边界
 
 - `original`：当前正式MemoryStore.prepare路径，保留全部原门。

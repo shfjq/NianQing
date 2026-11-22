@@ -7,7 +7,7 @@
 | queued context_v1 | format2保完整精确依赖和关联；缺失旧context拒绝，v1 literal兼容；纯边撤销执行前拒绝，不保证全部主动取消 |
 | HistoryValidator | 两项独立可靠性缺陷修复；来源/权限/版本/250ms等原门不变 |
 | 原Actions故障 | 本地精确环境未复现所给茶故障；旧基线全量2217过，新增诊断不等于CI已绿；需API域访问及真实新run证据 |
-| 完整回归稳定性 | 首轮fusion malformed回退1次拒绝，复测及最终全量分别保存；未知偶发根因不因重跑通过消失 |
+| 完整回归稳定性 | 前三轮各1次拒绝分别保存，第三轮证实该次582ms gen2暂停；仅测试宿主ready边界清理，44代表项通过，最终无全局探针全量另报；原CI/前两轮未知不因重跑通过消失 |
 | 100k性能 | JOIN混合732.63但宽755.65，direct795.34/宽814.64；严格750仍未过，结构化入口预算/冷/并发另列 |
 | 持久M4契约 | operation/task/attempt/target CAS、精确域/反例、producer及删除屏障设计；Schema10未实施，FTS/索引迁移也未授权 |
 | M3与M4-C | rank质量/compact真实模型未过；**M4-C仍NOT_QUALIFIED，未进入** |

@@ -1,6 +1,7 @@
 """Real AstrBot fixtures; no account, cloud model, dashboard or network is started."""
 
 import asyncio
+import gc
 import importlib.util
 import json
 import shutil
@@ -263,7 +264,15 @@ async def astrbot_runtime(tmp_path_factory):
         assert success, error
         metadata = star_map[module_path]
         assert metadata.activated
-        return metadata.star_cls
+        plugin = metadata.star_cls
+        assert plugin is not None
+        # This test host repeatedly purges and reimports the whole plugin,
+        # including Pydantic class graphs. Reclaim unloaded module cycles at
+        # the host-ready boundary, never inside a history/security budget.
+        # Automatic collection remains enabled throughout every business call.
+        gc.collect(2)
+        assert metadata.activated and star_map[module_path].star_cls is plugin
+        return plugin
 
     def event(text, *, sender="10001", group="", message_id="test-message"):
         message = AstrBotMessage()

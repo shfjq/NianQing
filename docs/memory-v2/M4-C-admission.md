@@ -2,6 +2,8 @@
 
 2026-11-23 M4-B3增量：**仍NOT_QUALIFIED，不自动进入M4-C**。[queue manifest缺口已修](M4-B3-queued-safety.md)，format2保完整精确依赖，v1未知context拒绝；不能据此认定所有writer/删除/恢复已覆盖。HistoryValidator两项独立可靠性缺陷修复，原250ms/节点等门不变，但指定CI失败和首轮本地fusion偶发的根因仍未证实，真实Actions未获可访问验收结果。
 
+第三轮本地观测确认该次582ms gen2暂停导致安全拒绝，探针有分配扰动，不推断其他轮同因。仅合成测试宿主在active加载完成后清理循环垃圾，44代表项、796次验证最大2.364ms；这不等于生产暂停/长期可靠性门通过。最终普通完整回归与全部原始失败证据分别保存。
+
 两轮正式100k隔离SQL仍未过严格750ms：物化JOIN混合732.63/宽755.65，direct795.34/宽814.64；100k结构化入口预算拒绝、冷建议/并发、Windows/SSD边界独立保留。[性能](M4-B3-performance-migration.md)与[质量](M4-B3-quality-gates.md)不能相互替代。生产SQL/索引没有部署，M3-B rank/compact真实模型门未过，融合/rank/compact/正式恢复全关闭。
 
 [M4生产契约最终逻辑设计](M4-B3-maintenance-contract.md)完善了目标CAS、独立来源/反例域、操作终态/删除屏障及D2/journal适配；两表Schema10只是方案，没有迁移。M4维护、新writer及全回滚域/外部测试仍各需独立准入。实际测试与失败保留见[本轮总报告](M4-B3-results.md)，下列旧门结果保持历史语义。

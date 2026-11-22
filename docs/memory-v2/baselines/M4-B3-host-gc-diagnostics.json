@@ -1,0 +1,1414 @@
+[
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_source_failure_blocks_reference_only_reply_without_erasing_history[False]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 33,
+    "accepted_validations": 40,
+    "rejected_validations": 5,
+    "canonical_source_lengths": {
+      "0": 16,
+      "1": 17
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.339080004778225,
+        "nodes": 1,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.5282950005494058,
+        "nodes": 2,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.6758759991498664,
+        "nodes": 2,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.8310100020025857,
+        "nodes": 3,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.25255000218749046,
+        "nodes": 1,
+        "reads": 0
+      },
+      {
+        "kind": "history_recheck_unavailable"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "history_dependency"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 3
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_source_failure_blocks_reference_only_reply_without_erasing_history[True]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 39,
+    "accepted_validations": 46,
+    "rejected_validations": 5,
+    "canonical_source_lengths": {
+      "0": 18,
+      "1": 21
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.30209500255296007,
+        "nodes": 1,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.48240600153803825,
+        "nodes": 2,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.7273939991137013,
+        "nodes": 2,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.9158079992630519,
+        "nodes": 3,
+        "reads": 0
+      },
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 182,
+        "elapsed_ms": 0.2178979993914254,
+        "nodes": 1,
+        "reads": 0
+      },
+      {
+        "kind": "history_recheck_unavailable"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "history_dependency"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 3
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_history_only_model_wait_rechecks_closure_before_commit[failed_source]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 17,
+    "accepted_validations": 20,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 5,
+      "1": 12
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "auxiliary_projection_or_proof"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 2
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_history_only_model_wait_rechecks_closure_before_commit[superseded_version]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 17,
+    "accepted_validations": 20,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "0": 5,
+      "1": 12
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 248,
+        "elapsed_ms": 0.5296059971442446,
+        "nodes": 2,
+        "reads": 2
+      },
+      {
+        "kind": "history_recheck_unavailable"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "history_dependency"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 2
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_unknown_legacy_or_untracked_partial_history_is_filtered_not_deleted[missing]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 7,
+    "accepted_validations": 8,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "1": 7
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 152,
+        "elapsed_ms": 0.07601400284329429,
+        "nodes": 1,
+        "reads": 0
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_unknown_legacy_or_untracked_partial_history_is_filtered_not_deleted[legacy_unknown]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 7,
+    "accepted_validations": 8,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "1": 7
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 152,
+        "elapsed_ms": 0.12254399916855618,
+        "nodes": 1,
+        "reads": 0
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_unknown_legacy_or_untracked_partial_history_is_filtered_not_deleted[partial]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 7,
+    "accepted_validations": 8,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "1": 7
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 175,
+        "elapsed_ms": 0.09617499745218083,
+        "nodes": 1,
+        "reads": 0
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_valid_private_history_never_crosses_person_or_group",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_history_validation_astrbot.py::test_b1_valid_history_survives_restart_and_duplicate_never_replays",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_actual_astrbot_prompt_records_selected_exact_revision_and_duplicate_once[False]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 7,
+    "accepted_validations": 8,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 7
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_actual_astrbot_prompt_records_selected_exact_revision_and_duplicate_once[True]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 9,
+    "accepted_validations": 10,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 9
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_history_inherits_known_prior_prompt_dependencies_without_new_facts",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_no_match_and_other_scenes_do_not_register_private_candidates",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 9,
+    "accepted_validations": 10,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 9
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_failed_provider_has_no_successful_read_receipt",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 5,
+    "accepted_validations": 6,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 5
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_provider_selection_wait_cannot_commit_receipt_after_source_change[revoke]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 6,
+    "accepted_validations": 7,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 6
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "binding_epoch_or_policy"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 1
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_provider_selection_wait_cannot_commit_receipt_after_source_change[failed_source]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 6,
+    "accepted_validations": 7,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 6
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "auxiliary_projection_or_proof"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 1
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_dialogue_reads_astrbot.py::test_d2a_zero_retained_turns_still_registers_new_successful_reply",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 0,
+    "accepted_validations": 0,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {},
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_default_disabled_preserves_legacy_prepare_and_real_provider",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 11,
+    "accepted_validations": 14,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 11
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_enabled_real_turn_forwards_trusted_routes_and_bounded_prompt",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 45,
+    "accepted_validations": 50,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "0": 18,
+      "1": 27
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_memory",
+        "line": 103,
+        "elapsed_ms": 1.1963400029344484,
+        "nodes": 3,
+        "reads": 9
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_person_route_adds_current_person_without_keyword_match",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 11,
+    "accepted_validations": 13,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 11
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_c3_conflict_reaches_provider_as_metadata_without_fact_text",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 0,
+    "accepted_validations": 0,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {},
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_provider_selection_await_rechecks_evidence_without_epoch_change[new_c3_conflict]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 0,
+    "accepted_validations": 0,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {},
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "context_rejected",
+        "history_count": 0
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_provider_selection_await_rechecks_evidence_without_epoch_change[withdrawn_c2_support]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 0,
+    "accepted_validations": 0,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {},
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "_visit",
+        "line": 175,
+        "elapsed_ms": 0.08841299859341234,
+        "nodes": 1,
+        "reads": 0
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "memory_version_or_permission"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 0
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_candidate_failure_empties_long_term_context_and_keeps_history[budget]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 9,
+    "accepted_validations": 10,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 9
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_candidate_failure_empties_long_term_context_and_keeps_history[exception]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 8,
+    "accepted_validations": 9,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 8
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_candidate_failure_empties_long_term_context_and_keeps_history[malformed]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 9,
+    "accepted_validations": 10,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 9
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_disabling_switch_restores_keyword_only_legacy_turn",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 23,
+    "accepted_validations": 26,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 16
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_observer_targets_copied_plugin_and_restores_originals",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 13,
+    "accepted_validations": 16,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 3,
+      "1": 10
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_observer_follows_real_plugin_reload_without_duplicate_wrappers",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 11,
+    "accepted_validations": 14,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "0": 2,
+      "1": 9
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "__init__",
+        "line": 154,
+        "elapsed_ms": null,
+        "nodes": null,
+        "reads": null
+      },
+      {
+        "kind": "history_recheck_unavailable"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "history_dependency"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 2
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_invalid_source_rejection_is_located_without_private_logging",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 11,
+    "accepted_validations": 14,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "0": 2,
+      "1": 9
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "__init__",
+        "line": 154,
+        "elapsed_ms": null,
+        "nodes": null,
+        "reads": null
+      },
+      {
+        "kind": "history_recheck_unavailable"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "history_dependency"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 2
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_budget_diagnostic_keeps_the_original_250ms_limit",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 1,
+    "plugin_loads_observed": 1,
+    "patched_attributes": 0,
+    "attribute_installations": 9,
+    "signature_computations": 0,
+    "accepted_validations": 0,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {},
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "__init__",
+        "line": 154,
+        "elapsed_ms": null,
+        "nodes": null,
+        "reads": null
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_module_collection_only_occurs_at_ready_host_boundary",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 3,
+    "accepted_validations": 4,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 3
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_ready_host_collection_preserves_data_and_history_gates",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 13,
+    "accepted_validations": 16,
+    "rejected_validations": 1,
+    "canonical_source_lengths": {
+      "0": 3,
+      "1": 10
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "auxiliary_rejected"
+      },
+      {
+        "kind": "history_rejection",
+        "reason": "condition_rejected",
+        "method": "__init__",
+        "line": 154,
+        "elapsed_ms": null,
+        "nodes": null,
+        "reads": null
+      },
+      {
+        "kind": "history_recheck_unavailable"
+      },
+      {
+        "kind": "context_fixed_rejection",
+        "reason": "history_dependency"
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 2
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_real_framework_multisource_history_ignores_sql_scan_order",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 18,
+    "signature_computations": 5,
+    "accepted_validations": 7,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "2": 5
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[0]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[1]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[2]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[3]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[4]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[5]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[6]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[7]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[8]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  },
+  {
+    "test": "tests/integration/test_m4b3_history_diagnostics.py::test_m4b3_original_ci_history_restart_scenario_repeated[9]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 3,
+    "plugin_loads_observed": 3,
+    "patched_attributes": 0,
+    "attribute_installations": 27,
+    "signature_computations": 21,
+    "accepted_validations": 24,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "0": 7,
+      "1": 14
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  }
+]

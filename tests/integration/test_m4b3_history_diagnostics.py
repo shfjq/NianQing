@@ -1,6 +1,9 @@
 """Only test observers of real copied AstrBot modules; no new production gate."""
 
+import gc
 import json
+import sys
+from pathlib import Path
 
 import pytest
 from history_diagnostics import HistoryDiagnostics, follow_plugin_reloads
@@ -109,6 +112,70 @@ async def test_m4b3_budget_diagnostic_keeps_the_original_250ms_limit(loaded_plug
     assert failure["elapsed_ms"] == pytest.approx(251)
     assert report["limits"]["seconds"] == 0.25
     assert "not-a-real-event" not in json.dumps(report)
+
+
+async def test_m4b3_module_collection_only_occurs_at_ready_host_boundary(
+    loaded_plugin, monkeypatch
+):
+    runtime = loaded_plugin.runtime
+    original_collect = gc.collect
+    original_threshold = gc.get_threshold()
+    enabled = gc.isenabled()
+    collected = []
+
+    def collect(generation=2):
+        caller = sys._getframe(1)
+        assert caller.f_code.co_name == "load"
+        assert Path(caller.f_code.co_filename) == Path(__file__).with_name("conftest.py")
+        metadata = runtime.star_map[runtime.module_path]
+        assert metadata.activated and metadata.star_cls is not None
+        assert metadata.star_cls.service.memory is not None
+        collected.append(generation)
+        return original_collect(generation)
+
+    monkeypatch.setattr(gc, "collect", collect)
+    plugin = await runtime.load({"data_path": "m4b3-ready-host-gc"})
+    assert collected == [2]
+    _, owner, scope, _ = await introduce(runtime, plugin, "m4b3-ready-host-source")
+    context = await plugin.service.memory.prepare(owner, scope, "乌龙茶", fuse=False)
+    assert await plugin.service.memory.context_valid(owner, scope, context)
+    assert collected == [2]  # Neither prepare nor a gate schedules a collection.
+    assert gc.isenabled() is enabled and gc.get_threshold() == original_threshold
+    assert runtime.qq_bot.calls == []
+
+
+async def test_m4b3_ready_host_collection_preserves_data_and_history_gates(loaded_plugin):
+    runtime = loaded_plugin.runtime
+    config = {"data_path": "m4b3-host-gc-restart"}
+    plugin = await runtime.load(config)
+    provider, owner, scope, tea = await introduce(runtime, plugin, "m4b3-host-gc-source")
+    await quote_reply(runtime, provider, "m4b3-host-gc-reply")
+    with plugin.store._connect() as conn:
+        before = {
+            table: [tuple(row) for row in conn.execute(f"SELECT * FROM {table} ORDER BY rowid")]
+            for table in ("memories", "memory_revisions", "dialogue", "dialogue_read_receipts")
+        }
+    plugin = await runtime.load(config)
+    assert runtime.star_map[runtime.module_path].star_cls is plugin
+    with plugin.store._connect() as conn:
+        after = {
+            table: [tuple(row) for row in conn.execute(f"SELECT * FROM {table} ORDER BY rowid")]
+            for table in before
+        }
+    assert after == before
+    with HistoryDiagnostics.for_plugin(plugin) as observer:
+        context = await plugin.service.memory.prepare(owner, scope, "量子纠缠", fuse=False)
+        assert QUOTE in str(context.history)
+        assert await plugin.service.memory.context_valid(owner, scope, context)
+        fail_source(plugin, tea)
+        assert not await plugin.service.memory.context_valid(owner, scope, context)
+        assert observer.report()["limits"] == {
+            "seconds": 0.25,
+            "nodes": 64,
+            "depth": 16,
+            "reads": 1024,
+        }
+    assert runtime.qq_bot.calls == []
 
 
 async def test_m4b3_real_framework_multisource_history_ignores_sql_scan_order(loaded_plugin):

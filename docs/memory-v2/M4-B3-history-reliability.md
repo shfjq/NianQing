@@ -58,4 +58,16 @@ HistoryValidator的canonical source_bindings原本依赖无ORDER BY SQL返回顺
 
 第二轮完整带诊断仍为2342通过、1失败（333.75秒），但失败已换为D2-A `test_d2a_actual_astrbot_prompt_records_selected_exact_revision_and_duplicate_once[False]`；原fusion malformed本轮正常。此次确切记录为history `time_budget`：431.85ms、nodes=1、reads=0，导致history_dependency拒绝。[全量失败/源码记录](baselines/M4-B3-full-second-failure.json)和[297个框架场景诊断](baselines/M4-B3-full-second-diagnostics.json)保留。它证明本次错误回复涉及250ms墙钟耗尽，不证明原CI或首轮也是同因；SQL、辅助验证、锁或运行时暂停仍须进一步区分，不通过增加预算处理。
 
+第三轮完整加入原生连接的GC/调用点探针：2342通过、1失败（348.45秒）。失败换为M3-C默认关闭用例，单次验证582.39ms、线程CPU582.30ms、nodes1/reads0；同一线程gen2 GC 581.92ms，回收120419对象，完整重叠581.92ms，辅助验证随后拒绝。该次可确认是运行时暂停触发安全拒绝，不是数据库版本或权限真的改变；[完整拒绝记录](baselines/M4-B3-full-third-diagnostics.json)、[聚焦证据及原始SHA](baselines/M4-B3-full-third-failure.json)和[无损gzip全量GC数据](baselines/M4-B3-full-third-gc.json.gz)分别保留。
+
+探针第二次budget包装的字典分配也可能触发此次GC，故不能倒推原CI/前两轮原因。只有两个早期budget检查点，GC不等于某条SQL执行了582ms；人物/来源也不能据此跳过。对比独立原D2模块72个实际窗口，最长1.73ms，进程gen2虽可达328ms但在门外，进一步说明“有GC”本身不是因果证明。fake-clock用例单列，不将跨时钟age计入自然延迟。
+
+最小修复方向仅限合成测试宿主：真实AstrBot完成load/reload并持有active实例后，返回用例前统一做循环垃圾回收，清理反复导入的大量旧模块；不在HistoryValidator、prepare、模型或真实任务中收集，不关闭GC、不改变阈值/时钟/预算。该步骤改变了测试前堆状态，清理后通过只证明这些明确的宿主条件，不能宣称生产长期运行不会有GC尾延迟。这里的垃圾回收也不是记忆删除、隐私删除或物理擦除，不写SQLite数据。
+
+该测试宿主改动已实施并经独立只读复核：原history9+D2读取8+fusion10+新增诊断/宿主17，共44项代表集通过（60.66秒）。796次实际验证，业务reader age最大2.364ms，106次gen2最大293.04ms但与业务验证重叠0；自然gen0仍有亚毫秒重叠，没有禁用GC。来源失效和原251ms反例仍拒绝，两项新测试验证active实例/GC配置不变、业务不主动收集、重启四表逐行一致。详见[对照摘要](baselines/M4-B3-host-gc-comparison.json)、[结构化拒绝](baselines/M4-B3-host-gc-diagnostics.json)与[原始时间线gzip](baselines/M4-B3-host-gc-latency.json.gz)。最终不带全局观察器的完整回归另报，不用44项代替全量。
+
+最终普通完整回归在该宿主清理条件下 **2345通过、0失败/跳过**（481.47秒），未安装全局诊断/GC插件。原17项新框架用例只在各自测试context内观察，原茶场景的10轮和全部失效反例都保留。221份源文件前后哈希一致，详见[最终机器验收](baselines/M4-B3-verification.json)。它不消除前三轮记录，也不证明生产尾延迟或真实GitHub故障已修复。
+
+显式收集成本仍计入整体测试时长，只移动到宿主加载边界，没有凭空消失；最终全量因此比前三轮更慢。独立1k/10k/100k性能脚本不使用该AstrBot fixture，不能借此把750ms未过改成通过，或把宿主清理当生产检索提速。
+
 结论：两类确定可靠性缺陷已修复；**用户给定真实CI失败根因仍待日志和实际新run证实**。来源失效、权限变化、缺失/未知历史继续拒绝，不使用无历史或其他用户历史伪装正常通过。没有启用生产检索融合、排序、压缩或正式恢复。
