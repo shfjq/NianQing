@@ -34,5 +34,29 @@
       "validation_recall_at_10": 0.85,
       "violations": 0
     }
+  },
+  "pre_holdout_safety_and_compatibility_review": {
+    "policy_unchanged": true,
+    "holdout_evaluated": false,
+    "changes": [
+      "Recheck complete disclosed C3 event view, not only selected item flags",
+      "Fail closed on missing current head after unsupported writer update",
+      "Explicit final budget checks",
+      "Stream FTS with coarse guard and deep ACL before LIMIT instead of full-hit materialization",
+      "Tokenize exact quoted titles for FTS while retaining exact-name relevance gate"
+    ],
+    "validation_note": "Additional compatibility tests exposed quoted-title tokenization; not tuned on sealed holdout. Earlier development/validation reports remain immutable.",
+    "special_tests": {
+      "passed": 97,
+      "failed": 0,
+      "skipped": 0
+    },
+    "source_sha256": {
+      "nianqing/memory_ranking.py": "ebda7f23748b40c5eb9073055391defe088813ec027a2446c1d8cfe9a49adeb0",
+      "nianqing/memory_candidates.py": "741b9e7271c74b26e561d36047af2479fbd5890e21d2a713a97ee87f44cbea26",
+      "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+      "nianqing/memory.py": "5a3f29ef006fdd24cef8f512acbb4ef7ca5f0fb29fd6bfc3e0f392ee8dc5c0be",
+      "nianqing/memory_fusion.py": "e8f86b1fd013f732042e46d2c0996704b9470e4954e9f6590077e53cbd6cdd25"
+    }
   }
 }

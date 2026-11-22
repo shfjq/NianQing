@@ -221,7 +221,7 @@ class Recall:
     def item(self, identifier, revision_id, reasons):
         row, head = self.view.memory(identifier), self.view.head(identifier)
         revision = self.view.revision(revision_id) if revision_id else head
-        if revision is None or not self.view.allowed(row, revision):
+        if row is None or head is None or revision is None or not self.view.allowed(row, revision):
             return None
         current = revision["id"] == head["id"]
         state = self.view.state(row, revision)
@@ -406,7 +406,20 @@ def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, 
 
         if terms and not (_ranking is not None and spec.episode_ids):
             match = " OR ".join('"' + t.replace('"', '""') + '"' for t in terms)
-            if _ranking is not None and ranking_terms.topics:
+            if _ranking is not None and ranking_terms.literals:
+                # FTS stores jieba-tokenized words, not a title as one token.
+                # Retrieve all bounded title parts, then require the exact
+                # quoted name in Ranker. No OR expansion to unrelated suffixes.
+                match = " OR ".join(
+                    "("
+                    + " AND ".join(
+                        '"' + t.replace('"', '""') + '"' for t in tokenize(name).split()[:12]
+                    )
+                    + ")"
+                    for name in ranking_terms.literals
+                    if tokenize(name).split()
+                )
+            elif _ranking is not None and ranking_terms.topics:
                 match = " OR ".join(
                     "(" + " AND ".join('"' + t.replace('"', '""') + '"' for t in parts) + ")"
                     for _, parts in ranking_terms.topics
@@ -418,12 +431,13 @@ def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, 
                     + " ORDER BY bm25(memory_fts),m.id"
                 )
             else:
-                # MATERIALIZED prevents SQLite from moving the Python deep-ACL
-                # function ahead of coarse owner/scene filtering of FTS hits.
+                # Stream bounded FTS hits instead of materializing every match.
+                # RankingView.visible repeats coarse owner/scene checks BEFORE
+                # deep ACL even if SQLite reorders WHERE predicates. ACL still
+                # precedes LIMIT; CROSS JOIN keeps FTS as the driving iterator.
                 keyword_sql = (
-                    "WITH scoped_hits AS MATERIALIZED (SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND "
-                    + scoped
-                    + ") SELECT m.id FROM scoped_hits c JOIN memories m ON m.id=c.id WHERE nianqing_candidate_visible(m.id)"
+                    "SELECT m.id FROM memory_fts CROSS JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND "
+                    + base
                 )
             route("keyword", keyword_sql, (match, *args))
         if _ranking is not None:
@@ -582,6 +596,7 @@ def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, 
 
             ranker = Ranker(view, _ranking)
             items = ranker.select(items)
+            budget.check()
         result = {
             **empty,
             "status": "available",
@@ -657,6 +672,19 @@ def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, 
                 ):
                     safe = False
                     break
+            # Event conclusions consume stages beyond the top-k item. A
+            # selected root can retain the same gap/pending flags even when an
+            # unselected result's source was revoked. Recheck the FULL disclosed
+            # C3 view, not just flags/features or owner epoch.
+            expected_events = sorted(result["events"], key=lambda e: e["episode_id"])
+            event_ids = {e["episode_id"] for e in expected_events}
+            actual_events = sorted(
+                (e for e in fresh_recall.contexts.values() if e["episode_id"] in event_ids),
+                key=lambda e: e["episode_id"],
+            )
+            if actual_events != expected_events:
+                safe = False
+            fresh_budget.check()
             if not safe:
                 return {**empty, "status": "stale", "truncated": True, "epoch": epoch}
         if epoch != store._epoch(check, owner) or policy != (
