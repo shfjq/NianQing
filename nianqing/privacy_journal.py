@@ -185,13 +185,15 @@ class PrivacyJournal:
                 original[event_id] = record
             if kind == "intent":
                 ids = [t["memory_id"] for t in record["targets"]]
-                if (
-                    not record["owner"].strip()
-                    or not ids
-                    or len(set(ids)) != len(ids)
-                    or record["details"]
-                ):
+                if not record["owner"].strip() or not ids or len(set(ids)) != len(ids):
                     raise JournalError("Invalid revocation metadata")
+                if record["details"]:
+                    from .privacy_proof import parse
+
+                    try:
+                        parse(record)
+                    except (ValueError, TypeError, KeyError):
+                        raise JournalError("Invalid online revocation proof") from None
             elif kind == "completed":
                 intent = original.get(event_id)
                 if (
@@ -352,12 +354,25 @@ class PrivacyJournal:
             raise JournalError("Invalid privacy operation metadata") from None
         return record
 
-    def intent(self, owner, targets, action, schema=8) -> str:
+    def intent(self, owner, targets, action, schema=8, *, proof=None) -> str:
         with self._lock:
             document = self._read()
             return self._append(
-                document, kind="intent", owner=owner, targets=targets, action=action, schema=schema
+                document,
+                kind="intent",
+                owner=owner,
+                targets=targets,
+                action=action,
+                schema=schema,
+                details={"online_v1": proof} if proof is not None else None,
             )["event_id"]
+
+    def complete_checked(self, event_id, checkpoint):
+        """Append only after a DB-locked caller proved durable online effects."""
+        with self._lock:
+            self.verify(checkpoint)
+            self.complete(event_id)
+            return self.checkpoint()
 
     def complete(self, event_id) -> None:
         with self._lock:

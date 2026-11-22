@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
-desc: 念晴角色系统，可信人格写入来源与剩余入口审计。
-version: v0.6.0a33
+desc: 念晴角色系统，在线隐私pending intent可信对账。
+version: v0.6.0a34
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'

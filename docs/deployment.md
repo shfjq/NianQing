@@ -1,5 +1,9 @@
 # 安装、配置与 Memory V2.1 恢复兼容验收
 
+本轮[在线pending可信对账](memory-v2/online-pending-intent-reconciliation.md)为v0.6.0a34 / Schema9，无Schema迁移或新配置/Provider。新journal details需要a34阅读器；旧a33会安全拒读，不能降级修复。对账只通过受信管理代码显式调用Storage.reconcile_privacy，并提供可靠保留的当前checkpoint；启动只验证，不自动清pending。
+
+当前文件与冻结实例不符、复制/隔离库、旧无证明、非私人动作或实际结果不确定时拒绝。不可手动移除marker、重置journal、补完成标记或拿旧镜像自己的head自证最新。已完成记录不妨碍正常数据迁移；迁移后的旧pending仍需未来受信审查，不是本轮跨设备能力。融合默认关闭、正式恢复关闭，实测见[报告](memory-v2/baselines/online-pending-intent-reconciliation.json)。以下旧部署记录保留。
+
 本轮[D2-B2-B2-A](memory-v2/M3-A2-D2-B2-B2-A-writer-sources.md)为v0.6.0a33 / Schema9，无迁移、新Provider或QQ适配改动。新人格变化的来源回执与原状态同事务，旧无回执行不补造来源：保留数据库状态，只过滤无法核实的模型输入。正常合法历史由写入时冻结的确切依据验证，不使用今天head替代旧依据。
 
 同Schema旧程序不会执行本轮新门，部署应固定已验收a33，不能降级后仍宣称获得本轮保护。融合默认关闭、正式恢复激活继续关闭；合成隔离备份通过不代表允许正式切换、删除原备份或跨设备恢复。按需启用的DEBUG诊断仅有固定拒绝类别，无正文/凭据；不放宽现有时间和引用预算。当前实测见[机器报告](memory-v2/baselines/M3-A2-D2-B2-B2-A-writer-sources.json)。下列B1等记录保留历史语义。

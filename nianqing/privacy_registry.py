@@ -58,6 +58,9 @@ def intent(conn, journal, ids, owner, action):
     schema = conn.execute("PRAGMA user_version").fetchone()[0]
     if schema not in {8, 9}:
         raise JournalError("privacy_schema_unsupported")
+    # Acquire the writer reservation even if a trusted caller used BEGIN rather
+    # than BEGIN IMMEDIATE. Application journal writers share this DB lock.
+    conn.execute("UPDATE audit SET outcome=outcome WHERE 0")
     ensure(conn, journal)
     targets = []
     for identifier in sorted(set(ids)):
@@ -66,7 +69,21 @@ def intent(conn, journal, ids, owner, action):
             targets.append({"memory_id": identifier, "owner": row[0]})
     if not targets:
         return None
-    event_id = journal.intent(owner, targets, action, schema=schema)
+    from .privacy_proof import BOUND, bound, capture
+
+    proof = capture(conn, [t["memory_id"] for t in targets], owner, action)
+    event_id = journal.intent(owner, targets, action, schema=schema, proof=proof)
+    if proof is not None:
+        record = next(r for r in journal.load() if r["event_id"] == event_id)
+        conn.execute(
+            "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
+            (
+                datetime.now(UTC).isoformat(),
+                BOUND,
+                event_id,
+                bound(record, journal.checkpoint()["ledger_id"]),
+            ),
+        )
     # This marker commits atomically with the existing deletion/state withdrawal.
     conn.execute(
         "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,'privacy_applied',?,?)",

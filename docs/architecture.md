@@ -1,5 +1,9 @@
 # 念晴架构与边界
 
+2026-11-22：[在线pending intent可信对账](memory-v2/online-pending-intent-reconciliation.md)，v0.6.0a34 / Schema9。`privacy_proof.py`在原journal登记无正文确切版本/范围及本地文件实例摘要；原SQLite事务追加intent绑定。`privacy_reconciliation.py`只在受信显式入口选择在线库、核验最新可信checkpoint，提交已证明的私人清理后再次锁内核验，才追加completed；启动只校验，不自动重放。复用既有依赖闭包、删除、历史和排队安全门，不新增权威库或修改Schema/迁移。
+
+未知或旧无证明、非私人纠错/共享、不匹配标记、残留、过期head与复制/隔离副本均拒绝自动对账。文件实例仅保护当前同一文件，不是跨设备新鲜度或整盘回滚根；新journal details旧程序会拒读，需固定a34。M3-B/C、M4和全部后续规划保留，融合/正式恢复均关闭。以下历史增量保持。
+
 2026-11-21本轮：[D2-B2-B2-A writer来源审计](memory-v2/M3-A2-D2-B2-B2-A-writer-sources.md)，v0.6.0a33 / Schema9。`persona_sources.py`复用audit登记新可信人格写入的用途、人物/场景、来源事件和确切版本；与原状态/历史同事务，权限及依赖验证复用既有 `_Read/RecallView`。人格投影和已冻结辅助回执验证原依据，未知旧行不改绑。隐私删除与隔离重放沿原清理器删新回执。没有第二套人格库、权限引擎、数据库迁移或QQ改动。
 
 来源回执无正文，不能证明任意第三方状态修改的语义或完整性。目标直接写入、社会事件/consent逐次版本及媒体文件仍有覆盖缺口。新拒绝诊断只有固定类别，不改安全条件；在线pending intent与跨回滚域可信新鲜度继续分开治理，正式恢复仍关闭。以下历史增量保留。

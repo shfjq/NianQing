@@ -1,5 +1,11 @@
 # 测试与验收计划
 
+## 在线 pending intent 可信对账（v0.6.0a34 / Schema9）
+
+范围及最终实测见[交付说明](memory-v2/online-pending-intent-reconciliation.md)和[机器报告](memory-v2/baselines/online-pending-intent-reconciliation.json)。验证登记后未执行、SQL回滚/提交前后异常、完成发布前后失败、重启及线程/进程并发、版本/来源/权限变化、损坏/缺失/顺序错误、错误marker、已删除正文/FTS/辅助残留、隔离和未标记副本拒绝；检查表与journal，不只看返回值。
+
+真实AstrBot框架使用本地Provider/QQ替身验证实际命令链；普通未标记副本的反例先失败后修复。中止的部分全套不作回归验收，最终源码须完整重跑。无真实QQ/付费模型、物理断电、Windows/SSD或跨设备验收；不据通过宣称全部writer和备份已安全。以下历史记录保留。
+
 ## D2-B2-B2-A：剩余 writer 来源审计与人格补强
 
 本轮 v0.6.0a33 / Schema9，基线950a896。专项与最终完整回归结果见[本轮机器报告](memory-v2/baselines/M3-A2-D2-B2-B2-A-writer-sources.json)。验收核对真实来源回执、精确版本、合法历史保留、拒绝未知/失效来源、隐私删除后表内容、回滚、并发及隔离副本；不以单纯接口成功代替效果验证。

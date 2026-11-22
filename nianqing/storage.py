@@ -39,14 +39,36 @@ class Storage:
     def complete_privacy(self, identifiers):
         from .privacy_journal import JournalError
 
-        for identifier in identifiers:
-            if identifier:
+        identifiers = [identifier for identifier in identifiers if identifier]
+        if not identifiers:
+            return
+        conn = None
+        try:
+            conn = self._connect()
+            conn.execute("BEGIN IMMEDIATE")
+            for identifier in identifiers:
                 try:
                     self.privacy_journal.complete(identifier)
                 except (OSError, JournalError):
                     # The durable intent still prevents restoration. SQLite has
                     # committed; do not falsely report that the deletion failed.
                     logging.getLogger(__name__).warning("privacy_completion_pending")
+            conn.commit()
+        except (sqlite3.Error, OSError, JournalError):
+            if conn is not None:
+                conn.rollback()
+            logging.getLogger(__name__).warning("privacy_completion_pending")
+        finally:
+            if conn is not None:
+                conn.close()
+
+    async def reconcile_privacy(self, event_id, *, trusted_checkpoint):
+        """Explicit trusted administration; never auto-repair pending at startup."""
+        from .privacy_reconciliation import PendingIntentReconciler
+
+        return await PendingIntentReconciler(self).reconcile(
+            event_id, trusted_checkpoint=trusted_checkpoint
+        )
 
     def _connect(self) -> sqlite3.Connection:
         conn = sqlite3.connect(self.path, timeout=10)
@@ -183,6 +205,9 @@ class Storage:
             from .privacy_registry import ensure
 
             ensure(conn, self.privacy_journal)
+            from .privacy_reconciliation import verify_pending_commits
+
+            verify_pending_commits(conn, self.privacy_journal)
             now = utc_now()
             interrupted = conn.execute("SELECT id FROM events WHERE status='processing'").fetchall()
             for row in interrupted:
