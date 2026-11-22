@@ -194,9 +194,9 @@ def accessible(conn, owner, scope, memory_id):
     primaries = conn.execute(
         """WITH RECURSIVE sources(id) AS (
             SELECT ? UNION SELECT l.source_id FROM memory_links l JOIN sources s ON l.derived_id=s.id
-        ) SELECT r.*,p.writer FROM sources x JOIN memory_v2_meta v ON v.memory_id=x.id
-        JOIN memory_revisions r ON r.id=v.current_revision_id
-        JOIN memory_revision_provenance p ON p.revision_id=r.id
+        ) SELECT r.*,p.writer FROM sources x CROSS JOIN memory_v2_meta v ON v.memory_id=x.id
+        CROSS JOIN memory_revisions r ON r.id=v.current_revision_id
+        CROSS JOIN memory_revision_provenance p ON p.revision_id=r.id
         WHERE p.writer IN (?,?) AND r.epistemic IN ('reported','observed')""",
         (memory_id, WRITER, REASSESSMENT_WRITER),
     ).fetchall()

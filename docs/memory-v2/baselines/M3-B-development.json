@@ -1,0 +1,2741 @@
+{
+  "stage": "M3-B",
+  "corpus_sha256": "04bebf1c38ac391153331a7202b4dbfc0ebf6ad879c139d5dddbe962cad24daf",
+  "annotation_origin": "Explicit static relevance judgements authored by a development agent before any M3-B output; NOT user labels, NOT independent human review, NOT generated from retrieval output.",
+  "scope": "synthetic local quality benchmark, not real QQ/model/human accuracy",
+  "policy_selection_scope": [
+    "development"
+  ],
+  "precision_denominator": "k; empty expected queries excluded from recall/nDCG/MRR means",
+  "read_only_fingerprint_unchanged": true,
+  "reports": {
+    "legacy": {
+      "overall": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.33333333333333337,
+        "precision_at_10": 0.16666666666666669,
+        "ndcg_at_10": 0.9465859611726585,
+        "mrr": 0.9444444444444444,
+        "empty_correct": 1,
+        "query_count": 12,
+        "irrelevant_return_rate": 0.6153846153846154,
+        "source_version_accuracy": 1.0,
+        "conflict_fidelity": null,
+        "conflict_evidence_recall": null,
+        "violations": 0,
+        "statuses": {
+          "available": 12
+        },
+        "latency": {
+          "count": 12,
+          "p50_ms": 3.4694490022957325,
+          "p95_ms": 13.532647000829456,
+          "pmax_ms": 13.532647000829456
+        },
+        "mean_response_chars": 6113.5
+      },
+      "splits": {
+        "development": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.33333333333333337,
+          "precision_at_10": 0.16666666666666669,
+          "ndcg_at_10": 0.9465859611726585,
+          "mrr": 0.9444444444444444,
+          "empty_correct": 1,
+          "query_count": 12,
+          "irrelevant_return_rate": 0.6153846153846154,
+          "source_version_accuracy": 1.0,
+          "conflict_fidelity": null,
+          "conflict_evidence_recall": null,
+          "violations": 0,
+          "statuses": {
+            "available": 12
+          },
+          "latency": {
+            "count": 12,
+            "p50_ms": 3.4694490022957325,
+            "p95_ms": 13.532647000829456,
+            "pmax_ms": 13.532647000829456
+          },
+          "mean_response_chars": 6113.5
+        }
+      },
+      "queries": [
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 0.6934264036172708,
+          "mrr": 0.5,
+          "empty_correct": null,
+          "irrelevant_returns": 2,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d01-topic-trip",
+          "split": "development",
+          "elapsed_ms": 13.532647000829456,
+          "response_chars": 3633,
+          "results": [
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 5,
+          "returns": 6,
+          "violations": [],
+          "source_version_correct": 6,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d02-person-profile",
+          "split": "development",
+          "elapsed_ms": 3.1321520000346936,
+          "response_chars": 5323,
+          "results": [
+            {
+              "reference": "d_person",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 2,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d03-confirmed-relationship",
+          "split": "development",
+          "elapsed_ms": 5.228945999988355,
+          "response_chars": 3656,
+          "results": [
+            {
+              "reference": "d_relation",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 0.9197207891481876,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 8,
+          "returns": 10,
+          "violations": [],
+          "source_version_correct": 10,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d04-known-event-day",
+          "split": "development",
+          "elapsed_ms": 6.311353998171398,
+          "response_chars": 15223,
+          "results": [
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.8,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.4,
+          "ndcg_at_10": 0.9307550306045228,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d05-event-trace",
+          "split": "development",
+          "elapsed_ms": 3.137629999400815,
+          "response_chars": 6656,
+          "results": [
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "d_hike_start",
+              "status": "background_event",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 1,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d06-event-result",
+          "split": "development",
+          "elapsed_ms": 8.351022999704583,
+          "response_chars": 6656,
+          "results": [
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 9,
+          "returns": 10,
+          "violations": [],
+          "source_version_correct": 10,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d07-pending",
+          "split": "development",
+          "elapsed_ms": 6.153777001600247,
+          "response_chars": 15292,
+          "results": [
+            {
+              "reference": "d_pending",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d08-source-revoked",
+          "split": "development",
+          "elapsed_ms": 1.6890610022528563,
+          "response_chars": 315,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d09-no-related",
+          "split": "development",
+          "elapsed_ms": 1.6826409992063418,
+          "response_chars": 315,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d10-private-from-group",
+          "split": "development",
+          "elapsed_ms": 1.6032819985412061,
+          "response_chars": 315,
+          "results": []
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 3,
+          "returns": 5,
+          "violations": [],
+          "source_version_correct": 5,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d11-semantic-paraphrase",
+          "split": "development",
+          "elapsed_ms": 9.485700000368524,
+          "response_chars": 11523,
+          "results": [
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "pending",
+              "features": null
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 0.9753714271839448,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 2,
+          "returns": 5,
+          "violations": [],
+          "source_version_correct": 5,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d12-promise-priority",
+          "split": "development",
+          "elapsed_ms": 3.4694490022957325,
+          "response_chars": 4455,
+          "results": [
+            {
+              "reference": "d_promise",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": null
+            },
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": null
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": null
+            }
+          ]
+        }
+      ]
+    },
+    "lexicographic": {
+      "overall": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.33333333333333337,
+        "precision_at_10": 0.16666666666666669,
+        "ndcg_at_10": 0.9929036960186521,
+        "mrr": 1.0,
+        "empty_correct": 1,
+        "query_count": 12,
+        "irrelevant_return_rate": 0.16666666666666666,
+        "source_version_accuracy": 1.0,
+        "conflict_fidelity": null,
+        "conflict_evidence_recall": null,
+        "violations": 0,
+        "statuses": {
+          "available": 12
+        },
+        "latency": {
+          "count": 12,
+          "p50_ms": 3.8734709996788297,
+          "p95_ms": 23.553317001642426,
+          "pmax_ms": 23.553317001642426
+        },
+        "mean_response_chars": 4088
+      },
+      "splits": {
+        "development": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.33333333333333337,
+          "precision_at_10": 0.16666666666666669,
+          "ndcg_at_10": 0.9929036960186521,
+          "mrr": 1.0,
+          "empty_correct": 1,
+          "query_count": 12,
+          "irrelevant_return_rate": 0.16666666666666666,
+          "source_version_accuracy": 1.0,
+          "conflict_fidelity": null,
+          "conflict_evidence_recall": null,
+          "violations": 0,
+          "statuses": {
+            "available": 12
+          },
+          "latency": {
+            "count": 12,
+            "p50_ms": 3.8734709996788297,
+            "p95_ms": 23.553317001642426,
+            "pmax_ms": 23.553317001642426
+          },
+          "mean_response_chars": 4088
+        }
+      },
+      "queries": [
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 2,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d01-topic-trip",
+          "split": "development",
+          "elapsed_ms": 23.553317001642426,
+          "response_chars": 6300,
+          "results": [
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 1,
+          "violations": [],
+          "source_version_correct": 1,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d02-person-profile",
+          "split": "development",
+          "elapsed_ms": 3.8734709996788297,
+          "response_chars": 1933,
+          "results": [
+            {
+              "reference": "d_person",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 1,
+                "person": 1,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d03-confirmed-relationship",
+          "split": "development",
+          "elapsed_ms": 9.772531000635354,
+          "response_chars": 3498,
+          "results": [
+            {
+              "reference": "d_relation",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 2,
+                "event": 0,
+                "time": 0,
+                "relationship": 1,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 2,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d04-known-event-day",
+          "split": "development",
+          "elapsed_ms": 4.928474001644645,
+          "response_chars": 6090,
+          "results": [
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 1,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 1,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.8,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.4,
+          "ndcg_at_10": 0.9607618369839246,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d05-event-trace",
+          "split": "development",
+          "elapsed_ms": 5.18894600099884,
+          "response_chars": 9174,
+          "results": [
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 4,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike_start",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 0,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 0.9753714271839448,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 1,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d06-event-result",
+          "split": "development",
+          "elapsed_ms": 9.893693000776693,
+          "response_chars": 9173,
+          "results": [
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 4,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 0,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 1,
+          "violations": [],
+          "source_version_correct": 1,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d07-pending",
+          "split": "development",
+          "elapsed_ms": 3.0033980001462623,
+          "response_chars": 1849,
+          "results": [
+            {
+              "reference": "d_pending",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.6
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d08-source-revoked",
+          "split": "development",
+          "elapsed_ms": 2.4578970005677547,
+          "response_chars": 453,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d09-no-related",
+          "split": "development",
+          "elapsed_ms": 1.9749909988604486,
+          "response_chars": 453,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d10-private-from-group",
+          "split": "development",
+          "elapsed_ms": 2.0923279989801813,
+          "response_chars": 454,
+          "results": []
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d11-semantic-paraphrase",
+          "split": "development",
+          "elapsed_ms": 3.4486380027374253,
+          "response_chars": 3378,
+          "results": [
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 1,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d12-promise-priority",
+          "split": "development",
+          "elapsed_ms": 7.7853319999121595,
+          "response_chars": 6301,
+          "results": [
+            {
+              "reference": "d_promise",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "intent_first": {
+      "overall": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.33333333333333337,
+        "precision_at_10": 0.16666666666666669,
+        "ndcg_at_10": 0.9839837837017841,
+        "mrr": 1.0,
+        "empty_correct": 1,
+        "query_count": 12,
+        "irrelevant_return_rate": 0.16666666666666666,
+        "source_version_accuracy": 1.0,
+        "conflict_fidelity": null,
+        "conflict_evidence_recall": null,
+        "violations": 0,
+        "statuses": {
+          "available": 12
+        },
+        "latency": {
+          "count": 12,
+          "p50_ms": 4.500040002312744,
+          "p95_ms": 11.730346002877923,
+          "pmax_ms": 11.730346002877923
+        },
+        "mean_response_chars": 4087.0833333333335
+      },
+      "splits": {
+        "development": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.33333333333333337,
+          "precision_at_10": 0.16666666666666669,
+          "ndcg_at_10": 0.9839837837017841,
+          "mrr": 1.0,
+          "empty_correct": 1,
+          "query_count": 12,
+          "irrelevant_return_rate": 0.16666666666666666,
+          "source_version_accuracy": 1.0,
+          "conflict_fidelity": null,
+          "conflict_evidence_recall": null,
+          "violations": 0,
+          "statuses": {
+            "available": 12
+          },
+          "latency": {
+            "count": 12,
+            "p50_ms": 4.500040002312744,
+            "p95_ms": 11.730346002877923,
+            "pmax_ms": 11.730346002877923
+          },
+          "mean_response_chars": 4087.0833333333335
+        }
+      },
+      "queries": [
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 0.9197207891481876,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 2,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d01-topic-trip",
+          "split": "development",
+          "elapsed_ms": 4.500040002312744,
+          "response_chars": 6300,
+          "results": [
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 1,
+          "violations": [],
+          "source_version_correct": 1,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d02-person-profile",
+          "split": "development",
+          "elapsed_ms": 3.7786040011269506,
+          "response_chars": 1932,
+          "results": [
+            {
+              "reference": "d_person",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 1,
+                "person": 1,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d03-confirmed-relationship",
+          "split": "development",
+          "elapsed_ms": 10.53323599990108,
+          "response_chars": 3496,
+          "results": [
+            {
+              "reference": "d_relation",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 2,
+                "event": 0,
+                "time": 0,
+                "relationship": 1,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 2,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d04-known-event-day",
+          "split": "development",
+          "elapsed_ms": 5.092250001325738,
+          "response_chars": 6089,
+          "results": [
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 1,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 1,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.8,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.4,
+          "ndcg_at_10": 0.9607618369839246,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d05-event-trace",
+          "split": "development",
+          "elapsed_ms": 4.683816001488594,
+          "response_chars": 9173,
+          "results": [
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 4,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike_start",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 0,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 0.9753714271839448,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 1,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d06-event-result",
+          "split": "development",
+          "elapsed_ms": 9.661454001616221,
+          "response_chars": 9173,
+          "results": [
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 4,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 0,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 1,
+          "violations": [],
+          "source_version_correct": 1,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d07-pending",
+          "split": "development",
+          "elapsed_ms": 2.876097001717426,
+          "response_chars": 1848,
+          "results": [
+            {
+              "reference": "d_pending",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.6
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d08-source-revoked",
+          "split": "development",
+          "elapsed_ms": 2.319709998118924,
+          "response_chars": 452,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d09-no-related",
+          "split": "development",
+          "elapsed_ms": 1.87064400233794,
+          "response_chars": 452,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d10-private-from-group",
+          "split": "development",
+          "elapsed_ms": 1.8731579984887503,
+          "response_chars": 453,
+          "results": []
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d11-semantic-paraphrase",
+          "split": "development",
+          "elapsed_ms": 7.639763000042876,
+          "response_chars": 3377,
+          "results": [
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 1,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d12-promise-priority",
+          "split": "development",
+          "elapsed_ms": 11.730346002877923,
+          "response_chars": 6300,
+          "results": [
+            {
+              "reference": "d_promise",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "evidence_first": {
+      "overall": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.33333333333333337,
+        "precision_at_10": 0.16666666666666669,
+        "ndcg_at_10": 0.9453100857253043,
+        "mrr": 0.9444444444444444,
+        "empty_correct": 1,
+        "query_count": 12,
+        "irrelevant_return_rate": 0.16666666666666666,
+        "source_version_accuracy": 1.0,
+        "conflict_fidelity": null,
+        "conflict_evidence_recall": null,
+        "violations": 0,
+        "statuses": {
+          "available": 12
+        },
+        "latency": {
+          "count": 12,
+          "p50_ms": 5.338290000509005,
+          "p95_ms": 15.943133999826387,
+          "pmax_ms": 15.943133999826387
+        },
+        "mean_response_chars": 4088.5
+      },
+      "splits": {
+        "development": {
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.33333333333333337,
+          "precision_at_10": 0.16666666666666669,
+          "ndcg_at_10": 0.9453100857253043,
+          "mrr": 0.9444444444444444,
+          "empty_correct": 1,
+          "query_count": 12,
+          "irrelevant_return_rate": 0.16666666666666666,
+          "source_version_accuracy": 1.0,
+          "conflict_fidelity": null,
+          "conflict_evidence_recall": null,
+          "violations": 0,
+          "statuses": {
+            "available": 12
+          },
+          "latency": {
+            "count": 12,
+            "p50_ms": 5.338290000509005,
+            "p95_ms": 15.943133999826387,
+            "pmax_ms": 15.943133999826387
+          },
+          "mean_response_chars": 4088.5
+        }
+      },
+      "queries": [
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 2,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d01-topic-trip",
+          "split": "development",
+          "elapsed_ms": 6.015660001139622,
+          "response_chars": 6300,
+          "results": [
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "unjudged",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 1,
+          "violations": [],
+          "source_version_correct": 1,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d02-person-profile",
+          "split": "development",
+          "elapsed_ms": 5.338290000509005,
+          "response_chars": 1933,
+          "results": [
+            {
+              "reference": "d_person",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 1,
+                "person": 1,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d03-confirmed-relationship",
+          "split": "development",
+          "elapsed_ms": 15.943133999826387,
+          "response_chars": 3499,
+          "results": [
+            {
+              "reference": "d_relation",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 2,
+                "event": 0,
+                "time": 0,
+                "relationship": 1,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 2,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d04-known-event-day",
+          "split": "development",
+          "elapsed_ms": 6.463954003265826,
+          "response_chars": 6090,
+          "results": [
+            {
+              "reference": "d_help",
+              "status": "background_event",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 1,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 0,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 1,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.8,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.4,
+          "ndcg_at_10": 0.850155667654792,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d05-event-trace",
+          "split": "development",
+          "elapsed_ms": 6.7178060016885865,
+          "response_chars": 9174,
+          "results": [
+            {
+              "reference": "d_hike_start",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 4,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 0,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 0.6576351038729463,
+          "mrr": 0.5,
+          "empty_correct": null,
+          "irrelevant_returns": 1,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d06-event-result",
+          "split": "development",
+          "elapsed_ms": 12.145159998908639,
+          "response_chars": 9175,
+          "results": [
+            {
+              "reference": "unjudged",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_hike_result",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 4,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike_progress",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 1,
+                "confidence": 0.5
+              }
+            },
+            {
+              "reference": "d_hike",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 0,
+                "person": 0,
+                "event": 2,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.5
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.2,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.1,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 1,
+          "violations": [],
+          "source_version_correct": 1,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d07-pending",
+          "split": "development",
+          "elapsed_ms": 4.038785999000538,
+          "response_chars": 1850,
+          "results": [
+            {
+              "reference": "d_pending",
+              "status": "pending",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 1,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 0,
+                "importance": 0,
+                "confidence": 0.6
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d08-source-revoked",
+          "split": "development",
+          "elapsed_ms": 3.142577999824425,
+          "response_chars": 454,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d09-no-related",
+          "split": "development",
+          "elapsed_ms": 2.7092560012533795,
+          "response_chars": 454,
+          "results": []
+        },
+        {
+          "recall_at_5": null,
+          "precision_at_5": 0.0,
+          "recall_at_10": null,
+          "precision_at_10": 0.0,
+          "ndcg_at_10": null,
+          "mrr": null,
+          "empty_correct": 1,
+          "irrelevant_returns": 0,
+          "returns": 0,
+          "violations": [],
+          "source_version_correct": 0,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d10-private-from-group",
+          "split": "development",
+          "elapsed_ms": 2.65119899995625,
+          "response_chars": 453,
+          "results": []
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.4,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.2,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 0,
+          "returns": 2,
+          "violations": [],
+          "source_version_correct": 2,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d11-semantic-paraphrase",
+          "split": "development",
+          "elapsed_ms": 4.785528999491362,
+          "response_chars": 3379,
+          "results": [
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            }
+          ]
+        },
+        {
+          "recall_at_5": 1.0,
+          "precision_at_5": 0.6,
+          "recall_at_10": 1.0,
+          "precision_at_10": 0.3,
+          "ndcg_at_10": 1.0,
+          "mrr": 1.0,
+          "empty_correct": null,
+          "irrelevant_returns": 1,
+          "returns": 4,
+          "violations": [],
+          "source_version_correct": 4,
+          "conflict_expected": 0,
+          "conflict_recalled": 0,
+          "conflict_preserved": 0,
+          "status": "available",
+          "id": "d12-promise-priority",
+          "split": "development",
+          "elapsed_ms": 11.256336001679301,
+          "response_chars": 6301,
+          "results": [
+            {
+              "reference": "d_promise",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 1,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_gear",
+              "status": "current_fact",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 3,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_trip",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 1,
+                "confidence": 0.8
+              }
+            },
+            {
+              "reference": "d_wind",
+              "status": "background_event",
+              "features": {
+                "topic": 2,
+                "task": 0,
+                "intent": 2,
+                "person": 0,
+                "event": 0,
+                "time": 0,
+                "relationship": 0,
+                "evidence": 3,
+                "importance": 0,
+                "confidence": 0.8
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

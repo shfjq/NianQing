@@ -568,6 +568,14 @@ class MemoryStore:
             limit=limit,
         )
 
+    async def ranked_candidates(self, owner, scope, query="", *, request_event, run_id, **options):
+        """M3-B trusted read-only ranking; not an automatic model tool or ACL grant."""
+        from .memory_ranking import search
+
+        return await asyncio.to_thread(
+            search, self, owner, scope, query, request_event, run_id, **options
+        )
+
     async def start_episode(
         self, owner, scope, topic, statement, *, request_event, run_id, when=None
     ):
@@ -842,6 +850,7 @@ class MemoryStore:
         request_event=None,
         run_id=None,
         fuse=None,
+        rank=False,
     ) -> DialogueContext:
         def fusion_enabled():
             return (
@@ -870,7 +879,14 @@ class MemoryStore:
         if enabled:
             from .memory_fusion import prepare
 
-            result = await prepare(self, owner, scope, prompt, result, limit, request_event, run_id)
+            if rank:
+                result = await prepare(
+                    self, owner, scope, prompt, result, limit, request_event, run_id, rank=True
+                )
+            else:
+                result = await prepare(
+                    self, owner, scope, prompt, result, limit, request_event, run_id
+                )
             if not await self.context_valid(owner, scope, result):
                 raise MemoryContextChanged
         return result

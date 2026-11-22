@@ -1,0 +1,38 @@
+{
+  "stage": "M3-B-policy-freeze",
+  "selected": "lexicographic",
+  "method": "Choose highest validation nDCG among predeclared safe ordinal profiles; development nDCG breaks validation ties. No learned numeric weight sum.",
+  "corpus_sha256": "04bebf1c38ac391153331a7202b4dbfc0ebf6ad879c139d5dddbe962cad24daf",
+  "comparison_sha256": "d9135b2b1752d93e3a6360aa9d8993bfa5ee5f0cb8f7273c143aaa0cab8de436",
+  "source_sha256": {
+    "nianqing/memory_ranking.py": "ebda7f23748b40c5eb9073055391defe088813ec027a2446c1d8cfe9a49adeb0",
+    "nianqing/memory_candidates.py": "1d6a9cc964a68b828d7767465f699775123dfe0e7d6494980d36e26b9a33e6e7",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory.py": "5a3f29ef006fdd24cef8f512acbb4ef7ca5f0fb29fd6bfc3e0f392ee8dc5c0be",
+    "nianqing/memory_fusion.py": "e8f86b1fd013f732042e46d2c0996704b9470e4954e9f6590077e53cbd6cdd25"
+  },
+  "holdout_evaluated_before_freeze": false,
+  "validation_limitations": "Validation was inspected to diagnose topic-coordination grammar compatibility; initial report is retained. It is not an untouched test set. Independent holdout remains sealed for final evaluation.",
+  "automatic_activation_qualified": false,
+  "reason": "Lower false recall and correct empty results; validation recall/nDCG tradeoffs and semantic gaps remain. Fusion and rank defaults stay off.",
+  "profiles": {
+    "lexicographic": {
+      "development_ndcg": 0.9929036960186521,
+      "validation_ndcg": 0.8225050696483822,
+      "validation_recall_at_10": 0.85,
+      "violations": 0
+    },
+    "intent_first": {
+      "development_ndcg": 0.9839837837017841,
+      "validation_ndcg": 0.8225050696483822,
+      "validation_recall_at_10": 0.85,
+      "violations": 0
+    },
+    "evidence_first": {
+      "development_ndcg": 0.9453100857253043,
+      "validation_ndcg": 0.8019042038071698,
+      "validation_recall_at_10": 0.85,
+      "violations": 0
+    }
+  }
+}

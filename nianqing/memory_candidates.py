@@ -339,7 +339,7 @@ class Recall:
         }
 
 
-def search(store, owner, scope, query, request_event, run_id, **options):
+def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, **options):
     from .memory import tokenize
 
     spec = CandidateRequest(query=query, **options)
@@ -353,6 +353,11 @@ def search(store, owner, scope, query, request_event, run_id, **options):
     if spec.person_id is not None and spec.person_id != owner:
         return {**empty, "status": "unavailable", "truncated": False}
     terms = list(dict.fromkeys(t for t in tokenize(spec.query).split() if len(t) >= 2))[:12]
+    if _ranking is not None:
+        from .memory_ranking import query_terms
+
+        ranking_terms = query_terms(_ranking)
+        terms = list(ranking_terms.search_terms)[:12]
     policy = store.settings.model_dump() if store.settings is not None else None
     conn = store.store._connect()
     budget, routes, pool = Budget(), {}, {}
@@ -363,7 +368,12 @@ def search(store, owner, scope, query, request_event, run_id, **options):
         if not trusted_request(conn, owner, scope, request_event, run_id):
             return {**empty, "status": "unavailable", "truncated": False}
         epoch = store._epoch(conn, owner)
-        view = CandidateView(conn, owner, scope, store.settings, budget)
+        view_type = CandidateView
+        if _ranking is not None:
+            from .memory_ranking import RankingView
+
+            view_type = RankingView
+        view = view_type(conn, owner, scope, store.settings, budget)
         recall = Recall(view)
         conn.create_function("nianqing_candidate_visible", 1, view.visible)
         conn.create_function("nianqing_history_visible", 1, view.history_visible)
@@ -372,6 +382,19 @@ def search(store, owner, scope, query, request_event, run_id, **options):
         scoped = "m.owner=? AND m.origin_scope=? AND m.scope IN (?, '@shared')"
         base = scoped + " AND nianqing_candidate_visible(m.id)"
         args = (owner, scope, scope)
+        if _ranking is not None and _ranking.subject_id is not None:
+            if not conn.execute(
+                "SELECT 1 FROM persons WHERE id=?", (_ranking.subject_id,)
+            ).fetchone():
+                return {**empty, "status": "unavailable", "truncated": False}
+            if _ranking.subject_id != owner:
+                scoped += """ AND EXISTS(SELECT 1 FROM memory_v2_meta sv
+                    JOIN memory_associations sa ON sa.source_revision=sv.current_revision_id
+                    WHERE sv.memory_id=m.id AND sa.relation_type='about_person'
+                    AND sa.target_person=? AND sa.evidence_revision=sv.current_revision_id
+                    AND sa.status='active')"""
+                args = (*args, _ranking.subject_id)
+                base = scoped + " AND nianqing_candidate_visible(m.id)"
         truncated = False
 
         def route(name, sql, params):
@@ -381,15 +404,59 @@ def search(store, owner, scope, query, request_event, run_id, **options):
             routes[name] = [(r[0], r[1] if len(r) > 1 else None) for r in rows[:MAX_ROUTE]]
             truncated |= len(rows) > MAX_ROUTE
 
-        if terms:
+        if terms and not (_ranking is not None and spec.episode_ids):
             match = " OR ".join('"' + t.replace('"', '""') + '"' for t in terms)
-            route(
-                "keyword",
-                "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND "
-                + base
-                + " ORDER BY bm25(memory_fts),m.id",
-                (match, *args),
-            )
+            if _ranking is not None and ranking_terms.topics:
+                match = " OR ".join(
+                    "(" + " AND ".join('"' + t.replace('"', '""') + '"' for t in parts) + ")"
+                    for _, parts in ranking_terms.topics
+                )
+            if _ranking is None:
+                keyword_sql = (
+                    "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND "
+                    + base
+                    + " ORDER BY bm25(memory_fts),m.id"
+                )
+            else:
+                # MATERIALIZED prevents SQLite from moving the Python deep-ACL
+                # function ahead of coarse owner/scene filtering of FTS hits.
+                keyword_sql = (
+                    "WITH scoped_hits AS MATERIALIZED (SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND "
+                    + scoped
+                    + ") SELECT m.id FROM scoped_hits c JOIN memories m ON m.id=c.id WHERE nianqing_candidate_visible(m.id)"
+                )
+            route("keyword", keyword_sql, (match, *args))
+        if _ranking is not None:
+            lexical = ranking_terms
+            slots = list(lexical.slots)
+            if "residence" in slots:
+                slots.extend(("person:residence", "fact:residence"))
+            selectors, params = [], []
+            if slots:
+                selectors.append("m.key IN (" + ",".join("?" for _ in slots) + ")")
+                params.extend(slots)
+            if lexical.category == "preference":
+                selectors.append("m.key LIKE 'preference:%'")
+            elif lexical.category == "recent":
+                selectors.append("m.kind IN ('recent_event','self_experience')")
+            if selectors:
+                route(
+                    "keyword",
+                    "SELECT m.id FROM memories m WHERE "
+                    + base
+                    + " AND ("
+                    + " OR ".join(selectors)
+                    + ") ORDER BY m.id",
+                    (*args, *params),
+                )
+            if _ranking.subject_id:
+                route(
+                    "person",
+                    "SELECT m.id FROM memories m WHERE "
+                    + base
+                    + (" AND m.kind='person'" if _ranking.subject_id == owner else ""),
+                    args,
+                )
         if spec.person_id:
             route(
                 "person",
@@ -404,7 +471,11 @@ def search(store, owner, scope, query, request_event, run_id, **options):
                 WHERE nianqing_candidate_visible(m.id) ORDER BY m.updated_at DESC,m.id""",
                 (*args, owner),
             )
-        if spec.since or spec.until:
+        if _ranking is not None and (spec.since or spec.until):
+            from .memory_ranking import time_route
+
+            time_route(view, spec, route, scoped, args)
+        if _ranking is None and (spec.since or spec.until):
             precision = _when(spec.since or spec.until)[1]
             route(
                 "time",
@@ -505,6 +576,12 @@ def search(store, owner, scope, query, request_event, run_id, **options):
             item = recall.item(identifier, revision, reasons)
             if item:
                 items.append(item)
+        ranker = None
+        if _ranking is not None:
+            from .memory_ranking import Ranker
+
+            ranker = Ranker(view, _ranking)
+            items = ranker.select(items)
         result = {
             **empty,
             "status": "available",
@@ -520,6 +597,20 @@ def search(store, owner, scope, query, request_event, run_id, **options):
                 "sql_elapsed_ms": (perf_counter() - budget.start) * 1000,
             },
         }
+        if ranker is not None:
+            from .memory_ranking import POLICY_VERSION
+
+            result["ranking"] = [
+                ranker.explanations[(i["memory_id"], i["revision_id"])] for i in result["items"]
+            ]
+            result["ranking_policy"] = {
+                "version": POLICY_VERSION,
+                "strategy": _ranking.strategy,
+                "intent": ranker.intent,
+            }
+            result["metrics"]["ranked_candidates"] = len(items)
+            needed_events = {e for item in result["items"] for e in item["event_context_ids"]}
+            result["events"] = [e for e in result["events"] if e["episode_id"] in needed_events]
         conn.commit()
     except (Exhausted, sqlite3.OperationalError):
         if not budget.exhausted:
@@ -541,10 +632,42 @@ def search(store, owner, scope, query, request_event, run_id, **options):
     # Do not hand a stale snapshot across a normal correction/delete boundary.
     check = store.store._connect()
     try:
+        if _ranking is not None and result["status"] == "available":
+            # A source can be changed by an unsupported writer without advancing
+            # owner epoch. Reproject exact selected evidence in a fresh snapshot.
+            check.execute("PRAGMA query_only=ON")
+            check.execute("BEGIN")
+            fresh_budget = Budget()
+            fresh_view = view_type(check, owner, scope, store.settings, fresh_budget)
+            fresh_recall = Recall(fresh_view)
+            check.create_function("nianqing_candidate_visible", 1, fresh_view.visible)
+            check.set_progress_handler(fresh_budget.tick, 1000)
+            from .memory_ranking import Ranker
+
+            fresh_ranker = Ranker(fresh_view, _ranking)
+            safe = trusted_request(check, owner, scope, request_event, run_id)
+            for old in result["items"]:
+                fresh = fresh_recall.item(
+                    old["memory_id"], old["revision_id"], old["relevance_sources"]
+                )
+                if (
+                    fresh != old
+                    or fresh_ranker.features(fresh)
+                    != ranker.explanations[(old["memory_id"], old["revision_id"])]
+                ):
+                    safe = False
+                    break
+            if not safe:
+                return {**empty, "status": "stale", "truncated": True, "epoch": epoch}
         if epoch != store._epoch(check, owner) or policy != (
             store.settings.model_dump() if store.settings is not None else None
         ):
             return {**empty, "status": "stale", "truncated": True, "epoch": epoch}
+    except (Exhausted, sqlite3.OperationalError):
+        if _ranking is None:
+            raise
+        return {**empty, "status": "stale", "truncated": True, "epoch": epoch}
     finally:
+        check.set_progress_handler(None, 0)
         check.close()
     return result

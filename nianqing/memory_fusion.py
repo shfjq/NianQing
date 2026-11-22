@@ -518,20 +518,27 @@ def assemble(
         conn.close()
 
 
-async def prepare(store, owner, scope, prompt, context, limit, request_event, run_id):
+async def prepare(
+    store, owner, scope, prompt, context, limit, request_event, run_id, *, rank=False
+):
     from .memory import MemoryContextChanged
 
     if not request_event or not run_id:
         raise MemoryContextChanged
     try:
         spec, structured = route(prompt, owner)
+        if rank:
+            # Keep question intent for the ranker. The old route's extracted
+            # selectors remain trusted and retain their original validation.
+            spec["query"] = prompt[:256]
         # Bound the new await as well as the underlying SQL work. A cancelled
         # to_thread search may finish later; it is read-only and its result is
         # discarded. Assembly mutates the prompt, so it is not cancelled here.
         async with asyncio.timeout(
             min(MAX_SECONDS, getattr(store.settings, "model_timeout_seconds", MAX_SECONDS))
         ):
-            report = await store.candidates(
+            retrieve = store.ranked_candidates if rank else store.candidates
+            report = await retrieve(
                 owner, scope, **spec, request_event=request_event, run_id=run_id, limit=20
             )
         if isinstance(report, dict) and report.get("status") == "stale":
