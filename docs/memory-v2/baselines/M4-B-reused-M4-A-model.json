@@ -1,0 +1,373 @@
+{
+  "stage": "M4-A design and isolated simulation only",
+  "business_version": "v0.6.0a36",
+  "application_schema": 9,
+  "baseline": "37e7ac9",
+  "completed_at": "2026-11-23T03:52:19.118063+08:00",
+  "tests": 46,
+  "passed": 46,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "case_ids": [
+    "test_model.LifecycleChecks.test_L01_duplicate_event_is_idempotent_without_confidence_boost",
+    "test_model.LifecycleChecks.test_L02_similar_events_and_different_dates_are_not_merged",
+    "test_model.LifecycleChecks.test_L03_preference_change_is_not_correction",
+    "test_model.LifecycleChecks.test_L04_unmentioned_important_person_remains_protected",
+    "test_model.LifecycleChecks.test_L05_core_event_retains_evidence_but_can_be_deleted",
+    "test_model.LifecycleChecks.test_L06_decay_changes_attention_not_source_or_truth",
+    "test_model.LifecycleChecks.test_L07_archived_search_and_reactivation_require_exact_evidence",
+    "test_model.LifecycleChecks.test_L08_new_conflicting_explanation_preserves_all_raw_events",
+    "test_model.LifecycleChecks.test_L09_multiple_independent_observations_support_only_interpretation",
+    "test_model.LifecycleChecks.test_L10_person_scope_and_subject_boundaries",
+    "test_model.LifecycleChecks.test_L11_opinion_change_retains_history_and_correction_excludes_error",
+    "test_model.LifecycleChecks.test_L12_relationship_attention_cannot_modify_social_projection",
+    "test_model.LifecycleChecks.test_L13_persona_core_and_procedure_never_auto_learned",
+    "test_model.LifecycleChecks.test_L14_unconfirmed_input_never_promoted",
+    "test_model.LifecycleChecks.test_L15_privacy_cleans_derived_body_all_versions_and_is_idempotent",
+    "test_model.LifecycleChecks.test_L16_staged_failure_preserves_database_abstraction_then_retries",
+    "test_model.LifecycleChecks.test_L17_duplicate_operation_commits_once",
+    "test_model.LifecycleChecks.test_L18_offline_elapsed_time_creates_no_events_or_catchup",
+    "test_model.LifecycleChecks.test_L19_synthetic_sqlite_backup_is_quarantined_and_replays_fixture_floor",
+    "test_model.LifecycleChecks.test_L20_backend_label_switch_does_not_change_memory",
+    "test_model.LifecycleChecks.test_all_rollback_domains_rollback_remains_explicit_limitation",
+    "test_model.LifecycleChecks.test_all_seven_classes_have_policies_without_seven_authorities",
+    "test_model.LifecycleChecks.test_cancellation_and_restart_do_not_implicitly_execute",
+    "test_model.LifecycleChecks.test_clock_rollback_never_causes_future_or_guessed_activity",
+    "test_model.LifecycleChecks.test_concurrent_different_jobs_stale_plan_not_double_effect",
+    "test_model.LifecycleChecks.test_concurrent_identical_job_has_one_result",
+    "test_model.LifecycleChecks.test_control_refusal_never_disappears_due_to_age",
+    "test_model.LifecycleChecks.test_current_fact_does_not_become_false_or_archived_due_to_age",
+    "test_model.LifecycleChecks.test_different_jobs_same_evidence_do_not_create_another_cognition_version",
+    "test_model.LifecycleChecks.test_exact_version_change_between_prepare_and_commit_rejects",
+    "test_model.LifecycleChecks.test_explicit_corrected_evidence_invalidates_derived_without_deleting_events",
+    "test_model.LifecycleChecks.test_missing_cycle_and_budget_are_rejected_without_mutating",
+    "test_model.LifecycleChecks.test_operation_different_effect_rejected",
+    "test_model.LifecycleChecks.test_ordinary_evidence_withdrawal_invalidates_without_privacy_erasure",
+    "test_model.LifecycleChecks.test_ordinary_reads_do_not_reactivate_or_raise_confidence",
+    "test_model.LifecycleChecks.test_prepared_job_privacy_revoke_cannot_commit",
+    "test_model.LifecycleChecks.test_privacy_budget_exceeded_preserves_every_original_record",
+    "test_model.LifecycleChecks.test_privacy_clears_reactivation_and_related_metadata_without_deleting_unrelated_event",
+    "test_model.LifecycleChecks.test_privacy_does_not_preserve_same_cognition_body_using_independent_evidence",
+    "test_model.LifecycleChecks.test_quarantined_model_has_no_normal_query_or_write_activation",
+    "test_model.LifecycleChecks.test_restore_without_trusted_latest_floor_is_refused",
+    "test_model.LifecycleChecks.test_same_original_repeated_as_three_events_not_three_independent_sources",
+    "test_model.LifecycleChecks.test_sqlite_carrier_failed_transaction_preserves_original_snapshot",
+    "test_model.LifecycleChecks.test_summary_self_repetition_is_not_new_evidence",
+    "test_model.LifecycleChecks.test_unauthorized_or_unlinked_reactivation_is_refused",
+    "test_model.LifecycleChecks.test_unknown_time_cannot_supply_confirmation_span_or_archive_age"
+  ],
+  "failure_details": [],
+  "limitation_demonstration_cases": [
+    "test_model.LifecycleChecks.test_all_rollback_domains_rollback_remains_explicit_limitation"
+  ],
+  "limitation_is_not_protection_success": true,
+  "model_source_sha256": {
+    "fixtures.json": "131c600a75b78206af468990a7526197bf4c45ccfe1b466c4d8b22110540ae83",
+    "model.py": "ee9d710358fad398a94064fb31148112e9231076d20c221936ba957c3dc14427",
+    "run_checks.py": "6fdf938e6cb7ff23437a7c96b895ed2ed554bf5f236b11b39938b2d035d72246",
+    "simulate.py": "1d2cc692d244d368810a69617202fe568f08c5c9fd2bbf1bceeef0c493e87cce",
+    "test_model.py": "09ef9ff45043f217fc9ae218f201b78457c244bc99b35c08789553bb84f87e29"
+  },
+  "source_unchanged": true,
+  "elapsed_seconds": 0.22436838199791964,
+  "simulation": {
+    "synthetic_only": true,
+    "elapsed_years_actually_observed": 0,
+    "policy_calibrated": false,
+    "snapshots": [
+      {
+        "day": 0,
+        "known_utc_instant": "2030-01-01T00:00:00+00:00",
+        "supplied_source_records": 14,
+        "all_records_including_history": 14,
+        "current_heads": 14,
+        "derived_versions": 0,
+        "unique_original_lineages": 14,
+        "duplicate_event_submissions_ignored": 7,
+        "attention_by_policy_multiplier": {
+          "1": {
+            "active": 5,
+            "protected": 9
+          },
+          "2": {
+            "active": 5,
+            "protected": 9
+          },
+          "4": {
+            "active": 5,
+            "protected": 9
+          }
+        },
+        "raw_records_unchanged": true,
+        "state_effects": {
+          "personality": 0,
+          "emotion": 0,
+          "relationship": 0,
+          "goal": 0
+        },
+        "offline_experiences_created": 0,
+        "external_operations": 0,
+        "serialized_fixture_bytes": 7485
+      },
+      {
+        "day": 7,
+        "known_utc_instant": "2030-01-08T00:00:00+00:00",
+        "supplied_source_records": 22,
+        "all_records_including_history": 22,
+        "current_heads": 22,
+        "derived_versions": 0,
+        "unique_original_lineages": 22,
+        "duplicate_event_submissions_ignored": 14,
+        "attention_by_policy_multiplier": {
+          "1": {
+            "active": 7,
+            "dormant": 1,
+            "protected": 12,
+            "warm": 2
+          },
+          "2": {
+            "active": 9,
+            "protected": 12,
+            "warm": 1
+          },
+          "4": {
+            "active": 9,
+            "protected": 12,
+            "warm": 1
+          }
+        },
+        "raw_records_unchanged": true,
+        "state_effects": {
+          "personality": 0,
+          "emotion": 0,
+          "relationship": 0,
+          "goal": 0
+        },
+        "offline_experiences_created": 0,
+        "external_operations": 0,
+        "serialized_fixture_bytes": 11657
+      },
+      {
+        "day": 30,
+        "known_utc_instant": "2030-01-31T00:00:00+00:00",
+        "supplied_source_records": 45,
+        "all_records_including_history": 46,
+        "current_heads": 46,
+        "derived_versions": 1,
+        "unique_original_lineages": 45,
+        "duplicate_event_submissions_ignored": 35,
+        "attention_by_policy_multiplier": {
+          "1": {
+            "active": 11,
+            "archived": 3,
+            "dormant": 3,
+            "protected": 21,
+            "warm": 8
+          },
+          "2": {
+            "active": 13,
+            "archived": 1,
+            "dormant": 2,
+            "protected": 21,
+            "warm": 9
+          },
+          "4": {
+            "active": 18,
+            "dormant": 1,
+            "protected": 21,
+            "warm": 6
+          }
+        },
+        "raw_records_unchanged": true,
+        "state_effects": {
+          "personality": 0,
+          "emotion": 0,
+          "relationship": 0,
+          "goal": 0
+        },
+        "offline_experiences_created": 0,
+        "external_operations": 0,
+        "serialized_fixture_bytes": 24887
+      },
+      {
+        "day": 180,
+        "known_utc_instant": "2030-06-30T00:00:00+00:00",
+        "supplied_source_records": 45,
+        "all_records_including_history": 46,
+        "current_heads": 46,
+        "derived_versions": 1,
+        "unique_original_lineages": 45,
+        "duplicate_event_submissions_ignored": 35,
+        "attention_by_policy_multiplier": {
+          "1": {
+            "active": 5,
+            "archived": 7,
+            "dormant": 7,
+            "protected": 21,
+            "warm": 6
+          },
+          "2": {
+            "active": 9,
+            "archived": 5,
+            "dormant": 9,
+            "protected": 21,
+            "warm": 2
+          },
+          "4": {
+            "active": 10,
+            "archived": 5,
+            "dormant": 9,
+            "protected": 21,
+            "warm": 1
+          }
+        },
+        "raw_records_unchanged": true,
+        "state_effects": {
+          "personality": 0,
+          "emotion": 0,
+          "relationship": 0,
+          "goal": 0
+        },
+        "offline_experiences_created": 0,
+        "external_operations": 0,
+        "serialized_fixture_bytes": 24887
+      },
+      {
+        "day": 365,
+        "known_utc_instant": "2031-01-01T00:00:00+00:00",
+        "supplied_source_records": 234,
+        "all_records_including_history": 235,
+        "current_heads": 235,
+        "derived_versions": 1,
+        "unique_original_lineages": 234,
+        "duplicate_event_submissions_ignored": 224,
+        "attention_by_policy_multiplier": {
+          "1": {
+            "active": 45,
+            "archived": 40,
+            "dormant": 23,
+            "protected": 102,
+            "warm": 25
+          },
+          "2": {
+            "active": 61,
+            "archived": 30,
+            "dormant": 27,
+            "protected": 102,
+            "warm": 15
+          },
+          "4": {
+            "active": 68,
+            "archived": 24,
+            "dormant": 23,
+            "protected": 102,
+            "warm": 18
+          }
+        },
+        "raw_records_unchanged": true,
+        "state_effects": {
+          "personality": 0,
+          "emotion": 0,
+          "relationship": 0,
+          "goal": 0
+        },
+        "offline_experiences_created": 0,
+        "external_operations": 0,
+        "serialized_fixture_bytes": 126366
+      },
+      {
+        "day": 1825,
+        "known_utc_instant": "2034-12-31T00:00:00+00:00",
+        "supplied_source_records": 969,
+        "all_records_including_history": 970,
+        "current_heads": 970,
+        "derived_versions": 1,
+        "unique_original_lineages": 969,
+        "duplicate_event_submissions_ignored": 959,
+        "attention_by_policy_multiplier": {
+          "1": {
+            "active": 66,
+            "archived": 284,
+            "dormant": 158,
+            "protected": 417,
+            "warm": 45
+          },
+          "2": {
+            "active": 80,
+            "archived": 223,
+            "dormant": 161,
+            "protected": 417,
+            "warm": 89
+          },
+          "4": {
+            "active": 160,
+            "archived": 218,
+            "dormant": 71,
+            "protected": 417,
+            "warm": 104
+          }
+        },
+        "raw_records_unchanged": true,
+        "state_effects": {
+          "personality": 0,
+          "emotion": 0,
+          "relationship": 0,
+          "goal": 0
+        },
+        "offline_experiences_created": 0,
+        "external_operations": 0,
+        "serialized_fixture_bytes": 524089
+      }
+    ],
+    "online_jobs": [
+      {
+        "day": 21,
+        "result": "cognition:24695875f4149cd41d11",
+        "phase": "supported_interpretation"
+      },
+      {
+        "day": 365,
+        "result": "cognition:24695875f4149cd41d11",
+        "phase": "supported_interpretation"
+      },
+      {
+        "day": 730,
+        "result": "cognition:24695875f4149cd41d11",
+        "phase": "supported_interpretation"
+      },
+      {
+        "day": 1095,
+        "result": "cognition:24695875f4149cd41d11",
+        "phase": "supported_interpretation"
+      },
+      {
+        "day": 1825,
+        "result": "cognition:24695875f4149cd41d11",
+        "phase": "supported_interpretation"
+      }
+    ],
+    "synthetic_quarantine_restore_record_count": 970,
+    "model_state_effects": {
+      "personality": 0,
+      "emotion": 0,
+      "relationship": 0,
+      "goal": 0
+    },
+    "limitation": "Archival reduces active recall, not total lawful storage. No hard storage bound or real-world semantic validity is proved."
+  },
+  "business_imported": false,
+  "business_full_regression_run": false,
+  "real_user_data_or_backups_accessed": false,
+  "paid_provider_calls": 0,
+  "real_cloud_resources": 0,
+  "production_migrations": 0,
+  "production_activation": false,
+  "assumptions": [
+    "Fixture identity, source, episode, origin-lineage and pin labels are injected trusted assumptions, not authentication.",
+    "Copy-on-write and RLock model atomicity/serialization, not process or device durability.",
+    "SQLite tests back up only an in-memory synthetic JSON carrier, not Schema9 recovery.",
+    "Latest deletion fixture is assumed external and trusted; simultaneous rollback remains unprovable.",
+    "No natural language inference or real model is evaluated; backend switch is a symbolic independence test."
+  ]
+}

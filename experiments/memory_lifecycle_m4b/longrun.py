@@ -221,8 +221,12 @@ def run():
             world.items[i.ref].value,
             world.items[i.ref].occurred_day,
             world.items[i.ref].source_event,
+            world.items[i.ref].confidence,
+            world.items[i.ref].epistemic,
+            world.items[i.ref].owner,
+            world.items[i.ref].scope,
         )
-        == (i.value, i.occurred_day, i.source_event)
+        == (i.value, i.occurred_day, i.source_event, i.confidence, i.epistemic, i.owner, i.scope)
         for i in retained
     )
     assert matched == len(retained)

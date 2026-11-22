@@ -1,0 +1,180 @@
+{
+  "stage": "M4-B quantitative gates; production M4-C NOT QUALIFIED",
+  "spec_sha256": "458f2c015b39569e487bfdd4277b39f71f22f83eecb4a57a5970aa32c01febf7",
+  "production_admission": "NOT_QUALIFIED",
+  "synthetic_semantics_only": true,
+  "metrics": {
+    "fact_retention": {
+      "status": "PASS_SYMBOLIC_FIELDS",
+      "matched": 598,
+      "total": 598,
+      "rate": 1.0,
+      "explicit_private_erasure_separate": 1,
+      "natural_language_accuracy": "NOT_VERIFIED"
+    },
+    "exact_derived_source_coverage": {
+      "status": "PASS_FINITE_DECLARED_DOMAINS",
+      "matched": 5,
+      "total": 5,
+      "rate": 1.0,
+      "real_origin_authentication": "NOT_VERIFIED"
+    },
+    "same_effect_idempotence": {
+      "status": "PASS_OBSERVED",
+      "matched": 5,
+      "total": 5,
+      "rate": 1.0,
+      "legacy_sql_repeats": 75,
+      "legacy_repeat_added_bytes": 0
+    },
+    "conflict_retention": {
+      "status": "PASS_EXPLICIT_SYMBOLIC_CASES",
+      "partial_domain_refused": true,
+      "full_four_sample_conflict_pending": true,
+      "preference_timeline": [
+        "likes_cat",
+        "dislikes_cat",
+        "likes_cat"
+      ],
+      "semantic_accuracy": "NOT_VERIFIED"
+    },
+    "important_retention": {
+      "status": "PASS_ASSUMED_TRUSTED_PINS",
+      "matched": 30,
+      "total": 30,
+      "rate": 1.0
+    },
+    "ordinary_decay": {
+      "status": "PASS_FROZEN_POLICY_IMPLEMENTATION",
+      "evidence": "reused M4-A test_L06; 4 expected age bands",
+      "real_value_or_misarchive_accuracy": "NOT_VERIFIED"
+    },
+    "archive_recall_and_reactivation": {
+      "status": "PASS_ORACLE_AND_EXISTING_ACL",
+      "explicit_reactivation_matched": 1,
+      "total": 1,
+      "production_archive_storage": "NOT_IMPLEMENTED"
+    },
+    "privacy_propagation_completeness": {
+      "status": "NOT_VERIFIED_FOR_ALL_PATHS",
+      "rate": null,
+      "known_schema9_and_model_paths": "PASS",
+      "uncovered": [
+        "all M4 writers",
+        "media temporary files",
+        "third-party writers/caches",
+        "offline copies",
+        "physical SSD remnants",
+        "external Provider copies"
+      ]
+    },
+    "failure_recovery": {
+      "status": "PASS_THREE_SCHEMA9_FAULT_CLASSES",
+      "matched": 3,
+      "total": 3,
+      "rate": 1.0,
+      "classes": [
+        "process death before SQL commit",
+        "process death after summary SQL commit before response",
+        "SQL abort after staged summary write"
+      ],
+      "hardware_power_loss": "NOT_VERIFIED",
+      "future_M4_task_durability": "NOT_IMPLEMENTED"
+    },
+    "storage_growth": {
+      "status": "MEASURED_NOT_BOUNDED",
+      "sizes": [
+        {
+          "raw": 1000,
+          "main_bytes": 3313664,
+          "revisions": 1076,
+          "fts_bytes": 233472,
+          "all_raw_rows_retained": true
+        },
+        {
+          "raw": 10000,
+          "main_bytes": 28033024,
+          "revisions": 10526,
+          "fts_bytes": 1994752,
+          "all_raw_rows_retained": true
+        },
+        {
+          "raw": 100000,
+          "main_bytes": 277663744,
+          "revisions": 105026,
+          "fts_bytes": 19628032,
+          "all_raw_rows_retained": true
+        }
+      ]
+    },
+    "retrieval_performance": {
+      "status": "FAIL_100K_OBSERVATION_BUDGET",
+      "budget_p95_ms": 750,
+      "production_SLO_calibrated": false,
+      "sizes": [
+        {
+          "raw": 1000,
+          "before": {
+            "samples": 20,
+            "p50_ms": 2.5782700031413697,
+            "p95_ms": 42.51862499950221,
+            "max_ms": 48.28195399750257,
+            "percentile_method": "nearest rank"
+          },
+          "after": {
+            "samples": 20,
+            "p50_ms": 2.4427069947705604,
+            "p95_ms": 66.07317399902968,
+            "max_ms": 68.75585300440434,
+            "percentile_method": "nearest rank"
+          }
+        },
+        {
+          "raw": 10000,
+          "before": {
+            "samples": 20,
+            "p50_ms": 5.298159005178604,
+            "p95_ms": 500.00778299727244,
+            "max_ms": 528.0444899981376,
+            "percentile_method": "nearest rank"
+          },
+          "after": {
+            "samples": 20,
+            "p50_ms": 4.407733998959884,
+            "p95_ms": 637.5643749997835,
+            "max_ms": 659.4565339983092,
+            "percentile_method": "nearest rank"
+          }
+        },
+        {
+          "raw": 100000,
+          "before": {
+            "samples": 20,
+            "p50_ms": 26.873561000684276,
+            "p95_ms": 4763.217892999819,
+            "max_ms": 5092.659674999595,
+            "percentile_method": "nearest rank"
+          },
+          "after": {
+            "samples": 20,
+            "p50_ms": 26.511092997679953,
+            "p95_ms": 6452.204720997543,
+            "max_ms": 6515.9160859984695,
+            "percentile_method": "nearest rank"
+          }
+        }
+      ]
+    }
+  },
+  "isolation_queries_asserted": 834,
+  "offline_events": 0,
+  "state_replays": 0,
+  "blockers": [
+    "100k legacy prepare wide-query p95 exceeds 750ms observation budget",
+    "No production independent-origin/counterevidence contract",
+    "No persistent M4 writer/operation/schema/deletion contract",
+    "No human semantic calibration or real model/Windows/SSD validation"
+  ],
+  "real_qq_cloud_hardware_used": false,
+  "production_fusion_rank_compact_restore_enabled": false
+}

@@ -1,0 +1,5330 @@
+{
+  "stage": "M4-B actual temporary Schema9 storage probe",
+  "synthetic_only": true,
+  "source_manifest": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/context_codec.py": "6ab2e284fba020cb9b9698989993602dbb3b810561a6b904b705cb887b51d913",
+    "nianqing/dependency_impact.py": "4630a48edc999e6b53466ebac76223516c2a9bc170b36c28cc888564a4282eca",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "1e467e0042f3aa86aeb0efcef53c67d7c0ec2afb90ae1013c389681359312f8e",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "2d655a8612872ef4d5f4cccbb11430175d10c5243d41b39f9860f39be622c2e7",
+    "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_context.py": "6227b66666852a53816ad2a01c89a1b0fcba96ec27d951ab13c0b5bd7f28b3be",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory_fusion.py": "3f10e72175d2da08eade5d1113a798cb6e30800abdea0761b3578d39d5ae38a5",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "1a7b4dd29d3801c9a3186bbd721d0ccd04a8a001692514bdb28573d1058f8526",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "scripts/benchmark_memory_ranking_scale.py": "7b3040047a87c0b2fbbfe186e5445c82feae513c1a0775dfde927d2f94af63eb",
+    "scripts/benchmark_memory_candidates.py": "5baab19e726b66445984432d956329628a3c1f9e08b67a61448515b78310e873",
+    "experiments/memory_lifecycle_m4b/storage_probe.py": "a316876074625d2761e63fbdba755e53103c666a8383c58847e58225f50c3e51",
+    "experiments/memory_lifecycle_m4b/spec.json": "458f2c015b39569e487bfdd4277b39f71f22f83eecb4a57a5970aa32c01febf7"
+  },
+  "source_unchanged": true,
+  "sizes": [
+    {
+      "original_memory_count": 1000,
+      "baseline": {
+        "counts": {
+          "memories": 1000,
+          "memory_revisions": 1001,
+          "memory_associations": 3,
+          "memory_links": 3,
+          "memory_fts": 1000
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 4586
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1223
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 176128,
+            "payload_bytes": 163516
+          },
+          "events_scope_time": {
+            "allocated_bytes": 73728,
+            "payload_bytes": 54216
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 402584
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 73216
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 146
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "memory_associations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 468
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 114688,
+            "payload_bytes": 102806
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 81920,
+            "payload_bytes": 60254
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 5000
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 232
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 201
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36873
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 86016,
+            "payload_bytes": 73080
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 60942
+          },
+          "memory_revisions": {
+            "allocated_bytes": 593920,
+            "payload_bytes": 566399
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 79032
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 40960,
+            "payload_bytes": 27909
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 69632,
+            "payload_bytes": 58067
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 40960,
+            "payload_bytes": 27880
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36872
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 67188
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 206
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36909
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36909
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 53248,
+            "payload_bytes": 37911
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 86016,
+            "payload_bytes": 69942
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36872
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 60942
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 707,
+        "freelist_count": 0,
+        "main_file_bytes": 2895872,
+        "fts_allocated_bytes": 221184,
+        "index_allocated_bytes": 1269760,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "after_history_changes": {
+        "counts": {
+          "memories": 1000,
+          "memory_revisions": 1051,
+          "memory_associations": 3,
+          "memory_links": 3,
+          "memory_fts": 1000
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 4586
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1223
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 184320,
+            "payload_bytes": 171224
+          },
+          "events_scope_time": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 56934
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 466944,
+            "payload_bytes": 408944
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 73216
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 146
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "memory_associations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 468
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 122880,
+            "payload_bytes": 105108
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 73728,
+            "payload_bytes": 63866
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 5000
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 243
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 201
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36881
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 76680
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 63532
+          },
+          "memory_revisions": {
+            "allocated_bytes": 847872,
+            "payload_bytes": 622320
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 118784,
+            "payload_bytes": 87613
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 40960,
+            "payload_bytes": 28849
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 73728,
+            "payload_bytes": 60507
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 40960,
+            "payload_bytes": 28820
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36872
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 67188
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 206
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 38759
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 38759
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 57344,
+            "payload_bytes": 39861
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 94208,
+            "payload_bytes": 73442
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36872
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 86016,
+            "payload_bytes": 63532
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 790,
+        "freelist_count": 1,
+        "main_file_bytes": 3235840,
+        "fts_allocated_bytes": 221184,
+        "index_allocated_bytes": 1294336,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "history_changes_supplied": 50,
+      "final": {
+        "counts": {
+          "memories": 1025,
+          "memory_revisions": 1076,
+          "memory_associations": 53,
+          "memory_links": 53,
+          "memory_fts": 1025
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 6861
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2123
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 184320,
+            "payload_bytes": 171224
+          },
+          "events_scope_time": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 56934
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 487424,
+            "payload_bytes": 428146
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 94208,
+            "payload_bytes": 75216
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2596
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1907
+          },
+          "memory_associations": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 8268
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 131072,
+            "payload_bytes": 111259
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 65947
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 5125
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 222
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 3551
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 37806
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 78455
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 81920,
+            "payload_bytes": 64854
+          },
+          "memory_revisions": {
+            "allocated_bytes": 868352,
+            "payload_bytes": 640471
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 122880,
+            "payload_bytes": 89588
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 40960,
+            "payload_bytes": 29346
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 73728,
+            "payload_bytes": 61754
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 40960,
+            "payload_bytes": 28820
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 37797
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 94208,
+            "payload_bytes": 70413
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1907
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 3656
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 39684
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 39684
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 57344,
+            "payload_bytes": 40811
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 94208,
+            "payload_bytes": 75192
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 37797
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 86016,
+            "payload_bytes": 64854
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 809,
+        "freelist_count": 0,
+        "main_file_bytes": 3313664,
+        "fts_allocated_bytes": 233472,
+        "index_allocated_bytes": 1318912,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "by_class_counts": {
+        "semantic": 235,
+        "working": 57,
+        "episodic": 413,
+        "relational": 158,
+        "procedural": 54,
+        "core_event": 43,
+        "self_persona": 40
+      },
+      "class_logical_body_bytes": {
+        "None": {
+          "rows": 25,
+          "current_content_plus_evidence_bytes": 6929
+        },
+        "core_event": {
+          "rows": 43,
+          "current_content_plus_evidence_bytes": 5046
+        },
+        "episodic": {
+          "rows": 413,
+          "current_content_plus_evidence_bytes": 49771
+        },
+        "procedural": {
+          "rows": 54,
+          "current_content_plus_evidence_bytes": 6325
+        },
+        "relational": {
+          "rows": 158,
+          "current_content_plus_evidence_bytes": 19044
+        },
+        "self_persona": {
+          "rows": 40,
+          "current_content_plus_evidence_bytes": 4720
+        },
+        "semantic": {
+          "rows": 235,
+          "current_content_plus_evidence_bytes": 28490
+        },
+        "working": {
+          "rows": 57,
+          "current_content_plus_evidence_bytes": 6626
+        }
+      },
+      "archive_projection": {
+        "rows": 574,
+        "current_body_plus_evidence_bytes": 65954,
+        "dedicated_archive_physical_bytes": 0,
+        "schema_state_persisted": false
+      },
+      "maintenance": [
+        {
+          "operation": 0,
+          "ms": 3.9186490030260757,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 1,
+          "ms": 3.7718620005762205,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 2,
+          "ms": 4.097887998796068,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 3,
+          "ms": 4.2015040016849525,
+          "allocated_delta_bytes": 12288,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 4,
+          "ms": 4.873649995715823,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 5,
+          "ms": 3.7506349981413223,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 6,
+          "ms": 3.6997890056227334,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 7,
+          "ms": 4.3875499977730215,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 8,
+          "ms": 4.170698004600126,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 9,
+          "ms": 3.947311000956688,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 10,
+          "ms": 3.8455389949376695,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 11,
+          "ms": 4.745076003018767,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 12,
+          "ms": 4.42156500503188,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 13,
+          "ms": 3.845016995910555,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 14,
+          "ms": 3.5962690017186105,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 15,
+          "ms": 3.6938499979441985,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 16,
+          "ms": 4.969830995833036,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 17,
+          "ms": 3.983186004916206,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 18,
+          "ms": 4.86796200129902,
+          "allocated_delta_bytes": 12288,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 19,
+          "ms": 3.9621940013603307,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 20,
+          "ms": 4.363658001238946,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 21,
+          "ms": 3.865369006234687,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 22,
+          "ms": 3.942293995351065,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 23,
+          "ms": 4.024898997158743,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 24,
+          "ms": 3.9345729965134524,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        }
+      ],
+      "maintenance_latency": {
+        "samples": 25,
+        "p50_ms": 3.9621940013603307,
+        "p95_ms": 4.873649995715823,
+        "max_ms": 4.969830995833036,
+        "percentile_method": "nearest rank"
+      },
+      "retrieval_before": {
+        "timing": {
+          "samples": 20,
+          "p50_ms": 2.5782700031413697,
+          "p95_ms": 42.51862499950221,
+          "max_ms": 48.28195399750257,
+          "percentile_method": "nearest rank"
+        },
+        "records": [
+          {
+            "query": "星港观测台",
+            "ms": 48.28195399750257,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.3436679985024966,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.4033280060393736,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 3.269517001172062,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 40.32030500093242,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.1800120011903346,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.5782700031413697,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 3.2695919944671914,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 42.51862499950221,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.223996998509392,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.41533500229707,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.697039999475237,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 41.592304994992446,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.2317699986160733,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.3182299992186017,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.6773700010380708,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 42.48730200197315,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.207142002589535,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.2149340002215467,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.7774810005212203,
+            "facts": 1,
+            "characters": 280
+          }
+        ],
+        "read_only": true
+      },
+      "retrieval_after": {
+        "timing": {
+          "samples": 20,
+          "p50_ms": 2.4427069947705604,
+          "p95_ms": 66.07317399902968,
+          "max_ms": 68.75585300440434,
+          "percentile_method": "nearest rank"
+        },
+        "records": [
+          {
+            "query": "星港观测台",
+            "ms": 68.75585300440434,
+            "facts": 6,
+            "characters": 1927
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 1.9910769988200627,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.326681998965796,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.4884559970814735,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 64.76595700223697,
+            "facts": 6,
+            "characters": 1927
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.034381999692414,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 1.8191979979746975,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.4646400052006356,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 62.251452000055,
+            "facts": 6,
+            "characters": 1927
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.029323994065635,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 1.791446004062891,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.452200998959597,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 60.45430599624524,
+            "facts": 6,
+            "characters": 1927
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 1.9834859995171428,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.3289860037039034,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.5616659986553714,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 66.07317399902968,
+            "facts": 6,
+            "characters": 1927
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 2.0321979973232374,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 2.446372003760189,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 2.4427069947705604,
+            "facts": 1,
+            "characters": 280
+          }
+        ],
+        "read_only": true
+      },
+      "all_original_memories_retained": true,
+      "process_peak_rss_kib": 138412,
+      "elapsed_seconds": 2.469649186001334
+    },
+    {
+      "original_memory_count": 10000,
+      "baseline": {
+        "counts": {
+          "memories": 10000,
+          "memory_revisions": 10001,
+          "memory_associations": 3,
+          "memory_links": 3,
+          "memory_fts": 10000
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 4586
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1223
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 1712128,
+            "payload_bytes": 1633216
+          },
+          "events_scope_time": {
+            "allocated_bytes": 659456,
+            "payload_bytes": 542916
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 4562944,
+            "payload_bytes": 4046676
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 884736,
+            "payload_bytes": 732916
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 146
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "memory_associations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 468
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 1114112,
+            "payload_bytes": 1030706
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 602112,
+            "payload_bytes": 577143
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 106496,
+            "payload_bytes": 50000
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1141
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 201
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369873
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 794624,
+            "payload_bytes": 730080
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 737280,
+            "payload_bytes": 609942
+          },
+          "memory_revisions": {
+            "allocated_bytes": 5869568,
+            "payload_bytes": 5667599
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 860160,
+            "payload_bytes": 790032
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 356352,
+            "payload_bytes": 279909
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 647168,
+            "payload_bytes": 580067
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 356352,
+            "payload_bytes": 279880
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369872
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 790528,
+            "payload_bytes": 681880
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 206
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369909
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369909
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 458752,
+            "payload_bytes": 379911
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 831488,
+            "payload_bytes": 699942
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369872
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 729088,
+            "payload_bytes": 609942
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 6027,
+        "freelist_count": 1,
+        "main_file_bytes": 24686592,
+        "fts_allocated_bytes": 1830912,
+        "index_allocated_bytes": 10080256,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "after_history_changes": {
+        "counts": {
+          "memories": 10000,
+          "memory_revisions": 10501,
+          "memory_associations": 3,
+          "memory_links": 3,
+          "memory_fts": 10000
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 4586
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1223
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 1794048,
+            "payload_bytes": 1710798
+          },
+          "events_scope_time": {
+            "allocated_bytes": 692224,
+            "payload_bytes": 570108
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 4575232,
+            "payload_bytes": 4110782
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 884736,
+            "payload_bytes": 732916
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 146
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "memory_associations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 468
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 1191936,
+            "payload_bytes": 1053708
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 671744,
+            "payload_bytes": 634361
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 110592,
+            "payload_bytes": 50000
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1331
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 201
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369881
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 831488,
+            "payload_bytes": 766080
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 765952,
+            "payload_bytes": 636332
+          },
+          "memory_revisions": {
+            "allocated_bytes": 8380416,
+            "payload_bytes": 6226762
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 1077248,
+            "payload_bytes": 876588
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 368640,
+            "payload_bytes": 289799
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 671744,
+            "payload_bytes": 604957
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 368640,
+            "payload_bytes": 289770
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369872
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 790528,
+            "payload_bytes": 681880
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 206
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 479232,
+            "payload_bytes": 388409
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 479232,
+            "payload_bytes": 388409
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 479232,
+            "payload_bytes": 399411
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 872448,
+            "payload_bytes": 734942
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 369872
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 761856,
+            "payload_bytes": 636332
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 6823,
+        "freelist_count": 0,
+        "main_file_bytes": 27947008,
+        "fts_allocated_bytes": 1982464,
+        "index_allocated_bytes": 10461184,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "history_changes_supplied": 500,
+      "final": {
+        "counts": {
+          "memories": 10025,
+          "memory_revisions": 10526,
+          "memory_associations": 53,
+          "memory_links": 53,
+          "memory_fts": 10025
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 6861
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2123
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 1794048,
+            "payload_bytes": 1710798
+          },
+          "events_scope_time": {
+            "allocated_bytes": 692224,
+            "payload_bytes": 570108
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 4595712,
+            "payload_bytes": 4130623
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 888832,
+            "payload_bytes": 734916
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2596
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1907
+          },
+          "memory_associations": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 8268
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 1200128,
+            "payload_bytes": 1060194
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 675840,
+            "payload_bytes": 639356
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 110592,
+            "payload_bytes": 50125
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1391
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 3551
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 370806
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 835584,
+            "payload_bytes": 767855
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 765952,
+            "payload_bytes": 637628
+          },
+          "memory_revisions": {
+            "allocated_bytes": 8404992,
+            "payload_bytes": 6245217
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 1077248,
+            "payload_bytes": 878563
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 368640,
+            "payload_bytes": 290270
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 675840,
+            "payload_bytes": 606178
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 368640,
+            "payload_bytes": 289770
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 370797
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 794624,
+            "payload_bytes": 685105
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1907
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 3656
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 479232,
+            "payload_bytes": 389334
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 479232,
+            "payload_bytes": 389334
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 479232,
+            "payload_bytes": 400361
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 872448,
+            "payload_bytes": 736692
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 454656,
+            "payload_bytes": 370797
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 761856,
+            "payload_bytes": 637628
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 6844,
+        "freelist_count": 0,
+        "main_file_bytes": 28033024,
+        "fts_allocated_bytes": 1994752,
+        "index_allocated_bytes": 10481664,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "by_class_counts": {
+        "semantic": 2476,
+        "relational": 1508,
+        "episodic": 3960,
+        "core_event": 527,
+        "working": 512,
+        "self_persona": 498,
+        "procedural": 519
+      },
+      "class_logical_body_bytes": {
+        "None": {
+          "rows": 25,
+          "current_content_plus_evidence_bytes": 7259
+        },
+        "core_event": {
+          "rows": 527,
+          "current_content_plus_evidence_bytes": 63916
+        },
+        "episodic": {
+          "rows": 3960,
+          "current_content_plus_evidence_bytes": 479290
+        },
+        "procedural": {
+          "rows": 519,
+          "current_content_plus_evidence_bytes": 62696
+        },
+        "relational": {
+          "rows": 1508,
+          "current_content_plus_evidence_bytes": 181548
+        },
+        "self_persona": {
+          "rows": 498,
+          "current_content_plus_evidence_bytes": 60116
+        },
+        "semantic": {
+          "rows": 2476,
+          "current_content_plus_evidence_bytes": 299880
+        },
+        "working": {
+          "rows": 512,
+          "current_content_plus_evidence_bytes": 62476
+        }
+      },
+      "archive_projection": {
+        "rows": 5555,
+        "current_body_plus_evidence_bytes": 647721,
+        "dedicated_archive_physical_bytes": 0,
+        "schema_state_persisted": false
+      },
+      "maintenance": [
+        {
+          "operation": 0,
+          "ms": 10.814417000801768,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 1,
+          "ms": 7.224559005408082,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 2,
+          "ms": 6.925313005922362,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 3,
+          "ms": 7.058133000100497,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 4,
+          "ms": 9.000907004519831,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 5,
+          "ms": 7.657816000573803,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 6,
+          "ms": 9.939308998582419,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 7,
+          "ms": 9.760795001056977,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 8,
+          "ms": 6.769208994228393,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 9,
+          "ms": 6.182665994856507,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 10,
+          "ms": 6.759773998055607,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 11,
+          "ms": 6.7508809952414595,
+          "allocated_delta_bytes": 20480,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 12,
+          "ms": 7.8765750004095025,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 13,
+          "ms": 6.567784999788273,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 14,
+          "ms": 6.794922002882231,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 15,
+          "ms": 6.126861000666395,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 16,
+          "ms": 7.075474000885151,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 17,
+          "ms": 5.875722999917343,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 18,
+          "ms": 7.217393002065364,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 19,
+          "ms": 6.971743001486175,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 20,
+          "ms": 6.454725000367034,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 21,
+          "ms": 7.546098000602797,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 22,
+          "ms": 5.888441999559291,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 23,
+          "ms": 6.096305005485192,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 24,
+          "ms": 6.917476996022742,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        }
+      ],
+      "maintenance_latency": {
+        "samples": 25,
+        "p50_ms": 6.925313005922362,
+        "p95_ms": 9.939308998582419,
+        "max_ms": 10.814417000801768,
+        "percentile_method": "nearest rank"
+      },
+      "retrieval_before": {
+        "timing": {
+          "samples": 20,
+          "p50_ms": 5.298159005178604,
+          "p95_ms": 500.00778299727244,
+          "max_ms": 528.0444899981376,
+          "percentile_method": "nearest rank"
+        },
+        "records": [
+          {
+            "query": "星港观测台",
+            "ms": 500.00778299727244,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 5.692382997949608,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 5.345456003851723,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 5.938671994954348,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 461.5055139947799,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.308253999624867,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 4.249006000463851,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 4.318849998526275,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 412.83975999976974,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.5424269992508925,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 4.99864300218178,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 4.910440002277028,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 488.77658000128577,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.824850999284536,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 5.298159005178604,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 6.558415996551048,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 528.0444899981376,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.35994299914455,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 4.9229249998461455,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 10.39798900455935,
+            "facts": 1,
+            "characters": 280
+          }
+        ],
+        "read_only": true
+      },
+      "retrieval_after": {
+        "timing": {
+          "samples": 20,
+          "p50_ms": 4.407733998959884,
+          "p95_ms": 637.5643749997835,
+          "max_ms": 659.4565339983092,
+          "percentile_method": "nearest rank"
+        },
+        "records": [
+          {
+            "query": "星港观测台",
+            "ms": 624.4186090043513,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.051518000778742,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 4.1672220031614415,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 4.564129994832911,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 606.6363860009005,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.4067530034226365,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 4.393662995425984,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 4.601184999046382,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 626.4701269974466,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.255034997186158,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 4.032427998026833,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 4.407733998959884,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 637.5643749997835,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 3.9857689989730716,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 3.977365995524451,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 4.6157870019669645,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 659.4565339983092,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 4.8326329997507855,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 4.40223600162426,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 4.767445003380999,
+            "facts": 1,
+            "characters": 280
+          }
+        ],
+        "read_only": true
+      },
+      "all_original_memories_retained": true,
+      "process_peak_rss_kib": 153656,
+      "elapsed_seconds": 13.458918431999336
+    },
+    {
+      "original_memory_count": 100000,
+      "baseline": {
+        "counts": {
+          "memories": 100000,
+          "memory_revisions": 100001,
+          "memory_associations": 3,
+          "memory_links": 3,
+          "memory_fts": 100000
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 4586
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1223
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 17526784,
+            "payload_bytes": 16330216
+          },
+          "events_scope_time": {
+            "allocated_bytes": 6574080,
+            "payload_bytes": 5497149
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 45621248,
+            "payload_bytes": 40631668
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 8769536,
+            "payload_bytes": 7397149
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 146
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "memory_associations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 468
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 11104256,
+            "payload_bytes": 10327706
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 5951488,
+            "payload_bytes": 5836470
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 1093632,
+            "payload_bytes": 500000
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 20480,
+            "payload_bytes": 10109
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 201
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 4526080,
+            "payload_bytes": 3767107
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 8032256,
+            "payload_bytes": 7300080
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 7413760,
+            "payload_bytes": 6167176
+          },
+          "memory_revisions": {
+            "allocated_bytes": 58667008,
+            "payload_bytes": 56715599
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 8560640,
+            "payload_bytes": 7900032
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 3637248,
+            "payload_bytes": 2867143
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 6508544,
+            "payload_bytes": 5800067
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 3637248,
+            "payload_bytes": 2867113
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 4558848,
+            "payload_bytes": 3767105
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 7995392,
+            "payload_bytes": 6986105
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 206
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 4554752,
+            "payload_bytes": 3767143
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 4554752,
+            "payload_bytes": 3767143
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 4644864,
+            "payload_bytes": 3867145
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 8323072,
+            "payload_bytes": 7067176
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 4558848,
+            "payload_bytes": 3767105
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 7270400,
+            "payload_bytes": 6167176
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 59677,
+        "freelist_count": 0,
+        "main_file_bytes": 244436992,
+        "fts_allocated_bytes": 18173952,
+        "index_allocated_bytes": 99364864,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "after_history_changes": {
+        "counts": {
+          "memories": 100000,
+          "memory_revisions": 105001,
+          "memory_associations": 3,
+          "memory_links": 3,
+          "memory_fts": 100000
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 4586
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1223
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 18345984,
+            "payload_bytes": 17110705
+          },
+          "events_scope_time": {
+            "allocated_bytes": 6893568,
+            "payload_bytes": 5773748
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 46022656,
+            "payload_bytes": 41277612
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 8769536,
+            "payload_bytes": 7397149
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 146
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "memory_associations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 468
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 11894784,
+            "payload_bytes": 10557708
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 6553600,
+            "payload_bytes": 6427719
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 1146880,
+            "payload_bytes": 500000
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 20480,
+            "payload_bytes": 11262
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 201
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 4530176,
+            "payload_bytes": 3768742
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 8425472,
+            "payload_bytes": 7660080
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 7737344,
+            "payload_bytes": 6441066
+          },
+          "memory_revisions": {
+            "allocated_bytes": 83951616,
+            "payload_bytes": 62332956
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 10641408,
+            "payload_bytes": 8764713
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 3772416,
+            "payload_bytes": 2976033
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 6795264,
+            "payload_bytes": 6053957
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 3772416,
+            "payload_bytes": 2976003
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 4558848,
+            "payload_bytes": 3767105
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 7995392,
+            "payload_bytes": 6986105
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 107
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 206
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 4808704,
+            "payload_bytes": 3957143
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 4808704,
+            "payload_bytes": 3957143
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 4878336,
+            "payload_bytes": 4067145
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 8708096,
+            "payload_bytes": 7422176
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 4558848,
+            "payload_bytes": 3767105
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 7593984,
+            "payload_bytes": 6441066
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 67753,
+        "freelist_count": 0,
+        "main_file_bytes": 277516288,
+        "fts_allocated_bytes": 19619840,
+        "index_allocated_bytes": 103178240,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "history_changes_supplied": 5000,
+      "final": {
+        "counts": {
+          "memories": 100025,
+          "memory_revisions": 105026,
+          "memory_associations": 53,
+          "memory_links": 53,
+          "memory_fts": 100025
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 12288,
+            "payload_bytes": 6861
+          },
+          "audit_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2123
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 832
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "events": {
+            "allocated_bytes": 18345984,
+            "payload_bytes": 17110705
+          },
+          "events_scope_time": {
+            "allocated_bytes": 6893568,
+            "payload_bytes": 5773748
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 46043136,
+            "payload_bytes": 41297485
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 8773632,
+            "payload_bytes": 7399174
+          },
+          "memory_association_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2596
+          },
+          "memory_association_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1907
+          },
+          "memory_associations": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 8268
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 11898880,
+            "payload_bytes": 10564208
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 6553600,
+            "payload_bytes": 6427218
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 1150976,
+            "payload_bytes": 500125
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 20480,
+            "payload_bytes": 11234
+          },
+          "memory_links": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 3551
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 4530176,
+            "payload_bytes": 3769692
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 8429568,
+            "payload_bytes": 7661855
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 7737344,
+            "payload_bytes": 6442389
+          },
+          "memory_revisions": {
+            "allocated_bytes": 83972096,
+            "payload_bytes": 62351429
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 130
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 10645504,
+            "payload_bytes": 8766688
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 3772416,
+            "payload_bytes": 2976531
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 6795264,
+            "payload_bytes": 6055180
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 99
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 3772416,
+            "payload_bytes": 2976003
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 4558848,
+            "payload_bytes": 3768055
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 7999488,
+            "payload_bytes": 6989355
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1907
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 3656
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 4812800,
+            "payload_bytes": 3958093
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 4812800,
+            "payload_bytes": 3958093
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 4882432,
+            "payload_bytes": 4068120
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 8708096,
+            "payload_bytes": 7423951
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 4558848,
+            "payload_bytes": 3768055
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 7593984,
+            "payload_bytes": 6442389
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 43
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 67789,
+        "freelist_count": 14,
+        "main_file_bytes": 277663744,
+        "fts_allocated_bytes": 19628032,
+        "index_allocated_bytes": 103206912,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "by_class_counts": {
+        "relational": 14994,
+        "procedural": 5034,
+        "episodic": 39864,
+        "semantic": 25136,
+        "self_persona": 4897,
+        "core_event": 5048,
+        "working": 5027
+      },
+      "class_logical_body_bytes": {
+        "None": {
+          "rows": 25,
+          "current_content_plus_evidence_bytes": 7275
+        },
+        "core_event": {
+          "rows": 5048,
+          "current_content_plus_evidence_bytes": 612564
+        },
+        "episodic": {
+          "rows": 39864,
+          "current_content_plus_evidence_bytes": 4840288
+        },
+        "procedural": {
+          "rows": 5034,
+          "current_content_plus_evidence_bytes": 610731
+        },
+        "relational": {
+          "rows": 14994,
+          "current_content_plus_evidence_bytes": 1820512
+        },
+        "self_persona": {
+          "rows": 4897,
+          "current_content_plus_evidence_bytes": 595714
+        },
+        "semantic": {
+          "rows": 25136,
+          "current_content_plus_evidence_bytes": 3054895
+        },
+        "working": {
+          "rows": 5027,
+          "current_content_plus_evidence_bytes": 610218
+        }
+      },
+      "archive_projection": {
+        "rows": 56431,
+        "current_body_plus_evidence_bytes": 6599504,
+        "dedicated_archive_physical_bytes": 0,
+        "schema_state_persisted": false
+      },
+      "maintenance": [
+        {
+          "operation": 0,
+          "ms": 26.064978999784216,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 1,
+          "ms": 30.045257997699082,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 2,
+          "ms": 25.63052599725779,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 3,
+          "ms": 29.083191002428066,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 4,
+          "ms": 27.65224799804855,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 5,
+          "ms": 28.836429002694786,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 6,
+          "ms": 26.35358599945903,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 7,
+          "ms": 29.99349399760831,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 8,
+          "ms": 28.28700700047193,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 9,
+          "ms": 27.309735996823292,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 10,
+          "ms": 33.66949499468319,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 11,
+          "ms": 26.976354005455505,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 12,
+          "ms": 24.91389700298896,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 13,
+          "ms": 28.245039997273125,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 14,
+          "ms": 28.26329699746566,
+          "allocated_delta_bytes": 20480,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 15,
+          "ms": 26.21021799859591,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 16,
+          "ms": 24.960566996014677,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 17,
+          "ms": 25.83672599575948,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 18,
+          "ms": 26.750801000162028,
+          "allocated_delta_bytes": 8192,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 19,
+          "ms": 25.979310004913714,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 20,
+          "ms": 31.83846699539572,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 21,
+          "ms": 25.178825002512895,
+          "allocated_delta_bytes": 4096,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 22,
+          "ms": 28.768397998646833,
+          "allocated_delta_bytes": 61440,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 23,
+          "ms": 26.15217999846209,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        },
+        {
+          "operation": 24,
+          "ms": 27.936810001847334,
+          "allocated_delta_bytes": 0,
+          "new_memories": 1,
+          "new_revisions": 1,
+          "repeat_additional_bytes": 0
+        }
+      ],
+      "maintenance_latency": {
+        "samples": 25,
+        "p50_ms": 27.309735996823292,
+        "p95_ms": 31.83846699539572,
+        "max_ms": 33.66949499468319,
+        "percentile_method": "nearest rank"
+      },
+      "retrieval_before": {
+        "timing": {
+          "samples": 20,
+          "p50_ms": 26.873561000684276,
+          "p95_ms": 4763.217892999819,
+          "max_ms": 5092.659674999595,
+          "percentile_method": "nearest rank"
+        },
+        "records": [
+          {
+            "query": "星港观测台",
+            "ms": 5092.659674999595,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 24.32517600391293,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 26.873561000684276,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 23.552143000415526,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 4665.606474001834,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 24.064600002020597,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 27.09081400098512,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 23.572930003865622,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 4703.12590499816,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 24.448787997243926,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 33.10619600233622,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 25.05500099505298,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 4763.217892999819,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 24.501862993929535,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 28.004052001051605,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 25.088044996664394,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 4744.91902400041,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 31.405219000589568,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 27.213011002459098,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 25.990565998654347,
+            "facts": 1,
+            "characters": 280
+          }
+        ],
+        "read_only": true
+      },
+      "retrieval_after": {
+        "timing": {
+          "samples": 20,
+          "p50_ms": 26.511092997679953,
+          "p95_ms": 6452.204720997543,
+          "max_ms": 6515.9160859984695,
+          "percentile_method": "nearest rank"
+        },
+        "records": [
+          {
+            "query": "星港观测台",
+            "ms": 6515.9160859984695,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 23.576232000777964,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 27.884950002771802,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 24.793463002424687,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 6363.072986001498,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 23.333721997914836,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 27.61094699962996,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 24.166604998754337,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 6288.2596159979585,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 24.753593002969865,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 28.03309199953219,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 24.725656003283802,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 6452.204720997543,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 25.075091994949616,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 28.067933999409433,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 24.573075002990663,
+            "facts": 1,
+            "characters": 280
+          },
+          {
+            "query": "星港观测台",
+            "ms": 6328.055817000859,
+            "facts": 6,
+            "characters": 1624
+          },
+          {
+            "query": "nqscale000100",
+            "ms": 25.669965994893573,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "南极不存在的唱片",
+            "ms": 28.870934002043214,
+            "facts": 0,
+            "characters": 36
+          },
+          {
+            "query": "咖啡",
+            "ms": 26.511092997679953,
+            "facts": 1,
+            "characters": 280
+          }
+        ],
+        "read_only": true
+      },
+      "all_original_memories_retained": true,
+      "process_peak_rss_kib": 311820,
+      "elapsed_seconds": 225.2113256060038
+    }
+  ],
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "sqlite": "3.53.1"
+  },
+  "production_changes": false,
+  "production_activation": false,
+  "limitations": [
+    "Archive is an external test classification; no lifecycle schema was installed.",
+    "Consolidation measures the existing legacy concatenate/truncate summary, not semantic M4-C.",
+    "dbstat page bytes are physical; per-class/archive body bytes are logical, not exclusive disk blocks.",
+    "RSS is cumulative process peak including fixture generation.",
+    "No real model, QQ, Windows, SSD or multi-year deployment is validated."
+  ]
+}

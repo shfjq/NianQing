@@ -1,5 +1,9 @@
 # 念晴（NianQing）
 
+最新隔离交付：**[M4-B生命周期与容量验证](docs/memory-v2/M4-B-results.md)**。复用原46项模型检查、新增16项模型及8项Schema9故障/隐私专项，完整业务回归2180通过、0失败/跳过。[十年模拟和1k/10k/100k页/索引测量](experiments/memory_lifecycle_m4b/README.md)均为合成数据；原46项含1个限制演示，不当防护成功。**[M4-C生产准入未通过](docs/memory-v2/M4-C-admission.md)**：100k宽查询p95约6.45秒，生产来源与持久/删除契约等仍未验收。
+
+业务仍v0.6.0a36 / Schema9；本轮不迁移、不改生产数据、不启用fusion/rank/compact或正式恢复。完成后等待审阅，不自动进入M4-C。以下为历史设计/交付。
+
 最新设计交付：**[M4-A记忆生命周期架构](docs/memory-v2/M4-A-architecture.md)**，包括七类巩固、动态降权、归档、自然遗忘/隐私删除边界及独立长期模拟。[46项隔离模型检查与213项原有兼容测试](docs/memory-v2/M4-A-results.md)已运行，**不是生产M4或真实多年运行验收**，本轮未重跑完整业务回归。运行仍v0.6.0a36 / Schema9，业务/配置/数据未改，fusion/rank/compact及正式恢复保持关闭；未来最小metadata迁移仅提案，等待审阅后再决定M4-B。
 
 以下是M3-C及更早交付历史，历史“当前/本轮/下一入口”不表示M4生产功能已启用。

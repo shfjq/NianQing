@@ -1,5 +1,7 @@
 # M4-A：记忆巩固、动态降权与归档架构
 
+2026-11-23后续修订：用户将M4-B明确限定为隔离模拟/质量验证，不执行本文原提案中的生产metadata迁移。原模型的反例覆盖与取消终态缺口及修正规则见[M4-B审查](M4-B-review.md)，最新准入见[M4-C门](M4-C-admission.md)。以下原设计及阶段建议保留历史语义，不代表迁移已经获批。
+
 2026-11-23（Asia/Shanghai）。审查时远端main与本地均为`37e7ac913b933447b0d10e94d4f39d81dde69b44`，工作区干净。业务继续 **v0.6.0a36 / Schema9**。本文为待用户审阅的M4设计，只有独立合成参考模型，不是运行功能或迁移授权。
 
 配套：[代码审查及兼容风险](M4-A-code-audit.md)、[独立测试计划](M4-A-test-plan.md)、[实际模拟结果](M4-A-results.md)、[隔离模型](../../experiments/memory_lifecycle_m4a/README.md)。不改变M3-B质量门未过、生产fusion/rank/compact关闭、正式恢复关闭及Trusted Checkpoint2-B未授权的现状。

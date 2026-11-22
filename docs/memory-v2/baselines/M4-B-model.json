@@ -1,0 +1,332 @@
+{
+  "stage": "M4-B isolated additional model",
+  "synthetic_only": true,
+  "tests": 16,
+  "passed": 16,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "case_ids": [
+    "test_lab.NewChecks.test_archive_cache_cannot_resurrect_privacy_erased_derivation",
+    "test_lab.NewChecks.test_cached_context_rechecks_permission_even_if_generation_not_incremented",
+    "test_lab.NewChecks.test_cancelled_operation_cannot_be_prepared_again",
+    "test_lab.NewChecks.test_domain_inaccessible_counterevidence_is_not_silently_dropped",
+    "test_lab.NewChecks.test_domain_over_budget_refuses_before_operation_registration",
+    "test_lab.NewChecks.test_future_window_cannot_be_claimed_observed",
+    "test_lab.NewChecks.test_identical_complete_jobs_are_idempotent_under_contention",
+    "test_lab.NewChecks.test_new_counterevidence_between_prepare_and_commit_is_detected",
+    "test_lab.NewChecks.test_parallel_labs_same_name_people_do_not_share_cache",
+    "test_lab.NewChecks.test_permission_revoke_after_prepare_refuses_without_partial_update",
+    "test_lab.NewChecks.test_preference_cat_negative_cat_timeline_keeps_three_versions",
+    "test_lab.NewChecks.test_privacy_topic_cannot_be_recreated_from_remaining_old_evidence",
+    "test_lab.NewChecks.test_relation_and_opinion_changes_keep_legal_history",
+    "test_lab.NewChecks.test_same_operation_cannot_change_time_domain",
+    "test_lab.NewChecks.test_subset_cannot_hide_same_domain_counterevidence",
+    "test_lab.NewChecks.test_unknown_time_prevents_claim_of_complete_window"
+  ],
+  "failures": [],
+  "source_manifest": {
+    "experiments/memory_lifecycle_m4a/model.py": "ee9d710358fad398a94064fb31148112e9231076d20c221936ba957c3dc14427",
+    "experiments/memory_lifecycle_m4b/lab.py": "3ddeec862e9870617fcbdc42e303143442ff519b9cb98fc721406f5585b90198",
+    "experiments/memory_lifecycle_m4b/longrun.py": "0e766feb09af91512572b78f9c4f5e5fffb0db6e9f919f206532a052755f8856",
+    "experiments/memory_lifecycle_m4b/run_model.py": "460402aff9d31c53993abe732a080784da605542f47be39644fbe8e38ae7faa9",
+    "experiments/memory_lifecycle_m4b/spec.json": "458f2c015b39569e487bfdd4277b39f71f22f83eecb4a57a5970aa32c01febf7",
+    "experiments/memory_lifecycle_m4b/storage_probe.py": "a316876074625d2761e63fbdba755e53103c666a8383c58847e58225f50c3e51",
+    "experiments/memory_lifecycle_m4b/test_lab.py": "5def537bfe5a68d4368b540f0c4c9a85ddb724e4fcd43468efcf87b8da78db44"
+  },
+  "source_unchanged": true,
+  "seconds": 0.06863143599912291,
+  "simulation": {
+    "synthetic_only": true,
+    "seed": 20261123,
+    "snapshots": [
+      {
+        "day": 7,
+        "source_observations_supplied": 14,
+        "retained_records": 14,
+        "historical_versions": 0,
+        "derived_versions": 0,
+        "attention": {
+          "protected": 7,
+          "warm": 4,
+          "active": 3
+        },
+        "by_class": {
+          "episodic": 11,
+          "semantic": 2,
+          "core_event": 1
+        },
+        "cats_timeline": [
+          {
+            "revision": "v1",
+            "value": "likes_cat",
+            "historical": false
+          }
+        ],
+        "privacy_erased_records": 0
+      },
+      {
+        "day": 30,
+        "source_observations_supplied": 24,
+        "retained_records": 26,
+        "historical_versions": 1,
+        "derived_versions": 2,
+        "attention": {
+          "protected": 8,
+          "dormant": 4,
+          "warm": 6,
+          "active": 7,
+          "invalid": 1
+        },
+        "by_class": {
+          "episodic": 17,
+          "semantic": 6,
+          "core_event": 1,
+          "self_persona": 1,
+          "relational": 1
+        },
+        "cats_timeline": [
+          {
+            "revision": "v1",
+            "value": "likes_cat",
+            "historical": false
+          }
+        ],
+        "privacy_erased_records": 0
+      },
+      {
+        "day": 180,
+        "source_observations_supplied": 24,
+        "retained_records": 26,
+        "historical_versions": 1,
+        "derived_versions": 2,
+        "attention": {
+          "protected": 8,
+          "archived": 4,
+          "dormant": 8,
+          "active": 3,
+          "invalid": 1,
+          "warm": 2
+        },
+        "by_class": {
+          "episodic": 17,
+          "semantic": 6,
+          "core_event": 1,
+          "self_persona": 1,
+          "relational": 1
+        },
+        "cats_timeline": [
+          {
+            "revision": "v1",
+            "value": "likes_cat",
+            "historical": false
+          }
+        ],
+        "privacy_erased_records": 0
+      },
+      {
+        "day": 365,
+        "source_observations_supplied": 78,
+        "retained_records": 80,
+        "historical_versions": 2,
+        "derived_versions": 2,
+        "attention": {
+          "protected": 21,
+          "archived": 14,
+          "invalid": 2,
+          "active": 18,
+          "warm": 8,
+          "dormant": 17
+        },
+        "by_class": {
+          "episodic": 36,
+          "semantic": 18,
+          "core_event": 8,
+          "self_persona": 5,
+          "relational": 10,
+          "procedural": 2,
+          "working": 1
+        },
+        "cats_timeline": [
+          {
+            "revision": "v1",
+            "value": "likes_cat",
+            "historical": true
+          },
+          {
+            "revision": "v2",
+            "value": "dislikes_cat",
+            "historical": false
+          }
+        ],
+        "privacy_erased_records": 0
+      },
+      {
+        "day": 1825,
+        "source_observations_supplied": 282,
+        "retained_records": 284,
+        "historical_versions": 3,
+        "derived_versions": 2,
+        "attention": {
+          "protected": 55,
+          "active": 33,
+          "invalid": 3,
+          "archived": 104,
+          "dormant": 74,
+          "warm": 15
+        },
+        "by_class": {
+          "episodic": 113,
+          "semantic": 69,
+          "core_event": 25,
+          "self_persona": 14,
+          "relational": 40,
+          "procedural": 10,
+          "working": 13
+        },
+        "cats_timeline": [
+          {
+            "revision": "v1",
+            "value": "likes_cat",
+            "historical": true
+          },
+          {
+            "revision": "v2",
+            "value": "dislikes_cat",
+            "historical": true
+          },
+          {
+            "revision": "v3",
+            "value": "likes_cat",
+            "historical": false
+          }
+        ],
+        "privacy_erased_records": 0
+      },
+      {
+        "day": 3650,
+        "source_observations_supplied": 599,
+        "retained_records": 598,
+        "historical_versions": 2,
+        "derived_versions": 0,
+        "attention": {
+          "protected": 114,
+          "archived": 358,
+          "invalid": 2,
+          "dormant": 65,
+          "warm": 30,
+          "active": 29
+        },
+        "by_class": {
+          "episodic": 236,
+          "semantic": 145,
+          "core_event": 45,
+          "self_persona": 38,
+          "relational": 77,
+          "procedural": 25,
+          "working": 32
+        },
+        "cats_timeline": [
+          {
+            "revision": "v1",
+            "value": "likes_cat",
+            "historical": true
+          },
+          {
+            "revision": "v2",
+            "value": "dislikes_cat",
+            "historical": true
+          },
+          {
+            "revision": "v3",
+            "value": "likes_cat",
+            "historical": false
+          }
+        ],
+        "privacy_erased_records": 3
+      }
+    ],
+    "jobs": [
+      {
+        "day": 21,
+        "status": "committed"
+      },
+      {
+        "day": 30,
+        "status": "committed"
+      },
+      {
+        "day": 180,
+        "status": "committed"
+      },
+      {
+        "day": 365,
+        "status": "committed"
+      },
+      {
+        "day": 1825,
+        "status": "committed"
+      },
+      {
+        "day": 3650,
+        "status": "blocked",
+        "reason": "private_topic_cannot_be_resynthesized_from_old_evidence"
+      }
+    ],
+    "phase_history": [
+      {
+        "day": 21,
+        "phase": "supported_interpretation",
+        "epistemic": "inferred"
+      },
+      {
+        "day": 30,
+        "phase": "pending",
+        "epistemic": "inferred"
+      },
+      {
+        "day": 180,
+        "phase": "pending",
+        "epistemic": "inferred"
+      },
+      {
+        "day": 365,
+        "phase": "pending",
+        "epistemic": "inferred"
+      },
+      {
+        "day": 1825,
+        "phase": "pending",
+        "epistemic": "inferred"
+      }
+    ],
+    "events_supplied": 606,
+    "offline_events": 0,
+    "event_schedule_sha256": "07c40f4d958cb996f25cd81ce54844492ccb09c37fac4f7cb65f021099016f1a",
+    "original_value_time_source_checks": {
+      "matched": 598,
+      "total": 598,
+      "explicitly_erased": 1
+    },
+    "checks": {
+      "important_retained": 30,
+      "isolation_queries": 834,
+      "exact_source_coverage": 5,
+      "idempotent_jobs": 5,
+      "reactivation": 1,
+      "privacy_erasure": 1
+    },
+    "duplicates_ignored": 584,
+    "state_effects": {
+      "personality": 0,
+      "emotion": 0,
+      "relationship": 0,
+      "goal": 0
+    },
+    "actual_years_observed": 0,
+    "unvalidated": "semantic origin independence and natural language quality"
+  },
+  "production_activated": false,
+  "real_qq_or_models": false,
+  "warning": "Symbolic scopes/origins/pins are fixture assumptions, not production authentication or semantic truth."
+}

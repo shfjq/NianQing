@@ -1,5 +1,9 @@
 # 念晴架构与边界
 
+2026-11-23新增[M4-B隔离验证](memory-v2/M4-B-results.md)与[前置审查](memory-v2/M4-B-review.md)。保留原M4-A，新增受限反例域、终态任务拒绝复活、权限/缓存实时核验及私人主题旧证据再巩固禁止的独立模型；不是新生产记忆引擎。实际Schema9临时库复用原Storage/MemoryStore/FTS，新增测试观察崩溃、事务回滚、并发与已知删除闭包，无新表/迁移或生产writer。
+
+业务a36/Schema9及融合/rank/compact/恢复关闭不变。存储页与逻辑归档分别测量，100k原prepare宽查询明显变慢，M4-C生产门未过；符号身份/独立来源/保护标签是假设，原持久metadata提案未获本轮采纳。细节见[M4-C门](memory-v2/M4-C-admission.md)。以下架构历史保留，不把旧M4-B生产metadata建议当本轮授权。
+
 2026-11-23新增设计：[M4-A生命周期架构](memory-v2/M4-A-architecture.md)、[当前代码与Schema9审查](memory-v2/M4-A-code-audit.md)。原事件/阶段总结/稳定解释分层，确切证据与认知版本可追溯；注意活跃度独立于事实真实性，归档仍在同库授权搜索，隐私删除继续走D2/journal闭包。人格/关系/情绪/目标保持原权威，P4队列、时间及预算复用，不新增调度器或写状态副作用。
 
 本轮仅独立符号模型和文档，业务仍a36/Schema9；未来持久attention/maintenance操作metadata提案先审，不实际迁移。[模拟与未覆盖限制](memory-v2/M4-A-results.md)明确独立来源/语义/真实断电与全回滚域无法自证边界，原fusion/rank/compact、正式恢复关闭及冻结检查点协议不变。以下为原架构历史。
