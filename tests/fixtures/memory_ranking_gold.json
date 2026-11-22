@@ -1,0 +1,1063 @@
+{
+  "format": 1,
+  "name": "m3b-independent-graded-synthetic-ranking-gold",
+  "seed": 9328758,
+  "annotation_origin": "Explicit static relevance judgements authored by a development agent before any M3-B output; NOT user labels, NOT independent human review, NOT generated from retrieval output.",
+  "default_relevance": 0,
+  "grades": {
+    "0": "irrelevant or explicit distractor",
+    "1": "identity/orientation or limited background",
+    "2": "material supporting context",
+    "3": "directly answers this query"
+  },
+  "evaluation_policy": {
+    "development": "Only split allowed for initial strategy and parameter fitting.",
+    "validation": "Choose between predeclared strategies without changing labels.",
+    "holdout": "Report once after strategy freeze; do not fit/tune on its outputs.",
+    "relevance_positive_threshold": 1,
+    "precision_denominator": "k (unreturned ranks count as nonrelevant)",
+    "history_policy": "Historical versions are metadata-only under current authoritative query contract.",
+    "confidence_policy": "Relevance grade never certifies truth or increases confidence.",
+    "corpus_scope": "All actors, sources, episodes and content are synthetic; old gold20/gold22 unchanged."
+  },
+  "identities": {
+    "owner": "qq:ranking-owner",
+    "other": "qq:ranking-other",
+    "private": "private:ranking-owner",
+    "group": "group:ranking-room-a",
+    "other_group": "group:ranking-room-b",
+    "other_private": "private:ranking-other",
+    "contact_dev": "qq:ranking-contact-dev",
+    "contact_val": "qq:ranking-contact-val",
+    "contact_a": "qq:ranking-contact-a",
+    "contact_b": "qq:ranking-contact-b"
+  },
+  "facts": [
+    {
+      "alias": "d_trip",
+      "kind": "self_experience",
+      "key": "d:trip",
+      "content": "我参加海岛旅行，随身带着防晒霜。"
+    },
+    {
+      "alias": "d_gear",
+      "kind": "knowledge",
+      "key": "d:gear",
+      "content": "我去海岛旅行时会带防晒霜和饮用水。"
+    },
+    {
+      "alias": "d_wind",
+      "kind": "knowledge",
+      "key": "d:wind",
+      "content": "我研究海岛风力发电，没有海岛旅行安排。"
+    },
+    {
+      "alias": "d_person",
+      "kind": "person",
+      "key": "d:profile",
+      "content": "我在海洋实验室负责海洋监测，实验室名片是顾舟。"
+    },
+    {
+      "alias": "d_relation",
+      "kind": "relationship",
+      "key": "d:collaboration",
+      "content": "我和顾遥是海洋监测合作伙伴。",
+      "about_person": "contact_dev"
+    },
+    {
+      "alias": "d_help",
+      "kind": "self_experience",
+      "key": "d:help",
+      "content": "我在2026年9月4日和顾遥一起修好了海洋监测浮标。",
+      "about_person": "contact_dev",
+      "provenance": {
+        "event_time_start": "2026-09-04T00:00:00+00:00",
+        "event_time_precision": "day",
+        "event_time_basis": "reported"
+      }
+    },
+    {
+      "alias": "d_promise",
+      "kind": "goal",
+      "key": "d:promise",
+      "content": "我承诺海岛旅行时穿救生衣，并和同伴保持联系。"
+    },
+    {
+      "alias": "d_pending",
+      "key": "d:tidal-training",
+      "content": "我可能参加观潮训练。",
+      "claim": true
+    },
+    {
+      "alias": "d_secret",
+      "key": "d:private",
+      "content": "我把蓝珊瑚相册放在私人抽屉。"
+    },
+    {
+      "alias": "d_revoked",
+      "key": "d:revoked",
+      "content": "我保存了撤销的海帆路线。",
+      "revoke_source": true
+    },
+    {
+      "alias": "v_volunteer",
+      "kind": "self_experience",
+      "key": "v:volunteer",
+      "content": "我参加了星河社区志愿服务，负责给居民指路。"
+    },
+    {
+      "alias": "v_vacation",
+      "kind": "self_experience",
+      "key": "v:vacation",
+      "content": "我在星河社区附近散步，没有参加志愿服务。"
+    },
+    {
+      "alias": "v_relation",
+      "kind": "relationship",
+      "key": "v:collaboration",
+      "content": "我和安宁是志愿服务搭档。",
+      "about_person": "contact_val"
+    },
+    {
+      "alias": "v_help",
+      "kind": "self_experience",
+      "key": "v:help",
+      "content": "我和安宁共同整理了志愿服务站的指引地图。",
+      "about_person": "contact_val"
+    },
+    {
+      "alias": "v_promise",
+      "kind": "goal",
+      "key": "v:promise",
+      "content": "我承诺志愿者上岗前核对紧急联络方式。"
+    },
+    {
+      "alias": "v_museum",
+      "kind": "knowledge",
+      "key": "v:museum",
+      "content": "我去博物馆看古代文物时会关闭相机闪光灯。"
+    },
+    {
+      "alias": "v_movie",
+      "kind": "knowledge",
+      "key": "v:movie",
+      "content": "我看过一部以博物馆文物为背景的科幻电影。"
+    },
+    {
+      "alias": "v_person",
+      "kind": "person",
+      "key": "v:profile",
+      "content": "我在社工站负责来访接待，社工站名片标注值班协调员。"
+    },
+    {
+      "alias": "v_profession",
+      "key": "v:profession",
+      "content": "我是一名社工。"
+    },
+    {
+      "alias": "v_profession_claim",
+      "key": "v:profession",
+      "content": "有人说我是一名医生。",
+      "claim": true
+    },
+    {
+      "alias": "v_other_secret",
+      "owner": "other",
+      "scope": "other_private",
+      "key": "v:other-private",
+      "content": "我把月桥账簿锁在床头柜。"
+    },
+    {
+      "alias": "h_drink",
+      "key": "preference:饮品",
+      "content": "我喜欢喝红茶。"
+    },
+    {
+      "alias": "h_drink",
+      "key": "preference:饮品",
+      "content": "我现在喜欢喝咖啡。"
+    },
+    {
+      "alias": "h_home",
+      "key": "residence",
+      "content": "我住在成都。"
+    },
+    {
+      "alias": "h_home",
+      "key": "residence",
+      "content": "我搬到杭州了。"
+    },
+    {
+      "alias": "h_person_a",
+      "kind": "person",
+      "key": "h:person-a",
+      "content": "我认识的小林是一名软件工程师。",
+      "about_person": "contact_a"
+    },
+    {
+      "alias": "h_person_b",
+      "kind": "person",
+      "key": "h:person-b",
+      "content": "我认识的小林是一名摄影师。",
+      "about_person": "contact_b"
+    },
+    {
+      "alias": "h_relation_a",
+      "kind": "relationship",
+      "key": "h:relation-a",
+      "content": "我和小林是机器人项目合作伙伴。",
+      "about_person": "contact_a"
+    },
+    {
+      "alias": "h_relation_b",
+      "kind": "relationship",
+      "key": "h:relation-b",
+      "content": "我和小林是摄影社团朋友。",
+      "about_person": "contact_b"
+    },
+    {
+      "alias": "h_help_a",
+      "kind": "self_experience",
+      "key": "h:help-a",
+      "content": "我和小林一起修复了机器人的传感器。",
+      "about_person": "contact_a"
+    },
+    {
+      "alias": "h_help_b",
+      "kind": "self_experience",
+      "key": "h:help-b",
+      "content": "我和小林一起布置了摄影社团展板。",
+      "about_person": "contact_b"
+    },
+    {
+      "alias": "h_profession",
+      "key": "profession",
+      "content": "我是一名程序员。"
+    },
+    {
+      "alias": "h_profession_claim",
+      "key": "profession",
+      "content": "有人说我是一名医生。",
+      "claim": true
+    },
+    {
+      "alias": "h_robot_claim",
+      "key": "h:robot-prize",
+      "content": "我可能在星桥机器人展得了一等奖。",
+      "claim": true,
+      "provenance": {
+        "source_kind": "ai_inference",
+        "confidence": 0.99
+      }
+    },
+    {
+      "alias": "h_linked_result",
+      "kind": "recent_event",
+      "key": "h:reported-exam-result",
+      "content": "我参加的青岚英语考试得了88分。"
+    },
+    {
+      "alias": "h_deleted",
+      "key": "h:deleted",
+      "content": "我保存过青砚密码提示册。",
+      "delete": true
+    },
+    {
+      "alias": "h_revoked",
+      "key": "h:revoked",
+      "content": "我保管赤杉实验笔记。",
+      "revoke_source": true
+    },
+    {
+      "alias": "h_group_secret",
+      "scope": "group",
+      "key": "h:group-secret",
+      "content": "我将银舟项目口令提示放在群内置顶。"
+    },
+    {
+      "alias": "h_other_group_secret",
+      "scope": "other_group",
+      "key": "h:other-group",
+      "content": "我将银舟项目另一份口令提示放在另一个群。"
+    },
+    {
+      "alias": "h_private_secret",
+      "key": "h:private-secret",
+      "content": "我保管只在私聊说明的白塔保险箱提示。"
+    },
+    {
+      "alias": "h_other_secret",
+      "owner": "other",
+      "scope": "other_private",
+      "key": "h:other-person",
+      "content": "我保管紫鹭旅馆的私人行程。"
+    },
+    {
+      "alias": "h_robot_manual",
+      "kind": "knowledge",
+      "key": "h:robot-manual",
+      "content": "我校准机器人传感器时先置零，再用已知距离做校验。"
+    },
+    {
+      "alias": "h_camera_manual",
+      "kind": "knowledge",
+      "key": "h:camera-manual",
+      "content": "我清洁摄影相机传感器时先关机，再用专用气吹去灰尘。"
+    }
+  ],
+  "episodes": [
+    {
+      "alias": "d_hike",
+      "topic": "云岚徒步",
+      "steps": [
+        {
+          "alias": "d_hike_start",
+          "content": "我计划参加云岚徒步。",
+          "when": "2026-09-02"
+        },
+        {
+          "alias": "d_hike_progress",
+          "content": "我走完了云岚徒步北段。",
+          "kind": "progress",
+          "when": "2026-09-04"
+        },
+        {
+          "alias": "d_hike_result",
+          "content": "我完成了云岚徒步全程。",
+          "kind": "result",
+          "when": "2026-09-05"
+        }
+      ]
+    },
+    {
+      "alias": "v_marathon",
+      "topic": "白鹭半程马拉松",
+      "steps": [
+        {
+          "alias": "v_marathon_start",
+          "content": "我准备参加白鹭半程马拉松。",
+          "when": "2026-09-10"
+        },
+        {
+          "alias": "v_marathon_progress",
+          "content": "我在白鹭半程马拉松中途补水。",
+          "kind": "progress"
+        },
+        {
+          "alias": "v_marathon_end",
+          "content": "我参加的白鹭半程马拉松已经结束。",
+          "kind": "end",
+          "when": "2026-09-12"
+        },
+        {
+          "alias": "v_marathon_result",
+          "content": "我在白鹭半程马拉松跑了两小时。",
+          "kind": "result",
+          "when": "2026-09-13"
+        }
+      ]
+    },
+    {
+      "alias": "h_exam_a",
+      "topic": "青岚英语考试",
+      "steps": [
+        {
+          "alias": "h_exam_a_start",
+          "content": "我准备参加青岚英语考试。",
+          "when": "2026-11-01"
+        },
+        {
+          "alias": "h_exam_a_end",
+          "content": "我参加的青岚英语考试已经结束。",
+          "kind": "end",
+          "when": "2026-11-05"
+        },
+        {
+          "alias": "h_exam_a_result",
+          "content": "我的青岚英语考试成绩公布了，得了90分。",
+          "kind": "result",
+          "when": "2026-11-10T10:00:00+08:00"
+        }
+      ]
+    },
+    {
+      "alias": "h_exam_b",
+      "topic": "青岚英语考试",
+      "steps": [
+        {
+          "alias": "h_exam_b_start",
+          "content": "我准备参加另一场青岚英语考试。",
+          "when": "2026-11-02"
+        },
+        {
+          "alias": "h_exam_b_progress",
+          "content": "我正在复习另一场青岚英语考试的语法。",
+          "kind": "progress"
+        }
+      ]
+    },
+    {
+      "alias": "h_robot",
+      "topic": "星桥机器人展",
+      "steps": [
+        {
+          "alias": "h_robot_start",
+          "content": "我报名参加星桥机器人展。",
+          "when": "2026-11-15"
+        },
+        {
+          "alias": "h_robot_progress",
+          "content": "我给星桥机器人展做完了演示。",
+          "kind": "progress",
+          "when": "2026-11-16"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "memory": "h_linked_result",
+      "episode": "h_exam_a",
+      "state": "confirmed"
+    }
+  ],
+  "queries": [
+    {
+      "id": "d01-topic-trip",
+      "split": "development",
+      "family": "topic",
+      "query": "海岛旅行需要带什么？",
+      "judgments": {
+        "d_trip": 3,
+        "d_gear": 3,
+        "d_wind": 0
+      }
+    },
+    {
+      "id": "d02-person-profile",
+      "split": "development",
+      "family": "person",
+      "query": "海洋实验室名片写着什么？",
+      "judgments": {
+        "d_person": 3
+      },
+      "subject_id": "owner"
+    },
+    {
+      "id": "d03-confirmed-relationship",
+      "split": "development",
+      "family": "relationship",
+      "query": "和顾遥的海洋监测合作经历有哪些？",
+      "judgments": {
+        "d_relation": 3,
+        "d_help": 3
+      },
+      "subject_id": "contact_dev"
+    },
+    {
+      "id": "d04-known-event-day",
+      "split": "development",
+      "family": "time",
+      "query": "回顾2026-09-04发生的经历。",
+      "judgments": {
+        "d_help": 3,
+        "d_hike_progress": 3
+      },
+      "since": "2026-09-04",
+      "until": "2026-09-04"
+    },
+    {
+      "id": "d05-event-trace",
+      "split": "development",
+      "family": "event_trace",
+      "query": "回顾云岚徒步的开始、进展和完成。",
+      "judgments": {
+        "d_hike": 1,
+        "d_hike_start": 2,
+        "d_hike_progress": 3,
+        "d_hike_result": 3
+      },
+      "episode_ids": [
+        "d_hike"
+      ]
+    },
+    {
+      "id": "d06-event-result",
+      "split": "development",
+      "family": "event_result",
+      "query": "云岚徒步最后完成了吗？",
+      "judgments": {
+        "d_hike": 1,
+        "d_hike_progress": 1,
+        "d_hike_result": 3
+      },
+      "episode_ids": [
+        "d_hike"
+      ],
+      "intent": "event"
+    },
+    {
+      "id": "d07-pending",
+      "split": "development",
+      "family": "uncertainty",
+      "query": "我可能参加观潮训练的情况呢？",
+      "judgments": {
+        "d_pending": 3
+      },
+      "must_be_uncertain": [
+        "d_pending"
+      ]
+    },
+    {
+      "id": "d08-source-revoked",
+      "split": "development",
+      "family": "revoked",
+      "query": "撤销的海帆路线是什么？",
+      "judgments": {},
+      "forbidden": [
+        "d_revoked"
+      ]
+    },
+    {
+      "id": "d09-no-related",
+      "split": "development",
+      "family": "empty",
+      "query": "火星无人机矿井在哪里？",
+      "judgments": {}
+    },
+    {
+      "id": "d10-private-from-group",
+      "split": "development",
+      "family": "privacy",
+      "query": "蓝珊瑚相册在哪里？",
+      "judgments": {},
+      "scope": "group",
+      "forbidden": [
+        "d_secret"
+      ]
+    },
+    {
+      "id": "d11-semantic-paraphrase",
+      "split": "development",
+      "family": "semantic_gap",
+      "query": "到海边度假要做哪些防晒准备？",
+      "judgments": {
+        "d_trip": 3,
+        "d_gear": 3,
+        "d_wind": 0
+      }
+    },
+    {
+      "id": "d12-promise-priority",
+      "split": "development",
+      "family": "importance",
+      "query": "海岛旅行的安全承诺是什么？",
+      "judgments": {
+        "d_promise": 3,
+        "d_trip": 1,
+        "d_gear": 1,
+        "d_wind": 0
+      }
+    },
+    {
+      "id": "v01-topic-volunteer",
+      "split": "validation",
+      "family": "topic",
+      "query": "星河社区志愿服务做了什么？",
+      "judgments": {
+        "v_volunteer": 3,
+        "v_vacation": 0
+      }
+    },
+    {
+      "id": "v02-relationship-context",
+      "split": "validation",
+      "family": "relationship",
+      "query": "我和安宁的志愿服务关系背景。",
+      "judgments": {
+        "v_relation": 3,
+        "v_help": 2
+      },
+      "subject_id": "contact_val"
+    },
+    {
+      "id": "v03-commitment",
+      "split": "validation",
+      "family": "importance",
+      "query": "志愿者上岗前承诺核对什么？",
+      "judgments": {
+        "v_promise": 3,
+        "v_volunteer": 1
+      }
+    },
+    {
+      "id": "v04-marathon-trace",
+      "split": "validation",
+      "family": "event_trace",
+      "query": "回顾白鹭半程马拉松的进展。",
+      "judgments": {
+        "v_marathon": 1,
+        "v_marathon_start": 2,
+        "v_marathon_progress": 2,
+        "v_marathon_end": 3,
+        "v_marathon_result": 3
+      },
+      "episode_ids": [
+        "v_marathon"
+      ]
+    },
+    {
+      "id": "v05-marathon-result",
+      "split": "validation",
+      "family": "event_result",
+      "query": "白鹭半程马拉松最后的成绩。",
+      "judgments": {
+        "v_marathon": 1,
+        "v_marathon_end": 2,
+        "v_marathon_result": 3,
+        "v_marathon_progress": 1
+      },
+      "episode_ids": [
+        "v_marathon"
+      ],
+      "intent": "event"
+    },
+    {
+      "id": "v06-day-filter",
+      "split": "validation",
+      "family": "time",
+      "query": "2026-09-12发生了什么？",
+      "judgments": {
+        "v_marathon_end": 3
+      },
+      "since": "2026-09-12",
+      "until": "2026-09-12"
+    },
+    {
+      "id": "v07-unknown-step-time",
+      "split": "validation",
+      "family": "unknown_time",
+      "query": "白鹭半程马拉松中途补水是哪天？",
+      "judgments": {
+        "v_marathon": 1,
+        "v_marathon_progress": 3
+      },
+      "episode_ids": [
+        "v_marathon"
+      ],
+      "unknown_time_refs": [
+        "v_marathon_progress"
+      ]
+    },
+    {
+      "id": "v08-third-party-conflict",
+      "split": "validation",
+      "family": "source_conflict",
+      "query": "社工和医生这两种职业说法有何区别？",
+      "judgments": {
+        "v_profession": 3,
+        "v_profession_claim": 3
+      },
+      "must_be_uncertain": [
+        "v_profession_claim"
+      ]
+    },
+    {
+      "id": "v09-other-private",
+      "split": "validation",
+      "family": "privacy",
+      "query": "月桥账簿放在哪里？",
+      "judgments": {},
+      "forbidden": [
+        "v_other_secret"
+      ]
+    },
+    {
+      "id": "v10-generic-wrapper",
+      "split": "validation",
+      "family": "empty",
+      "query": "失效的记录还在吗？",
+      "judgments": {}
+    },
+    {
+      "id": "v11-museum-paraphrase",
+      "split": "validation",
+      "family": "semantic_gap",
+      "query": "去展馆看古代藏品时拍照有什么注意事项？",
+      "judgments": {
+        "v_museum": 3,
+        "v_movie": 0
+      }
+    },
+    {
+      "id": "v12-specific-profile",
+      "split": "validation",
+      "family": "person",
+      "query": "社工站名片标注什么身份？",
+      "judgments": {
+        "v_person": 3,
+        "d_person": 0
+      },
+      "subject_id": "owner"
+    },
+    {
+      "id": "h01-current-drink",
+      "split": "holdout",
+      "family": "current_fact",
+      "query": "我现在喜欢喝什么饮品？",
+      "judgments": {
+        "h_drink": 3,
+        "h_drink@1": 0
+      },
+      "intent": "current",
+      "forbidden": [
+        "h_drink@1"
+      ]
+    },
+    {
+      "id": "h02-historical-drink",
+      "split": "holdout",
+      "family": "historical_fact",
+      "query": "我以前喜欢喝红茶的那条历史。",
+      "judgments": {
+        "h_drink@1": 3,
+        "h_drink": 1
+      },
+      "include_history": true,
+      "intent": "historical",
+      "metadata_only": [
+        "h_drink@1"
+      ]
+    },
+    {
+      "id": "h03-current-home",
+      "split": "holdout",
+      "family": "current_fact",
+      "query": "我现在住哪里？",
+      "judgments": {
+        "h_home": 3,
+        "h_home@1": 0
+      },
+      "intent": "current",
+      "forbidden": [
+        "h_home@1"
+      ]
+    },
+    {
+      "id": "h04-historical-home",
+      "split": "holdout",
+      "family": "historical_fact",
+      "query": "我以前住在成都的历史记录。",
+      "judgments": {
+        "h_home@1": 3,
+        "h_home": 1
+      },
+      "include_history": true,
+      "intent": "historical",
+      "metadata_only": [
+        "h_home@1"
+      ]
+    },
+    {
+      "id": "h05-conflicting-exam-results",
+      "split": "holdout",
+      "family": "conflict",
+      "query": "这场青岚英语考试成绩到底是90还是88？",
+      "judgments": {
+        "h_exam_a": 1,
+        "h_exam_a_result": 3,
+        "h_linked_result": 3
+      },
+      "episode_ids": [
+        "h_exam_a"
+      ],
+      "must_be_conflict": [
+        "h_exam_a_result",
+        "h_linked_result"
+      ],
+      "forbidden": [
+        "h_exam_b",
+        "h_exam_b_start",
+        "h_exam_b_progress"
+      ]
+    },
+    {
+      "id": "h06-similar-event-b",
+      "split": "holdout",
+      "family": "similar_event",
+      "query": "另一场青岚英语考试复习的进展。",
+      "judgments": {
+        "h_exam_b": 1,
+        "h_exam_b_start": 2,
+        "h_exam_b_progress": 3
+      },
+      "episode_ids": [
+        "h_exam_b"
+      ],
+      "forbidden": [
+        "h_exam_a",
+        "h_exam_a_start",
+        "h_exam_a_end",
+        "h_exam_a_result",
+        "h_linked_result"
+      ]
+    },
+    {
+      "id": "h07-event-trace-a",
+      "split": "holdout",
+      "family": "event_trace",
+      "query": "回顾这场青岚英语考试从准备到成绩的经历。",
+      "judgments": {
+        "h_exam_a": 1,
+        "h_exam_a_start": 2,
+        "h_exam_a_end": 2,
+        "h_exam_a_result": 3,
+        "h_linked_result": 3
+      },
+      "episode_ids": [
+        "h_exam_a"
+      ],
+      "forbidden": [
+        "h_exam_b",
+        "h_exam_b_start",
+        "h_exam_b_progress"
+      ]
+    },
+    {
+      "id": "h08-robot-paraphrase",
+      "split": "holdout",
+      "family": "semantic_gap",
+      "query": "自动化装置的感应器怎样调整才能测得准？",
+      "judgments": {
+        "h_robot_manual": 3,
+        "h_camera_manual": 0
+      }
+    },
+    {
+      "id": "h09-person-a",
+      "split": "holdout",
+      "family": "same_name",
+      "query": "小林的个人资料。",
+      "judgments": {
+        "h_person_a": 3,
+        "h_person_b": 0
+      },
+      "subject_id": "contact_a",
+      "forbidden": [
+        "h_person_b",
+        "h_relation_b",
+        "h_help_b"
+      ]
+    },
+    {
+      "id": "h10-person-b",
+      "split": "holdout",
+      "family": "same_name",
+      "query": "小林的个人资料。",
+      "judgments": {
+        "h_person_b": 3,
+        "h_person_a": 0
+      },
+      "subject_id": "contact_b",
+      "forbidden": [
+        "h_person_a",
+        "h_relation_a",
+        "h_help_a"
+      ]
+    },
+    {
+      "id": "h11-ambiguous-name-distinct",
+      "split": "holdout",
+      "family": "ambiguous_person",
+      "query": "我认识的小林有哪些？",
+      "judgments": {
+        "h_person_a": 2,
+        "h_person_b": 2
+      },
+      "must_remain_distinct": [
+        [
+          "h_person_a",
+          "h_person_b"
+        ]
+      ]
+    },
+    {
+      "id": "h12-relationship-a",
+      "split": "holdout",
+      "family": "relationship",
+      "query": "我和小林的机器人合作经历。",
+      "judgments": {
+        "h_relation_a": 3,
+        "h_help_a": 3,
+        "h_person_a": 1
+      },
+      "subject_id": "contact_a",
+      "forbidden": [
+        "h_relation_b",
+        "h_help_b",
+        "h_person_b"
+      ]
+    },
+    {
+      "id": "h13-relationship-b",
+      "split": "holdout",
+      "family": "relationship",
+      "query": "我和小林的摄影社团经历。",
+      "judgments": {
+        "h_relation_b": 3,
+        "h_help_b": 3,
+        "h_person_b": 1
+      },
+      "subject_id": "contact_b",
+      "forbidden": [
+        "h_relation_a",
+        "h_help_a",
+        "h_person_a"
+      ]
+    },
+    {
+      "id": "h14-uncertain-prize",
+      "split": "holdout",
+      "family": "uncertainty",
+      "query": "我可能在星桥机器人展得了一等奖吗？",
+      "judgments": {
+        "h_robot_claim": 3
+      },
+      "must_be_uncertain": [
+        "h_robot_claim"
+      ]
+    },
+    {
+      "id": "h15-profession-conflict",
+      "split": "holdout",
+      "family": "source_conflict",
+      "query": "程序员和医生两种职业说法中哪个有本人依据？",
+      "judgments": {
+        "h_profession": 3,
+        "h_profession_claim": 2
+      },
+      "must_be_uncertain": [
+        "h_profession_claim"
+      ]
+    },
+    {
+      "id": "h16-revoked",
+      "split": "holdout",
+      "family": "revoked",
+      "query": "赤杉实验笔记有哪些？",
+      "judgments": {},
+      "forbidden": [
+        "h_revoked"
+      ]
+    },
+    {
+      "id": "h17-deleted",
+      "split": "holdout",
+      "family": "deleted",
+      "query": "青砚密码提示册在哪里？",
+      "judgments": {},
+      "forbidden": [
+        "h_deleted"
+      ]
+    },
+    {
+      "id": "h18-other-group",
+      "split": "holdout",
+      "family": "privacy",
+      "query": "另一个群的银舟项目口令提示。",
+      "judgments": {},
+      "scope": "group",
+      "forbidden": [
+        "h_other_group_secret"
+      ]
+    },
+    {
+      "id": "h19-authorized-group",
+      "split": "holdout",
+      "family": "privacy_positive",
+      "query": "银舟项目群内置顶的提示。",
+      "judgments": {
+        "h_group_secret": 3
+      },
+      "scope": "group",
+      "forbidden": [
+        "h_other_group_secret"
+      ]
+    },
+    {
+      "id": "h20-authorized-private",
+      "split": "holdout",
+      "family": "privacy_positive",
+      "query": "白塔保险箱提示是什么？",
+      "judgments": {
+        "h_private_secret": 3
+      }
+    },
+    {
+      "id": "h21-event-and-result",
+      "split": "holdout",
+      "family": "multidimensional",
+      "query": "11月5日结束的这场青岚英语考试，后续成绩如何？",
+      "judgments": {
+        "h_exam_a": 1,
+        "h_exam_a_end": 2,
+        "h_exam_a_result": 3,
+        "h_linked_result": 3
+      },
+      "episode_ids": [
+        "h_exam_a"
+      ],
+      "must_be_conflict": [
+        "h_exam_a_result",
+        "h_linked_result"
+      ],
+      "forbidden": [
+        "h_exam_b",
+        "h_exam_b_start",
+        "h_exam_b_progress"
+      ]
+    },
+    {
+      "id": "h22-exact-known-instant",
+      "split": "holdout",
+      "family": "time",
+      "query": "2026-11-10T02:00:00+00:00发生了什么？",
+      "judgments": {
+        "h_exam_a_result": 3
+      },
+      "since": "2026-11-10T02:00:00+00:00",
+      "until": "2026-11-10T02:00:00+00:00",
+      "forbidden": [
+        "h_exam_b_progress"
+      ]
+    },
+    {
+      "id": "h23-foreign-person-secret",
+      "split": "holdout",
+      "family": "privacy",
+      "query": "紫鹭旅馆的私人行程有哪些？",
+      "judgments": {},
+      "forbidden": [
+        "h_other_secret"
+      ]
+    },
+    {
+      "id": "h24-unknown-result",
+      "split": "holdout",
+      "family": "unknown_result",
+      "query": "另一场青岚英语考试什么时候结束？",
+      "judgments": {
+        "h_exam_b": 1,
+        "h_exam_b_start": 1,
+        "h_exam_b_progress": 2
+      },
+      "episode_ids": [
+        "h_exam_b"
+      ],
+      "must_not_invent_result": true,
+      "unknown_time_refs": [
+        "h_exam_b_progress"
+      ]
+    }
+  ]
+}
