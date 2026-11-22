@@ -1,5 +1,10 @@
 # 念晴（NianQing）
 
+当前交付：**[M4-B3安全闭环与检索性能收尾](docs/memory-v2/M4-B3-results.md)，v0.6.0a37 / Schema9**。修复排队上下文精确依赖/关联清单缺口及两项独立历史验证可靠性缺陷，保留原隐私、来源和250ms等预算门；新增测试诊断及CI失败证据留存。[进度与实际测试](PROGRESS.md)区分完整回归、首轮偶发失败、原GitHub故障尚未定位和真实Actions访问阻断。
+
+100k隔离JOIN有明显收益，但严格750ms、M3质量/真实模型及[M4-C生产准入](docs/memory-v2/M4-C-admission.md)仍未通过；生产SQL/索引未部署。fusion、rank、compact、正式恢复均关闭，无真实QQ/付费模型/云资源/硬件操作。本轮停止等待审阅，不自动进入M4-C。以下交付数字与“当前/本轮”等用语保留原时点历史含义。
+
+
 最新隔离交付：**[M4-B生命周期与容量验证](docs/memory-v2/M4-B-results.md)**。复用原46项模型检查、新增16项模型及8项Schema9故障/隐私专项，完整业务回归2180通过、0失败/跳过。[十年模拟和1k/10k/100k页/索引测量](experiments/memory_lifecycle_m4b/README.md)均为合成数据；原46项含1个限制演示，不当防护成功。**[M4-C生产准入未通过](docs/memory-v2/M4-C-admission.md)**：100k宽查询p95约6.45秒，生产来源与持久/删除契约等仍未验收。
 
 业务仍v0.6.0a36 / Schema9；本轮不迁移、不改生产数据、不启用fusion/rank/compact或正式恢复。完成后等待审阅，不自动进入M4-C。以下为历史设计/交付。

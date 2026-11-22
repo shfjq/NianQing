@@ -1,0 +1,1169 @@
+{
+  "development_only": true,
+  "results": [
+    {
+      "size": 1000,
+      "full_B2_bindings_equal": true,
+      "groups": [
+        {
+          "variant": "B2",
+          "latency": {
+            "samples": 30,
+            "p50_ms": 4.7882939979899675,
+            "p95_ms": 14.709574999869801,
+            "max_ms": 15.11600199592067,
+            "percentile_method": "nearest rank"
+          },
+          "records": [
+            {
+              "case": "m4b-wide",
+              "ms": 15.11600199592067,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.466314999968745,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.455754998663906,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.3132110000005923,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 13.82147399999667,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 2.4425249939667992,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 4.52891400345834,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 6.780240997613873,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 6.355041005008388,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 6.178215000545606,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 13.385309001023415,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.027836006367579,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.5285640003858134,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.541663001466077,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 13.3538310037693,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 3.2413270018878393,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 4.039476996695157,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 7.568846995127387,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 5.483360000653192,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 5.481587002577726,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 13.484607996360864,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.3944460010388866,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.4353240005439147,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.324046006833669,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 14.709574999869801,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 2.787293997243978,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 4.7882939979899675,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 7.449698001437355,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 7.781346997944638,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 5.900347001443151,
+              "facts": 1,
+              "history_messages": 8
+            }
+          ]
+        },
+        {
+          "variant": "materialized_join",
+          "latency": {
+            "samples": 30,
+            "p50_ms": 4.125617000681814,
+            "p95_ms": 12.899702000140678,
+            "max_ms": 13.746299999183975,
+            "percentile_method": "nearest rank"
+          },
+          "records": [
+            {
+              "case": "m4b-wide",
+              "ms": 12.659496002015658,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.2592839997960255,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.6968180027324706,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.450066000164952,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 12.782320998667274,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 2.373581002757419,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 4.125617000681814,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 7.072710999636911,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 5.719135006074794,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 5.850462002854329,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 13.746299999183975,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.674297004181426,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.359509999223519,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.394052004092373,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 12.899702000140678,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 2.3893249963293783,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 3.820157995505724,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 7.534985998063348,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 5.681848000676837,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 5.914749002840836,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 12.637312996957917,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.084160001890268,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.181452000513673,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.3700460005784407,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 12.373254998237826,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 2.419379998173099,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 4.048470997076947,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 7.941417999973055,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 6.352636999508832,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 5.811623006593436,
+              "facts": 1,
+              "history_messages": 8
+            }
+          ]
+        },
+        {
+          "variant": "direct_join",
+          "latency": {
+            "samples": 30,
+            "p50_ms": 5.4307399987010285,
+            "p95_ms": 19.962844002293423,
+            "max_ms": 25.137835000350606,
+            "percentile_method": "nearest rank"
+          },
+          "records": [
+            {
+              "case": "m4b-wide",
+              "ms": 13.017033998039551,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.057350004382897,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.2222639963729307,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.359288999286946,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 12.916261999635026,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 2.3728800006210804,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 6.61435099755181,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 25.137835000350606,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 6.561951995536219,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 5.551611997361761,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 12.989023001864552,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 3.014925998286344,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.5319939997862093,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 3.725855996890459,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 19.962844002293423,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 2.765259996522218,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 4.738233998068608,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 8.396602999710012,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 5.4307399987010285,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 5.993617000058293,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 12.986428999283817,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 4.200289004074875,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 2.4001710044103675,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 2.6383689983049408,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 14.684722998936195,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 3.649671001767274,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 4.526620999968145,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 8.925889000238385,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 5.597511997621041,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 6.20007799443556,
+              "facts": 1,
+              "history_messages": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "size": 10000,
+      "full_B2_bindings_equal": true,
+      "groups": [
+        {
+          "variant": "B2",
+          "latency": {
+            "samples": 30,
+            "p50_ms": 6.53186600538902,
+            "p95_ms": 75.18195900047431,
+            "max_ms": 76.88186599989422,
+            "percentile_method": "nearest rank"
+          },
+          "records": [
+            {
+              "case": "m4b-wide",
+              "ms": 66.05893500091042,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 4.833571998460684,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.8085390042397194,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 4.578017003950663,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 63.757762996829115,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 4.562143003568053,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 6.159115000627935,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 10.330209996027406,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 30.30558899627067,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 7.515014993259683,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 74.19063700217521,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 5.3564580011880025,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 4.082470994035248,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 5.193191995203961,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 70.20484100212343,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 5.669569000019692,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 6.29062299412908,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 13.011284005187918,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 32.88407799846027,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 7.688807003432885,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 75.18195900047431,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 5.671270999300759,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.9866070001153275,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 4.6742119957343675,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 76.88186599989422,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 5.876990995602682,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 6.53186600538902,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 11.606651001784485,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 31.368679003207944,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 7.918631999928039,
+              "facts": 1,
+              "history_messages": 8
+            }
+          ]
+        },
+        {
+          "variant": "materialized_join",
+          "latency": {
+            "samples": 30,
+            "p50_ms": 5.57701000070665,
+            "p95_ms": 72.56298899301328,
+            "max_ms": 73.30976200319128,
+            "percentile_method": "nearest rank"
+          },
+          "records": [
+            {
+              "case": "m4b-wide",
+              "ms": 73.30976200319128,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 5.234455005847849,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.9207930021802895,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 4.436042996530887,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 72.56298899301328,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 4.31086499884259,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 5.57701000070665,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 9.369564999360591,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 31.969026997103356,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 6.631395997828804,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 61.77349800418597,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 4.192095999314915,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.382778995728586,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 3.8905729961697944,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 59.06347100244602,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 3.8622299980488606,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 5.388255005527753,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 9.836967998126056,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 30.263465996540617,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 6.592047000594903,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 71.43166699825088,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 4.201980998914223,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.4038710000459105,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 3.8728260042262264,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 60.828926994872745,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 4.127357999095693,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 5.480906002048869,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 10.248147002130281,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 31.30591499939328,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 6.640018997131847,
+              "facts": 1,
+              "history_messages": 8
+            }
+          ]
+        },
+        {
+          "variant": "direct_join",
+          "latency": {
+            "samples": 30,
+            "p50_ms": 5.628838000120595,
+            "p95_ms": 63.23876199894585,
+            "max_ms": 65.30050300352741,
+            "percentile_method": "nearest rank"
+          },
+          "records": [
+            {
+              "case": "m4b-wide",
+              "ms": 63.23876199894585,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 4.394461000629235,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.3637899978202768,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 4.048019996844232,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 65.30050300352741,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 3.8507819990627468,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 5.306833001668565,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 9.955886998795904,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 24.685839998710435,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 6.885488000989426,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 61.045581998769194,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 4.649084999982733,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.598933995817788,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 4.405537998536602,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 59.414819996163715,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 4.082731000380591,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 5.175985999812838,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 9.604849001334514,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 25.581172994861845,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 6.766899998183362,
+              "facts": 1,
+              "history_messages": 8
+            },
+            {
+              "case": "m4b-wide",
+              "ms": 57.611065996752586,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-slot",
+              "ms": 4.620841005817056,
+              "facts": 1,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-sparse",
+              "ms": 3.2449720019940287,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "m4b-empty",
+              "ms": 3.944609001337085,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "broad-topic",
+              "ms": 60.47413300257176,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "person",
+              "ms": 3.7599659990519285,
+              "facts": 0,
+              "history_messages": 0
+            },
+            {
+              "case": "event",
+              "ms": 5.628838000120595,
+              "facts": 3,
+              "history_messages": 0
+            },
+            {
+              "case": "time",
+              "ms": 9.934695000993088,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "other-actor",
+              "ms": 25.469628999417182,
+              "facts": 6,
+              "history_messages": 0
+            },
+            {
+              "case": "history",
+              "ms": 7.202981003501918,
+              "facts": 1,
+              "history_messages": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

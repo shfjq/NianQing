@@ -56,6 +56,13 @@ class HistoryValidator:
                 return None
             return self._visit(event_id, 0)
         except (RejectedHistory, ValueError, TypeError, KeyError):
+            # A depth-limited failure belongs to that traversal, not to every
+            # later shallower root. Preserve completed proofs and all consumed
+            # budgets, but never retain unfinished/cycle markers after unwind.
+            self.active.clear()
+            for identifier, result in tuple(self.cache.items()):
+                if result is None:
+                    del self.cache[identifier]
             return None
 
     def _memory(self, entry, historical=()):

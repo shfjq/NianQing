@@ -1,5 +1,20 @@
 # 需求追踪与阶段路线图
 
+2026-11-23当前M4-B3增量：运行 **v0.6.0a37 / Schema9**。[队列清单闭环](memory-v2/M4-B3-queued-safety.md)、[历史可靠性与CI边界](memory-v2/M4-B3-history-reliability.md)、[性能/迁移风险](memory-v2/M4-B3-performance-migration.md)、[最小生产契约](memory-v2/M4-B3-maintenance-contract.md)、[M3质量复核](memory-v2/M4-B3-quality-gates.md)和[实际测试](../PROGRESS.md)交付，原阶段与黄金答案不覆盖。
+
+| M4-B3项目 | 当前状态及后续门 |
+| --- | --- |
+| queued context_v1 | format2保完整精确依赖和关联；缺失旧context拒绝，v1 literal兼容；纯边撤销执行前拒绝，不保证全部主动取消 |
+| HistoryValidator | 两项独立可靠性缺陷修复；来源/权限/版本/250ms等原门不变 |
+| 原Actions故障 | 本地精确环境未复现所给茶故障；旧基线全量2217过，新增诊断不等于CI已绿；需API域访问及真实新run证据 |
+| 完整回归稳定性 | 首轮fusion malformed回退1次拒绝，复测及最终全量分别保存；未知偶发根因不因重跑通过消失 |
+| 100k性能 | JOIN混合732.63但宽755.65，direct795.34/宽814.64；严格750仍未过，结构化入口预算/冷/并发另列 |
+| 持久M4契约 | operation/task/attempt/target CAS、精确域/反例、producer及删除屏障设计；Schema10未实施，FTS/索引迁移也未授权 |
+| M3与M4-C | rank质量/compact真实模型未过；**M4-C仍NOT_QUALIFIED，未进入** |
+
+下一独立入口由用户审阅决定：真实Actions诊断、生产索引/SQL及Windows/SSD验收、M4新writer事务/删除契约与M3质量分别推进；本轮不自动开发。fusion/rank/compact/正式恢复全关闭，无采购、QQ/付费模型/云资源操作。M3后续、M4、统一决策/人格/关系、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint2-B和Portable计划完整保留。下列内容保留各阶段历史含义。
+
+
 2026-11-23当前交付：[M4-B2隔离性能与契约准备](memory-v2/M4-B2-performance.md)、[来源闭环](memory-v2/M4-B2-provenance-audit.md)、[M3质量](memory-v2/M4-B2-quality.md)、[M4-C最小持久化提案](memory-v2/M4-B2-production-contract.md)。业务v0.6.0a36 / Schema9及生产代码/SQL/数据/开关不变，原阶段与黄金答案不覆盖。
 
 | 当前门 | 实际状态/下一入口 |

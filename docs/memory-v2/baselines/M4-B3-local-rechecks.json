@@ -1,0 +1,30 @@
+{
+  "scope": "local exact-runtime diagnostic rechecks; not live Actions or proof of first-run cause",
+  "results": [
+    {
+      "scope": "malformed-single",
+      "counts": {
+        "tests": "1",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "5.553"
+      },
+      "junit_sha256": "e56b09d9e19a9efc7cad2b7024422d0386b536db6e33387f1d96f92d92cf3c69",
+      "original_assertions_unchanged": true
+    },
+    {
+      "scope": "original-fusion-module",
+      "counts": {
+        "tests": "10",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "12.458"
+      },
+      "junit_sha256": "a92344523b57fa16370551683dbb17155c0f9ab54382a8b748fbc2d63c2cca7e",
+      "original_assertions_unchanged": true
+    }
+  ],
+  "first_full_failure_reproduced": false
+}

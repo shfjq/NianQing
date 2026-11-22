@@ -1,0 +1,26 @@
+[
+  {
+    "test": "tests/integration/test_memory_fusion_astrbot.py::test_m3a2b_candidate_failure_empties_long_term_context_and_keeps_history[malformed]",
+    "test_only": true,
+    "copied_astrbot_modules": true,
+    "module_sets_observed": 2,
+    "plugin_loads_observed": 2,
+    "patched_attributes": 0,
+    "attribute_installations": 14,
+    "signature_computations": 9,
+    "accepted_validations": 10,
+    "rejected_validations": 0,
+    "canonical_source_lengths": {
+      "1": 9
+    },
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  }
+]

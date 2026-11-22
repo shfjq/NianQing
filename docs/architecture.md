@@ -1,5 +1,10 @@
 # 念晴架构与边界
 
+2026-11-23 [M4-B3安全及性能收尾](memory-v2/M4-B3-results.md)，运行v0.6.0a37 / Schema9。原SQLite/AstrBot/QQ/检查点协议不变，业务仅修queued_reads及history_validation：逐context保存确切读取/context_v1和独立关联控制快照，旧未知context拒绝执行；历史canonical来源顺序规范化，失败分支清除未完成缓存而不退款预算。原D2/权限/来源/版本/辅助/实时提交门继续使用，不新建发送/调度或记忆权威。
+
+新SQL/JOIN/索引/FTS稳定docid仅在隔离合成库实验，未部署或启动DDL；750ms及M3质量/真实模型门仍未过。现有生产prepare SQL、Schema9数据及开关不变，融合/rank/compact/正式恢复继续关闭。[最小M4生产操作契约](memory-v2/M4-B3-maintenance-contract.md)仅设计；Schema10、索引与FTS迁移需独立适配/审阅。原CI故障本地未复现，真实Actions仍待可访问证据；首轮本地偶发失败亦保留，不作已彻底修复保证。以下架构快照保留历史含义。
+
+
 2026-11-23 M4-B2隔离审查：[性能诊断](memory-v2/M4-B2-performance.md)、[来源/删除闭环](memory-v2/M4-B2-provenance-audit.md)、[M4-C最小生产契约](memory-v2/M4-B2-production-contract.md)。业务仍v0.6.0a36 / Schema9，生产SQL/数据/QQ/检查点协议不变。临时连接SQL/索引/缓存实验不进入插件导入路径；保留所有权限、来源、精确版本和最终重核。
 
 已确认压缩上下文→queued_reads的context_v1清单缺口，目标/社会状态部分来源仍非不可变版本。M4-C继续NOT_QUALIFIED；拟议最小Schema10为ops+inputs及D2/journal/恢复版本适配，非本轮迁移。旧M4-A生命周期表仅历史提案，生产archive留后续独立评审。融合/rank/compact/正式恢复保持关闭，所有外部/Portable计划保留。

@@ -1,5 +1,12 @@
 # M4-C 准入门：M4-B隔离验证后的边界
 
+2026-11-23 M4-B3增量：**仍NOT_QUALIFIED，不自动进入M4-C**。[queue manifest缺口已修](M4-B3-queued-safety.md)，format2保完整精确依赖，v1未知context拒绝；不能据此认定所有writer/删除/恢复已覆盖。HistoryValidator两项独立可靠性缺陷修复，原250ms/节点等门不变，但指定CI失败和首轮本地fusion偶发的根因仍未证实，真实Actions未获可访问验收结果。
+
+两轮正式100k隔离SQL仍未过严格750ms：物化JOIN混合732.63/宽755.65，direct795.34/宽814.64；100k结构化入口预算拒绝、冷建议/并发、Windows/SSD边界独立保留。[性能](M4-B3-performance-migration.md)与[质量](M4-B3-quality-gates.md)不能相互替代。生产SQL/索引没有部署，M3-B rank/compact真实模型门未过，融合/rank/compact/正式恢复全关闭。
+
+[M4生产契约最终逻辑设计](M4-B3-maintenance-contract.md)完善了目标CAS、独立来源/反例域、操作终态/删除屏障及D2/journal适配；两表Schema10只是方案，没有迁移。M4维护、新writer及全回滚域/外部测试仍各需独立准入。实际测试与失败保留见[本轮总报告](M4-B3-results.md)，下列旧门结果保持历史语义。
+
+
 M4-B2最终验收补充：完整2217通过；首轮旧history_dependency安全门1次拒绝、10次隔离复测和未知根因保留。100k最佳cache/mmap p95 770.74ms仍高于750，普通leaf SQL组855.26ms；没有放宽预算。事件/时间100k结构化入口仍预算拒绝，不能用快空集通过。当前门仍NOT_QUALIFIED，详见[机器验收](baselines/M4-B2-verification.json)。
 
 2026-11-23 M4-B2增量：[性能实验](M4-B2-performance.md)、[M3质量与M3-C边界](M4-B2-quality.md)、[来源闭环审计](M4-B2-provenance-audit.md)、[最小生产契约/迁移必要性](M4-B2-production-contract.md)。原M4-B报告与下列历史门结果不覆盖。

@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
       - name: Install uv
         run: python -m pip install uv==0.13.4
       - name: Install locked dependencies including AstrBot
@@ -24,4 +24,19 @@ jobs:
           uv run --frozen --extra integration ruff check .
           uv run --frozen --extra integration ruff format --check .
       - name: Unit and real AstrBot integration tests
-        run: uv run --frozen --extra integration pytest -q
+        run: uv run --frozen --extra integration pytest -q --junitxml=test-results/full.xml
+      - name: Capture history rejection diagnostics after failure
+        if: failure()
+        continue-on-error: true
+        env:
+          PYTHONPATH: tests/integration
+        run: |
+          uv run --frozen --extra integration pytest -p history_diagnostics --history-diagnostics-json=test-results/history-diagnostics.json -q tests/integration/test_history_validation_astrbot.py --junitxml=test-results/history-recheck.xml
+      - name: Preserve test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python31216-test-evidence
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 7

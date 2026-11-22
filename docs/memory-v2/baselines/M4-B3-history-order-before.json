@@ -1,0 +1,35 @@
+{
+  "scope": "synthetic deterministic query-order counterexample, NOT proof of GitHub failure root cause",
+  "baseline_commit": "f98fe6e",
+  "history_validation_sha256": "1e467e0042f3aa86aeb0efcef53c67d7c0ec2afb90ae1013c389681359312f8e",
+  "before": true,
+  "after_reversed_query_order": false,
+  "source_fact_count": 2,
+  "diagnostics": {
+    "test_only": true,
+    "copied_astrbot_modules": false,
+    "limits": {
+      "seconds": 0.25,
+      "nodes": 64,
+      "depth": 16,
+      "reads": 1024
+    },
+    "records": [
+      {
+        "kind": "history_recheck_drift",
+        "row_equal": true,
+        "sources_equal": true,
+        "signature_equal": false,
+        "changed_sections": [
+          "canonical_sources"
+        ]
+      },
+      {
+        "kind": "context_rejected",
+        "history_count": 1
+      }
+    ],
+    "truncated": false,
+    "no_ids_text_exception_messages_or_digest_values": true
+  }
+}

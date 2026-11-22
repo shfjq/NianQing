@@ -1,0 +1,17 @@
+{
+  "scope": "Unverified liveness candidate; not the actual reported CI root cause",
+  "history_validation_source_sha256": "1a32d1012a5f816645f5c161d5a4350e3e18b154887298d9705e2377d6d1d32e",
+  "limits_unchanged": {
+    "seconds": 0.25,
+    "depth": 16,
+    "nodes": 64,
+    "reads": 1024
+  },
+  "synthetic_history_count": 18,
+  "overdepth_root_rejected": true,
+  "shallower_root_valid_with_reused_validator": true,
+  "shallower_root_valid_with_fresh_validator": true,
+  "reused_validator_nodes": 34,
+  "reused_validator_reads": 33,
+  "history_edges_unchanged": true
+}

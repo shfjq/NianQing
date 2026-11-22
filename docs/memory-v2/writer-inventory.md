@@ -1,5 +1,10 @@
 # Memory V2 M1-A：现有记忆写入入口登记
 
+2026-11-23 [M4-B3安全闭环修复](M4-B3-queued-safety.md)：没有新增事实/人格/社会writer。queued_reads新format2保原context_v1、准确读取/来源/历史/辅助及独立关联守卫，执行前原验证器重核；旧contextual缺证拒绝，不按当前head重签。纯关联撤销保证执行前拒绝，不保证所有任务立即主动取消；元数据仍应作为私人数据保护。已登记ID的D2/journal删除闭包继续使用，未扩大到所有writer、离线副本或媒体/Provider留存。
+
+[M4最小生产契约](M4-B3-maintenance-contract.md)要求新writer结果精确绑定COMMITTED操作、输入域/反例、来源族、版本/关联及删除屏障，所有消费者/恢复有实际适配，不能仅增registry名称。目标/社会mutable来源、旧unknown、第三方与媒体依然未全面覆盖；Schema9/迁移历史不变、Schema10仅设计。以下旧清单和缺陷复现保持历史含义，以本段和本轮报告为当前状态。
+
+
 2026-11-23 [M4-B2全链审计](M4-B2-provenance-audit.md)增量：明确18类输入+1类回复登记不等于所有实际writer100%覆盖。新实验没有注册生产writer；目标/社会mutable来源、旧unknown、媒体/外部缓存和隔离恢复缺口仍在。确认queued_reads没有完整context_v1关联清单，原context撤权后任务胶囊仍可能通过；反例通过只表示缺陷被复现，M4新任务必须阻断接线。
 
 [M4-C生产契约提案](M4-B2-production-contract.md)要求每一新writer精确输入、终态幂等、原子提交及删除/隔离恢复覆盖，不能只登记名字。生产数据与既有清理机制未修改。以下历史清单保留其原阶段含义。

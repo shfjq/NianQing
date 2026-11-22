@@ -1,5 +1,22 @@
 # 念晴开发进度
 
+2026-11-23（Asia/Shanghai）本轮 **M4-B3：安全闭环修复、历史验证可靠性与检索性能收尾**，起始本地/远端f98fe6e已核验。运行版本 **v0.6.0a37 / Schema9**；检查点09ae53d已保存。仅修复queued_reads与history_validation的已确认缺陷，不部署实验SQL/索引，不迁移Schema，不操作真实数据或外部QQ/模型。
+
+## 当前交付：M4-B3及仍未通过的门
+
+[总报告](docs/memory-v2/M4-B3-results.md)、[队列安全](docs/memory-v2/M4-B3-queued-safety.md)、[历史可靠性/CI诊断](docs/memory-v2/M4-B3-history-reliability.md)、[性能与迁移评估](docs/memory-v2/M4-B3-performance-migration.md)、[逐规模结果](experiments/memory_m4b3/RESULTS.md)、[生产契约逻辑设计](docs/memory-v2/M4-B3-maintenance-contract.md)、[M3质量门](docs/memory-v2/M4-B3-quality-gates.md)及[机器验收](docs/memory-v2/baselines/M4-B3-verification.json)共同记录实际范围；旧阶段报告/黄金答案完整保留。
+
+- **P0-A已修复**：新format2逐context保存原context_v1、准确读取/来源版本及关联守卫，执行前重核。v1 contextual明确拒绝且不自动补证，v1 literal保留原检查；纯关联撤销保证执行前拒绝，不冒称全部任务立即主动取消。
+- **P0-B部分完成**：精确Python3.12.16 / SQLite3.46.1 / AstrBot4.29.4，确认并修复无序canonical来源签名漂移、失败分支污染同请求缓存；全部原时间/深度/节点/读取预算不变。指定茶CI失败在未修复基线完整2217项中未复现，真实GitHub日志仍被环境API网络策略阻断，不能宣称原因已查清或Actions已绿。测试专用结构化诊断及失败JUnit/artifact保存已加入，不用诊断重跑覆盖原CI失败。
+- **P1仍未达750ms**：两轮各450次主样本。100k原路径8191.37→隔离JOIN混合732.63ms，但必需宽问755.65ms；另一轮direct混合795.34ms、宽问814.64ms。全份indexed-B2参照相等及零追加安全拒绝不能代替速度门。四并发941.25ms、建议冷宽问2067.91ms；人物/事件/时间结构化入口100k仍预算拒绝。未部署cache/mmap或实验FTS映射。
+- **P2仅设计**：冻结operation/task/attempt、目标CAS、精确输入域、反例、新writer读资格、删除屏障和D2/journal适配。Schema10两表仅提案，生产索引/FTS迁移独立评审，不自动混装。
+- **P3仍不合格**：冻结两套48问重跑，rank Recall/nDCG仍低于旧候选；codec20/20逐字段还原不是模型理解，真实模型未授权、未运行。没有新增Embedding或付费服务。
+
+最终专项126项通过。首轮全量2342 passed/1 failed：既有fusion malformed回退被安全门拒绝，单例1项及原模块10项加诊断复测均过，首轮原因尚未确认，失败与源码哈希证据独立保留。最终完整回归、真实框架/本地拆分及前后源码核验见机器验收；不把复测通过当偶发根因已修复。
+
+**M4-C仍NOT_QUALIFIED，fusion/rank/compact/正式恢复全关闭。** 下一独立建议先取得真实Actions失败/新run证据，再评审生产SQL/索引及Windows/SSD性能、新writer操作契约和M3质量；无需采购或创建云资源。本轮交付后停止，不自动进入M4-C。M3/M4后续、统一决策/人格/关系、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint2-B独立授权、Portable与安全恢复计划全部保留。以下均为原时点历史，不将其“缺口未修”等旧结论当当前状态。
+
+
 2026-11-23（Asia/Shanghai）完成 **M4-B2：性能优化、生产契约审查与准入准备（仅隔离实验）**。起始远端main/本地45c04b8已核验；业务继续 **v0.6.0a36 / Schema9**。生产SQL、业务代码、事实/人格/关系/目标、QQ、检查点冻结协议及开关均未修改；没有迁移或生产巩固。
 
 ## 当前交付：M4-B2 隔离性能/质量与生产契约

@@ -4,6 +4,7 @@ import pytest
 from test_claim_evidence import GROUP, OWNER, PRIVATE, Repository
 
 from experiments.memory_m4b2.sql_lab import history_index, indexes
+from experiments.memory_m4b3.raw_fts_lab import Connection as DirectConnection
 from experiments.memory_m4b3.sql_lab import Connection
 
 
@@ -12,13 +13,17 @@ def repo(tmp_path):
     return Repository(tmp_path / "sql-proof-only.sqlite3")
 
 
+def connection(raw, mode):
+    return DirectConnection(raw, "join") if mode == "raw_join" else Connection(raw, mode)
+
+
 async def parity(repo, mode, query="苍岚观测", scope=PRIVATE):
     original = repo.store._connect
     before = await repo.memory.prepare(OWNER, scope, query, turns=0, fuse=False)
     with original() as c:
         indexes(c)
         history_index(c)
-    repo.store._connect = lambda: Connection(original(), mode)
+    repo.store._connect = lambda: connection(original(), mode)
     try:
         after = await repo.memory.prepare(OWNER, scope, query, turns=0, fuse=False)
         assert before.memories == after.memories
@@ -30,7 +35,7 @@ async def parity(repo, mode, query="苍岚观测", scope=PRIVATE):
         repo.store._connect = original
 
 
-@pytest.mark.parametrize("mode", ["join", "bulk_callback"])
+@pytest.mark.parametrize("mode", ["join", "bulk_callback", "raw_join"])
 @pytest.mark.parametrize(
     "fault",
     [
@@ -97,7 +102,7 @@ async def test_exact_leaf_contract_and_fallback_stay_equivalent(repo, mode, faul
     assert bool(context.memories) == (fault == "none")
 
 
-@pytest.mark.parametrize("mode", ["join", "bulk_callback"])
+@pytest.mark.parametrize("mode", ["join", "bulk_callback", "raw_join"])
 async def test_shared_fact_not_hidden_by_inferred_local_leaf(repo, mode):
     shared = await repo.put("shared", "我保存苍岚观测记录", key="observation")
     assert await repo.memory.share(OWNER, PRIVATE, shared)
@@ -114,7 +119,7 @@ async def test_shared_fact_not_hidden_by_inferred_local_leaf(repo, mode):
     assert not (await parity(repo, mode, scope=GROUP)).memories
 
 
-@pytest.mark.parametrize("mode", ["join", "bulk_callback"])
+@pytest.mark.parametrize("mode", ["join", "bulk_callback", "raw_join"])
 async def test_summary_parent_revocation_and_final_snapshot_still_apply(repo, mode):
     a = await repo.put("a", "我保存苍岚观测记录", key="a")
     b = await repo.put("b", "我保存苍岚观测补充", key="b")
@@ -128,21 +133,21 @@ async def test_summary_parent_revocation_and_final_snapshot_still_apply(repo, mo
     assert not await repo.memory.context_valid(OWNER, PRIVATE, before)
 
 
-@pytest.mark.parametrize("mode", ["join", "bulk_callback"])
+@pytest.mark.parametrize("mode", ["join", "bulk_callback", "raw_join"])
 async def test_keyword_fallback_and_empty_queries_keep_core_behavior(repo, mode):
     await repo.put("drink", "我喜欢喝乌龙茶", key="preference:饮品")
     assert (await parity(repo, mode, query="饮品")).memories
     assert not (await parity(repo, mode, query="无关的量子记录")).memories
 
 
-@pytest.mark.parametrize("mode", ["join", "bulk_callback"])
+@pytest.mark.parametrize("mode", ["join", "bulk_callback", "raw_join"])
 async def test_proof_does_not_live_across_requests_or_authorization_revocation(repo, mode):
     mid = await repo.put("source", "我保存苍岚观测记录", key="observation")
     original = repo.store._connect
     with original() as c:
         indexes(c)
         history_index(c)
-    repo.store._connect = lambda: Connection(original(), mode)
+    repo.store._connect = lambda: connection(original(), mode)
     try:
         before = await repo.memory.prepare(OWNER, PRIVATE, "苍岚观测", turns=0, fuse=False)
         assert before.memories

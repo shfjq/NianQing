@@ -1,0 +1,26 @@
+{
+  "scope": "unmodified f98fe6e baseline, official Actions Python build in local Linux container, not live GitHub Actions",
+  "baseline_commit": "f98fe6e04d3c9d77833dfdc36bd39f60c1d73bd6",
+  "python": "3.12.16",
+  "sqlite": "3.46.1",
+  "astrbot": "4.29.4",
+  "uv": "0.13.4",
+  "counts": {
+    "tests": 2217,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seconds_junit": 301.767,
+  "junit_sha256": "456e68ccc5ef9673ea2196be1758ecc3a119138eb04f024b328630a814f8473f",
+  "given_CI_failure_reproduced": false,
+  "cloud_CI_result": "NOT_VERIFIED_NETWORK_POLICY_BLOCKS_API",
+  "observer_test_only": true,
+  "original_expectations_changed": false,
+  "official_python_build": {
+    "url": "https://github.com/actions/python-versions/releases/download/3.12.16-40260402378/python-3.12.16-linux-24.04-x64.tar.gz",
+    "sha256": "dec61ed20cd3e71143f1642ef9966945dea8ae4f3e96b306205a710da4f2191a",
+    "manifest_url": "https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json",
+    "external_checksum_independently_verified": false
+  }
+}
