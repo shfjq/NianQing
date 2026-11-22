@@ -150,9 +150,14 @@ def evidence_bindings(view):
     return {"edges": [edges[k] for k in sorted(edges)], "sources": values}
 
 
-def projection(conn, owner, scope, settings, plan):
+def projection(conn, owner, scope, settings, plan, *, ranking_episodes=None):
     budget = Budget()
-    view = CandidateView(conn, owner, scope, settings, budget)
+    if ranking_episodes is None:
+        view = CandidateView(conn, owner, scope, settings, budget)
+    else:
+        from .memory_ranking import RankingView
+
+        view = RankingView(conn, owner, scope, settings, budget, episode_ids=ranking_episodes)
     current = RecallView(conn, owner, scope, settings)
     recall = Recall(view)
     conn.create_function("nianqing_candidate_visible", 1, view.visible)
@@ -283,7 +288,15 @@ def valid(conn, store, owner, scope, state):
         return True
     try:
         return (
-            projection(conn, owner, scope, store.settings, state["plan"])[3] == state["signature"]
+            projection(
+                conn,
+                owner,
+                scope,
+                store.settings,
+                state["plan"],
+                ranking_episodes=state.get("ranking_episodes"),
+            )[3]
+            == state["signature"]
         )
     except Exception:
         return False
@@ -325,6 +338,7 @@ def assemble(
     request_event,
     run_id,
     episode_ids=(),
+    ranked=False,
 ):
     conn = store.store._connect()
     try:
@@ -384,7 +398,12 @@ def assemble(
                 plan.setdefault((row["id"], head["id"]), ["legacy"])
         frozen_plan = [(mid, rev, reasons) for (mid, rev), reasons in plan.items()]
         items, events, snapshots, signature = projection(
-            conn, owner, scope, store.settings, frozen_plan
+            conn,
+            owner,
+            scope,
+            store.settings,
+            frozen_plan,
+            ranking_episodes=tuple(episode_ids) if ranked else None,
         )
         for item in items:
             original = supplied.get((item["memory_id"], item["revision_id"]))
@@ -512,6 +531,7 @@ def assemble(
             "run_id": run_id,
             "plan": frozen_plan,
             "signature": signature,
+            "ranking_episodes": tuple(episode_ids) if ranked else None,
         }
         return context
     finally:
@@ -556,6 +576,7 @@ async def prepare(
             request_event,
             run_id,
             spec.get("episode_ids", ()),
+            rank,
         )
     except asyncio.CancelledError:
         raise

@@ -136,7 +136,13 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
     if state.get("fusion") and context.retrieval.get("events"):
         from .memory_candidates import Budget, CandidateView, Recall
 
-        view = CandidateView(conn, owner, scope, settings, Budget())
+        ranking_episodes = state["fusion"].get("ranking_episodes")
+        if ranking_episodes is None:
+            view = CandidateView(conn, owner, scope, settings, Budget())
+        else:
+            from .memory_ranking import RankingView
+
+            view = RankingView(conn, owner, scope, settings, Budget(), episode_ids=ranking_episodes)
         # Media remain subject to the caller's existing destination checks. This
         # projection has no media permission and cannot grant one via a receipt.
         recall = Recall(view)

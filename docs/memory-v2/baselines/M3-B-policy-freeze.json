@@ -57,6 +57,34 @@
       "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
       "nianqing/memory.py": "5a3f29ef006fdd24cef8f512acbb4ef7ca5f0fb29fd6bfc3e0f392ee8dc5c0be",
       "nianqing/memory_fusion.py": "e8f86b1fd013f732042e46d2c0996704b9470e4954e9f6590077e53cbd6cdd25"
+    },
+    "final_streaming_scope_guard": {
+      "method": "SQL CASE coarse-filter short circuit before Python deep ACL; unchanged ACL predicates and budgets",
+      "reason": "Reproduced 8-reader budget exhaustion with optimizer predicate evaluation; no ranking/label tuning",
+      "holdout_evaluated": false,
+      "source_sha256": {
+        "nianqing/memory_ranking.py": "ebda7f23748b40c5eb9073055391defe088813ec027a2446c1d8cfe9a49adeb0",
+        "nianqing/memory_candidates.py": "261f4b740d2c1a9b7f8d562a2d711696a338cc7a5a421687e232331528199681",
+        "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+        "nianqing/memory.py": "5a3f29ef006fdd24cef8f512acbb4ef7ca5f0fb29fd6bfc3e0f392ee8dc5c0be",
+        "nianqing/memory_fusion.py": "e8f86b1fd013f732042e46d2c0996704b9470e4954e9f6590077e53cbd6cdd25"
+      }
+    }
+  },
+  "post_holdout_event_boundary_review": {
+    "labels_unchanged": true,
+    "ordinal_policy_unchanged": true,
+    "initial_report": "M3-B-quality-initial-holdout.json",
+    "finding": "Same-owner, same-scope possible other-event associations violated explicit event-domain output constraints; NOT cross-owner/scope ACL bypass. Unsupported C3 result clauses stay pending; parser and labels unchanged.",
+    "fix": "Same constrained RankingView used for candidate, fresh, fusion projection/valid and actual dialogue read capture; exact item equality unchanged.",
+    "evaluation_limit": "Final holdout rerun after structural safety fix is no longer an untouched test. Report original failures and recall/semantic losses, no further relevance tuning.",
+    "source_sha256": {
+      "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+      "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+      "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+      "nianqing/memory.py": "5a3f29ef006fdd24cef8f512acbb4ef7ca5f0fb29fd6bfc3e0f392ee8dc5c0be",
+      "nianqing/memory_fusion.py": "b1e3abdf211120ff26901af66df96f9e11de2f90ca059e474b677ef137245371",
+      "nianqing/dialogue_reads.py": "dcff991bda6e346b0a44f6852d57f13b8d8fbea4108e3d68b77bd194ab7081b1"
     }
   }
 }

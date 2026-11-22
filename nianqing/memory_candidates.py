@@ -373,7 +373,8 @@ def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, 
             from .memory_ranking import RankingView
 
             view_type = RankingView
-        view = view_type(conn, owner, scope, store.settings, budget)
+        view_options = {"episode_ids": spec.episode_ids} if _ranking is not None else {}
+        view = view_type(conn, owner, scope, store.settings, budget, **view_options)
         recall = Recall(view)
         conn.create_function("nianqing_candidate_visible", 1, view.visible)
         conn.create_function("nianqing_history_visible", 1, view.history_visible)
@@ -437,7 +438,9 @@ def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, 
                 # precedes LIMIT; CROSS JOIN keeps FTS as the driving iterator.
                 keyword_sql = (
                     "SELECT m.id FROM memory_fts CROSS JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH ? AND "
-                    + base
+                    + "CASE WHEN "
+                    + scoped
+                    + " THEN nianqing_candidate_visible(m.id) ELSE 0 END"
                 )
             route("keyword", keyword_sql, (match, *args))
         if _ranking is not None:
@@ -653,7 +656,9 @@ def search(store, owner, scope, query, request_event, run_id, *, _ranking=None, 
             check.execute("PRAGMA query_only=ON")
             check.execute("BEGIN")
             fresh_budget = Budget()
-            fresh_view = view_type(check, owner, scope, store.settings, fresh_budget)
+            fresh_view = view_type(
+                check, owner, scope, store.settings, fresh_budget, **view_options
+            )
             fresh_recall = Recall(fresh_view)
             check.create_function("nianqing_candidate_visible", 1, fresh_view.visible)
             check.set_progress_handler(fresh_budget.tick, 1000)

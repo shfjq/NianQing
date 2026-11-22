@@ -12,7 +12,7 @@ from typing import Literal
 import jieba
 from pydantic import Field
 
-from .memory_candidates import CandidateRequest, CandidateView
+from .memory_candidates import CandidateRequest, CandidateView, Exhausted
 from .memory_relevance import STOP_WORDS, WRAPPERS, QueryTerms, analyse, assess, semantic_text
 
 POLICY_VERSION = "m3b-ordinal-v1"
@@ -122,6 +122,11 @@ class RankingRequest(CandidateRequest):
 
 
 class RankingView(CandidateView):
+    def __init__(self, *args, episode_ids=()):
+        super().__init__(*args)
+        self.episode_ids = frozenset(episode_ids)
+        self.link_rows = {}
+
     def visible(self, identifier):
         row = self.memory(identifier)
         if (
@@ -134,9 +139,39 @@ class RankingView(CandidateView):
         return bool(self.allowed(row, self.head(identifier)))
 
     def authorized_link_rows(self, endpoint):
+        rows = self.all_link_rows(endpoint)
+        if not self.episode_ids:
+            return rows
+        from .memory_episode_links import _entry
+
+        result = []
+        for row in rows:
+            link = _entry(self, row[0])
+            if link is None:
+                result.append(row)  # Preserve the original unknown/gap handling.
+                continue
+            if link["episode_id"] not in self.episode_ids:
+                continue
+            if link["status"] != "confirmed" and any(
+                other
+                and other["status"] == "confirmed"
+                and other["episode_id"] not in self.episode_ids
+                for candidate in self.all_link_rows(link["memory_id"])
+                if (other := _entry(self, candidate[0]))
+            ):
+                # A discovery hint for B must not import evidence explicitly
+                # bound to A into B's view. This changes neither stored links
+                # nor their truth/permissions; it limits the requested domain.
+                continue
+            result.append(row)
+        return result
+
+    def all_link_rows(self, endpoint):
+        if endpoint in self.link_rows:
+            return self.link_rows[endpoint]
         # CROSS JOIN keeps the source_id primary-key seek outermost. The old
         # join can be reordered into a full owner-memory scan for every item.
-        return self.conn.execute(
+        rows = self.conn.execute(
             """SELECT m.id FROM memory_links l CROSS JOIN memories m
             ON m.id=l.derived_id WHERE l.source_id=? AND m.owner=?
             AND m.origin_scope=? AND m.kind='context' AND m.key LIKE 'episode-link:%'
@@ -144,6 +179,11 @@ class RankingView(CandidateView):
             ORDER BY m.updated_at DESC,m.id LIMIT 65""",
             (endpoint, self.owner, self.scope),
         ).fetchall()
+        if self.episode_ids and len(rows) > 64:
+            self.budget.exhausted = True
+            raise Exhausted
+        self.link_rows[endpoint] = rows
+        return rows
 
 
 def time_route(view, spec, route, scoped, args):

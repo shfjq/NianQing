@@ -2,6 +2,7 @@
 
 import pytest
 from test_claim_evidence import OWNER, PRIVATE, Repository, finish, request
+from test_episode_links import decide, discover
 from test_episode_memory import append, start
 
 from nianqing.config import Settings
@@ -137,6 +138,45 @@ async def test_unselected_result_revocation_invalidates_full_event_view(
     )
     assert result["status"] == "stale"
     assert result["items"] == result["events"] == []
+
+
+@pytest.mark.parametrize("which", [0, 1])
+async def test_explicit_event_domain_is_identical_in_query_fresh_and_fusion(tmp_path, which):
+    repo = Repository(tmp_path / "event-domain.sqlite3")
+    repo.memory.settings = Settings()
+    roots = [
+        await start(repo, f"root-{i}", topic="英语考试", when=f"2026-11-0{i + 1}") for i in range(2)
+    ]
+    linked = await repo.put("score", "我的英语考试成绩是90分", key="score", kind="recent_event")
+    candidates = await discover(repo, linked)
+    link = next(i for i in candidates["items"] if i["episode_id"] == roots[0]["episode_id"])
+    assert (await decide(repo, link))["status"] == "confirmed"
+    target, other = roots[which]["episode_id"], roots[1 - which]["episode_id"]
+    request(repo, "query")
+    result = await repo.memory.ranked_candidates(
+        OWNER, PRIVATE, "", episode_ids=[target], request_event="query", run_id=repo.run
+    )
+    assert result["status"] == "available" and result["items"]
+    assert other not in str(result)
+    assert (linked in str(result)) is (which == 0)
+    context = await repo.memory.prepare(
+        OWNER,
+        PRIVATE,
+        f"回顾事件 {target}",
+        fuse=True,
+        rank=True,
+        request_event="query",
+        run_id=repo.run,
+    )
+    assert context.retrieval["status"] == "fused"
+    assert other not in context.memory_prompt
+    assert (linked in context.memory_prompt) is (which == 0)
+    assert await repo.memory.context_valid(OWNER, PRIVATE, context)
+    context.input_prompt = f"回顾事件 {target}"
+    await repo.memory.capture_reads(OWNER, PRIVATE, context)
+    dependencies = {r[0] for r in context.read_receipt.memories}
+    assert other not in dependencies
+    assert (linked in dependencies) is (which == 0)
 
 
 async def test_untracked_writer_invalidating_head_returns_stale(tmp_path, monkeypatch):
