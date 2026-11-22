@@ -1,5 +1,28 @@
 # 念晴开发进度
 
+2026-11-23（Asia/Shanghai）完成 **M4-B2：性能优化、生产契约审查与准入准备（仅隔离实验）**。起始远端main/本地45c04b8已核验；业务继续 **v0.6.0a36 / Schema9**。生产SQL、业务代码、事实/人格/关系/目标、QQ、检查点冻结协议及开关均未修改；没有迁移或生产巩固。
+
+## 当前交付：M4-B2 隔离性能/质量与生产契约
+
+[性能根因/计划/索引/内存报告](docs/memory-v2/M4-B2-performance.md)、[来源删除闭环审计](docs/memory-v2/M4-B2-provenance-audit.md)、[M3-B质量与M3-C边界](docs/memory-v2/M4-B2-quality.md)、[M4-C最小契约及Schema必要性](docs/memory-v2/M4-B2-production-contract.md)、[实验复现](experiments/memory_m4b2/README.md)及[机器验收](docs/memory-v2/baselines/M4-B2-verification.json)已保存。7202768/c9059d4为可恢复检查点；首轮错误原型、历史不稳定中止与完整回归失败诊断均保留，不覆盖原M4-B/黄金集。
+
+实际测试：新增专项 **37 passed**（其中1项为未修复queue缺口的限制演示，不是安全成功）；最终完整 **2217 passed，0 failed、0 skipped**（263.13秒，JUnit263.077秒），包含真实AstrBot框架替身282项、本地1935项，专项已包含其中。181份代码/配置/数据哈希前后相同。首轮完整为2216 passed/1 failed，既有`test_legacy_activity_is_not_resigned_with_fresh_snapshot`准备阶段被history_dependency安全门拒绝；同用例10次隔离复测均过，最终完整重跑通过，**偶发根因仍未知，不能宣称已修复**。没有降低门槛；仅既有audioop警告。
+
+| 合成原始规模 | 原prepare全10问p95 | 隔离leaf SQL p95 | 状态 |
+| --- | --- | --- | --- |
+| 1k | 69.54ms | 11.95ms | 本机隔离观察 |
+| 10k | 651.70ms | 64.32ms | 本机隔离观察 |
+| 100k | 6711.56ms | 855.26ms | 仍高于不变750ms预算 |
+
+主实验750次原始采样、额外250次cache/mmap采样，原4问和每case另报；最佳连接组合p95 **770.74ms**，宽查询812.41ms，仍不达标。mmap/大cache累计峰RSS约1.28GiB且并发收益不稳，不建议部署或用采购掩盖。根因主要是大量逐候选Python来源/版本查询；反向依赖索引有收益，head索引对该宽查询无收益。UNINDEXED memory_id导致FTS更新触发器扫描，100k更新p95约18.75→0.45ms只在临时rowid映射验证。新增owner/source_event临时索引使100k history p95约490→29ms，合法消息2→8，预算不变且追加安全重核全过；与基线历史差异单报，不冒称完整context逐字等价。
+
+新48问为Agent事先编写同域合成标签。有限路由原集Recall@10 0.9274→0.9359但nDCG 0.8548→0.8433，新集误召回仍多且3例事件投影拒绝；**rank质量仍不通过**。20份codec精确还原不是模型理解，真实模型`NOT_RUN_NO_AUTHORIZED_MODEL_CONFIGURATION`，未调用外部服务。
+
+18+1登记writer不等于100%覆盖；确认queued_reads丢context_v1关联清单，目标/社会mutable来源、媒体/第三方/旧unknown仍需治理。新任务建议先冻结ops+inputs、精确版本、取消终态、原子提交、跨operation删除屏障和D2/journal/恢复适配；Schema10仅提案，不执行迁移。Schema9仍可只读投影，其他无迁移替代方案须证明同等保证。
+
+**M4-C生产准入仍NOT_QUALIFIED。** 下一建议先审阅queue manifest安全修复、事件/时间候选的100k预算拒绝、批量SQL及独立状态writer契约，再决定受控实施；不自动进入M4-C。fusion/rank/compact/正式恢复全部保持关闭，无真实QQ/付费API/硬件或云资源。M3/M4后续、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint2-B独立授权与Portable计划全部保留。以下历史报告保持原时点含义。
+
+
 2026-11-23（Asia/Shanghai）完成 **Memory V2.1 · M4-B：记忆生命周期隔离模拟与质量验证**。本轮先核实远端main/本地75e234c、工作区干净；业务继续 **v0.6.0a36 / Schema9**，没有生产M4/迁移/自动整理。用户本轮将M4-B明确限定为隔离验证，M4-A原metadata提案不视为实施授权。
 
 ## 当前交付：M4-B隔离验证与M4-C准入

@@ -1,0 +1,585 @@
+{
+  "schema": 9,
+  "empty_synthetic_schema_only": true,
+  "not_latency_measurement": true,
+  "note": "Supplementary structural plans without ANALYZE/data; actual 1k/10k/100k recall plans and measured costs remain in performance.json. EXPLAIN does not execute DELETE.",
+  "results": [
+    {
+      "mode": "schema9",
+      "queries": {
+        "canonical_source": {
+          "sql": "SELECT id,kind,key FROM memories WHERE owner=? AND source_event=? LIMIT ?",
+          "plan": [
+            [
+              4,
+              0,
+              62,
+              "SEARCH memories USING INDEX memories_owner_scope (owner=?)"
+            ]
+          ]
+        },
+        "reverse_sources": {
+          "sql": "WITH RECURSIVE sources(id) AS (SELECT ? UNION SELECT l.source_id FROM memory_links l JOIN sources s ON l.derived_id=s.id LIMIT 129) SELECT m.* FROM sources s LEFT JOIN memories m ON m.id=s.id ORDER BY s.id",
+          "plan": [
+            [
+              2,
+              0,
+              0,
+              "CO-ROUTINE sources"
+            ],
+            [
+              7,
+              2,
+              0,
+              "SETUP"
+            ],
+            [
+              8,
+              7,
+              0,
+              "SCAN CONSTANT ROW"
+            ],
+            [
+              22,
+              2,
+              0,
+              "RECURSIVE STEP"
+            ],
+            [
+              24,
+              22,
+              216,
+              "SCAN s"
+            ],
+            [
+              34,
+              22,
+              53,
+              "SEARCH l USING AUTOMATIC COVERING INDEX (derived_id=?)"
+            ],
+            [
+              51,
+              0,
+              86,
+              "SCAN s"
+            ],
+            [
+              54,
+              0,
+              46,
+              "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?) LEFT-JOIN"
+            ],
+            [
+              85,
+              0,
+              0,
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          ]
+        },
+        "head": {
+          "sql": "SELECT * FROM memory_v2_meta WHERE memory_id=?",
+          "plan": [
+            [
+              3,
+              0,
+              39,
+              "SEARCH memory_v2_meta USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+            ]
+          ]
+        },
+        "exact_revision": {
+          "sql": "SELECT r.*,p.writer,p.source_kind FROM memory_revisions r JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE r.id=?",
+          "plan": [
+            [
+              5,
+              0,
+              46,
+              "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+            ],
+            [
+              12,
+              0,
+              46,
+              "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+            ]
+          ]
+        },
+        "associations": {
+          "sql": "SELECT * FROM memory_associations WHERE source_revision=? OR target_revision=? OR evidence_revision=? ORDER BY id LIMIT 129",
+          "plan": [
+            [
+              5,
+              0,
+              223,
+              "SCAN memory_associations USING INDEX sqlite_autoindex_memory_associations_1"
+            ]
+          ]
+        },
+        "summary_binding": {
+          "sql": "SELECT 1 FROM memory_associations WHERE source_revision=? AND relation_type='derived_from' AND target_revision=? AND evidence_revision=? AND status='active'",
+          "plan": [
+            [
+              3,
+              0,
+              61,
+              "SEARCH memory_associations USING INDEX memory_association_target (target_revision=?)"
+            ]
+          ]
+        },
+        "dialogue_inputs": {
+          "sql": "SELECT * FROM dialogue_memory_reads WHERE event_id=?",
+          "plan": [
+            [
+              3,
+              0,
+              63,
+              "SEARCH dialogue_memory_reads USING INDEX sqlite_autoindex_dialogue_memory_reads_1 (event_id=?)"
+            ]
+          ]
+        },
+        "history_inputs": {
+          "sql": "SELECT * FROM dialogue_history_reads WHERE event_id=? ORDER BY history_event_id LIMIT ?",
+          "plan": [
+            [
+              5,
+              0,
+              62,
+              "SEARCH dialogue_history_reads USING INDEX sqlite_autoindex_dialogue_history_reads_1 (event_id=?)"
+            ]
+          ]
+        },
+        "fts_unindexed_delete": {
+          "sql": "DELETE FROM memory_fts WHERE memory_id=?",
+          "plan": [
+            [
+              3,
+              0,
+              215,
+              "SCAN memory_fts VIRTUAL TABLE INDEX 0:"
+            ]
+          ]
+        },
+        "fts_rowid_delete": {
+          "sql": "DELETE FROM memory_fts WHERE rowid=?",
+          "plan": [
+            [
+              3,
+              0,
+              46,
+              "SCAN memory_fts VIRTUAL TABLE INDEX 0:="
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "mode": "temporary_indexes",
+      "queries": {
+        "canonical_source": {
+          "sql": "SELECT id,kind,key FROM memories WHERE owner=? AND source_event=? LIMIT ?",
+          "plan": [
+            [
+              4,
+              0,
+              61,
+              "SEARCH memories USING INDEX lab_memory_source (owner=? AND source_event=?)"
+            ]
+          ]
+        },
+        "reverse_sources": {
+          "sql": "WITH RECURSIVE sources(id) AS (SELECT ? UNION SELECT l.source_id FROM memory_links l JOIN sources s ON l.derived_id=s.id LIMIT 129) SELECT m.* FROM sources s LEFT JOIN memories m ON m.id=s.id ORDER BY s.id",
+          "plan": [
+            [
+              2,
+              0,
+              0,
+              "CO-ROUTINE sources"
+            ],
+            [
+              7,
+              2,
+              0,
+              "SETUP"
+            ],
+            [
+              8,
+              7,
+              0,
+              "SCAN CONSTANT ROW"
+            ],
+            [
+              22,
+              2,
+              0,
+              "RECURSIVE STEP"
+            ],
+            [
+              24,
+              22,
+              216,
+              "SCAN s"
+            ],
+            [
+              25,
+              22,
+              56,
+              "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+            ],
+            [
+              42,
+              0,
+              86,
+              "SCAN s"
+            ],
+            [
+              45,
+              0,
+              46,
+              "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?) LEFT-JOIN"
+            ],
+            [
+              76,
+              0,
+              0,
+              "USE TEMP B-TREE FOR ORDER BY"
+            ]
+          ]
+        },
+        "head": {
+          "sql": "SELECT * FROM memory_v2_meta WHERE memory_id=?",
+          "plan": [
+            [
+              3,
+              0,
+              39,
+              "SEARCH memory_v2_meta USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+            ]
+          ]
+        },
+        "exact_revision": {
+          "sql": "SELECT r.*,p.writer,p.source_kind FROM memory_revisions r JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE r.id=?",
+          "plan": [
+            [
+              5,
+              0,
+              46,
+              "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+            ],
+            [
+              12,
+              0,
+              46,
+              "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+            ]
+          ]
+        },
+        "associations": {
+          "sql": "SELECT * FROM memory_associations WHERE source_revision=? OR target_revision=? OR evidence_revision=? ORDER BY id LIMIT 129",
+          "plan": [
+            [
+              5,
+              0,
+              223,
+              "SCAN memory_associations USING INDEX sqlite_autoindex_memory_associations_1"
+            ]
+          ]
+        },
+        "summary_binding": {
+          "sql": "SELECT 1 FROM memory_associations WHERE source_revision=? AND relation_type='derived_from' AND target_revision=? AND evidence_revision=? AND status='active'",
+          "plan": [
+            [
+              3,
+              0,
+              61,
+              "SEARCH memory_associations USING INDEX memory_association_target (target_revision=?)"
+            ]
+          ]
+        },
+        "dialogue_inputs": {
+          "sql": "SELECT * FROM dialogue_memory_reads WHERE event_id=?",
+          "plan": [
+            [
+              3,
+              0,
+              63,
+              "SEARCH dialogue_memory_reads USING INDEX sqlite_autoindex_dialogue_memory_reads_1 (event_id=?)"
+            ]
+          ]
+        },
+        "history_inputs": {
+          "sql": "SELECT * FROM dialogue_history_reads WHERE event_id=? ORDER BY history_event_id LIMIT ?",
+          "plan": [
+            [
+              5,
+              0,
+              62,
+              "SEARCH dialogue_history_reads USING INDEX sqlite_autoindex_dialogue_history_reads_1 (event_id=?)"
+            ]
+          ]
+        },
+        "fts_unindexed_delete": {
+          "sql": "DELETE FROM memory_fts WHERE memory_id=?",
+          "plan": [
+            [
+              3,
+              0,
+              215,
+              "SCAN memory_fts VIRTUAL TABLE INDEX 0:"
+            ]
+          ]
+        },
+        "fts_rowid_delete": {
+          "sql": "DELETE FROM memory_fts WHERE rowid=?",
+          "plan": [
+            [
+              3,
+              0,
+              46,
+              "SCAN memory_fts VIRTUAL TABLE INDEX 0:="
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "index_definitions": [
+    {
+      "name": "sqlite_autoindex_runs_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_events_1",
+      "sql": null
+    },
+    {
+      "name": "events_scope_time",
+      "sql": "CREATE INDEX events_scope_time ON events(scope, created_at)"
+    },
+    {
+      "name": "audit_time",
+      "sql": "CREATE INDEX audit_time ON audit(at)"
+    },
+    {
+      "name": "sqlite_autoindex_persons_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_memories_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_memories_2",
+      "sql": null
+    },
+    {
+      "name": "memories_owner_scope",
+      "sql": "CREATE INDEX memories_owner_scope ON memories(owner,scope,updated_at)"
+    },
+    {
+      "name": "sqlite_autoindex_memory_links_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_dialogue_1",
+      "sql": null
+    },
+    {
+      "name": "dialogue_owner_scope",
+      "sql": "CREATE INDEX dialogue_owner_scope ON dialogue(owner,scope,at)"
+    },
+    {
+      "name": "sqlite_autoindex_memory_epochs_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_persona_history_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_social_events_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_social_events_2",
+      "sql": null
+    },
+    {
+      "name": "social_actor_time",
+      "sql": "CREATE INDEX social_actor_time ON social_events(actor,occurred_at)"
+    },
+    {
+      "name": "social_memory",
+      "sql": "CREATE INDEX social_memory ON social_events(memory_id)"
+    },
+    {
+      "name": "sqlite_autoindex_relationship_consents_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_goals_1",
+      "sql": null
+    },
+    {
+      "name": "goals_owner_scope",
+      "sql": "CREATE INDEX goals_owner_scope ON goals(owner,scope,status)"
+    },
+    {
+      "name": "sqlite_autoindex_goal_history_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_activities_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_activities_2",
+      "sql": null
+    },
+    {
+      "name": "activities_due",
+      "sql": "CREATE INDEX activities_due ON activities(status,due_at)"
+    },
+    {
+      "name": "sqlite_autoindex_activity_decisions_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_activity_triggers_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_activity_budget_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_recoveries_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_qq_contacts_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_qq_inbound_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_qq_operations_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_qq_operations_2",
+      "sql": null
+    },
+    {
+      "name": "qq_operations_due",
+      "sql": "CREATE INDEX qq_operations_due ON qq_operations(status,due_at)"
+    },
+    {
+      "name": "qq_operations_target",
+      "sql": "CREATE INDEX qq_operations_target ON qq_operations(platform_id,self_id,user_id,group_id,started_at)"
+    },
+    {
+      "name": "sqlite_autoindex_qq_requests_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_tool_calls_1",
+      "sql": null
+    },
+    {
+      "name": "tool_calls_time",
+      "sql": "CREATE INDEX tool_calls_time ON tool_calls(created_at,event_id)"
+    },
+    {
+      "name": "sqlite_autoindex_memory_revisions_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_memory_revisions_2",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_memory_revisions_3",
+      "sql": null
+    },
+    {
+      "name": "memory_revision_current",
+      "sql": "CREATE UNIQUE INDEX memory_revision_current ON memory_revisions(memory_id) WHERE status='current'"
+    },
+    {
+      "name": "memory_revision_source",
+      "sql": "CREATE INDEX memory_revision_source ON memory_revisions(source_event,memory_id)"
+    },
+    {
+      "name": "sqlite_autoindex_memory_v2_meta_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_memory_associations_1",
+      "sql": null
+    },
+    {
+      "name": "memory_association_source",
+      "sql": "CREATE INDEX memory_association_source ON memory_associations(source_revision,relation_type)"
+    },
+    {
+      "name": "memory_association_target",
+      "sql": "CREATE INDEX memory_association_target ON memory_associations(target_revision)"
+    },
+    {
+      "name": "sqlite_autoindex_memory_revision_provenance_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_memory_write_receipts_1",
+      "sql": null
+    },
+    {
+      "name": "memory_write_receipt_event",
+      "sql": "CREATE INDEX memory_write_receipt_event ON memory_write_receipts(event_id)"
+    },
+    {
+      "name": "sqlite_autoindex_memory_turn_receipts_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_dialogue_read_receipts_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_dialogue_memory_reads_1",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_dialogue_history_reads_1",
+      "sql": null
+    },
+    {
+      "name": "dialogue_reads_memory",
+      "sql": "CREATE INDEX dialogue_reads_memory ON dialogue_memory_reads(memory_id,revision_id)"
+    },
+    {
+      "name": "dialogue_reads_source",
+      "sql": "CREATE INDEX dialogue_reads_source ON dialogue_memory_reads(source_event)"
+    },
+    {
+      "name": "dialogue_reads_history",
+      "sql": "CREATE INDEX dialogue_reads_history ON dialogue_history_reads(history_event_id)"
+    },
+    {
+      "name": "lab_links_derived",
+      "sql": "CREATE INDEX lab_links_derived ON memory_links(derived_id,source_id)"
+    },
+    {
+      "name": "lab_meta_head",
+      "sql": "CREATE INDEX lab_meta_head ON memory_v2_meta(current_revision_id,memory_id)"
+    },
+    {
+      "name": "lab_memory_source",
+      "sql": "CREATE INDEX lab_memory_source ON memories(owner,source_event)"
+    }
+  ],
+  "production_changed": false
+}

@@ -51,3 +51,5 @@ M3-C只测20份结构化文档codec精确roundtrip、否定/冲突/时间/来源
 实际C1把photo_price/private/other等保守分为pending时，fixture适配保留真实pending状态和alias，不升级事实或改答案。`revoke_source`是既有helper的model_failed source夹具。新集仅同域新问法、非人类盲评或未见领域泛化。
 
 修正版重跑曾在baseline自身的100k重复history查询中触发精确相等断言，记录保留为`M4-B2-history-instability-diagnostic.txt`及`history_diagnostic_performance.txt`。最终协议保持严格memory绑定断言；对history单独保存数量、参考差异、最终context_valid及复核耗时，不关闭/放宽250ms历史门，不缩小turns来制造一致性。新source_index可能恢复更多合法历史，所以不能要求它复制时间预算导致的丢失，也不能把差异悄悄计为完全等价。
+
+补充结构计划：`uv run --frozen --no-sync python experiments/memory_m4b2/plan_probe.py`，输出query-plans.json。只在空合成Schema9对内部来源/head/关联/回执/FTS语句做EXPLAIN，不执行DELETE；不是各规模延迟测量，各规模主计划仍在performance.json。

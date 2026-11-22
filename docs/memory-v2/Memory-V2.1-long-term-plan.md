@@ -1,5 +1,8 @@
 # Memory V2.1：长期认知目标与兼容路线
 
+2026-11-23 M4-B2：[性能/质量准入准备](M4-B2-performance.md)、[来源审计](M4-B2-provenance-audit.md)、[最小生产契约](M4-B2-production-contract.md)。继续单一SQLite、Schema9、v0.6.0a36；仅隔离实验和设计，不启用任何生产M4。M4-C仍未开始/NOT_QUALIFIED，优先完整任务manifest安全修复与精确输入/操作终态契约评审，不能因速度变快就接线。M3-B/C质量、全部D/P/T、Trusted Checkpoint2-B独立授权及Portable规划保持，历史阶段记录不覆盖。
+
+
 2026-11-23验证增量：[M4-B隔离生命周期/容量](M4-B-results.md)复用原模型，针对反例漏选、终态复活、源/权限/缓存与隐私主题重建补验证。十年正负偏好变化保留真实于合成世界的完整版本，降权不改事实；1k/10k/100k实际Schema9页/索引增长表明归档不减少合法总存储。
 
 生产仍a36/Schema9，无自动巩固、迁移或开关变化。M4-C生产准入未过，100k检索慢与来源、持久metadata/新writer/删除恢复契约等需先处理；原迁移只提案未实施。[准入指标](M4-C-admission.md)区分符号保真、已知路径、容量观测与未验证真实语义，不能无限外推模拟。M3、D/P/T、Trusted Checkpoint、Portable与未覆盖安全工作保留，本轮结束停止。

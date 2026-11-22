@@ -1,5 +1,10 @@
 # Memory V2 M1-A：现有记忆写入入口登记
 
+2026-11-23 [M4-B2全链审计](M4-B2-provenance-audit.md)增量：明确18类输入+1类回复登记不等于所有实际writer100%覆盖。新实验没有注册生产writer；目标/社会mutable来源、旧unknown、媒体/外部缓存和隔离恢复缺口仍在。确认queued_reads没有完整context_v1关联清单，原context撤权后任务胶囊仍可能通过；反例通过只表示缺陷被复现，M4新任务必须阻断接线。
+
+[M4-C生产契约提案](M4-B2-production-contract.md)要求每一新writer精确输入、终态幂等、原子提交及删除/隔离恢复覆盖，不能只登记名字。生产数据与既有清理机制未修改。以下历史清单保留其原阶段含义。
+
+
 2026-11-22本轮：[在线pending可信对账](online-pending-intent-reconciliation.md)，v0.6.0a34 / Schema9。新增writer仅为原journal的online_v1证明及audit的privacy_online_bound_v1/固定对账结果；不是新事实/人格writer。受信入口复用原在线私有清理，精确原状才能重放；已提交或重复请求不再执行状态清理，不写猜测来源或置信度。原完成路径加入应用DB写锁，启动只校验。
 
 本轮没有全面治理剩余目标/关系/媒体/第三方writer，也没有补造旧读取依赖。旧无证明与非私人动作拒绝自动对账；本地文件实例变化须审查，独立跨回滚域可信检查点仍未实现。以下所有历史writer登记保留。

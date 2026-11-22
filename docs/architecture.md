@@ -1,5 +1,10 @@
 # 念晴架构与边界
 
+2026-11-23 M4-B2隔离审查：[性能诊断](memory-v2/M4-B2-performance.md)、[来源/删除闭环](memory-v2/M4-B2-provenance-audit.md)、[M4-C最小生产契约](memory-v2/M4-B2-production-contract.md)。业务仍v0.6.0a36 / Schema9，生产SQL/数据/QQ/检查点协议不变。临时连接SQL/索引/缓存实验不进入插件导入路径；保留所有权限、来源、精确版本和最终重核。
+
+已确认压缩上下文→queued_reads的context_v1清单缺口，目标/社会状态部分来源仍非不可变版本。M4-C继续NOT_QUALIFIED；拟议最小Schema10为ops+inputs及D2/journal/恢复版本适配，非本轮迁移。旧M4-A生命周期表仅历史提案，生产archive留后续独立评审。融合/rank/compact/正式恢复保持关闭，所有外部/Portable计划保留。
+
+
 2026-11-23新增[M4-B隔离验证](memory-v2/M4-B-results.md)与[前置审查](memory-v2/M4-B-review.md)。保留原M4-A，新增受限反例域、终态任务拒绝复活、权限/缓存实时核验及私人主题旧证据再巩固禁止的独立模型；不是新生产记忆引擎。实际Schema9临时库复用原Storage/MemoryStore/FTS，新增测试观察崩溃、事务回滚、并发与已知删除闭包，无新表/迁移或生产writer。
 
 业务a36/Schema9及融合/rank/compact/恢复关闭不变。存储页与逻辑归档分别测量，100k原prepare宽查询明显变慢，M4-C生产门未过；符号身份/独立来源/保护标签是假设，原持久metadata提案未获本轮采纳。细节见[M4-C门](memory-v2/M4-C-admission.md)。以下架构历史保留，不把旧M4-B生产metadata建议当本轮授权。

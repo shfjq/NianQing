@@ -1,5 +1,10 @@
 # Memory V2 长期记忆基准计划（M0设计，尚未实施）
 
+2026-11-23新增[M4-B2性能根因/SQL消融](M4-B2-performance.md)、[质量与格式对照](M4-B2-quality.md)和[隔离复现命令](../../experiments/memory_m4b2/README.md)。保留所有旧gold20/gold22及M3/M4-A/B报告；新增48问为Agent事先标注同域合成集，非独立人工准确率。首轮原型共享遮蔽缺陷与重跑baseline历史不稳定日志也保留，不能删失败只报通过。
+
+指标区分：无插桩prepare、最终context_valid、独立重叠SQL/callback profile、实际读取登记、4并发和写锁读取分别报告；不提高750ms观察预算，也不放宽250ms历史门。M3-C只测可逆格式/字符数，真实模型理解NOT_RUN_NO_AUTHORIZED_MODEL_CONFIGURATION，非Token/真实QQ验收。
+
+
 2026-11-23新增[M4-B可复现实验](../../experiments/memory_lifecycle_m4b/README.md)：固定seed/六时点/六人物十年符号轴，原46项重跑、新16项闭域/终态/权限/缓存检查；实际Schema9新增8项子进程/事务/隐私探针，完整业务2180 passed、0 failed/skipped。模型与完整pytest分开计数，8项已在2180内。原gold20/gold22、M3和M4-A答案/报告未改。
 
 [存储JSON](baselines/M4-B-storage.json)按1k/10k/100k测实际页、FTS、版本、分类逻辑正文和25次旧摘要，不能把JSON或逻辑归档字节当物理量。[M4-C门](M4-C-admission.md)显示100k p95超观察预算；生产语义/独立原始来源/持久metadata等未验证。全回滚域限制仍非防护成功，正式恢复及生产检索开关不变。详细结果、源码哈希和真实边界见[报告](M4-B-results.md)，以下为历史基准。

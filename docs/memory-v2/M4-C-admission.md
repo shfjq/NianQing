@@ -1,5 +1,12 @@
 # M4-C 准入门：M4-B隔离验证后的边界
 
+M4-B2最终验收补充：完整2217通过；首轮旧history_dependency安全门1次拒绝、10次隔离复测和未知根因保留。100k最佳cache/mmap p95 770.74ms仍高于750，普通leaf SQL组855.26ms；没有放宽预算。事件/时间100k结构化入口仍预算拒绝，不能用快空集通过。当前门仍NOT_QUALIFIED，详见[机器验收](baselines/M4-B2-verification.json)。
+
+2026-11-23 M4-B2增量：[性能实验](M4-B2-performance.md)、[M3质量与M3-C边界](M4-B2-quality.md)、[来源闭环审计](M4-B2-provenance-audit.md)、[最小生产契约/迁移必要性](M4-B2-production-contract.md)。原M4-B报告与下列历史门结果不覆盖。
+
+**当前结论仍为NOT_QUALIFIED。** 隔离性能提升不等于生产接线：queued_reads的context_v1清单缺口未修、部分独立状态writer尚无精确输入、新M4持久操作契约尚未实施、rank质量未过、compact真实模型未验收。新索引/SQL/连接PRAGMA未部署；Schema10仅提案，迁移须独立授权。rank/compact/fusion/正式恢复均关闭。
+
+
 2026-11-23。本轮只验证M4-B，不实施M4-C。M4-C是否开发/迁移/接生产是不同授权；下面不能当自动启用许可。
 
 ## 指标定义与证据

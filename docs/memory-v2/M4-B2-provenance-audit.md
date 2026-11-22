@@ -69,3 +69,7 @@ D2区分事实纠错、来源撤销、共享撤销、隐私删除；授权删除
 - 归档/降权不是删除；不能清空全部历史规避精确依赖。
 
 后续优先：独立修复queue manifest→冻结M4输入/操作/删除契约→目标/社会贡献精确版本化及媒体writer按风险分阶段治理→恢复覆盖对账。与[生产契约提案](M4-B2-production-contract.md)共同作为M4-C阻断项，不自动进入开发。
+
+## 完整回归中的既有偶发门
+
+首轮2216通过/1失败：`test_legacy_activity_is_not_resigned_with_fresh_snapshot`在正常任务准备时被history_dependency重核拒绝；没有不安全执行。保留[首轮诊断](baselines/M4-B2-first-regression-diagnostic.json)、[同用例10次隔离复测](baselines/M4-B2-gate-rechecks.json)和[最终2217通过](baselines/M4-B2-verification.json)。根因未证明，不因复测通过就宣称已修复，也不将它强行归因于100k来源查询；未改该既有用例或放宽门。

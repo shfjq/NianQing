@@ -1,0 +1,3237 @@
+{
+  "synthetic_size": 100000,
+  "production_changed": false,
+  "source_state_unchanged": true,
+  "results": [
+    {
+      "variant": "default",
+      "settings": {
+        "mmap_size": 0,
+        "cache_size": -2000
+      },
+      "overall": {
+        "samples": 50,
+        "p50_ms": 22.628324004472233,
+        "p95_ms": 832.9764800000703,
+        "max_ms": 846.5329540049424,
+        "percentile_method": "nearest rank"
+      },
+      "per_case": {
+        "m4b-wide": {
+          "samples": 5,
+          "p50_ms": 820.0120269975741,
+          "p95_ms": 846.5329540049424,
+          "max_ms": 846.5329540049424,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-slot": {
+          "samples": 5,
+          "p50_ms": 20.341058996564243,
+          "p95_ms": 23.710978995950427,
+          "max_ms": 23.710978995950427,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-sparse": {
+          "samples": 5,
+          "p50_ms": 19.35217500431463,
+          "p95_ms": 20.359367001219653,
+          "max_ms": 20.359367001219653,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-empty": {
+          "samples": 5,
+          "p50_ms": 23.740589997032657,
+          "p95_ms": 38.91286200087052,
+          "max_ms": 38.91286200087052,
+          "percentile_method": "nearest rank"
+        },
+        "broad-topic": {
+          "samples": 5,
+          "p50_ms": 800.342560003628,
+          "p95_ms": 842.124591996253,
+          "max_ms": 842.124591996253,
+          "percentile_method": "nearest rank"
+        },
+        "person": {
+          "samples": 5,
+          "p50_ms": 21.690879999368917,
+          "p95_ms": 22.605154998018406,
+          "max_ms": 22.605154998018406,
+          "percentile_method": "nearest rank"
+        },
+        "event": {
+          "samples": 5,
+          "p50_ms": 22.388995996152516,
+          "p95_ms": 22.628324004472233,
+          "max_ms": 22.628324004472233,
+          "percentile_method": "nearest rank"
+        },
+        "time": {
+          "samples": 5,
+          "p50_ms": 69.31983100366779,
+          "p95_ms": 70.37930899969069,
+          "max_ms": 70.37930899969069,
+          "percentile_method": "nearest rank"
+        },
+        "other-actor": {
+          "samples": 5,
+          "p50_ms": 327.86820100591285,
+          "p95_ms": 333.79821199923754,
+          "max_ms": 333.79821199923754,
+          "percentile_method": "nearest rank"
+        },
+        "history": {
+          "samples": 5,
+          "p50_ms": 21.746653997979593,
+          "p95_ms": 22.484281005745288,
+          "max_ms": 22.484281005745288,
+          "percentile_method": "nearest rank"
+        }
+      },
+      "records": [
+        {
+          "case": "m4b-wide",
+          "ms": 846.5329540049424,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 20.341058996564243,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 18.534131995693315,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 22.675861000607256,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "broad-topic",
+          "ms": 842.124591996253,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "person",
+          "ms": 22.605154998018406,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "event",
+          "ms": 22.480337996967137,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "time",
+          "ms": 70.37930899969069,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "other-actor",
+          "ms": 329.992005994427,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "history",
+          "ms": 21.992073001456447,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 832.9764800000703,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 23.710978995950427,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 20.359367001219653,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 38.91286200087052,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "broad-topic",
+          "ms": 784.0640189970145,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "person",
+          "ms": 21.690879999368917,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "event",
+          "ms": 22.388995996152516,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "time",
+          "ms": 69.61084799695527,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "other-actor",
+          "ms": 333.79821199923754,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "history",
+          "ms": 21.746653997979593,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 773.9167250038008,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 19.365511994692497,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 17.75917600025423,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 21.862287998374086,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "broad-topic",
+          "ms": 766.5326920032385,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "person",
+          "ms": 20.23507300327765,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "event",
+          "ms": 22.628324004472233,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "time",
+          "ms": 69.31983100366779,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "other-actor",
+          "ms": 321.4997420000145,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "history",
+          "ms": 21.564873997704126,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 805.3153210057644,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 20.87731799838366,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 19.35217500431463,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 25.239705995772965,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "broad-topic",
+          "ms": 806.7158470003051,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "person",
+          "ms": 22.073472995543852,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "event",
+          "ms": 21.694242997909896,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "time",
+          "ms": 66.13631299842382,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "other-actor",
+          "ms": 325.41496100020595,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "history",
+          "ms": 21.412167996459175,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 820.0120269975741,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 20.140675995207857,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 20.12503299920354,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 23.740589997032657,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "broad-topic",
+          "ms": 800.342560003628,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "person",
+          "ms": 21.564677997957915,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "event",
+          "ms": 21.782224997878075,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "time",
+          "ms": 61.54713899741182,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "other-actor",
+          "ms": 327.86820100591285,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "history",
+          "ms": 22.484281005745288,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        }
+      ],
+      "concurrent_four": {
+        "samples": 4,
+        "p50_ms": 915.4683480010135,
+        "p95_ms": 998.7505809986033,
+        "max_ms": 998.7505809986033,
+        "percentile_method": "nearest rank"
+      },
+      "peak_process_rss_kib": 242476,
+      "all_bindings_equal": true,
+      "all_memory_bindings_equal": true
+    },
+    {
+      "variant": "mmap256",
+      "settings": {
+        "mmap_size": 268435456,
+        "cache_size": -2000
+      },
+      "overall": {
+        "samples": 50,
+        "p50_ms": 36.378089993377216,
+        "p95_ms": 781.7109570023604,
+        "max_ms": 802.3286989991902,
+        "percentile_method": "nearest rank"
+      },
+      "per_case": {
+        "m4b-wide": {
+          "samples": 5,
+          "p50_ms": 752.1806049990118,
+          "p95_ms": 802.3286989991902,
+          "max_ms": 802.3286989991902,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-slot": {
+          "samples": 5,
+          "p50_ms": 31.34415199747309,
+          "p95_ms": 85.54921399627347,
+          "max_ms": 85.54921399627347,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-sparse": {
+          "samples": 5,
+          "p50_ms": 28.460268003982492,
+          "p95_ms": 49.57603899674723,
+          "max_ms": 49.57603899674723,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-empty": {
+          "samples": 5,
+          "p50_ms": 33.529890002682805,
+          "p95_ms": 36.378089993377216,
+          "max_ms": 36.378089993377216,
+          "percentile_method": "nearest rank"
+        },
+        "broad-topic": {
+          "samples": 5,
+          "p50_ms": 742.9026159952627,
+          "p95_ms": 781.7109570023604,
+          "max_ms": 781.7109570023604,
+          "percentile_method": "nearest rank"
+        },
+        "person": {
+          "samples": 5,
+          "p50_ms": 30.894485993485432,
+          "p95_ms": 33.710952004184946,
+          "max_ms": 33.710952004184946,
+          "percentile_method": "nearest rank"
+        },
+        "event": {
+          "samples": 5,
+          "p50_ms": 31.59311699710088,
+          "p95_ms": 37.34828500455478,
+          "max_ms": 37.34828500455478,
+          "percentile_method": "nearest rank"
+        },
+        "time": {
+          "samples": 5,
+          "p50_ms": 77.82416300324257,
+          "p95_ms": 85.98504999827128,
+          "max_ms": 85.98504999827128,
+          "percentile_method": "nearest rank"
+        },
+        "other-actor": {
+          "samples": 5,
+          "p50_ms": 313.8156290006009,
+          "p95_ms": 371.57078299787827,
+          "max_ms": 371.57078299787827,
+          "percentile_method": "nearest rank"
+        },
+        "history": {
+          "samples": 5,
+          "p50_ms": 31.66074800537899,
+          "p95_ms": 41.412929000216536,
+          "max_ms": 41.412929000216536,
+          "percentile_method": "nearest rank"
+        }
+      },
+      "records": [
+        {
+          "case": "m4b-wide",
+          "ms": 752.1806049990118,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 85.54921399627347,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 28.151664999313653,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 30.928022002626676,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "broad-topic",
+          "ms": 687.9651049966924,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "person",
+          "ms": 30.735200001799967,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "event",
+          "ms": 30.987328995252028,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "time",
+          "ms": 77.82416300324257,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "other-actor",
+          "ms": 310.008596003172,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "history",
+          "ms": 30.97187700041104,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 751.63565800176,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 27.873004000866786,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 28.460268003982492,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 32.129849001648836,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "broad-topic",
+          "ms": 742.9026159952627,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "person",
+          "ms": 28.75486099947011,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "event",
+          "ms": 30.954490997828543,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "time",
+          "ms": 70.7689519986161,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "other-actor",
+          "ms": 281.8554069963284,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "history",
+          "ms": 31.33801700460026,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 741.643651999766,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 27.418978002970107,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 26.980738999554887,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 34.807131996785756,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "broad-topic",
+          "ms": 737.0745439984603,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "person",
+          "ms": 30.894485993485432,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "event",
+          "ms": 31.59311699710088,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "time",
+          "ms": 73.94392100104596,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "other-actor",
+          "ms": 313.8156290006009,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "history",
+          "ms": 31.669257004978135,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 794.1117970040068,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 46.27594399789814,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 30.080051001277752,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 33.529890002682805,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "broad-topic",
+          "ms": 744.1480460038292,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "person",
+          "ms": 33.710952004184946,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "event",
+          "ms": 35.40589300246211,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "time",
+          "ms": 83.72144999884767,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "other-actor",
+          "ms": 371.57078299787827,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "history",
+          "ms": 31.66074800537899,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 802.3286989991902,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 31.34415199747309,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 49.57603899674723,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 36.378089993377216,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "broad-topic",
+          "ms": 781.7109570023604,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "person",
+          "ms": 32.56519400019897,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "event",
+          "ms": 37.34828500455478,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "time",
+          "ms": 85.98504999827128,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "other-actor",
+          "ms": 365.71892999927513,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "history",
+          "ms": 41.412929000216536,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        }
+      ],
+      "concurrent_four": {
+        "samples": 4,
+        "p50_ms": 739.4720730007975,
+        "p95_ms": 879.293719000998,
+        "max_ms": 879.293719000998,
+        "percentile_method": "nearest rank"
+      },
+      "peak_process_rss_kib": 1169704,
+      "all_bindings_equal": true,
+      "all_memory_bindings_equal": true
+    },
+    {
+      "variant": "mmap512",
+      "settings": {
+        "mmap_size": 536870912,
+        "cache_size": -2000
+      },
+      "overall": {
+        "samples": 50,
+        "p50_ms": 35.96972200466553,
+        "p95_ms": 791.0135760030244,
+        "max_ms": 795.8075469941832,
+        "percentile_method": "nearest rank"
+      },
+      "per_case": {
+        "m4b-wide": {
+          "samples": 5,
+          "p50_ms": 769.9420939970878,
+          "p95_ms": 792.3546590027399,
+          "max_ms": 792.3546590027399,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-slot": {
+          "samples": 5,
+          "p50_ms": 29.47274399775779,
+          "p95_ms": 36.824081995291635,
+          "max_ms": 36.824081995291635,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-sparse": {
+          "samples": 5,
+          "p50_ms": 28.701934999844525,
+          "p95_ms": 30.271956995420624,
+          "max_ms": 30.271956995420624,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-empty": {
+          "samples": 5,
+          "p50_ms": 35.172117000911385,
+          "p95_ms": 36.33529600483598,
+          "max_ms": 36.33529600483598,
+          "percentile_method": "nearest rank"
+        },
+        "broad-topic": {
+          "samples": 5,
+          "p50_ms": 734.8511340023833,
+          "p95_ms": 795.8075469941832,
+          "max_ms": 795.8075469941832,
+          "percentile_method": "nearest rank"
+        },
+        "person": {
+          "samples": 5,
+          "p50_ms": 31.531360997178126,
+          "p95_ms": 36.143195000477135,
+          "max_ms": 36.143195000477135,
+          "percentile_method": "nearest rank"
+        },
+        "event": {
+          "samples": 5,
+          "p50_ms": 32.797294996271376,
+          "p95_ms": 35.73234500072431,
+          "max_ms": 35.73234500072431,
+          "percentile_method": "nearest rank"
+        },
+        "time": {
+          "samples": 5,
+          "p50_ms": 80.33703299588524,
+          "p95_ms": 101.27537300286349,
+          "max_ms": 101.27537300286349,
+          "percentile_method": "nearest rank"
+        },
+        "other-actor": {
+          "samples": 5,
+          "p50_ms": 304.0732180015766,
+          "p95_ms": 336.2371460025315,
+          "max_ms": 336.2371460025315,
+          "percentile_method": "nearest rank"
+        },
+        "history": {
+          "samples": 5,
+          "p50_ms": 33.03988499828847,
+          "p95_ms": 40.41599299671361,
+          "max_ms": 40.41599299671361,
+          "percentile_method": "nearest rank"
+        }
+      },
+      "records": [
+        {
+          "case": "m4b-wide",
+          "ms": 769.9420939970878,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 36.824081995291635,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 30.271956995420624,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 36.33529600483598,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "broad-topic",
+          "ms": 795.8075469941832,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "person",
+          "ms": 32.51263700076379,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "event",
+          "ms": 32.797294996271376,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "time",
+          "ms": 80.33703299588524,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "other-actor",
+          "ms": 296.23876199912047,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "history",
+          "ms": 31.11178999824915,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 760.5862310010707,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 29.47274399775779,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 28.701934999844525,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 35.96972200466553,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "broad-topic",
+          "ms": 734.8511340023833,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "person",
+          "ms": 31.531360997178126,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "event",
+          "ms": 33.44970599573571,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "time",
+          "ms": 70.80352600314654,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "other-actor",
+          "ms": 276.59551900433144,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "history",
+          "ms": 33.03988499828847,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 791.0135760030244,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 28.648453997448087,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 29.41851799550932,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 35.172117000911385,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "broad-topic",
+          "ms": 745.6116409957758,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "person",
+          "ms": 30.50356000312604,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "event",
+          "ms": 35.73234500072431,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "time",
+          "ms": 101.27537300286349,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "other-actor",
+          "ms": 336.2371460025315,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "history",
+          "ms": 37.13558299932629,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 792.3546590027399,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 30.220440996345133,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 27.5230740007828,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 34.67322800133843,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "broad-topic",
+          "ms": 691.4598549992661,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "person",
+          "ms": 36.143195000477135,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "event",
+          "ms": 32.703509998100344,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "time",
+          "ms": 90.21160800330108,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "other-actor",
+          "ms": 326.1417179965065,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "history",
+          "ms": 40.41599299671361,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 691.5241620008601,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 28.067184997780714,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 26.399115995445754,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 30.63491800276097,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "broad-topic",
+          "ms": 654.8644450012944,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "person",
+          "ms": 30.549640003300738,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "event",
+          "ms": 31.901413000014145,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "time",
+          "ms": 69.35590099601541,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "other-actor",
+          "ms": 304.0732180015766,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "history",
+          "ms": 32.87638100300683,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        }
+      ],
+      "concurrent_four": {
+        "samples": 4,
+        "p50_ms": 814.5916780049447,
+        "p95_ms": 815.5309110006783,
+        "max_ms": 815.5309110006783,
+        "percentile_method": "nearest rank"
+      },
+      "peak_process_rss_kib": 1223156,
+      "all_bindings_equal": true,
+      "all_memory_bindings_equal": true
+    },
+    {
+      "variant": "cache64",
+      "settings": {
+        "mmap_size": 0,
+        "cache_size": -65536
+      },
+      "overall": {
+        "samples": 50,
+        "p50_ms": 60.34448599530151,
+        "p95_ms": 811.909480005852,
+        "max_ms": 919.9941100014257,
+        "percentile_method": "nearest rank"
+      },
+      "per_case": {
+        "m4b-wide": {
+          "samples": 5,
+          "p50_ms": 805.3064159976202,
+          "p95_ms": 882.9020669945749,
+          "max_ms": 882.9020669945749,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-slot": {
+          "samples": 5,
+          "p50_ms": 54.47582700435305,
+          "p95_ms": 111.50534199987305,
+          "max_ms": 111.50534199987305,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-sparse": {
+          "samples": 5,
+          "p50_ms": 37.156669997784775,
+          "p95_ms": 86.15665400429862,
+          "max_ms": 86.15665400429862,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-empty": {
+          "samples": 5,
+          "p50_ms": 46.56219000025885,
+          "p95_ms": 60.34448599530151,
+          "max_ms": 60.34448599530151,
+          "percentile_method": "nearest rank"
+        },
+        "broad-topic": {
+          "samples": 5,
+          "p50_ms": 791.2069779995363,
+          "p95_ms": 919.9941100014257,
+          "max_ms": 919.9941100014257,
+          "percentile_method": "nearest rank"
+        },
+        "person": {
+          "samples": 5,
+          "p50_ms": 42.60152200004086,
+          "p95_ms": 54.459211001812946,
+          "max_ms": 54.459211001812946,
+          "percentile_method": "nearest rank"
+        },
+        "event": {
+          "samples": 5,
+          "p50_ms": 55.61118900368456,
+          "p95_ms": 140.8268049999606,
+          "max_ms": 140.8268049999606,
+          "percentile_method": "nearest rank"
+        },
+        "time": {
+          "samples": 5,
+          "p50_ms": 101.22368700103834,
+          "p95_ms": 246.19651600369252,
+          "max_ms": 246.19651600369252,
+          "percentile_method": "nearest rank"
+        },
+        "other-actor": {
+          "samples": 5,
+          "p50_ms": 334.1156210008194,
+          "p95_ms": 383.1700439986889,
+          "max_ms": 383.1700439986889,
+          "percentile_method": "nearest rank"
+        },
+        "history": {
+          "samples": 5,
+          "p50_ms": 30.810121999820694,
+          "p95_ms": 46.24584300472634,
+          "max_ms": 46.24584300472634,
+          "percentile_method": "nearest rank"
+        }
+      },
+      "records": [
+        {
+          "case": "m4b-wide",
+          "ms": 882.9020669945749,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 111.50534199987305,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 75.18141499895137,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 43.23001699958695,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "broad-topic",
+          "ms": 791.2069779995363,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "person",
+          "ms": 41.847706997941714,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "event",
+          "ms": 140.8268049999606,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "time",
+          "ms": 246.19651600369252,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "other-actor",
+          "ms": 383.1700439986889,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "history",
+          "ms": 46.24584300472634,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 787.9435180002474,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 40.582814006484114,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 37.156669997784775,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 43.57595699548256,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "broad-topic",
+          "ms": 919.9941100014257,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "person",
+          "ms": 45.53331100032665,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "event",
+          "ms": 55.61118900368456,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "time",
+          "ms": 101.22368700103834,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "other-actor",
+          "ms": 334.1156210008194,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "history",
+          "ms": 29.615865998493973,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 771.2043659994379,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 40.00032800104236,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 86.15665400429862,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 49.03910699795233,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "broad-topic",
+          "ms": 714.6767280064523,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "person",
+          "ms": 27.87072100181831,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "event",
+          "ms": 57.31788199773291,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "time",
+          "ms": 120.24162700254237,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "other-actor",
+          "ms": 356.13790299976245,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "history",
+          "ms": 30.810121999820694,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 811.909480005852,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 54.47582700435305,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 33.83504299563356,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 60.34448599530151,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "broad-topic",
+          "ms": 799.2156530017382,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "person",
+          "ms": 42.60152200004086,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "event",
+          "ms": 42.883766000159085,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "time",
+          "ms": 100.95293899939861,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "other-actor",
+          "ms": 329.3818789970828,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "history",
+          "ms": 32.282578002195805,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 805.3064159976202,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 70.60750599339372,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 33.041320006304886,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 46.56219000025885,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "broad-topic",
+          "ms": 726.5047330001835,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "person",
+          "ms": 54.459211001812946,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "event",
+          "ms": 41.85512899857713,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "time",
+          "ms": 92.99175199703313,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "other-actor",
+          "ms": 326.89075999951456,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "history",
+          "ms": 29.45987700513797,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        }
+      ],
+      "concurrent_four": {
+        "samples": 4,
+        "p50_ms": 1469.1113640001277,
+        "p95_ms": 1545.9400399995502,
+        "max_ms": 1545.9400399995502,
+        "percentile_method": "nearest rank"
+      },
+      "peak_process_rss_kib": 1223156,
+      "all_bindings_equal": true,
+      "all_memory_bindings_equal": true
+    },
+    {
+      "variant": "mmap512_cache64",
+      "settings": {
+        "mmap_size": 536870912,
+        "cache_size": -65536
+      },
+      "overall": {
+        "samples": 50,
+        "p50_ms": 36.337325000204146,
+        "p95_ms": 770.7404249958927,
+        "max_ms": 824.3437729979632,
+        "percentile_method": "nearest rank"
+      },
+      "per_case": {
+        "m4b-wide": {
+          "samples": 5,
+          "p50_ms": 744.0373999997973,
+          "p95_ms": 812.4112720033736,
+          "max_ms": 812.4112720033736,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-slot": {
+          "samples": 5,
+          "p50_ms": 28.818584003602155,
+          "p95_ms": 46.72044399922015,
+          "max_ms": 46.72044399922015,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-sparse": {
+          "samples": 5,
+          "p50_ms": 28.514942001493182,
+          "p95_ms": 33.47771699918667,
+          "max_ms": 33.47771699918667,
+          "percentile_method": "nearest rank"
+        },
+        "m4b-empty": {
+          "samples": 5,
+          "p50_ms": 35.487565997755155,
+          "p95_ms": 61.71277300018119,
+          "max_ms": 61.71277300018119,
+          "percentile_method": "nearest rank"
+        },
+        "broad-topic": {
+          "samples": 5,
+          "p50_ms": 762.2907389959437,
+          "p95_ms": 824.3437729979632,
+          "max_ms": 824.3437729979632,
+          "percentile_method": "nearest rank"
+        },
+        "person": {
+          "samples": 5,
+          "p50_ms": 32.28053700149758,
+          "p95_ms": 32.492085003468674,
+          "max_ms": 32.492085003468674,
+          "percentile_method": "nearest rank"
+        },
+        "event": {
+          "samples": 5,
+          "p50_ms": 32.842956999957096,
+          "p95_ms": 37.58672399999341,
+          "max_ms": 37.58672399999341,
+          "percentile_method": "nearest rank"
+        },
+        "time": {
+          "samples": 5,
+          "p50_ms": 76.7188919999171,
+          "p95_ms": 86.31414199771825,
+          "max_ms": 86.31414199771825,
+          "percentile_method": "nearest rank"
+        },
+        "other-actor": {
+          "samples": 5,
+          "p50_ms": 311.5059259944246,
+          "p95_ms": 324.02774700312875,
+          "max_ms": 324.02774700312875,
+          "percentile_method": "nearest rank"
+        },
+        "history": {
+          "samples": 5,
+          "p50_ms": 33.15066100185504,
+          "p95_ms": 38.856954997754656,
+          "max_ms": 38.856954997754656,
+          "percentile_method": "nearest rank"
+        }
+      },
+      "records": [
+        {
+          "case": "m4b-wide",
+          "ms": 679.9721579955076,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 46.72044399922015,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 28.337974996247794,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 34.213374005048536,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "broad-topic",
+          "ms": 703.5443240019958,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "person",
+          "ms": 29.837365997082088,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "event",
+          "ms": 31.806714003323577,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "time",
+          "ms": 71.361683003488,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "other-actor",
+          "ms": 287.9678649987909,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "history",
+          "ms": 30.91683999809902,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 0
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 744.0373999997973,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 27.468222004245035,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 25.39059599803295,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 61.71277300018119,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "broad-topic",
+          "ms": 770.7404249958927,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "person",
+          "ms": 32.31111200148007,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "event",
+          "ms": 37.58672399999341,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "time",
+          "ms": 86.31414199771825,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "other-actor",
+          "ms": 324.02774700312875,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "history",
+          "ms": 36.85267499531619,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 1
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 812.4112720033736,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 28.818584003602155,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 33.47771699918667,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 35.487565997755155,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "broad-topic",
+          "ms": 824.3437729979632,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "person",
+          "ms": 30.27977099554846,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "event",
+          "ms": 32.842956999957096,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "time",
+          "ms": 76.7188919999171,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "other-actor",
+          "ms": 314.340518998506,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "history",
+          "ms": 38.856954997754656,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 2
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 729.4321239969577,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 28.268159003346227,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 28.514942001493182,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 36.337325000204146,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "broad-topic",
+          "ms": 695.0554069990176,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "person",
+          "ms": 32.492085003468674,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "event",
+          "ms": 31.36742700007744,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "time",
+          "ms": 74.71647000056691,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "other-actor",
+          "ms": 299.80561599950306,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "history",
+          "ms": 33.15066100185504,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 3
+        },
+        {
+          "case": "m4b-wide",
+          "ms": 757.4440970056457,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-slot",
+          "ms": 31.70933300134493,
+          "facts": 1,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-sparse",
+          "ms": 28.8483879994601,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "m4b-empty",
+          "ms": 32.46251499513164,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "broad-topic",
+          "ms": 762.2907389959437,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "person",
+          "ms": 32.28053700149758,
+          "facts": 0,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "event",
+          "ms": 34.52909899351653,
+          "facts": 3,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "time",
+          "ms": 78.59213099436602,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "other-actor",
+          "ms": 311.5059259944246,
+          "facts": 6,
+          "history_messages": 0,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        },
+        {
+          "case": "history",
+          "ms": 32.99492600490339,
+          "facts": 1,
+          "history_messages": 8,
+          "exact_reference_equal": true,
+          "memory_binding_equal": true,
+          "repeat": 4
+        }
+      ],
+      "concurrent_four": {
+        "samples": 4,
+        "p50_ms": 743.5802460022387,
+        "p95_ms": 781.3535910026985,
+        "max_ms": 781.3535910026985,
+        "percentile_method": "nearest rank"
+      },
+      "peak_process_rss_kib": 1346232,
+      "all_bindings_equal": true,
+      "all_memory_bindings_equal": true
+    }
+  ],
+  "stage_profiles": [
+    {
+      "stage": "history_with_D2",
+      "instrumented_ms": 26.301126003090758,
+      "status": "legacy",
+      "count": 8,
+      "sql_calls": {
+        "other": 44,
+        "fts_recall": 1,
+        "slot_recall": 1,
+        "dialogue_and_reads": 37,
+        "source_events": 40,
+        "identity_lookup": 19,
+        "exact_versions": 40,
+        "source_closure": 4,
+        "evidence_associations": 18
+      },
+      "inclusive_execute_ms": {
+        "other": 0.26765002257889137,
+        "fts_recall": 0.9047710045706481,
+        "slot_recall": 17.225834002601914,
+        "source_events": 0.180410010216292,
+        "dialogue_and_reads": 1.958124979864806,
+        "identity_lookup": 0.08793101005721837,
+        "exact_versions": 0.29397600155789405,
+        "source_closure": 0.2989610002259724,
+        "evidence_associations": 0.23906999558676034
+      },
+      "plans": {
+        "WITH hits AS MATERIALIZED (SELECT memory_id,bm25(memory_fts) AS score FROM memory_fts WHERE memory_fts MATCH ?) SELECT m.* FROM hits CROSS JOIN memories m ON m.id=hits.memory_id WHERE m.owner=? AND m.scope IN (?,?)\n                AND m.epistemic IN ('reported','observed') AND (CASE WHEN EXISTS (\n        SELECT 1 FROM memory_v2_meta v\n        JOIN memory_revisions r ON r.id=v.current_revision_id AND r.memory_id=m.id\n        JOIN memory_revision_provenance p ON p.revision_id=r.id\n        JOIN events e ON e.id=m.source_event\n        JOIN runs run ON run.id=e.run_id\n        WHERE v.memory_id=m.id AND r.status='current'\n          AND m.epistemic IN ('reported','observed')\n          AND r.owner_snapshot IS m.owner\n          AND r.origin_scope_snapshot IS m.origin_scope\n          AND r.content IS m.content AND r.evidence IS m.evidence\n          AND r.source_event IS m.source_event\n          AND r.epistemic IS m.epistemic AND r.confidence IS m.confidence\n          AND r.scope_at_capture IN (m.origin_scope,'@shared')\n          AND e.actor=m.owner AND e.scope=m.origin_scope\n          AND (e.status='generated' OR (e.status='processing' AND run.stopped_at IS NULL\n            AND NOT EXISTS (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))\n          AND p.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n          AND NOT (m.kind='context' AND substr(m.key,1,7) IN ('vision:','speech:'))\n          AND NOT EXISTS (SELECT 1 FROM memory_links l WHERE l.derived_id=m.id)\n        ) THEN lab_leaf_ok(m.id) ELSE recall_visible(m.id) END)\n                AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local\n                  WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind\n                    AND local.key=m.key AND (CASE WHEN EXISTS (\n        SELECT 1 FROM memory_v2_meta v\n        JOIN memory_revisions r ON r.id=v.current_revision_id AND r.memory_id=local.id\n        JOIN memory_revision_provenance p ON p.revision_id=r.id\n        JOIN events e ON e.id=local.source_event\n        JOIN runs run ON run.id=e.run_id\n        WHERE v.memory_id=local.id AND r.status='current'\n          AND local.epistemic IN ('reported','observed')\n          AND r.owner_snapshot IS local.owner\n          AND r.origin_scope_snapshot IS local.origin_scope\n          AND r.content IS local.content AND r.evidence IS local.evidence\n          AND r.source_event IS local.source_event\n          AND r.epistemic IS local.epistemic AND r.confidence IS local.confidence\n          AND r.scope_at_capture IN (local.origin_scope,'@shared')\n          AND e.actor=local.owner AND e.scope=local.origin_scope\n          AND (e.status='generated' OR (e.status='processing' AND run.stopped_at IS NULL\n            AND NOT EXISTS (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))\n          AND p.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n          AND NOT (local.kind='context' AND substr(local.key,1,7) IN ('vision:','speech:'))\n          AND NOT EXISTS (SELECT 1 FROM memory_links l WHERE l.derived_id=local.id)\n        ) THEN lab_leaf_ok(local.id) ELSE recall_visible(local.id) END))) ORDER BY hits.score, m.updated_at DESC LIMIT ?": [
+          [
+            3,
+            0,
+            0,
+            "MATERIALIZE hits"
+          ],
+          [
+            6,
+            3,
+            156,
+            "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+          ],
+          [
+            25,
+            0,
+            118,
+            "SCAN hits"
+          ],
+          [
+            27,
+            0,
+            46,
+            "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+          ],
+          [
+            42,
+            0,
+            0,
+            "CORRELATED SCALAR SUBQUERY 4"
+          ],
+          [
+            73,
+            42,
+            45,
+            "SEARCH r USING INDEX memory_revision_current (memory_id=?)"
+          ],
+          [
+            111,
+            42,
+            0,
+            "CORRELATED SCALAR SUBQUERY 3"
+          ],
+          [
+            115,
+            111,
+            56,
+            "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+          ],
+          [
+            125,
+            42,
+            46,
+            "SEARCH e USING INDEX sqlite_autoindex_events_1 (id=?)"
+          ],
+          [
+            140,
+            42,
+            46,
+            "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+          ],
+          [
+            175,
+            42,
+            46,
+            "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+          ],
+          [
+            187,
+            42,
+            47,
+            "SEARCH run USING INDEX sqlite_autoindex_runs_1 (id=?)"
+          ],
+          [
+            199,
+            42,
+            0,
+            "CORRELATED SCALAR SUBQUERY 2"
+          ],
+          [
+            203,
+            199,
+            33,
+            "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            227,
+            0,
+            0,
+            "CORRELATED SCALAR SUBQUERY 8"
+          ],
+          [
+            232,
+            227,
+            47,
+            "SEARCH local USING INDEX sqlite_autoindex_memories_2 (owner=? AND scope=? AND kind=? AND key=?)"
+          ],
+          [
+            244,
+            227,
+            0,
+            "CORRELATED SCALAR SUBQUERY 7"
+          ],
+          [
+            275,
+            244,
+            45,
+            "SEARCH r USING INDEX memory_revision_current (memory_id=?)"
+          ],
+          [
+            312,
+            244,
+            0,
+            "CORRELATED SCALAR SUBQUERY 6"
+          ],
+          [
+            316,
+            312,
+            56,
+            "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+          ],
+          [
+            326,
+            244,
+            46,
+            "SEARCH e USING INDEX sqlite_autoindex_events_1 (id=?)"
+          ],
+          [
+            340,
+            244,
+            46,
+            "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+          ],
+          [
+            375,
+            244,
+            46,
+            "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+          ],
+          [
+            387,
+            244,
+            47,
+            "SEARCH run USING INDEX sqlite_autoindex_runs_1 (id=?)"
+          ],
+          [
+            399,
+            244,
+            0,
+            "CORRELATED SCALAR SUBQUERY 5"
+          ],
+          [
+            403,
+            399,
+            33,
+            "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            452,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "WITH keyed AS MATERIALIZED (SELECT m.* FROM memories m WHERE (instr(m.key,?)>0) ) SELECT m.* FROM keyed m WHERE m.owner=? AND m.scope IN (?,?)\n                AND m.epistemic IN ('reported','observed') AND (CASE WHEN EXISTS (\n        SELECT 1 FROM memory_v2_meta v\n        JOIN memory_revisions r ON r.id=v.current_revision_id AND r.memory_id=m.id\n        JOIN memory_revision_provenance p ON p.revision_id=r.id\n        JOIN events e ON e.id=m.source_event\n        JOIN runs run ON run.id=e.run_id\n        WHERE v.memory_id=m.id AND r.status='current'\n          AND m.epistemic IN ('reported','observed')\n          AND r.owner_snapshot IS m.owner\n          AND r.origin_scope_snapshot IS m.origin_scope\n          AND r.content IS m.content AND r.evidence IS m.evidence\n          AND r.source_event IS m.source_event\n          AND r.epistemic IS m.epistemic AND r.confidence IS m.confidence\n          AND r.scope_at_capture IN (m.origin_scope,'@shared')\n          AND e.actor=m.owner AND e.scope=m.origin_scope\n          AND (e.status='generated' OR (e.status='processing' AND run.stopped_at IS NULL\n            AND NOT EXISTS (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))\n          AND p.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n          AND NOT (m.kind='context' AND substr(m.key,1,7) IN ('vision:','speech:'))\n          AND NOT EXISTS (SELECT 1 FROM memory_links l WHERE l.derived_id=m.id)\n        ) THEN lab_leaf_ok(m.id) ELSE recall_visible(m.id) END)\n                AND NOT (m.scope=? AND EXISTS(SELECT 1 FROM memories local\n                  WHERE local.owner=m.owner AND local.scope=? AND local.kind=m.kind\n                    AND local.key=m.key AND (CASE WHEN EXISTS (\n        SELECT 1 FROM memory_v2_meta v\n        JOIN memory_revisions r ON r.id=v.current_revision_id AND r.memory_id=local.id\n        JOIN memory_revision_provenance p ON p.revision_id=r.id\n        JOIN events e ON e.id=local.source_event\n        JOIN runs run ON run.id=e.run_id\n        WHERE v.memory_id=local.id AND r.status='current'\n          AND local.epistemic IN ('reported','observed')\n          AND r.owner_snapshot IS local.owner\n          AND r.origin_scope_snapshot IS local.origin_scope\n          AND r.content IS local.content AND r.evidence IS local.evidence\n          AND r.source_event IS local.source_event\n          AND r.epistemic IS local.epistemic AND r.confidence IS local.confidence\n          AND r.scope_at_capture IN (local.origin_scope,'@shared')\n          AND e.actor=local.owner AND e.scope=local.origin_scope\n          AND (e.status='generated' OR (e.status='processing' AND run.stopped_at IS NULL\n            AND NOT EXISTS (SELECT 1 FROM runtime_state rt WHERE rt.id=1 AND rt.run_id!=e.run_id)))\n          AND p.writer NOT IN ('memory.summarize','memory.claim_confirmation','memory.evidence_reassessment')\n          AND NOT (local.kind='context' AND substr(local.key,1,7) IN ('vision:','speech:'))\n          AND NOT EXISTS (SELECT 1 FROM memory_links l WHERE l.derived_id=local.id)\n        ) THEN lab_leaf_ok(local.id) ELSE recall_visible(local.id) END))) ORDER BY m.updated_at DESC,m.id LIMIT ?": [
+          [
+            3,
+            0,
+            0,
+            "MATERIALIZE keyed"
+          ],
+          [
+            6,
+            3,
+            216,
+            "SCAN m"
+          ],
+          [
+            35,
+            0,
+            215,
+            "SCAN m"
+          ],
+          [
+            46,
+            0,
+            0,
+            "CORRELATED SCALAR SUBQUERY 4"
+          ],
+          [
+            77,
+            46,
+            45,
+            "SEARCH r USING INDEX memory_revision_current (memory_id=?)"
+          ],
+          [
+            115,
+            46,
+            0,
+            "CORRELATED SCALAR SUBQUERY 3"
+          ],
+          [
+            119,
+            115,
+            56,
+            "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+          ],
+          [
+            129,
+            46,
+            46,
+            "SEARCH e USING INDEX sqlite_autoindex_events_1 (id=?)"
+          ],
+          [
+            144,
+            46,
+            46,
+            "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+          ],
+          [
+            179,
+            46,
+            46,
+            "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+          ],
+          [
+            191,
+            46,
+            47,
+            "SEARCH run USING INDEX sqlite_autoindex_runs_1 (id=?)"
+          ],
+          [
+            203,
+            46,
+            0,
+            "CORRELATED SCALAR SUBQUERY 2"
+          ],
+          [
+            207,
+            203,
+            33,
+            "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            231,
+            0,
+            0,
+            "CORRELATED SCALAR SUBQUERY 8"
+          ],
+          [
+            236,
+            231,
+            47,
+            "SEARCH local USING INDEX sqlite_autoindex_memories_2 (owner=? AND scope=? AND kind=? AND key=?)"
+          ],
+          [
+            251,
+            231,
+            0,
+            "CORRELATED SCALAR SUBQUERY 7"
+          ],
+          [
+            282,
+            251,
+            45,
+            "SEARCH r USING INDEX memory_revision_current (memory_id=?)"
+          ],
+          [
+            319,
+            251,
+            0,
+            "CORRELATED SCALAR SUBQUERY 6"
+          ],
+          [
+            323,
+            319,
+            56,
+            "SEARCH l USING COVERING INDEX lab_links_derived (derived_id=?)"
+          ],
+          [
+            333,
+            251,
+            46,
+            "SEARCH e USING INDEX sqlite_autoindex_events_1 (id=?)"
+          ],
+          [
+            347,
+            251,
+            46,
+            "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+          ],
+          [
+            382,
+            251,
+            46,
+            "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+          ],
+          [
+            394,
+            251,
+            47,
+            "SEARCH run USING INDEX sqlite_autoindex_runs_1 (id=?)"
+          ],
+          [
+            406,
+            251,
+            0,
+            "CORRELATED SCALAR SUBQUERY 5"
+          ],
+          [
+            410,
+            406,
+            33,
+            "SEARCH rt USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          [
+            458,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ]
+      }
+    },
+    {
+      "stage": "typed_episode_candidates",
+      "instrumented_ms": 94.83550699951593,
+      "status": "budget_exhausted",
+      "count": 0,
+      "sql_calls": {
+        "other": 17,
+        "source_events": 12,
+        "identity_lookup": 4,
+        "exact_versions": 8,
+        "source_closure": 4,
+        "evidence_associations": 3
+      },
+      "inclusive_execute_ms": {
+        "other": 85.40677098062588,
+        "source_events": 0.10387799557065591,
+        "identity_lookup": 0.051245988288428634,
+        "exact_versions": 0.14826298138359562,
+        "source_closure": 0.0860779982758686,
+        "evidence_associations": 0.02410599699942395
+      },
+      "plans": {}
+    },
+    {
+      "stage": "typed_time_candidates",
+      "instrumented_ms": 291.5853840022464,
+      "status": "budget_exhausted",
+      "count": 0,
+      "sql_calls": {
+        "other": 9,
+        "source_events": 1,
+        "exact_versions": 1
+      },
+      "inclusive_execute_ms": {
+        "other": 0.11799799540312961,
+        "source_events": 0.04311499651521444,
+        "exact_versions": 288.6573350042454
+      },
+      "plans": {}
+    },
+    {
+      "stage": "typed_person_rank",
+      "instrumented_ms": 13.275630997668486,
+      "status": "available",
+      "count": 1,
+      "sql_calls": {
+        "other": 20,
+        "source_events": 6,
+        "identity_lookup": 2,
+        "exact_versions": 6,
+        "source_closure": 6,
+        "evidence_associations": 2
+      },
+      "inclusive_execute_ms": {
+        "other": 0.9010729918372817,
+        "source_events": 0.17272000695811585,
+        "identity_lookup": 0.04422599886311218,
+        "exact_versions": 2.089102992613334,
+        "source_closure": 1.0159199955523945,
+        "evidence_associations": 0.09831699571805075
+      },
+      "plans": {}
+    }
+  ],
+  "source_manifest": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/context_codec.py": "6ab2e284fba020cb9b9698989993602dbb3b810561a6b904b705cb887b51d913",
+    "nianqing/dependency_impact.py": "4630a48edc999e6b53466ebac76223516c2a9bc170b36c28cc888564a4282eca",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "1e467e0042f3aa86aeb0efcef53c67d7c0ec2afb90ae1013c389681359312f8e",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "2d655a8612872ef4d5f4cccbb11430175d10c5243d41b39f9860f39be622c2e7",
+    "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_context.py": "6227b66666852a53816ad2a01c89a1b0fcba96ec27d951ab13c0b5bd7f28b3be",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory_fusion.py": "3f10e72175d2da08eade5d1113a798cb6e30800abdea0761b3578d39d5ae38a5",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "1a7b4dd29d3801c9a3186bbd721d0ccd04a8a001692514bdb28573d1058f8526",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "experiments/memory_m4b2/performance.py": "1d1974e2f57c50ee3cff7c464bb91b57f89be74012fc486fceb840885f47655e",
+    "experiments/memory_m4b2/sql_lab.py": "4ef517b46611ad1d93d9a23dd6f489583d9df45d502ae6b5afd44a64ee69bf15",
+    "experiments/memory_lifecycle_m4b/storage_probe.py": "a316876074625d2761e63fbdba755e53103c666a8383c58847e58225f50c3e51",
+    "experiments/memory_lifecycle_m4b/spec.json": "458f2c015b39569e487bfdd4277b39f71f22f83eecb4a57a5970aa32c01febf7",
+    "experiments/memory_lifecycle_m4a/model.py": "ee9d710358fad398a94064fb31148112e9231076d20c221936ba957c3dc14427",
+    "scripts/benchmark_memory_ranking_scale.py": "7b3040047a87c0b2fbbfe186e5445c82feae513c1a0775dfde927d2f94af63eb",
+    "scripts/benchmark_memory_candidates.py": "5baab19e726b66445984432d956329628a3c1f9e08b67a61448515b78310e873",
+    "experiments/memory_m4b2/memory_tuning.py": "65317fdadd66d1688016a23f4703dc39e2b8788f4beb70b4db49dada3195960a"
+  },
+  "note": "Repeated temporary mmap/cache ablation; process RSS peak is cumulative, not per-arm isolated allocation. No result/ACL/version/limit changes. mmap capacities depend on build/OS and are not Windows qualification."
+}
