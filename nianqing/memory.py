@@ -851,6 +851,8 @@ class MemoryStore:
         run_id=None,
         fuse=None,
         rank=False,
+        compact=False,
+        compress=True,
     ) -> DialogueContext:
         def fusion_enabled():
             return (
@@ -872,14 +874,36 @@ class MemoryStore:
             # consuming the bounded pool before the fusion admission check.
             legacy_prompt = " ".join((await asyncio.to_thread(analyse, prompt)).search_terms)
         result = await asyncio.to_thread(
-            self._prepare, owner, scope, legacy_prompt, limit, turns, chars, include_speech
+            self._prepare,
+            owner,
+            scope,
+            legacy_prompt,
+            0 if enabled and compact else limit,
+            turns,
+            chars,
+            include_speech,
         )
         if not await self.context_valid(owner, scope, result) or enabled != fusion_enabled():
             raise MemoryContextChanged
         if enabled:
             from .memory_fusion import prepare
 
-            if rank:
+            if compact:
+                result = await prepare(
+                    self,
+                    owner,
+                    scope,
+                    prompt,
+                    result,
+                    limit,
+                    request_event,
+                    run_id,
+                    rank=rank,
+                    compact=True,
+                    history_ceiling=chars,
+                    compress=compress,
+                )
+            elif rank:
                 result = await prepare(
                     self, owner, scope, prompt, result, limit, request_event, run_id, rank=True
                 )
@@ -931,7 +955,7 @@ class MemoryStore:
         if state.get("fusion"):
             from .memory_fusion import valid
 
-            return valid(conn, self, owner, scope, state["fusion"])
+            return valid(conn, self, owner, scope, state["fusion"], context=context)
         return True
 
     def _check_context(self, owner, scope, context):

@@ -218,6 +218,12 @@ def plan(
                     for destination, source in zip(refs, parsed[:3], strict=True):
                         destination.update(source)
                     complete = complete and parsed[3]
+                elif isinstance(value, dict) and set(value) == {"context_v1"}:
+                    from .memory_context import stored_manifest_valid
+
+                    complete = complete and stored_manifest_valid(
+                        conn, event_id, value["context_v1"]
+                    )
                 else:
                     complete = False
         except (TypeError, ValueError):

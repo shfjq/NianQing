@@ -150,7 +150,7 @@ def evidence_bindings(view):
     return {"edges": [edges[k] for k in sorted(edges)], "sources": values}
 
 
-def projection(conn, owner, scope, settings, plan, *, ranking_episodes=None):
+def projection(conn, owner, scope, settings, plan, *, ranking_episodes=None, allow_history=False):
     budget = Budget()
     if ranking_episodes is None:
         view = CandidateView(conn, owner, scope, settings, budget)
@@ -167,8 +167,11 @@ def projection(conn, owner, scope, settings, plan, *, ranking_episodes=None):
         for identifier, revision_id, reasons in plan:
             budget.check()
             row, head = view.memory(identifier), view.head(identifier)
-            if row is None or head is None or head["id"] != revision_id:
+            historical = bool(head is not None and head["id"] != revision_id)
+            if row is None or head is None or (historical and not allow_history):
                 raise ValueError("Candidate version is no longer current")
+            if historical and not view.history_visible(revision_id):
+                raise ValueError("Historical candidate is no longer accessible")
             snapshot = current.snapshot(identifier)
             if snapshot is None:
                 continue  # No generic upload permission for media or its descendants.
@@ -281,12 +284,17 @@ def projection(conn, owner, scope, settings, plan, *, ranking_episodes=None):
         conn.set_progress_handler(None, 0)
 
 
-def valid(conn, store, owner, scope, state):
+def valid(conn, store, owner, scope, state, *, context=None):
     if not trusted_request(conn, owner, scope, state["request_event"], state["run_id"]):
         return False
     if state["signature"] is None:
         return True
     try:
+        if state.get("context_v1"):
+            from .memory_context import valid as valid_context
+
+            if context is None or not valid_context(conn, context, state):
+                return False
         return (
             projection(
                 conn,
@@ -295,6 +303,7 @@ def valid(conn, store, owner, scope, state):
                 store.settings,
                 state["plan"],
                 ranking_episodes=state.get("ranking_episodes"),
+                allow_history=state.get("allow_history", False),
             )[3]
             == state["signature"]
         )
@@ -339,6 +348,9 @@ def assemble(
     run_id,
     episode_ids=(),
     ranked=False,
+    compact=False,
+    history_ceiling=8000,
+    compress=True,
 ):
     conn = store.store._connect()
     try:
@@ -376,7 +388,11 @@ def assemble(
             reasons = item["relevance_sources"]
             if (
                 not reasons
-                or not set(reasons) <= {"keyword", "person", "event", "time"}
+                or not set(reasons)
+                <= (
+                    {"keyword", "person", "event", "time"}
+                    | ({"history_keyword"} if compact else set())
+                )
                 or key in supplied
             ):
                 raise ValueError("Invalid candidate contract")
@@ -385,9 +401,20 @@ def assemble(
             row = conn.execute("SELECT * FROM memories WHERE id=?", (key[0],)).fetchone()
             if row is None:
                 raise ValueError("Missing candidate")
-            if not structured and not admission(row):
-                del plan[key]
-        if not structured:
+            if not structured:
+                if compact and not item["is_current"]:
+                    revision = conn.execute(
+                        "SELECT content,evidence FROM memory_revisions WHERE id=?", (key[1],)
+                    ).fetchone()
+                    admitted = (
+                        revision is not None
+                        and assess(query, {**dict(row), **dict(revision)}).level == "explicit"
+                    )
+                else:
+                    admitted = admission(row)
+                if not admitted:
+                    del plan[key]
+        if not structured and not compact:
             view = RecallView(conn, owner, scope, store.settings)
             for row in context.memories:
                 if not admission(row):
@@ -404,6 +431,7 @@ def assemble(
             store.settings,
             frozen_plan,
             ranking_episodes=tuple(episode_ids) if ranked else None,
+            allow_history=compact,
         )
         for item in items:
             original = supplied.get((item["memory_id"], item["revision_id"]))
@@ -434,6 +462,28 @@ def assemble(
                 limited.append(item)
             items = limited
             events = [event for event in events if event["episode_id"] in episode_ids]
+        if compact:
+            from .memory_context import assemble as assemble_context
+
+            return assemble_context(
+                store,
+                conn,
+                owner,
+                scope,
+                prompt,
+                context,
+                items,
+                frozen_plan,
+                signature,
+                request_event=request_event,
+                run_id=run_id,
+                episode_ids=episode_ids,
+                ranked=ranked,
+                limit=limit,
+                history_ceiling=history_ceiling,
+                upstream_truncated=report["truncated"],
+                compress=compress,
+            )
         maximum = getattr(store.settings, "memory_fusion_max_chars", 4000)
         payload = {
             "facts": [],
@@ -539,7 +589,19 @@ def assemble(
 
 
 async def prepare(
-    store, owner, scope, prompt, context, limit, request_event, run_id, *, rank=False
+    store,
+    owner,
+    scope,
+    prompt,
+    context,
+    limit,
+    request_event,
+    run_id,
+    *,
+    rank=False,
+    compact=False,
+    history_ceiling=8000,
+    compress=True,
 ):
     from .memory import MemoryContextChanged
 
@@ -551,6 +613,11 @@ async def prepare(
             # Keep question intent for the ranker. The old route's extracted
             # selectors remain trusted and retain their original validation.
             spec["query"] = prompt[:256]
+        if compact:
+            from .memory_context import needs_for
+
+            if "history" in needs_for(prompt):
+                spec["include_history"] = True
         # Bound the new await as well as the underlying SQL work. A cancelled
         # to_thread search may finish later; it is read-only and its result is
         # discarded. Assembly mutates the prompt, so it is not cancelled here.
@@ -577,6 +644,9 @@ async def prepare(
             run_id,
             spec.get("episode_ids", ()),
             rank,
+            compact,
+            history_ceiling,
+            compress,
         )
     except asyncio.CancelledError:
         raise

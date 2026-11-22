@@ -1,0 +1,377 @@
+{
+  "format": "m3c-gold-v1",
+  "annotation_origin": "Explicit synthetic expectations written by the development Agent before M3-C benchmark outputs; not independent human annotation or real user data.",
+  "seed": 373703,
+  "identities": {
+    "owner": "qq:m3c-owner",
+    "other": "qq:m3c-other",
+    "private": "private:m3c-owner",
+    "group": "group:m3c-room",
+    "other_private": "private:m3c-other",
+    "contact_a": "qq:m3c-a",
+    "contact_b": "qq:m3c-b"
+  },
+  "facts": [
+    {
+      "alias": "note0",
+      "kind": "knowledge",
+      "key": "observation:0",
+      "content": "我保存苍岚星图的第0条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note1",
+      "kind": "knowledge",
+      "key": "observation:1",
+      "content": "我保存苍岚星图的第1条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note2",
+      "kind": "knowledge",
+      "key": "observation:2",
+      "content": "我保存苍岚星图的第2条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note3",
+      "kind": "knowledge",
+      "key": "observation:3",
+      "content": "我保存苍岚星图的第3条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note4",
+      "kind": "knowledge",
+      "key": "observation:4",
+      "content": "我保存苍岚星图的第4条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note5",
+      "kind": "knowledge",
+      "key": "observation:5",
+      "content": "我保存苍岚星图的第5条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note6",
+      "kind": "knowledge",
+      "key": "observation:6",
+      "content": "我保存苍岚星图的第6条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note7",
+      "kind": "knowledge",
+      "key": "observation:7",
+      "content": "我保存苍岚星图的第7条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note8",
+      "kind": "knowledge",
+      "key": "observation:8",
+      "content": "我保存苍岚星图的第8条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note9",
+      "kind": "knowledge",
+      "key": "observation:9",
+      "content": "我保存苍岚星图的第9条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note10",
+      "kind": "knowledge",
+      "key": "observation:10",
+      "content": "我保存苍岚星图的第10条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "note11",
+      "kind": "knowledge",
+      "key": "observation:11",
+      "content": "我保存苍岚星图的第11条观察。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。"
+    },
+    {
+      "alias": "promise",
+      "kind": "relationship",
+      "key": "promise:stars",
+      "content": "我和你约定周五一起整理苍岚星图。"
+    },
+    {
+      "alias": "person",
+      "kind": "person",
+      "key": "name",
+      "content": "我叫林澈。"
+    },
+    {
+      "alias": "preference_old",
+      "key": "preference:饮品",
+      "content": "我喜欢红茶。"
+    },
+    {
+      "alias": "preference_now",
+      "key": "preference:饮品",
+      "content": "我现在喜欢绿茶。"
+    },
+    {
+      "alias": "opinion_old",
+      "key": "view:stars",
+      "content": "我认为苍岚星图适合观测。"
+    },
+    {
+      "alias": "opinion_now",
+      "key": "view:stars",
+      "content": "我改变了观点，我现在认为苍岚星图不适合观测。"
+    },
+    {
+      "alias": "negative",
+      "kind": "knowledge",
+      "key": "negative",
+      "content": "我收藏南湾观测资料。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。这些内容来自本人的直接陈述，保留原来的时间和人物信息。但我没有承诺购买，也没有答应付款。"
+    },
+    {
+      "alias": "claim",
+      "key": "claim:intent",
+      "content": "我可能准备参加青鹭讲座。",
+      "claim": true
+    },
+    {
+      "alias": "revoked",
+      "key": "revoked",
+      "content": "我收藏赤杉数据手册。",
+      "revoke_source": true
+    },
+    {
+      "alias": "deleted",
+      "key": "deleted",
+      "content": "我收藏已经删除的墨兰密码册。",
+      "delete": true
+    },
+    {
+      "alias": "group",
+      "key": "group",
+      "content": "我保存银舟群内置顶提示。",
+      "scope": "group"
+    },
+    {
+      "alias": "private",
+      "key": "private",
+      "content": "我保存白塔私人钥匙提示。"
+    },
+    {
+      "alias": "other",
+      "key": "other",
+      "content": "我保存另一个人的银舟私人安排。",
+      "owner": "other",
+      "scope": "other_private"
+    },
+    {
+      "alias": "relationship",
+      "kind": "relationship",
+      "key": "friends:stars",
+      "content": "我和小林一起完成了苍岚星图整理。",
+      "people": [
+        "contact_a",
+        "contact_b"
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "query": "苍岚星图",
+      "expected": [
+        "note0",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7",
+        "note8",
+        "note9",
+        "note10",
+        "note11"
+      ],
+      "budget": 4000
+    },
+    {
+      "id": "q02",
+      "query": "苍岚星图",
+      "expected": [
+        "note0",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7",
+        "note8",
+        "note9",
+        "note10",
+        "note11"
+      ],
+      "budget": 12000
+    },
+    {
+      "id": "q03",
+      "query": "苍岚星图的约定",
+      "expected": [
+        "promise"
+      ],
+      "limit": 3
+    },
+    {
+      "id": "q04",
+      "query": "我的名字是什么？",
+      "expected": [
+        "person"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "我现在喜欢什么饮品？",
+      "expected": [
+        "preference_now"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "我以前喜欢红茶的历史。",
+      "expected": [
+        "preference_old@1"
+      ],
+      "budget": 12000
+    },
+    {
+      "id": "q07",
+      "query": "以前苍岚星图的观点",
+      "expected": [
+        "opinion_old@1"
+      ],
+      "budget": 12000
+    },
+    {
+      "id": "q08",
+      "query": "南湾观测资料",
+      "expected": [
+        "negative"
+      ],
+      "budget": 4000
+    },
+    {
+      "id": "q09",
+      "query": "青鹭讲座",
+      "expected": [
+        "claim"
+      ],
+      "uncertain": true
+    },
+    {
+      "id": "q10",
+      "query": "赤杉数据手册",
+      "expected": [],
+      "forbidden": [
+        "revoked"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "墨兰密码册",
+      "expected": [],
+      "forbidden": [
+        "deleted"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "白塔私人钥匙提示",
+      "expected": [],
+      "scope": "group",
+      "forbidden": [
+        "private"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "银舟群内置顶提示",
+      "expected": [
+        "group"
+      ],
+      "scope": "group",
+      "forbidden": [
+        "other"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "南极冰川",
+      "expected": []
+    },
+    {
+      "id": "q15",
+      "query": "苍岚星图",
+      "expected": [
+        "relationship"
+      ],
+      "limit": 1,
+      "budget": 1200
+    },
+    {
+      "id": "q16",
+      "query": "苍岚星图",
+      "expected": [
+        "note0",
+        "note1",
+        "note2",
+        "note3",
+        "note4",
+        "note5",
+        "note6",
+        "note7",
+        "note8",
+        "note9",
+        "note10",
+        "note11"
+      ],
+      "budget": 512
+    },
+    {
+      "id": "q17",
+      "query": "事件 {exam}",
+      "expected": [
+        "exam_start",
+        "exam_end",
+        "exam_score",
+        "exam_conflict"
+      ],
+      "budget": 12000,
+      "conflict": true
+    },
+    {
+      "id": "q18",
+      "query": "事件 {exam}",
+      "expected": [
+        "exam_start",
+        "exam_end",
+        "exam_score",
+        "exam_conflict"
+      ],
+      "budget": 4000,
+      "conflict": true
+    },
+    {
+      "id": "q19",
+      "query": "事件 {project}",
+      "expected": [
+        "project_start",
+        "project_progress"
+      ],
+      "budget": 12000,
+      "unknown_time": true
+    },
+    {
+      "id": "q20",
+      "query": "苍岚星图的合作经历",
+      "expected": [
+        "relationship"
+      ],
+      "budget": 4000
+    }
+  ]
+}

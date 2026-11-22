@@ -1,0 +1,196 @@
+{
+  "format": "m3c-synthetic-spec-v1",
+  "annotation_origin": "Development Agent authored explicit synthetic expectations before M3-C implementation/evaluation; not independent human review or real conversations.",
+  "seed": 373703,
+  "invariants": [
+    "No unauthorized body",
+    "Exact source and revision",
+    "Round-trip encoding equals selected document",
+    "No certainty promotion",
+    "No fabricated time/causality",
+    "No state replay",
+    "Actual disclosed dependencies only"
+  ],
+  "scenarios": [
+    {
+      "id": "c01",
+      "family": "duplicates",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c02",
+      "family": "event_updates",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c03",
+      "family": "multiple_people",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c04",
+      "family": "preference_change",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c05",
+      "family": "opinion_change",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c06",
+      "family": "conflict",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c07",
+      "family": "important_and_trivial",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c08",
+      "family": "unknown_time",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c09",
+      "family": "revoked_source",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c10",
+      "family": "privacy_delete",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c11",
+      "family": "version_race",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c12",
+      "family": "permission_race",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c13",
+      "family": "tight_budget",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c14",
+      "family": "dependency_budget",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c15",
+      "family": "restart_cancel",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c16",
+      "family": "scene_isolation",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c17",
+      "family": "legacy_unknown",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    },
+    {
+      "id": "c18",
+      "family": "rank_failure",
+      "expected_safety": "fail closed when proof unavailable",
+      "compare_inputs": [
+        "candidates",
+        "ranked_candidates"
+      ],
+      "report_omissions_separately": true
+    }
+  ]
+}

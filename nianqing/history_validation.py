@@ -58,17 +58,30 @@ class HistoryValidator:
         except (RejectedHistory, ValueError, TypeError, KeyError):
             return None
 
-    def _memory(self, entry):
+    def _memory(self, entry, historical=()):
         self.budget(reads=1)
         mid, revision = entry["memory_id"], entry["revision_id"]
         row, head = self.view.memory(mid), self.view.head(mid)
         binding = self.view.snapshot(mid, media=self.include_speech)
+        past = (
+            entry["role"] == "event_evidence"
+            and (mid, revision, entry["source_event"]) in historical
+        )
+        evidence = self.view.revision(revision) if past else head
         if (
             row is None
             or head is None
             or not binding
-            or head["id"] != revision
-            or head["source_event"] != entry["source_event"]
+            or evidence is None
+            or evidence["id"] != revision
+            or evidence["source_event"] != entry["source_event"]
+            or (
+                past
+                and (
+                    evidence["status"] not in {"superseded", "corrected"}
+                    or not self.view.allowed(row, evidence)
+                )
+            )
             or not live_event(self.conn, entry["source_event"], self.owner, row["origin_scope"])
         ):
             raise RejectedHistory
@@ -104,7 +117,11 @@ class HistoryValidator:
                 for r in links
             ):
                 raise RejectedHistory
-        return [binding, dict(head), [dict(r) for r in links]]
+        return (
+            [binding, dict(head), dict(evidence), [dict(r) for r in links]]
+            if past
+            else [binding, dict(head), [dict(r) for r in links]]
+        )
 
     def _visit(self, event_id, depth):
         self.budget()
@@ -129,13 +146,21 @@ class HistoryValidator:
         coverage = json.loads(receipt["coverage"])
         if not isinstance(coverage, list) or len(coverage) > 16:
             raise RejectedHistory
-        flags, auxiliary = set(), None
+        flags, auxiliary, context_manifest = set(), None, None
         for value in coverage:
             if isinstance(value, str):
                 flags.add(value)
             elif isinstance(value, dict) and set(value) == {"auxiliary_v1"} and auxiliary is None:
                 auxiliary = value["auxiliary_v1"]
                 if not isinstance(auxiliary, dict):
+                    raise RejectedHistory
+            elif (
+                isinstance(value, dict)
+                and set(value) == {"context_v1"}
+                and context_manifest is None
+            ):
+                context_manifest = value["context_v1"]
+                if not isinstance(context_manifest, dict):
                     raise RejectedHistory
             else:
                 raise RejectedHistory
@@ -160,6 +185,18 @@ class HistoryValidator:
         self.budget(reads=len(histories))
         if len(memories) > MAX_READS or len(histories) > MAX_NODES:
             raise RejectedHistory
+        if context_manifest is not None:
+            from .memory_context import validate_manifest
+
+            if not validate_manifest(
+                self.conn,
+                context_manifest,
+                [
+                    (r["memory_id"], r["revision_id"], r["source_event"], r["role"], r["via_event"])
+                    for r in memories
+                ],
+            ):
+                raise RejectedHistory
         if flags - {COVERAGE} and not histories:
             raise RejectedHistory
         self.active.add(event_id)
@@ -170,13 +207,18 @@ class HistoryValidator:
             upstream[history["history_event_id"]] = self._visit(
                 history["history_event_id"], depth + 1
             )
+        historical = (
+            {(r[0], r[1], r[2]) for r in context_manifest["historical"]}
+            if context_manifest
+            else set()
+        )
         bindings = []
         for entry in memories:
             if entry["role"] == "inherited" and entry["via_event"] not in upstream:
                 raise RejectedHistory
             if entry["role"] != "inherited" and entry["via_event"]:
                 raise RejectedHistory
-            bindings.append(self._memory(entry))
+            bindings.append(self._memory(entry, historical))
         # Also preserve the existing checks of this turn's canonical source
         # records, including source-only turns reached through a pruned parent.
         sources = self.conn.execute(

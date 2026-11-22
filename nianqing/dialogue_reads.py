@@ -22,6 +22,7 @@ class ReadReceipt:
     memories: tuple[tuple[str, str, str, str, str], ...]
     history: tuple[tuple[str, str], ...]
     auxiliary: str | None = None
+    context_manifest: str | None = None
 
     @property
     def status(self):
@@ -126,14 +127,25 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
             return
         reads.add((mid, revision_id, revision["source_event"], role, via))
 
-    for mid, snapshot in state["memories"].items():
-        for source_id, revision_id, _ in snapshot:
-            add(source_id, revision_id, "direct" if source_id == mid else "hard_dependency")
+    compact = state.get("fusion", {}).get("context_v1")
+    if compact:
+        from .memory_context import valid
+
+        if not valid(conn, context, state["fusion"]):
+            raise ValueError("Compressed input sources changed")
+        for mid, revision_id, source_event, role, via in compact["reads"]:
+            add(mid, revision_id, role, via)
+            if (mid, revision_id, source_event, role, via) not in reads:
+                raise ValueError("Compressed input evidence changed")
+    else:
+        for mid, snapshot in state["memories"].items():
+            for source_id, revision_id, _ in snapshot:
+                add(source_id, revision_id, "direct" if source_id == mid else "hard_dependency")
 
     # Event output depends on more than its selected snippet. Reuse exactly the
     # existing bounded, authorized projection for output events, never the full
     # candidate plan or the set of all SQL/ACL probes.
-    if state.get("fusion") and context.retrieval.get("events"):
+    if not compact and state.get("fusion") and context.retrieval.get("events"):
         from .memory_candidates import Budget, CandidateView, Recall
 
         ranking_episodes = state["fusion"].get("ranking_episodes")
@@ -266,6 +278,7 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
         tuple(sorted(reads)),
         tuple(sorted(histories)),
         auxiliary,
+        json.dumps(compact["manifest"], ensure_ascii=False) if compact else None,
     )
 
 
@@ -289,10 +302,23 @@ def persist(conn, owner, scope, event_id, context, at):
         or receipt.projection != projection(context)
     ):
         raise ValueError("Submitted dialogue context changed")
+    mode = context.recall_state.get("fusion", {}).get("context_v1") if context else None
+    if mode:
+        from .memory_context import validate_manifest
+
+        if (
+            receipt is None
+            or receipt.context_manifest is None
+            or json.loads(receipt.context_manifest) != mode["manifest"]
+            or not validate_manifest(conn, mode["manifest"], receipt.memories)
+        ):
+            raise ValueError("Compressed dialogue receipt changed")
     flags = receipt.coverage if receipt else (COVERAGE, "submission_unobserved")
     coverage = list(flags)
     if receipt and receipt.auxiliary:
         coverage.append({"auxiliary_v1": json.loads(receipt.auxiliary)})
+    if receipt and receipt.context_manifest:
+        coverage.append({"context_v1": json.loads(receipt.context_manifest)})
     conn.execute(
         "INSERT INTO dialogue_read_receipts VALUES(?,?,?,?,?,?)",
         (
