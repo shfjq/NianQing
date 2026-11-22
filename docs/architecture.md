@@ -1,5 +1,7 @@
 # 念晴架构与边界
 
+2026-11-22：[Phase 2-A最终审查/2-B准入准备](memory-v2/trusted-checkpoint-phase2a-final-review.md)只新增文档。独立故障域必须覆盖实际账户/恢复/部署/备份/密钥能力，CF runtime固有PITR能力不能被当不可回退硬件；第三根也须在每次确认前可靠参与，两个旧副本不能靠多数票自证最新。I07费用分层仅提案，冻结合同未变。外部原语探针与完整可信协议/生产许可分层，当前外部测试未授权、独立性未证、生产CLOSED；旧模型/业务/Schema9及恢复/融合默认值不变，未调用真实云API。
+
 2026-11-22增量：[Trusted Checkpoint Phase 2-A](memory-v2/trusted-checkpoint-phase2a-selection.md)。Phase 1总体设计已接受。候选主存储DynamoDB区域强读/原子条件事务，独立见证候选为另一管理/备份域的Cloudflare SQLite-backed DO；不同厂商不自动证明独立，当前无真实故障域证据，生产资格未满足。内部可靠stage→见证条件确认→publish设计绑定完整control root，既有checkpoint_seq与辅助控制状态分开；不以普通签名或内部quorum witness代替外部最新性。
 
 仅新增[隔离内存参考模型](../experiments/trusted_checkpoint_phase2a/README.md)，不被插件加载、无业务import/新依赖/SQLite/生产HTTP服务。36项模型检查通过，真实云/密码学/耐久/独立故障域均未验收，2038项业务回归未重跑；运行仍a34/Schema9。Cloud不能证明私人正文实际删除，旧明文reader、全根同时回滚限制保留；原源码/配置/安全门不变，融合与正式恢复仍关闭。Phase 2-B尚未开始。

@@ -1,8 +1,26 @@
 # 念晴开发进度
 
+2026-11-22（Asia/Shanghai）。本轮完成 **Trusted Checkpoint Phase 2-A最终设计审查与Phase 2-B外部测试准入准备**，基线`f8a58f7`。仅文档，业务仍`599896b` / **v0.6.0a34 / Schema9**，未修改或重新执行既有模型/业务测试。
+
+## 当前交付：Phase 2-A最终审查与2-B准入文档
+
+[最终审查](docs/memory-v2/trusted-checkpoint-phase2a-final-review.md)明确G-DOC、外部原语测试、I07、独立性、完整协议及生产的不同门；DynamoDB + Cloudflare DO继续是首选测试组合，不重复选型。[故障域证据清单](docs/memory-v2/trusted-checkpoint-independence-checklist.md)16项当前均NOT_PROVIDED：账户名/云品牌不构成独立证明，必须审查管理员/恢复因素、代码/路由/根key/namespace更换、CI、备份和见证自身恢复能力。没有真实证据就不发最新性资格。
+
+[RFC-I07-001](docs/memory-v2/trusted-checkpoint-I07-proposal.md)只提出待审阅的两处文字修订：区分业务幂等、外部副作用及基础设施按次计量。状态PROPOSED_NOT_ADOPTED，原Phase 1协议/交接/故障矩阵均未改。未知副作用不得重发，预算不足仍阻断；若要求任何RPC重试绝不增加第三方费用，当前候选仍不满足，不以澄清偷偷降低合同。
+
+[Phase 2-B执行手册](docs/memory-v2/trusted-checkpoint-phase2b-runbook.md)提供AWS01—09、CF01—07、JOINT01—06，共22个未来外部验收场景，当前全部NOT_RUN。覆盖强读、并发CAS、跨10分钟窗口的长期幂等、真实主/见证旧备份恢复、双端不一致、权限及独立性；限制演示不能算防护通过。[权限/预算/地域/资源需求](docs/memory-v2/trusted-checkpoint-phase2b-access-budget.md)列最小角色、销毁责任、精确网络、48小时/调用上限及USD30示例预算（仅提案，无费用授权/账单硬上限），当前AUTH01—08全部UNSET，不收用户密钥。
+
+全信任域同时回滚依然无法自证。第三独立根/合格硬件只有在每次确认前参与、现场可核验且不在联合回滚域时才可能改善；不能用定期签名、简单2-of-3或HSM保钥假装解决，未实现/采购任何第三根。
+
+**本轮真实云API/资源/凭据接收均为0，未运行模型、密码学或业务完整回归。** 既有36模型通过（含1个限制演示）与2038业务通过均只是历史结果；本轮仅核对原报告/源码哈希、文档引用及仅文档diff。Schema9、代码/配置/依赖/模型/黄金数据、融合默认关闭及正式恢复关闭保持。当前G-EXPERIMENT未授权、G-INDEPENDENCE未验证、生产CLOSED。完成后停止，等待测试环境明确授权；不自动进入2-B。其余Memory V2.1、M3-B/C、M4、D1—D5、P6—P8、T1-C/D/E、安全恢复及SSD规划保留。
+
+文档核验实际结果：仅9份文档变更，清单外252份受版本控制文件与f8a58f7逐字节一致；271处本地链接可解析，16项独立性证据均未提供、22个云测试场景均未运行、8项授权均UNSET；3份冻结合同与01f8edb一致，原模型3份源码匹配历史报告哈希，I07引用与原文一致，`git diff --check`通过。这些不是新增协议/云/业务测试通过数。
+
+以下为Phase 2-A原始交付及更早历史，不把当时测试或下一步建议算成本轮执行。
+
 2026-11-22（Asia/Shanghai）。本轮完成 **Trusted Checkpoint Phase 2-A：云端可信锚点技术选型与隔离原型准备**，基线`01f8edb`。D架构和Phase 1总体设计均已由用户接受；运行仍`599896b` / **v0.6.0a34 / Schema9**，不新增业务版本/迁移。
 
-## 当前交付：Trusted Checkpoint Phase 2-A
+## 历史交付：Trusted Checkpoint Phase 2-A选型与模型
 
 [选型/见证/密钥/接口与风险报告](docs/memory-v2/trusted-checkpoint-phase2a-selection.md)比较DynamoDB、Cloudflare Durable Objects、Spanner及此前etcd证据；[官方来源清单](docs/research/trusted-checkpoint-phase2a-sources.json)固定19份官方GitHub文档/API源码的commit、SHA-256和相关行，另记1条404未用作依据。没有开放新的网络目标、部署云服务或引入依赖。
 

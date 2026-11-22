@@ -1,5 +1,7 @@
 # 念晴（NianQing）
 
+本轮完成[Trusted Checkpoint Phase 2-A最终审查与2-B准入准备](docs/memory-v2/trusted-checkpoint-phase2a-final-review.md)，仅文档。独立故障域证据、I07费用建议及权限/预算/真实云测试手册已保存；**尚未获得外部测试授权，没有云API调用、资源创建或密钥接收**，未重跑原模型/业务回归。运行仍a34/Schema9，融合与正式恢复关闭，等待用户授权后再开始2-B。以下阶段数字均保留其历史范围。
+
 本轮完成[Trusted Checkpoint Phase 2-A：云锚点选型与隔离原型准备](docs/memory-v2/trusted-checkpoint-phase2a-selection.md)：建议DynamoDB区域强一致主存储 + Cloudflare DO独立见证作为后续隔离实测候选；**真实故障域独立性尚未证明，未部署云服务或接生产**。[本地模型](experiments/trusted_checkpoint_phase2a/README.md)36项检查通过，真实云测试0；业务完整回归未重跑。运行仍v0.6.0a34 / Schema9，业务代码/配置未改，融合与正式恢复继续关闭。Phase 1总体已接受，本轮结束停止，等待审阅，不自动进入Phase 2-B。
 
 以下为Phase 1及业务交付历史，旧“待审阅/下一入口”保留当时语义。

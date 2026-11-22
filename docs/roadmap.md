@@ -1,5 +1,9 @@
 # 需求追踪与阶段路线图
 
+2026-11-22当前交付：[Phase 2-A最终审查](memory-v2/trusted-checkpoint-phase2a-final-review.md)与[Phase 2-B执行手册](memory-v2/trusted-checkpoint-phase2b-runbook.md)。基线f8a58f7，仅文档，业务a34/Schema9不变。[独立性16项证据](memory-v2/trusted-checkpoint-independence-checklist.md)均未提供，[I07修订建议](memory-v2/trusted-checkpoint-I07-proposal.md)未接受/未应用，[权限/预算/区域/资源](memory-v2/trusted-checkpoint-phase2b-access-budget.md)未获授权；22个外部用例全部NOT_RUN。未重跑模型36项或业务2038项，真实云请求/资源0，不索取密钥。
+
+下一独立入口仍是**用户明确提供隔离测试环境授权后**才开展Phase 2-B：先按G-EXPERIMENT做受限原语与独立性取证，完整协议资格另需G-I07/G-INDEPENDENCE/G-PROTOCOL，不把不同厂商/本地模型当独立证明。预算示例不是支出授权或硬封顶；见证/全域回滚与未知结果不放宽。第三根/硬件进一步保全只是条件性后续方案，不能简单多数票选根。生产接入、恢复和融合继续关闭，本轮完成停止等待授权。以下旧路线均保留历史语义，全部M3-B/C/M4、D1—D5、P6—P8、T1-C/D/E与SSD任务保留。
+
 2026-11-22当前交付：[Trusted Checkpoint Phase 2-A选型与隔离原型准备](memory-v2/trusted-checkpoint-phase2a-selection.md)。用户已接受Phase 1总体设计。完成19份固定版本官方文档/API源码核验及36项纯合成内存模型测试（其中1项为未解决限制演示）；真实云测试0，未重跑业务回归，业务仍a34/Schema9。建议DynamoDB区域强读/事务主存储 + Cloudflare DO见证作下一次隔离实测候选，**并未证明真实故障域独立，也未获得生产资格**。本轮不部署或接业务。
 
 Phase 2-B独立入口：经用户审阅，取得分离测试账户/最小权限、区域/驻留、预算和网络授权后，再实现严格协议/认证签名边界及真实CAS、长期幂等、见证/主旧备份、限额与恢复故障演练；先证明见证自身恢复保护和故障域独立性，不提供单根降级。全writer/generation、可迁移密钥/硬件、正式迁移恢复及量产仍分阶段；当前融合与正式恢复继续关闭。**本轮结束停止，不自动进入Phase 2-B。** 以下Phase 1等旧路线保留历史语义。
