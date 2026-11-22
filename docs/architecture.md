@@ -1,8 +1,10 @@
 # 念晴架构与边界
 
-2026-11-22本轮**仅设计、待审阅**：[跨回滚域可信检查点架构](memory-v2/trusted-checkpoint-architecture.md)。运行代码仍为599896b对应的v0.6.0a34 / Schema9，未新增服务、依赖、密钥库或安全门。推荐云端强一致元数据根作为便携基础方案，独立硬件离线根须资格验证和唯一authority交接；Windows TPM仅作可选本机保护，不能承担任意Windows迁移的唯一根。
+2026-11-22：D方案已获正式确认，是Portable长期原则。当前交付 **Trusted Checkpoint Phase 1文档**：[严格字段/签名/六状态与不变量](memory-v2/trusted-checkpoint-phase1-protocol.md)、[云硬件独占交接/注册/量产](memory-v2/trusted-checkpoint-phase1-handoff.md)、[故障矩阵与纯合成测试设计](memory-v2/trusted-checkpoint-phase1-fault-model.md)。保留[原架构研究](memory-v2/trusted-checkpoint-architecture.md)及A—D历史比较，不重新选型。运行仍599896b对应的v0.6.0a34 / Schema9，未新增服务、依赖、业务代码、密钥库或安全门。
 
-设计明确普通签名/哈希链/时戳与现场单调新鲜度的区别、明文旧程序和恶意宿主的限制、元数据不能重建丢失删除日志，以及无网络无合格硬件时严格模式须拒绝私人状态读取。外部checkpoint是既有恢复门之外的必要条件，不能替代a34的来源/版本/pending/隔离检查；正式恢复与融合仍关闭。[官方资料核验](research/trusted-checkpoint-sources.json)记录8份固定commit来源，不代表硬件或服务已验收。后续分阶段计划均未实施，以下运行交付保持。
+权威元数据根与认证凭据分离；联网版用云强一致根，严格离线版须合格独立硬件，TPM只本机辅助。无网无当前合格硬件仅诊断，私人读取/模型/QQ均禁用；旧缓存/Windows时间/旧签名不可降级。一个dataset只有一个authority和session/fence，交接先冻结后释放、结果未知不回退。Schema9、未来dataset_generation、checkpoint_seq及硬件counter严格分开；删除floor准确延伸同ledger。
+
+现场新鲜度是新增必要条件，不能代替现有来源/精确版本/pending/隔离门。云自身旧备份也须独立高水位见证；失去唯一离线根不因有备用登录key就可恢复。明文旧客户端/恶意宿主、离线旧副本及已出站数据限制保留。正式恢复和融合仍关闭。[官方来源记录](research/trusted-checkpoint-sources.json)沿用原8份资料，不代表服务/硬件已验收。本轮仅做文档核验，没有协议实现、协议测试或业务完整回归；Phase 2未开始。以下运行交付保持。
 
 2026-11-22：[在线pending intent可信对账](memory-v2/online-pending-intent-reconciliation.md)，v0.6.0a34 / Schema9。`privacy_proof.py`在原journal登记无正文确切版本/范围及本地文件实例摘要；原SQLite事务追加intent绑定。`privacy_reconciliation.py`只在受信显式入口选择在线库、核验最新可信checkpoint，提交已证明的私人清理后再次锁内核验，才追加completed；启动只校验，不自动重放。复用既有依赖闭包、删除、历史和排队安全门，不新增权威库或修改Schema/迁移。
 

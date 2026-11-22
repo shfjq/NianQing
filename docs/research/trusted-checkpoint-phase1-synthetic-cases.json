@@ -1,0 +1,101 @@
+{
+  "artifact_version": 1,
+  "protocol_version": 1,
+  "artifact_kind": "symbolic_test_design",
+  "documentation_only": true,
+  "executed": false,
+  "contains_valid_wire_signatures": false,
+  "baseline": {
+    "runtime_version": "v0.6.0a34",
+    "schema_version": 9,
+    "code_commit": "599896bd1cf6129628ef29c6239434b5dcdd761e",
+    "full_business_regression_rerun": false
+  },
+  "notation": {
+    "purpose": "Future synthetic reference-model traces; not an executable protocol implementation or cryptographic conformance result.",
+    "symbols": "D0, J0, H0, OP0 and similar labels refer to synthetic identities, journal prefixes, commitments and operations. They are not valid Id32, Hash32 or signature wire values.",
+    "journal_order": "J0 is an authenticated prefix of J1; J1 is a prefix of J2. An equal sequence with a different head is never a successor.",
+    "expected_mode": "DIAGNOSTIC denies private business reads, model calls, QQ egress and business writes. QUARANTINE permits only separately authorized isolated validation.",
+    "crypto": "Signature validity is a symbolic assumption only. Real ES256, JCS, nonce and hardware qualification tests remain unimplemented.",
+    "state": "Each trace has its own baseline. Internal target preparation is not a competing canonical CHECKPOINT."
+  },
+  "cases": [
+    {
+      "id": "S01",
+      "fault_ids": ["F08", "F09", "F21"],
+      "invariants": ["I02", "I03", "I04", "I07", "I08", "I09"],
+      "baseline": {"status": "COMMITTED", "mode": "CLOUD", "seq": "10", "generation": "4", "journal": "J1", "floor": "J1", "head": "H10"},
+      "steps": [
+        "Reserve OP0 WRITE with base H10 and immutable effect; PREPARED seq 11 retains committed generation 4.",
+        "Persist local candidate generation 5 and its precise journal/state evidence; bind APPLY to that candidate.",
+        "Finalize once as COMMITTED seq 12, generation 5, previous H11.",
+        "Repeat the same accepted OP0 phase and payload."
+      ],
+      "assertions": ["The retry returns the original result without new SQL application or checkpoint advancement.", "Schema stays 9; sequence and generation are not interchangeable.", "Only a fresh current-root challenge can authorize the next operation."],
+      "expected": {"status": "COMMITTED", "mode": "CLOUD", "seq": "12", "generation": "5", "sql_applications": 1, "active_business_writers": 1}
+    },
+    {
+      "id": "S02",
+      "fault_ids": ["F01", "F02", "F03", "F17", "F22"],
+      "invariants": ["I01", "I02", "I04", "I08", "I11"],
+      "baseline": {"root_head": "H12", "root_floor": "J2", "ssd_head": "H10", "ssd_journal": "J1"},
+      "steps": ["Restore the SSD snapshot including its old database, journal and valid signed H10 cache.", "Present H10 without a matching fresh root challenge.", "Query the current root, which requires J2; the complete J2 journal is unavailable."],
+      "assertions": ["An intact local chain and old valid signature do not prove freshness.", "A root hash cannot reconstruct missing deletion targets.", "No new dataset registration or lineage increment may clear J2."],
+      "expected": {"mode": "DIAGNOSTIC", "copy": "QUARANTINE", "private_business_reads": 0, "model_calls": 0, "qq_egress": 0, "business_writes": 0, "activation": false}
+    },
+    {
+      "id": "S03",
+      "fault_ids": ["F04", "F16"],
+      "invariants": ["I05", "I07", "I09"],
+      "baseline": {"dataset": "D0", "head": "H20", "session": "SESSION0", "fence": "7"},
+      "steps": ["Two clients concurrently request session change against H20.", "Exactly one CAS assigns SESSION1 and fence 8; the losing request is rejected.", "The old session attempts egress.", "An accepted OP0 is retried with a different effect or accepted-phase payload."],
+      "assertions": ["Only the winning session may proceed through current business gates.", "The old session cannot egress even if its generation was previously valid.", "Conflicting OP0 does not overwrite the original effect, clear pending or reapply state."],
+      "expected": {"active_business_writers_max": 1, "old_session_egress": 0, "conflict": "OPERATION_CONFLICT", "original_effect_unchanged": true}
+    },
+    {
+      "id": "S04",
+      "fault_ids": ["F05", "F06", "F19", "F20", "F23"],
+      "invariants": ["I01", "I05", "I06", "I08", "I14"],
+      "baseline": {"status": "COMMITTED", "mode": "CLOUD", "seq": "30", "authority_epoch": "2"},
+      "steps": ["Cloud freezes as MIGRATING/NONE seq 31 with reserved authority epoch 3.", "Qualified hardware durably prepares the same transfer but has no business right.", "Cloud irreversibly releases to the exact prepared hardware.", "Hardware activates COMMITTED/HARDWARE seq 32 with previous H31; the activation receipt is lost.", "Cloud becomes reachable and the old lease expires while hardware is unreachable."],
+      "assertions": ["Cloud cannot reclaim writing from timeout, reachability or missing activation receipt.", "The cloud delegation base is not a fresh hardware head.", "If hardware cannot be challenged, clients remain diagnostic; an authentication recovery key is insufficient."],
+      "expected": {"active_business_writers_max": 1, "cloud_business_writers": 0, "client_without_hardware": "DIAGNOSTIC", "automatic_handoff_rollback": false}
+    },
+    {
+      "id": "S05",
+      "fault_ids": ["F08", "F09"],
+      "invariants": ["I04", "I07", "I08", "I09"],
+      "baseline": {"status": "COMMITTED", "seq": "40", "generation": "8", "journal": "J1", "floor": "J1"},
+      "steps": ["Reliably prepare an authorized withdrawal intent, then reserve OP0 with required floor J2.", "PREPARED seq 41 retains committed journal J1 and generation 8 but raises the privacy floor to J2.", "Commit the exact local cleanup as generation 9; lose the FINALIZE response and stop the process.", "Restart and query the same OP0. If finalized, recover the original receipt; if prepared, require complete local evidence to finish."],
+      "assertions": ["No private business read is allowed from the old committed snapshot while its floor is unsatisfied.", "Retry does not repeat SQL, emotion, relationship, goal or QQ effects.", "If proof is missing, retain pending and floor J2 instead of asserting completion."],
+      "expected": {"sql_applications_max": 1, "repeated_state_effects": 0, "unproved_outcome": "DIAGNOSTIC", "floor_may_regress": false}
+    },
+    {
+      "id": "S06",
+      "fault_ids": ["F10", "F18"],
+      "invariants": ["I01", "I02", "I10", "I11"],
+      "baseline": {"service_backup_head": "H50", "independent_witness_head": "H55", "latest_confirmed_head": "H55"},
+      "steps": ["Restore the cloud service to H50 with its old still-valid signing key.", "Request a fresh nonce signature.", "The independent root-recovery fence rejects the service head or is unavailable."],
+      "assertions": ["Re-signing H50 with a fresh nonce does not cure service rollback.", "The service cannot issue freshness permits until the independent confirmed high-water evidence and state are reconciled.", "If all independent witnesses also roll back, report an unsupported guarantee rather than self-certify H50."],
+      "expected": {"freshness_permits": 0, "client_mode": "DIAGNOSTIC", "all_witnesses_rollback_guaranteed_safe": false}
+    },
+    {
+      "id": "S07",
+      "fault_ids": ["F07", "F11", "F12", "F13", "F14", "F24"],
+      "invariants": ["I03", "I10", "I13", "I14", "I15"],
+      "baseline": {"dataset": "D0", "authority": "HW0", "namespace": "NS0", "floor": "J2"},
+      "steps": ["Move the SSD to a new Windows host; retain D0 and require current authority validation and a new session.", "Present a replacement hardware key or reset namespace without a valid release and handoff.", "Offer a recovery credential and an older readable SSD copy.", "Attempt to register that old data as a new empty dataset."],
+      "assertions": ["Changing host or SSD alone does not authorize identity reset.", "Authentication recovery and decryption do not prove the lost offline floor.", "An unproven replacement or old-data import stays isolated; empty new data must actually be empty.", "No hardware model, price or security grade is implied."],
+      "expected": {"unproven_replacement": "DIAGNOSTIC", "old_copy": "QUARANTINE", "automatic_recovery": false}
+    },
+    {
+      "id": "S08",
+      "fault_ids": ["F15", "F18", "F21", "F22"],
+      "invariants": ["I01", "I03", "I09", "I12", "I16"],
+      "baseline": {"schema_version": 9, "generation": "2", "seq": "77", "physical_counter": "110"},
+      "steps": ["Submit a wrong-purpose signature, stale nonce, unknown field, duplicate key or out-of-range D64.", "Try to treat Schema9 or hardware counter 110 as a newer dataset generation.", "Let an old client claim the current protocol version without trusted qualification.", "Demonstrate that a separate old reader can still read a synthetic plaintext database outside the cooperative gate."],
+      "assertions": ["Strict parsing and identity/purpose checks reject malformed or mismatched inputs.", "The latest checkpoint does not replace existing source, privacy or restoration gates.", "The plaintext old-reader case is a remaining architectural limitation, never a claimed fixed privacy test."],
+      "expected": {"malformed_admission": false, "restoration_activation": false, "plaintext_old_reader_protected": false, "production_feature_implemented": false}
+    }
+  ]
+}

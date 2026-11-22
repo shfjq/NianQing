@@ -1,6 +1,6 @@
 # 念晴（NianQing）
 
-本轮仅交付待审阅的[便携SSD可信检查点架构设计](docs/memory-v2/trusted-checkpoint-architecture.md)，包括A—D取舍、威胁模型、十类异常准入和实施计划。[资料核验](docs/research/trusted-checkpoint-sources.json)不代表功能已实现；运行代码仍v0.6.0a34 / Schema9，融合与正式恢复继续关闭。本轮未重跑业务回归，以下2038项为a34历史验收结果。
+便携版D架构方向已正式确认：云端可信元数据锚点 + 独立认证凭据 + 可选合格独立硬件离线锚点 + TPM本机辅助。本轮仅交付待审阅的 **Trusted Checkpoint Phase 1**：[协议与六状态](docs/memory-v2/trusted-checkpoint-phase1-protocol.md)、[独占交接/注册/量产](docs/memory-v2/trusted-checkpoint-phase1-handoff.md)、[故障矩阵及合成测试计划](docs/memory-v2/trusted-checkpoint-phase1-fault-model.md)。无网无合格硬件时只进诊断，禁止私人读取、模型和QQ出站。[原研究](docs/memory-v2/trusted-checkpoint-architecture.md)保留；本轮没有生产功能、协议测试或业务完整回归，以下2038项是a34历史验收。运行仍v0.6.0a34 / Schema9，融合与正式恢复继续关闭；Phase 1结束后停止，不进入Phase 2。
 
 当前交付：[在线pending intent可信对账](docs/memory-v2/online-pending-intent-reconciliation.md)，**v0.6.0a34 / Schema9**。有完整证明的私人删除/来源撤销可受信重放或补完成；未知、旧无证明、非私人动作和错误权威库均拒绝。专项165项、完整回归2038项通过，0失败、0跳过。融合与正式恢复继续关闭。[实测报告](docs/memory-v2/baselines/online-pending-intent-reconciliation.json)及[进度](PROGRESS.md)保存范围与风险；独立跨回滚域可信检查点仍留后续。
 

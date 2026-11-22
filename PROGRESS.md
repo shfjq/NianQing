@@ -1,8 +1,26 @@
 # 念晴开发进度
 
-2026-11-22（Asia/Shanghai）。本轮完成**跨回滚域可信检查点架构研究与可行性设计**，状态为**待用户审阅，未实施**。审查基线599896b；运行版本保持v0.6.0a34 / Schema9，不增加发布版本或迁移。
+2026-11-22（Asia/Shanghai）。本轮完成 **Trusted Checkpoint Phase 1：协议与故障模型冻结文档**。仓库基线`91269a1`，业务仍`599896b` / **v0.6.0a34 / Schema9**。用户正式确认D方案，本轮不重新选型，不增加运行版本或迁移。
 
-## 当前设计审阅：便携 SSD Trusted Checkpoint
+## 当前设计审阅：Trusted Checkpoint Phase 1
+
+已保存[严格协议字段/签名/六状态与I01—I16](docs/memory-v2/trusted-checkpoint-phase1-protocol.md)、[云硬件独占交接/首次注册/凭据及量产](docs/memory-v2/trusted-checkpoint-phase1-handoff.md)、[24类故障矩阵/反例计划](docs/memory-v2/trusted-checkpoint-phase1-fault-model.md)及[8条纯合成符号轨迹](docs/research/trusted-checkpoint-phase1-synthetic-cases.json)。字段区分Schema9、未来dataset_generation、外部checkpoint_seq；冻结operation幂等、准确前驱、删除floor前缀、唯一session/fencing及源冻结→目标准备→源释放→目标激活规则。
+
+D产品原则固定为云端强一致可信元数据 + 独立认证凭据 + 可选合格独立硬件离线锚点 + TPM本机辅助。无网络且无当前合格硬件authority时仅诊断，不读私人记忆、不调用模型、不向QQ出站；旧缓存、系统时间、普通签名和普通FIDO计数器不得降级。云/硬件不能双主，未知交接不按超时回退。
+
+文档明确唯一离线根丢失不能靠备用登录key证明最新floor，云端旧备份也须独立高水位见证，元数据不能恢复缺失journal；明文旧读者/恶意主机、离线副本及已出站内容仍有边界。与现有Schema9、privacy journal、online_v1及pending对账逐项映射，不伪造全writer资格或修改原证明。
+
+**本轮没有实现任何生产功能，也没有重新运行业务完整回归。** 仅做文档链接、JSON结构/引用及仅文档差异检查；8条轨迹是未执行的测试设计，不是8项协议测试通过。a34的2038 passed / 0 failed / 0 skipped仅为历史结果，原测试文件/黄金答案未改。融合默认关闭、正式恢复关闭，代码/配置/依赖/数据均不变。
+
+文档核验实际结果：本次9份文档资料、245处本地链接可解析；6状态、16不变量、24故障场景及8条符号轨迹引用一致，JSON无重复键；交付清单之外240份受版本控制文件与HEAD逐字节一致，`git diff --check`通过。以上只是结构与变更范围检查，未运行状态机、签名、硬件或业务测试。
+
+Phase 1文档完成后停止，等待用户审阅；Phase 2尚未开始，后续须另行指令。M3-B/C、M4、D1—D5、P6—P8、T1-C/D/E、剩余安全恢复及SSD规划完整保留。
+
+## 历史设计审阅：便携 SSD Trusted Checkpoint 架构研究
+
+以下为`91269a1`原研究交付，待审阅措辞保留历史语义；D方向现已确认，具体合同以当前Phase 1为准。
+
+2026-11-22（Asia/Shanghai）。完成**跨回滚域可信检查点架构研究与可行性设计**，未实施。审查基线599896b；运行版本保持v0.6.0a34 / Schema9。
 
 独立文档见[架构设计](docs/memory-v2/trusted-checkpoint-architecture.md)，涵盖威胁模型、A—D方案的十维比较、最小元数据合同、云/硬件独占交接、十类异常的启动/读/写/恢复准入矩阵、量产成本/体验、与现有pending和隔离恢复的兼容及分阶段验收计划。推荐云端强一致元数据根为第一候选，最终可选合格硬件离线根；TPM不作为跨Windows唯一根。
 
