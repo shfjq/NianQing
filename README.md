@@ -1,5 +1,9 @@
 # 念晴（NianQing）
 
+本轮完成[Trusted Checkpoint Phase 2-A：云锚点选型与隔离原型准备](docs/memory-v2/trusted-checkpoint-phase2a-selection.md)：建议DynamoDB区域强一致主存储 + Cloudflare DO独立见证作为后续隔离实测候选；**真实故障域独立性尚未证明，未部署云服务或接生产**。[本地模型](experiments/trusted_checkpoint_phase2a/README.md)36项检查通过，真实云测试0；业务完整回归未重跑。运行仍v0.6.0a34 / Schema9，业务代码/配置未改，融合与正式恢复继续关闭。Phase 1总体已接受，本轮结束停止，等待审阅，不自动进入Phase 2-B。
+
+以下为Phase 1及业务交付历史，旧“待审阅/下一入口”保留当时语义。
+
 便携版D架构方向已正式确认：云端可信元数据锚点 + 独立认证凭据 + 可选合格独立硬件离线锚点 + TPM本机辅助。本轮仅交付待审阅的 **Trusted Checkpoint Phase 1**：[协议与六状态](docs/memory-v2/trusted-checkpoint-phase1-protocol.md)、[独占交接/注册/量产](docs/memory-v2/trusted-checkpoint-phase1-handoff.md)、[故障矩阵及合成测试计划](docs/memory-v2/trusted-checkpoint-phase1-fault-model.md)。无网无合格硬件时只进诊断，禁止私人读取、模型和QQ出站。[原研究](docs/memory-v2/trusted-checkpoint-architecture.md)保留；本轮没有生产功能、协议测试或业务完整回归，以下2038项是a34历史验收。运行仍v0.6.0a34 / Schema9，融合与正式恢复继续关闭；Phase 1结束后停止，不进入Phase 2。
 
 当前交付：[在线pending intent可信对账](docs/memory-v2/online-pending-intent-reconciliation.md)，**v0.6.0a34 / Schema9**。有完整证明的私人删除/来源撤销可受信重放或补完成；未知、旧无证明、非私人动作和错误权威库均拒绝。专项165项、完整回归2038项通过，0失败、0跳过。融合与正式恢复继续关闭。[实测报告](docs/memory-v2/baselines/online-pending-intent-reconciliation.json)及[进度](PROGRESS.md)保存范围与风险；独立跨回滚域可信检查点仍留后续。

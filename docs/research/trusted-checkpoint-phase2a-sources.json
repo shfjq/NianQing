@@ -1,0 +1,639 @@
+{
+  "phase": "Trusted Checkpoint Phase 2-A",
+  "date": "2026-11-22 Asia/Shanghai",
+  "baseline_commit": "01f8edbf0a1a368a9deea68d2ed285ba3d07ab4d",
+  "runtime_version": "v0.6.0a34",
+  "schema": 9,
+  "source_access": "Pinned official GitHub repositories over allowed HTTPS destinations. No network policy change or bypass. Sandbox proxy could not be reached; normal approval flow used for read-only retrieval outside sandbox.",
+  "verified_official_sources": [
+    {
+      "id": "A1",
+      "repository": "aws/aws-sdk-go-v2",
+      "commit": "479af7af2b3739358106e738e0391ece677eb3cb",
+      "path": "service/dynamodb/api_op_GetItem.go",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_GetItem.go",
+      "permalink": "https://github.com/aws/aws-sdk-go-v2/blob/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_GetItem.go",
+      "sha256": "4c176c4882bf2df2956a211778b37742ef615e5f2a4c365966348f15f8930c28",
+      "bytes": 11953,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 18,
+          "end": 22
+        },
+        {
+          "start": 66,
+          "end": 70
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "A2",
+      "repository": "aws/aws-sdk-go-v2",
+      "commit": "479af7af2b3739358106e738e0391ece677eb3cb",
+      "path": "service/dynamodb/api_op_TransactWriteItems.go",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_TransactWriteItems.go",
+      "permalink": "https://github.com/aws/aws-sdk-go-v2/blob/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_TransactWriteItems.go",
+      "sha256": "cfb67a7bf6b469205445fed18acbb8ccb4b47d9b7ec4b0d70d91774109a7fde1",
+      "bytes": 15084,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 14,
+          "end": 18
+        },
+        {
+          "start": 20,
+          "end": 24
+        },
+        {
+          "start": 90,
+          "end": 94
+        },
+        {
+          "start": 101,
+          "end": 105
+        },
+        {
+          "start": 108,
+          "end": 112
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "A3",
+      "repository": "aws/aws-sdk-go-v2",
+      "commit": "479af7af2b3739358106e738e0391ece677eb3cb",
+      "path": "service/dynamodb/api_op_PutItem.go",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_PutItem.go",
+      "permalink": "https://github.com/aws/aws-sdk-go-v2/blob/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_PutItem.go",
+      "sha256": "e8e897561aa0d2cf7820102a38a6ee40e2d90e92b6b7a19ada6fbafe155e5823",
+      "bytes": 19763,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 17,
+          "end": 21
+        },
+        {
+          "start": 109,
+          "end": 113
+        },
+        {
+          "start": 33,
+          "end": 37
+        },
+        {
+          "start": 35,
+          "end": 39
+        },
+        {
+          "start": 114,
+          "end": 118
+        },
+        {
+          "start": 127,
+          "end": 131
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "A4",
+      "repository": "aws/aws-sdk-go-v2",
+      "commit": "479af7af2b3739358106e738e0391ece677eb3cb",
+      "path": "service/dynamodb/types/types.go",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/types/types.go",
+      "permalink": "https://github.com/aws/aws-sdk-go-v2/blob/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/types/types.go",
+      "sha256": "0a6eb1e15955965188fc024a9e8ba8bdda91f0174974634df33c33966ca53993",
+      "bytes": 400543,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 2543,
+          "end": 2547
+        },
+        {
+          "start": 4769,
+          "end": 4773
+        },
+        {
+          "start": 8876,
+          "end": 8880
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C1",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/docs/durable-objects/api/sqlite-storage-api.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/api/sqlite-storage-api.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/api/sqlite-storage-api.mdx",
+      "sha256": "39a64021d6c3424a05124207ff5f1f2caee0675a0c755f8f96e2a86400508eb8",
+      "bytes": 14864,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 156,
+          "end": 160
+        },
+        {
+          "start": 237,
+          "end": 241
+        },
+        {
+          "start": 291,
+          "end": 295
+        },
+        {
+          "start": 293,
+          "end": 297
+        },
+        {
+          "start": 307,
+          "end": 311
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C2",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/docs/durable-objects/reference/faq.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/reference/faq.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/reference/faq.mdx",
+      "sha256": "180e28564f8a07335520d1750ba917d81050c6209f8594efdcb016cf0463de78",
+      "bytes": 467,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 14,
+          "end": 18
+        },
+        {
+          "start": 18,
+          "end": 22
+        },
+        {
+          "start": 22,
+          "end": 23
+        }
+      ],
+      "classification": "official index containing partial references; not standalone consistency evidence",
+      "external_service_tested": false
+    },
+    {
+      "id": "C3",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/docs/durable-objects/platform/pricing.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/platform/pricing.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/platform/pricing.mdx",
+      "sha256": "ae79bdeacca9dfc073cf37a4c68df4e645d1e2c1a15f46f18cd0a30c5002e6b2",
+      "bytes": 7420,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 19,
+          "end": 23
+        },
+        {
+          "start": 60,
+          "end": 64
+        },
+        {
+          "start": 86,
+          "end": 90
+        },
+        {
+          "start": 112,
+          "end": 116
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C4",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/docs/durable-objects/reference/data-location.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/reference/data-location.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/reference/data-location.mdx",
+      "sha256": "2e95e1b3a2692227162f293725c97cc2a85cbac7d183d53dbc1f12de0dad5086",
+      "bytes": 6987,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 31,
+          "end": 35
+        },
+        {
+          "start": 2,
+          "end": 6
+        },
+        {
+          "start": 12,
+          "end": 16
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    },
+    {
+      "id": "G1",
+      "repository": "googleapis/googleapis",
+      "commit": "56eddd2a45213efec86ad4a36246923b0b7a1a58",
+      "path": "google/spanner/v1/transaction.proto",
+      "url": "https://raw.githubusercontent.com/googleapis/googleapis/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/spanner/v1/transaction.proto",
+      "permalink": "https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/spanner/v1/transaction.proto",
+      "sha256": "a1831e30f7481cccada7616404c11ec38c6d49379db45c0996fe693ad4d17e53",
+      "bytes": 14241,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 104,
+          "end": 108
+        },
+        {
+          "start": 181,
+          "end": 185
+        },
+        {
+          "start": 183,
+          "end": 187
+        },
+        {
+          "start": 184,
+          "end": 188
+        },
+        {
+          "start": 185,
+          "end": 189
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "G2",
+      "repository": "googleapis/googleapis",
+      "commit": "56eddd2a45213efec86ad4a36246923b0b7a1a58",
+      "path": "google/spanner/v1/spanner.proto",
+      "url": "https://raw.githubusercontent.com/googleapis/googleapis/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/spanner/v1/spanner.proto",
+      "permalink": "https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/spanner/v1/spanner.proto",
+      "sha256": "2d8668014885d9d55dcdad00d7fb3a085d543f422779c51befdf2693d790aabb",
+      "bytes": 65060,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 239,
+          "end": 243
+        },
+        {
+          "start": 320,
+          "end": 324
+        },
+        {
+          "start": 1345,
+          "end": 1349
+        },
+        {
+          "start": 244,
+          "end": 248
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "G3",
+      "repository": "googleapis/googleapis",
+      "commit": "56eddd2a45213efec86ad4a36246923b0b7a1a58",
+      "path": "google/spanner/admin/instance/v1/spanner_instance_admin.proto",
+      "url": "https://raw.githubusercontent.com/googleapis/googleapis/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/spanner/admin/instance/v1/spanner_instance_admin.proto",
+      "permalink": "https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/spanner/admin/instance/v1/spanner_instance_admin.proto",
+      "sha256": "433cc177c06b517a41adb2820365212dd6621de0244a481e32934cdadc6193fd",
+      "bytes": 97307,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 785,
+          "end": 789
+        },
+        {
+          "start": 658,
+          "end": 662
+        },
+        {
+          "start": 881,
+          "end": 885
+        },
+        {
+          "start": 889,
+          "end": 893
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C5",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/partials/durable-objects/api-storage-introduction.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/partials/durable-objects/api-storage-introduction.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/partials/durable-objects/api-storage-introduction.mdx",
+      "sha256": "749f1b19c5413610c783a36acd01271aa441c97516a97884fefaa3422b127938",
+      "bytes": 2318,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 6,
+          "end": 10
+        },
+        {
+          "start": 20,
+          "end": 24
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C7",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/partials/durable-objects/durable-objects-pricing.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/partials/durable-objects/durable-objects-pricing.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/partials/durable-objects/durable-objects-pricing.mdx",
+      "sha256": "ddd7d4d294d07c1ab0169eab62f33f1d71a1d6bf6baae22e744a1639bb4fe978",
+      "bytes": 8540,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 17,
+          "end": 21
+        },
+        {
+          "start": 33,
+          "end": 37
+        },
+        {
+          "start": 11,
+          "end": 15
+        },
+        {
+          "start": 13,
+          "end": 17
+        },
+        {
+          "start": 18,
+          "end": 22
+        },
+        {
+          "start": 57,
+          "end": 61
+        },
+        {
+          "start": 62,
+          "end": 66
+        },
+        {
+          "start": 64,
+          "end": 68
+        },
+        {
+          "start": 58,
+          "end": 62
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C8",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/docs/durable-objects/api/legacy-kv-storage-api.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/api/legacy-kv-storage-api.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/api/legacy-kv-storage-api.mdx",
+      "sha256": "ebdcfe2ec6b49a6385aef5447b53976d883bb5550f19cddcb23bf23e3d3dc9ed",
+      "bytes": 3121,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 18,
+          "end": 22
+        },
+        {
+          "start": 20,
+          "end": 24
+        },
+        {
+          "start": 73,
+          "end": 77
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C9",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/docs/durable-objects/reference/durable-objects-migrations.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/reference/durable-objects-migrations.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/docs/durable-objects/reference/durable-objects-migrations.mdx",
+      "sha256": "0d27d9b29296a8ca4595ca32498f16eba3de433de6c7da35653fd537a8048d68",
+      "bytes": 36420,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 3,
+          "end": 7
+        },
+        {
+          "start": 20,
+          "end": 24
+        },
+        {
+          "start": 27,
+          "end": 31
+        },
+        {
+          "start": 29,
+          "end": 33
+        },
+        {
+          "start": 31,
+          "end": 35
+        },
+        {
+          "start": 387,
+          "end": 391
+        },
+        {
+          "start": 3,
+          "end": 7
+        },
+        {
+          "start": 20,
+          "end": 24
+        },
+        {
+          "start": 26,
+          "end": 30
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    },
+    {
+      "id": "A5",
+      "repository": "aws/aws-sdk-go-v2",
+      "commit": "479af7af2b3739358106e738e0391ece677eb3cb",
+      "path": "service/dynamodb/api_op_ExportTableToPointInTime.go",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_ExportTableToPointInTime.go",
+      "permalink": "https://github.com/aws/aws-sdk-go-v2/blob/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_ExportTableToPointInTime.go",
+      "sha256": "c8a8fd3b26c6dacee3f2dcffbda6b298f14f9d62e88051e353187a091743465d",
+      "bytes": 9910,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 14,
+          "end": 18
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "A6",
+      "repository": "aws/aws-sdk-go-v2",
+      "commit": "479af7af2b3739358106e738e0391ece677eb3cb",
+      "path": "service/dynamodb/api_op_RestoreTableToPointInTime.go",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_RestoreTableToPointInTime.go",
+      "permalink": "https://github.com/aws/aws-sdk-go-v2/blob/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_RestoreTableToPointInTime.go",
+      "sha256": "4324c46844d4c516c904875b3a0fdd9396391af1d0fa1ca7200d2534dac0e39b",
+      "bytes": 11457,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 15,
+          "end": 19
+        },
+        {
+          "start": 23,
+          "end": 27
+        },
+        {
+          "start": 44,
+          "end": 48
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "A7",
+      "repository": "aws/aws-sdk-go-v2",
+      "commit": "479af7af2b3739358106e738e0391ece677eb3cb",
+      "path": "service/dynamodb/api_op_TransactGetItems.go",
+      "url": "https://raw.githubusercontent.com/aws/aws-sdk-go-v2/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_TransactGetItems.go",
+      "permalink": "https://github.com/aws/aws-sdk-go-v2/blob/479af7af2b3739358106e738e0391ece677eb3cb/service/dynamodb/api_op_TransactGetItems.go",
+      "sha256": "2e69e7c512c0ebcbddafbefab8bff19a13140eed38445b210a472a0c2de40828",
+      "bytes": 8653,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 14,
+          "end": 18
+        }
+      ],
+      "classification": "official API documentation in SDK/proto source",
+      "external_service_tested": false
+    },
+    {
+      "id": "C10",
+      "repository": "cloudflare/cloudflare-docs",
+      "commit": "1c6e6325496800447ff31891173bc380ec188db6",
+      "path": "src/content/partials/durable-objects/api-storage-other-methods.mdx",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/partials/durable-objects/api-storage-other-methods.mdx",
+      "permalink": "https://github.com/cloudflare/cloudflare-docs/blob/1c6e6325496800447ff31891173bc380ec188db6/src/content/partials/durable-objects/api-storage-other-methods.mdx",
+      "sha256": "a3cc9e908c66d98dcae1e76cebd72ac8af67ed721a2a9ea03d8f6b557585779a",
+      "bytes": 4174,
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 13,
+          "end": 17
+        },
+        {
+          "start": 15,
+          "end": 19
+        },
+        {
+          "start": 26,
+          "end": 30
+        },
+        {
+          "start": 38,
+          "end": 42
+        }
+      ],
+      "classification": "official documentation source",
+      "external_service_tested": false
+    }
+  ],
+  "failed_lookups_not_used_as_evidence": [
+    {
+      "id": "C6",
+      "url": "https://raw.githubusercontent.com/cloudflare/cloudflare-docs/1c6e6325496800447ff31891173bc380ec188db6/src/content/partials/durable-objects/api-storage-transactions.mdx",
+      "verified": false,
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ],
+  "reused_prior_sources": [
+    {
+      "id": "E1",
+      "previous_manifest": "trusted-checkpoint-sources.json",
+      "previous_id": "S3",
+      "remote_recheck_this_round": false,
+      "use": "etcd v3.6 API guarantees already reviewed; no new etcd deployment or research claim"
+    }
+  ],
+  "not_verified": [
+    "Actual cloud accounts and IAM bindings",
+    "Independence of administration/backup/restore/key failure domains",
+    "Provider-specific current AWS/GCP prices and actual quotas",
+    "MRSC regional and transaction compatibility in chosen configuration",
+    "Real cloud durability, latency and disaster recovery",
+    "Spanner complete export/migration contract",
+    "Cloudflare witness self-rollback protection",
+    "Cryptographic implementation and trusted local validator"
+  ],
+  "recommendation": {
+    "primary_candidate": "AWS DynamoDB regional strongly-consistent table with transactional CAS",
+    "independent_witness_candidate": "Cloudflare SQLite-backed Durable Object in separately controlled test account",
+    "qualification": "candidate selection only; production not qualified",
+    "actual_fault_domain_independence_verified": false
+  },
+  "actual_cloud_service_tests": 0,
+  "production_deployment": false,
+  "business_full_regression_run": false
+}

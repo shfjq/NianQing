@@ -1,8 +1,12 @@
 # 需求追踪与阶段路线图
 
+2026-11-22当前交付：[Trusted Checkpoint Phase 2-A选型与隔离原型准备](memory-v2/trusted-checkpoint-phase2a-selection.md)。用户已接受Phase 1总体设计。完成19份固定版本官方文档/API源码核验及36项纯合成内存模型测试（其中1项为未解决限制演示）；真实云测试0，未重跑业务回归，业务仍a34/Schema9。建议DynamoDB区域强读/事务主存储 + Cloudflare DO见证作下一次隔离实测候选，**并未证明真实故障域独立，也未获得生产资格**。本轮不部署或接业务。
+
+Phase 2-B独立入口：经用户审阅，取得分离测试账户/最小权限、区域/驻留、预算和网络授权后，再实现严格协议/认证签名边界及真实CAS、长期幂等、见证/主旧备份、限额与恢复故障演练；先证明见证自身恢复保护和故障域独立性，不提供单根降级。全writer/generation、可迁移密钥/硬件、正式迁移恢复及量产仍分阶段；当前融合与正式恢复继续关闭。**本轮结束停止，不自动进入Phase 2-B。** 以下Phase 1等旧路线保留历史语义。
+
 2026-11-22：用户正式确定D方案为Portable长期架构原则：云端强一致可信元数据锚点 + 独立认证凭据 + 可选合格独立硬件离线锚点 + TPM本机辅助。不重新进行A/B/C/D选择。无网且无合格独立硬件只进诊断，不读取私人记忆、不调用模型、不执行QQ出站；缓存/时间/旧签名不能降级。
 
-本轮 **Trusted Checkpoint Phase 1仅文档交付**：[协议/六状态/16项不变量](memory-v2/trusted-checkpoint-phase1-protocol.md)、[交接/注册/量产](memory-v2/trusted-checkpoint-phase1-handoff.md)、[24类故障与合成反例计划](memory-v2/trusted-checkpoint-phase1-fault-model.md)。8条符号轨迹未执行，不是协议测试或业务回归；运行仍v0.6.0a34 / Schema9，2038/0/0为历史验收。原[架构研究](memory-v2/trusted-checkpoint-architecture.md)及8份资料核验保留。
+已完成并获用户总体接受的 **Trusted Checkpoint Phase 1文档**：[协议/六状态/16项不变量](memory-v2/trusted-checkpoint-phase1-protocol.md)、[交接/注册/量产](memory-v2/trusted-checkpoint-phase1-handoff.md)、[24类故障与合成反例计划](memory-v2/trusted-checkpoint-phase1-fault-model.md)。该轮8条符号轨迹仅设计；Phase 2-A参考模型不等于这些协议/密码学/硬件计划已全部验收。原[架构研究](memory-v2/trusted-checkpoint-architecture.md)及8份资料核验保留。
 
 后续顺序为Phase 1审阅→Phase 2隔离外部强一致元数据原型（未开始）→全writer提交与删除联动→可迁移密钥/资格硬件→受信迁移与恢复准入→量产运维资格。Phase 2先验证CAS、现场挑战、操作幂等、fencing及云服务自身回滚拒绝，不能直接接生产或启用恢复。当前Schema9无全局dataset_generation；外部根不能补造最新journal、旧依赖或已丢失硬件水位。任何迁移/依赖/硬件选型均另审。本轮结束立即停止，等待下一指令。
 

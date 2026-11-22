@@ -1,5 +1,7 @@
 # 跨回滚域可信检查点：便携 SSD 架构设计与可行性评估
 
+最新进展：用户已接受Phase 1总体设计；[Phase 2-A选型与隔离模型](trusted-checkpoint-phase2a-selection.md)已交付，生产功能仍未实现，业务仍a34/Schema9。Phase 2-B未开始。本页以下内容及阶段建议保留原研究历史，具体合同继续以Phase 1为准。
+
 2026-11-22（Asia/Shanghai）。原审查基线：`599896b`，运行版本 **v0.6.0a34 / Schema 9**。更新：**用户已正式确认D方案为Portable长期架构原则**；本轮完成[Phase 1协议冻结稿](trusted-checkpoint-phase1-protocol.md)、[交接与量产合同](trusted-checkpoint-phase1-handoff.md)、[故障矩阵与合成测试设计](trusted-checkpoint-phase1-fault-model.md)，待审阅，不进入Phase 2。原A—D比较和来源核验保留为研究历史，不重新选型。未实现检查点服务、硬件适配、密钥库或正式恢复；2038项为a34历史回归，本轮未重跑。
 
 ## 1. 结论及产品取舍

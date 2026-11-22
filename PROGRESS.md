@@ -1,8 +1,26 @@
 # 念晴开发进度
 
+2026-11-22（Asia/Shanghai）。本轮完成 **Trusted Checkpoint Phase 2-A：云端可信锚点技术选型与隔离原型准备**，基线`01f8edb`。D架构和Phase 1总体设计均已由用户接受；运行仍`599896b` / **v0.6.0a34 / Schema9**，不新增业务版本/迁移。
+
+## 当前交付：Trusted Checkpoint Phase 2-A
+
+[选型/见证/密钥/接口与风险报告](docs/memory-v2/trusted-checkpoint-phase2a-selection.md)比较DynamoDB、Cloudflare Durable Objects、Spanner及此前etcd证据；[官方来源清单](docs/research/trusted-checkpoint-phase2a-sources.json)固定19份官方GitHub文档/API源码的commit、SHA-256和相关行，另记1条404未用作依据。没有开放新的网络目标、部署云服务或引入依赖。
+
+建议下一次隔离外部验证用**DynamoDB单区域强一致主存储 + Cloudflare SQLite-backed DO独立见证候选**；不是已验收生产组合。强读需显式启用，DynamoDB事务原生token只有10分钟，故需长期operation/effect/phase索引；MRSC/内部witness与独立ROOT_RECOVERY_FENCE分开。没有实际两账户、权限/备份/恢复图与演练，**故障域独立性未满足/未验证**，价格/区域/配额及真实网络仍待实测。
+
+[独立标准库参考模型](experiments/trusted_checkpoint_phase2a/README.md)只存合成随机身份/承诺，验证内部stage→独立见证CAS→publish，以及注册三状态、准确seq/前驱、操作/阶段幂等、旧主快照/同seq控制索引回滚、见证不可用、并发和中断保全。不导入业务包，不创建SQLite文件或监听网络；没有认证/签名器、完整wire/六状态/硬件流程或生产适配器。可信基线/本地证明/独立性均为测试注入假设，不是生产开关。
+
+实际验收：**本地参考模型36 passed、0 failed、0 errors、0 skipped**，其中35项模型正常/拒绝检查、1项所有信任域同时回滚的限制演示；后者证明旧状态仍可能被接受，不能当防护成功。[机器报告](docs/memory-v2/baselines/trusted-checkpoint-phase2a-model.json)保存case ID、源码哈希及真实验证边界。格式/静态检查和文档核验另记，不与模型测试累计。**真实云服务测试0，密码学/真实耐久/身份与故障域独立性未验；本轮未重跑2038项业务完整回归**，旧数字仅为a34历史基线。
+
+变更范围核验：交付12份文档/报告/隔离原型文件，清单外244份受版本控制文件与HEAD逐字节一致；251处本地文档链接、19份下载官方来源哈希、模型源码哈希/AST与独立import、Ruff及diff检查通过。Phase 1冻结合同原文未改。I07“费用”与供应商按次RPC计费的解释差异已记录为待审阅项，不以幂等声称全部重试免单。
+
+Schema9、全部既有业务/配置/测试及黄金答案保持。融合默认关闭、正式恢复关闭；没有真实用户/备份/QQ/付费模型操作。下一入口Phase 2-B需用户审阅后另行授权独立测试账户/最小权限身份、区域/驻留、预算及服务网络；不得把凭据贴进Git或日志。本阶段完成后停止，不自动进入2-B。M3-B/C、M4、D1—D5、P6—P8、T1-C/D/E、安全恢复及SSD量产规划保留。
+
+以下Phase 1及更早记录保留历史语义；Phase 1总体设计现已被用户接受。
+
 2026-11-22（Asia/Shanghai）。本轮完成 **Trusted Checkpoint Phase 1：协议与故障模型冻结文档**。仓库基线`91269a1`，业务仍`599896b` / **v0.6.0a34 / Schema9**。用户正式确认D方案，本轮不重新选型，不增加运行版本或迁移。
 
-## 当前设计审阅：Trusted Checkpoint Phase 1
+## 历史设计交付：Trusted Checkpoint Phase 1（总体已接受）
 
 已保存[严格协议字段/签名/六状态与I01—I16](docs/memory-v2/trusted-checkpoint-phase1-protocol.md)、[云硬件独占交接/首次注册/凭据及量产](docs/memory-v2/trusted-checkpoint-phase1-handoff.md)、[24类故障矩阵/反例计划](docs/memory-v2/trusted-checkpoint-phase1-fault-model.md)及[8条纯合成符号轨迹](docs/research/trusted-checkpoint-phase1-synthetic-cases.json)。字段区分Schema9、未来dataset_generation、外部checkpoint_seq；冻结operation幂等、准确前驱、删除floor前缀、唯一session/fencing及源冻结→目标准备→源释放→目标激活规则。
 

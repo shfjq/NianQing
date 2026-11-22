@@ -1,6 +1,12 @@
 # 念晴架构与边界
 
-2026-11-22：D方案已获正式确认，是Portable长期原则。当前交付 **Trusted Checkpoint Phase 1文档**：[严格字段/签名/六状态与不变量](memory-v2/trusted-checkpoint-phase1-protocol.md)、[云硬件独占交接/注册/量产](memory-v2/trusted-checkpoint-phase1-handoff.md)、[故障矩阵与纯合成测试设计](memory-v2/trusted-checkpoint-phase1-fault-model.md)。保留[原架构研究](memory-v2/trusted-checkpoint-architecture.md)及A—D历史比较，不重新选型。运行仍599896b对应的v0.6.0a34 / Schema9，未新增服务、依赖、业务代码、密钥库或安全门。
+2026-11-22增量：[Trusted Checkpoint Phase 2-A](memory-v2/trusted-checkpoint-phase2a-selection.md)。Phase 1总体设计已接受。候选主存储DynamoDB区域强读/原子条件事务，独立见证候选为另一管理/备份域的Cloudflare SQLite-backed DO；不同厂商不自动证明独立，当前无真实故障域证据，生产资格未满足。内部可靠stage→见证条件确认→publish设计绑定完整control root，既有checkpoint_seq与辅助控制状态分开；不以普通签名或内部quorum witness代替外部最新性。
+
+仅新增[隔离内存参考模型](../experiments/trusted_checkpoint_phase2a/README.md)，不被插件加载、无业务import/新依赖/SQLite/生产HTTP服务。36项模型检查通过，真实云/密码学/耐久/独立故障域均未验收，2038项业务回归未重跑；运行仍a34/Schema9。Cloud不能证明私人正文实际删除，旧明文reader、全根同时回滚限制保留；原源码/配置/安全门不变，融合与正式恢复仍关闭。Phase 2-B尚未开始。
+
+以下Phase 1及原业务交付保留当时历史语义；“未开始Phase 2”指该轮交付时点，当前仅2-A选型/模型已完成，2-B未开始。
+
+2026-11-22：D方案已获正式确认，是Portable长期原则。已接受的 **Trusted Checkpoint Phase 1文档**：[严格字段/签名/六状态与不变量](memory-v2/trusted-checkpoint-phase1-protocol.md)、[云硬件独占交接/注册/量产](memory-v2/trusted-checkpoint-phase1-handoff.md)、[故障矩阵与纯合成测试设计](memory-v2/trusted-checkpoint-phase1-fault-model.md)。保留[原架构研究](memory-v2/trusted-checkpoint-architecture.md)及A—D历史比较，不重新选型。运行仍599896b对应的v0.6.0a34 / Schema9，未新增服务、依赖、业务代码、密钥库或安全门。
 
 权威元数据根与认证凭据分离；联网版用云强一致根，严格离线版须合格独立硬件，TPM只本机辅助。无网无当前合格硬件仅诊断，私人读取/模型/QQ均禁用；旧缓存/Windows时间/旧签名不可降级。一个dataset只有一个authority和session/fence，交接先冻结后释放、结果未知不回退。Schema9、未来dataset_generation、checkpoint_seq及硬件counter严格分开；删除floor准确延伸同ledger。
 
