@@ -1,5 +1,11 @@
 # 念晴架构与边界
 
+2026-11-22：[M3-B多维排序](memory-v2/M3-B-ranking.md)，v0.6.0a35 / Schema9。新增`memory_ranking`组合现有CandidateView/Recall与D2证据门；只读入口`ranked_candidates`先权限/来源/精确版本核验，再在有界候选池计算可解释序数特征，最后排序和LIMIT。人物选择仅用受信稳定ID与当前确切版about_person，事件使用已有C3完整冲突/待核实/缺口视图，时间不以写入时刻冒充实际发生。特征解释独立于原candidate投影，保留融合权威全等检查和实际读取账本。
+
+新快照同时重核选中项、排序依据及完整披露的事件上下文；未跟踪writer不推进epoch也不能让已撤销阶段留在event输出，current head缺失安全拒绝。SQL仅固定原有关联索引驱动顺序与有界FTS流，不改Schema9或历史迁移。重要性/亲密度不授真值，查询不写人格/关系/情绪/目标。融合与rank默认关闭，ChatService默认路径保留；测试专用`prepare(fuse=True,rank=True)`复用原权限/预算/模型前后与提交guard，不引入第二套上下文/消息系统。规模与质量限制见[结果](memory-v2/M3-B-results.md)，无神经Embedding或生产云资源。
+
+以下架构历史保留当时范围。当前Trusted Checkpoint 2-B仍未授权，正式恢复激活关闭，不因检索升级放宽跨回滚域/删除保护。
+
 2026-11-22：[Phase 2-A最终审查/2-B准入准备](memory-v2/trusted-checkpoint-phase2a-final-review.md)只新增文档。独立故障域必须覆盖实际账户/恢复/部署/备份/密钥能力，CF runtime固有PITR能力不能被当不可回退硬件；第三根也须在每次确认前可靠参与，两个旧副本不能靠多数票自证最新。I07费用分层仅提案，冻结合同未变。外部原语探针与完整可信协议/生产许可分层，当前外部测试未授权、独立性未证、生产CLOSED；旧模型/业务/Schema9及恢复/融合默认值不变，未调用真实云API。
 
 2026-11-22增量：[Trusted Checkpoint Phase 2-A](memory-v2/trusted-checkpoint-phase2a-selection.md)。Phase 1总体设计已接受。候选主存储DynamoDB区域强读/原子条件事务，独立见证候选为另一管理/备份域的Cloudflare SQLite-backed DO；不同厂商不自动证明独立，当前无真实故障域证据，生产资格未满足。内部可靠stage→见证条件确认→publish设计绑定完整control root，既有checkpoint_seq与辅助控制状态分开；不以普通签名或内部quorum witness代替外部最新性。

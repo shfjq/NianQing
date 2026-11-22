@@ -1,5 +1,9 @@
 # Memory V2 长期记忆基准计划（M0设计，尚未实施）
 
+2026-11-22 M3-B增量：[独立48条分级合成集](M3-B-dataset.md)、[排序与安全契约](M3-B-ranking.md)、[最终结果](M3-B-results.md)。标签由另一Agent在看到输出前写定并封存，用户已确认本轮使用；不是用户标注或真实人工评审。原gold20、gold22、多轮观察集及历史报告不修改。开发/验证选择预声明序数策略，保留验证诊断和封存前源码记录，最终holdout不反向调参。Recall/Precision@5/10、nDCG@10、MRR、空集、误召回、冲突保真与证据召回、全响应权限/确切版本及延迟分别报告；precision分母固定k，预算拒绝不算空集正确。
+
+复现脚本：`scripts/benchmark_memory_ranking.py`、`scripts/benchmark_memory_ranking_scale.py`、`scripts/measure_memory_ranking_context.py`。规模测量分真基线932875b、当前旧API和新排序；无trace的延迟与SQL观测分开，成功/拒绝分层，另测8并行读及WAL写事务下读。上下文用量测真实prepare产生的prompt/history字符和读取账本，响应诊断JSON不算模型输入，没有精确Tokenizer则不宣称实际Token。无用户数据、付费API、真实QQ或Windows/SSD实机验收。以下为各阶段原始计划/结果，不能将原“未实施”覆盖本次有限实现。
+
 2026-11-16安全基线增量：[M3-A2-D2-B1历史消费门](M3-A2-D2-B1-history-validation.md)在Schema9上核验读取闭包，原“引用失效后仍复现”场景改为失效前可正常消费、失效后拒绝进入模型且原文留库的明确安全断言。沿冻结C夹具100noise、两种feature模式各1次，2/2原引用路径阻断；独立报告为[M3-A2-D2-B1-history-gate.json](baselines/M3-A2-D2-B1-history-gate.json)。不修改黄金答案或旧报告，也不把单次安全复验当作D1质量/延迟改善或完整删除/恢复验收。融合默认关闭，全面删除传播留D2-B2。
 
 2026-11-15当前增量：[M3-A2-D1相关性准入](M3-A2-D1-relevance-admission.md)，基线 `5bdca21`（v0.6.0a27 / 1659项通过），交付 v0.6.0a28 / Schema8。沿冻结C多轮及gold20/gold22原答案独立重跑，旧报告不覆盖；本轮只修开启融合时通用包装词误召及主题准入，口径见[第9节](#9-m3-a2-d1相关性准入独立重跑)。默认融合关闭，完整history读取依赖风险留D2独立处理，质量改善不等于可以真实启用。

@@ -1,0 +1,294 @@
+{
+  "artifact": "non_neural_synthetic_semantic_study",
+  "annotation": "Scenario-authored synthetic relevance labels by coding agent; no real human annotation, no private data. Unlabeled training includes explicit bilingual concept bridges, not evaluation queries or labels.",
+  "documents": [
+    {
+      "id": "astro",
+      "text": "研究恒星、星系、宇宙和行星的规律。"
+    },
+    {
+      "id": "music",
+      "text": "正在练习钢琴的和弦、音阶与节奏。"
+    },
+    {
+      "id": "code",
+      "text": "编写软件，调试Python脚本并修复错误。"
+    },
+    {
+      "id": "cake",
+      "text": "使用烤箱制作蛋糕和饼干。"
+    },
+    {
+      "id": "hike",
+      "text": "计划登山路线，携带背包和地图。"
+    },
+    {
+      "id": "cats",
+      "text": "照顾宠物猫咪，准备猫粮和玩具。"
+    },
+    {
+      "id": "books",
+      "text": "去图书馆借阅小说，记录阅读心得。"
+    },
+    {
+      "id": "swim",
+      "text": "在游泳池练习蛙泳和自由泳。"
+    },
+    {
+      "id": "garden",
+      "text": "为阳台上的花卉浇水和施肥。"
+    },
+    {
+      "id": "photo",
+      "text": "用相机拍摄日落，调整焦距和光圈。"
+    },
+    {
+      "id": "chess",
+      "text": "学习象棋残局，复盘棋谱。"
+    },
+    {
+      "id": "train",
+      "text": "查询高铁班次，预订车票并检查站台。"
+    }
+  ],
+  "unlabeled_training": [
+    "天文学 astronomy 宇宙学 恒星 星系 行星 太空研究。相关活动是：研究恒星、星系、宇宙和行星的规律。",
+    "天文学 astronomy 宇宙学 恒星 星系 行星 太空研究。这是关于astro主题的资料，包含相关概念。",
+    "研究恒星、星系、宇宙和行星的规律。 天文学 astronomy 宇宙学 恒星 星系 行星 太空研究。主题词用于无标签分布训练。",
+    "键盘乐器 piano 钢琴 音乐练习 音阶 和弦 节奏。相关活动是：正在练习钢琴的和弦、音阶与节奏。",
+    "键盘乐器 piano 钢琴 音乐练习 音阶 和弦 节奏。这是关于music主题的资料，包含相关概念。",
+    "正在练习钢琴的和弦、音阶与节奏。 键盘乐器 piano 钢琴 音乐练习 音阶 和弦 节奏。主题词用于无标签分布训练。",
+    "程序开发 software development 编程 Python 软件 脚本 调试。相关活动是：编写软件，调试Python脚本并修复错误。",
+    "程序开发 software development 编程 Python 软件 脚本 调试。这是关于code主题的资料，包含相关概念。",
+    "编写软件，调试Python脚本并修复错误。 程序开发 software development 编程 Python 软件 脚本 调试。主题词用于无标签分布训练。",
+    "甜点制作 baking dessert 烘焙 烤箱 蛋糕 饼干。相关活动是：使用烤箱制作蛋糕和饼干。",
+    "甜点制作 baking dessert 烘焙 烤箱 蛋糕 饼干。这是关于cake主题的资料，包含相关概念。",
+    "使用烤箱制作蛋糕和饼干。 甜点制作 baking dessert 烘焙 烤箱 蛋糕 饼干。主题词用于无标签分布训练。",
+    "徒步穿越 trail walking 户外 hiking 登山 路线 背包 地图。相关活动是：计划登山路线，携带背包和地图。",
+    "徒步穿越 trail walking 户外 hiking 登山 路线 背包 地图。这是关于hike主题的资料，包含相关概念。",
+    "计划登山路线，携带背包和地图。 徒步穿越 trail walking 户外 hiking 登山 路线 背包 地图。主题词用于无标签分布训练。",
+    "猫科伙伴 feline companion 宠物 猫咪 猫粮 玩具。相关活动是：照顾宠物猫咪，准备猫粮和玩具。",
+    "猫科伙伴 feline companion 宠物 猫咪 猫粮 玩具。这是关于cats主题的资料，包含相关概念。",
+    "照顾宠物猫咪，准备猫粮和玩具。 猫科伙伴 feline companion 宠物 猫咪 猫粮 玩具。主题词用于无标签分布训练。",
+    "书籍阅读 reading literature 图书馆 小说 借阅 读书。相关活动是：去图书馆借阅小说，记录阅读心得。",
+    "书籍阅读 reading literature 图书馆 小说 借阅 读书。这是关于books主题的资料，包含相关概念。",
+    "去图书馆借阅小说，记录阅读心得。 书籍阅读 reading literature 图书馆 小说 借阅 读书。主题词用于无标签分布训练。",
+    "水中运动 swimming aquatic 游泳池 蛙泳 自由泳。相关活动是：在游泳池练习蛙泳和自由泳。",
+    "水中运动 swimming aquatic 游泳池 蛙泳 自由泳。这是关于swim主题的资料，包含相关概念。",
+    "在游泳池练习蛙泳和自由泳。 水中运动 swimming aquatic 游泳池 蛙泳 自由泳。主题词用于无标签分布训练。",
+    "植物养护 gardening botany 阳台 花卉 浇水 施肥。相关活动是：为阳台上的花卉浇水和施肥。",
+    "植物养护 gardening botany 阳台 花卉 浇水 施肥。这是关于garden主题的资料，包含相关概念。",
+    "为阳台上的花卉浇水和施肥。 植物养护 gardening botany 阳台 花卉 浇水 施肥。主题词用于无标签分布训练。",
+    "影像创作 photography imaging 相机 日落 焦距 光圈。相关活动是：用相机拍摄日落，调整焦距和光圈。",
+    "影像创作 photography imaging 相机 日落 焦距 光圈。这是关于photo主题的资料，包含相关概念。",
+    "用相机拍摄日落，调整焦距和光圈。 影像创作 photography imaging 相机 日落 焦距 光圈。主题词用于无标签分布训练。",
+    "棋类策略 chess strategy 象棋 残局 棋谱 复盘。相关活动是：学习象棋残局，复盘棋谱。",
+    "棋类策略 chess strategy 象棋 残局 棋谱 复盘。这是关于chess主题的资料，包含相关概念。",
+    "学习象棋残局，复盘棋谱。 棋类策略 chess strategy 象棋 残局 棋谱 复盘。主题词用于无标签分布训练。",
+    "铁路出行 railway journey 高铁 班次 车票 站台。相关活动是：查询高铁班次，预订车票并检查站台。",
+    "铁路出行 railway journey 高铁 班次 车票 站台。这是关于train主题的资料，包含相关概念。",
+    "查询高铁班次，预订车票并检查站台。 铁路出行 railway journey 高铁 班次 车票 站台。主题词用于无标签分布训练。"
+  ],
+  "development": [
+    {
+      "id": "dev-lex",
+      "query": "钢琴和弦",
+      "relevant": [
+        "music"
+      ],
+      "kind": "lexical"
+    },
+    {
+      "id": "dev-sem",
+      "query": "天文学",
+      "relevant": [
+        "astro"
+      ],
+      "kind": "synonym"
+    },
+    {
+      "id": "dev-cross",
+      "query": "baking dessert",
+      "relevant": [
+        "cake"
+      ],
+      "kind": "cross_language"
+    },
+    {
+      "id": "dev-empty",
+      "query": "查找不存在的记录",
+      "relevant": [],
+      "kind": "empty"
+    }
+  ],
+  "heldout": [
+    {
+      "id": "lex-astro",
+      "query": "恒星与星系",
+      "relevant": [
+        "astro"
+      ],
+      "kind": "lexical"
+    },
+    {
+      "id": "lex-code",
+      "query": "Python脚本调试",
+      "relevant": [
+        "code"
+      ],
+      "kind": "lexical"
+    },
+    {
+      "id": "lex-cake",
+      "query": "蛋糕与饼干",
+      "relevant": [
+        "cake"
+      ],
+      "kind": "lexical"
+    },
+    {
+      "id": "lex-hike",
+      "query": "登山路线背包",
+      "relevant": [
+        "hike"
+      ],
+      "kind": "lexical"
+    },
+    {
+      "id": "lex-cats",
+      "query": "猫粮玩具",
+      "relevant": [
+        "cats"
+      ],
+      "kind": "lexical"
+    },
+    {
+      "id": "lex-chess",
+      "query": "象棋残局棋谱",
+      "relevant": [
+        "chess"
+      ],
+      "kind": "lexical"
+    },
+    {
+      "id": "sem-music",
+      "query": "键盘乐器的演奏",
+      "relevant": [
+        "music"
+      ],
+      "kind": "synonym"
+    },
+    {
+      "id": "sem-code",
+      "query": "程序开发",
+      "relevant": [
+        "code"
+      ],
+      "kind": "synonym"
+    },
+    {
+      "id": "sem-cats",
+      "query": "猫科伙伴",
+      "relevant": [
+        "cats"
+      ],
+      "kind": "synonym"
+    },
+    {
+      "id": "sem-garden",
+      "query": "植物养护",
+      "relevant": [
+        "garden"
+      ],
+      "kind": "synonym"
+    },
+    {
+      "id": "sem-photo",
+      "query": "影像创作",
+      "relevant": [
+        "photo"
+      ],
+      "kind": "synonym"
+    },
+    {
+      "id": "sem-train",
+      "query": "铁路出行",
+      "relevant": [
+        "train"
+      ],
+      "kind": "synonym"
+    },
+    {
+      "id": "cross-astro",
+      "query": "astronomy research",
+      "relevant": [
+        "astro"
+      ],
+      "kind": "cross_language"
+    },
+    {
+      "id": "cross-music",
+      "query": "playing piano",
+      "relevant": [
+        "music"
+      ],
+      "kind": "cross_language"
+    },
+    {
+      "id": "cross-hike",
+      "query": "trail walking",
+      "relevant": [
+        "hike"
+      ],
+      "kind": "cross_language"
+    },
+    {
+      "id": "cross-books",
+      "query": "reading literature",
+      "relevant": [
+        "books"
+      ],
+      "kind": "cross_language"
+    },
+    {
+      "id": "cross-swim",
+      "query": "swimming aquatic",
+      "relevant": [
+        "swim"
+      ],
+      "kind": "cross_language"
+    },
+    {
+      "id": "cross-chess",
+      "query": "chess strategy",
+      "relevant": [
+        "chess"
+      ],
+      "kind": "cross_language"
+    },
+    {
+      "id": "empty-general",
+      "query": "那些记录还在吗",
+      "relevant": [],
+      "kind": "empty"
+    },
+    {
+      "id": "empty-unseen",
+      "query": "量子密码纠缠实验",
+      "relevant": [],
+      "kind": "empty"
+    },
+    {
+      "id": "empty-context",
+      "query": "今天下午几点开会",
+      "relevant": [],
+      "kind": "empty"
+    },
+    {
+      "id": "empty-date",
+      "query": "上周的消息是什么",
+      "relevant": [],
+      "kind": "empty"
+    }
+  ]
+}

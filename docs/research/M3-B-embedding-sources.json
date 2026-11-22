@@ -1,0 +1,234 @@
+{
+  "date": "2026-11-22 Asia/Shanghai",
+  "scope": "M3-B isolated embedding feasibility; no production model, dependency or schema change",
+  "official_sources": [
+    {
+      "id": "F1",
+      "repository": "FlagOpen/FlagEmbedding",
+      "commit": "897baa67c0ffddbfccf4e6776ff55310d67809d4",
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/897baa67c0ffddbfccf4e6776ff55310d67809d4/README.md",
+      "permalink": "https://github.com/FlagOpen/FlagEmbedding/blob/897baa67c0ffddbfccf4e6776ff55310d67809d4/README.md",
+      "bytes": 22952,
+      "sha256": "46500109787496a729e233c6a74ac5be2148a48108ad26e39e7de964dc0f5ca3",
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 194,
+          "end": 197
+        },
+        {
+          "start": 191,
+          "end": 194
+        },
+        {
+          "start": 258,
+          "end": 261
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "F2",
+      "repository": "FlagOpen/FlagEmbedding",
+      "commit": "897baa67c0ffddbfccf4e6776ff55310d67809d4",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/897baa67c0ffddbfccf4e6776ff55310d67809d4/LICENSE",
+      "permalink": "https://github.com/FlagOpen/FlagEmbedding/blob/897baa67c0ffddbfccf4e6776ff55310d67809d4/LICENSE",
+      "bytes": 1065,
+      "sha256": "587a673933425dbc36ec61268d3b954051b2d3ef3c9b322ede357976055ffdd5",
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "E1",
+      "repository": "microsoft/unilm",
+      "commit": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+      "path": "e5/README.md",
+      "url": "https://raw.githubusercontent.com/microsoft/unilm/31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd/e5/README.md",
+      "permalink": "https://github.com/microsoft/unilm/blob/31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd/e5/README.md",
+      "bytes": 6914,
+      "sha256": "4930b1d912bf86b69d9b8722d1382ad8678cc6c3ec9d590059df0281ca31c120",
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 39,
+          "end": 42
+        },
+        {
+          "start": 21,
+          "end": 24
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "E2",
+      "repository": "microsoft/unilm",
+      "commit": "31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/microsoft/unilm/31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd/LICENSE",
+      "permalink": "https://github.com/microsoft/unilm/blob/31c5b904ca1bf2afb4c234a6675c683a4e5fc7cd/LICENSE",
+      "bytes": 1104,
+      "sha256": "904dc4d8749877f1dba1cda48200d2462dccbeb7c134d5e4ef6fa75e0198c8fe",
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "S1",
+      "repository": "huggingface/sentence-transformers",
+      "commit": "3b17a2c948120350315245030f71d52f356d0c05",
+      "path": "docs/sentence_transformer/pretrained_models.md",
+      "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/3b17a2c948120350315245030f71d52f356d0c05/docs/sentence_transformer/pretrained_models.md",
+      "permalink": "https://github.com/huggingface/sentence-transformers/blob/3b17a2c948120350315245030f71d52f356d0c05/docs/sentence_transformer/pretrained_models.md",
+      "bytes": 20935,
+      "sha256": "e4524fbac3ffeb45cbeeb10bf5621263ce31a0dea1dccabe8c0f6ebb764b95d4",
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 153,
+          "end": 156
+        },
+        {
+          "start": 145,
+          "end": 148
+        },
+        {
+          "start": 152,
+          "end": 155
+        },
+        {
+          "start": 153,
+          "end": 156
+        },
+        {
+          "start": 154,
+          "end": 157
+        },
+        {
+          "start": 208,
+          "end": 211
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "S2",
+      "repository": "huggingface/sentence-transformers",
+      "commit": "3b17a2c948120350315245030f71d52f356d0c05",
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/3b17a2c948120350315245030f71d52f356d0c05/LICENSE",
+      "permalink": "https://github.com/huggingface/sentence-transformers/blob/3b17a2c948120350315245030f71d52f356d0c05/LICENSE",
+      "bytes": 11338,
+      "sha256": "624b030fd62b8b989dd502d5bb6322cbc0dbb524ab9c9708f32efe33d7275735",
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 1,
+          "end": 3
+        },
+        {
+          "start": 177,
+          "end": 180
+        },
+        {
+          "start": 179,
+          "end": 182
+        },
+        {
+          "start": 190,
+          "end": 193
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "O1",
+      "url": "https://pypi.org/pypi/onnxruntime/json",
+      "version": "1.32.0",
+      "bytes": 1123855,
+      "sha256": "19774da2f45e20da8ba7d3383cf006c93f6f97bb480e792701ac0997adf9dfad",
+      "verified": true,
+      "classification": "PyPI release metadata, not hardware benchmark",
+      "published_license_metadata": "MIT License",
+      "requires_python": ">=3.11",
+      "published_windows_cp312_wheels": [
+        {
+          "filename": "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl",
+          "bytes": 16698767,
+          "published_sha256_not_download_verified": "efe7456952c243a05a53d5b8732953625144642c2f3989094277f6217f0c0c40"
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "F3",
+      "repository": "FlagOpen/FlagEmbedding",
+      "commit": "897baa67c0ffddbfccf4e6776ff55310d67809d4",
+      "path": "research/baai_general_embedding/README.md",
+      "url": "https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/897baa67c0ffddbfccf4e6776ff55310d67809d4/research/baai_general_embedding/README.md",
+      "permalink": "https://github.com/FlagOpen/FlagEmbedding/blob/897baa67c0ffddbfccf4e6776ff55310d67809d4/research/baai_general_embedding/README.md",
+      "bytes": 15826,
+      "sha256": "db4a8dedec777ecdda896fea2b9573dc5d63a7dd5992d751957bb6bffc4be225",
+      "verified": true,
+      "relevant_line_ranges": [
+        {
+          "start": 232,
+          "end": 235
+        },
+        {
+          "start": 241,
+          "end": 244
+        }
+      ],
+      "weights_downloaded": false,
+      "runtime_installed": false
+    },
+    {
+      "id": "S3",
+      "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/3b17a2c948120350315245030f71d52f356d0c05/docs/sentence_transformer/usage/efficiency.md",
+      "verified": false,
+      "error": "HTTP Error 404: Not Found",
+      "weights_downloaded": false,
+      "runtime_installed": false
+    }
+  ],
+  "unavailable_or_unverified": [
+    "HuggingFace weight/config/model-card endpoints not in current allowed network; no grant requested",
+    "Exact text-model weight artifact sizes, file digests and model-specific redistribution licenses",
+    "Real CPU neural inference latency/RSS and Windows10/11 hardware compatibility",
+    "ONNX runtime repository ls-remote returned repository-not-found; used PyPI release metadata only, not a source/hardware certification"
+  ],
+  "local_resources": {
+    "torch": false,
+    "transformers": false,
+    "sentence_transformers": false,
+    "onnxruntime": false,
+    "huggingface_hub": false,
+    "numpy": true,
+    "sklearn": true,
+    "accessible_model_cache_found": false
+  },
+  "neural_embedding_tested": false,
+  "production_adoption": false,
+  "synthetic_non_neural_experiment": "../../experiments/m3b_embedding/report.json"
+}

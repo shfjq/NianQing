@@ -1,0 +1,4146 @@
+{
+  "stage": "Memory V2.1 M3-B synthetic scale benchmark",
+  "source_label": "pristine_932875b",
+  "seed": 932875,
+  "repeats": 3,
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 5,
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "storage": "temporary local SQLite WAL; underlying disk/SSD type not measured"
+  },
+  "scales": [
+    {
+      "memory_count": 1000,
+      "seeded_seconds": 0.3705690280003182,
+      "database_files_bytes": 4101848,
+      "query_plans": {
+        "authorization_udf_placeholder_for_plan_only": true,
+        "keyword": [
+          [
+            6,
+            0,
+            156,
+            "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+          ],
+          [
+            11,
+            0,
+            46,
+            "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+          ],
+          [
+            38,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "reverse_dependency": [
+          [
+            2,
+            0,
+            216,
+            "SCAN memory_links"
+          ]
+        ],
+        "evidence_accessible": [
+          [
+            2,
+            0,
+            0,
+            "CO-ROUTINE sources"
+          ],
+          [
+            6,
+            2,
+            0,
+            "SETUP"
+          ],
+          [
+            7,
+            6,
+            0,
+            "SCAN CONSTANT ROW"
+          ],
+          [
+            20,
+            2,
+            0,
+            "RECURSIVE STEP"
+          ],
+          [
+            22,
+            20,
+            216,
+            "SCAN s"
+          ],
+          [
+            32,
+            20,
+            53,
+            "SEARCH l USING AUTOMATIC COVERING INDEX (derived_id=?)"
+          ],
+          [
+            52,
+            0,
+            216,
+            "SCAN v"
+          ],
+          [
+            54,
+            0,
+            46,
+            "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+          ],
+          [
+            63,
+            0,
+            46,
+            "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+          ],
+          [
+            77,
+            0,
+            0,
+            "BLOOM FILTER ON x (id=?)"
+          ],
+          [
+            88,
+            0,
+            54,
+            "SEARCH x USING AUTOMATIC COVERING INDEX (id=?)"
+          ]
+        ],
+        "owner_scope": [
+          [
+            5,
+            0,
+            62,
+            "SEARCH memories USING INDEX memories_owner_scope (owner=? AND scope=?)"
+          ],
+          [
+            42,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "journal_mode": "wal",
+        "busy_timeout_ms": 10000
+      },
+      "backends": {
+        "legacy": {
+          "latency": {
+            "samples": 27,
+            "p50_ms": 9.237597,
+            "p95_ms": 48.654512,
+            "max_ms": 55.566776,
+            "percentile_method": "nearest rank"
+          },
+          "status_counts": {
+            "available": 21,
+            "budget_exhausted": 6
+          },
+          "by_case": {
+            "sparse_hit_with_unauthorized_competitors": {
+              "samples": 3,
+              "p50_ms": 20.216924,
+              "p95_ms": 48.654512,
+              "max_ms": 48.654512,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 2,
+              "returned_max": 2,
+              "max_initial_acl_checks": 197,
+              "max_initial_vm_steps": 65000
+            },
+            "shared_subword_competition": {
+              "samples": 3,
+              "p50_ms": 26.19784,
+              "p95_ms": 28.837686,
+              "max_ms": 28.837686,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 118000
+            },
+            "expected_empty": {
+              "samples": 3,
+              "p50_ms": 2.334452,
+              "p95_ms": 2.44862,
+              "max_ms": 2.44862,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 0,
+              "max_initial_vm_steps": 0
+            },
+            "broad_authorized_topic": {
+              "samples": 3,
+              "p50_ms": 27.394406,
+              "p95_ms": 55.566776,
+              "max_ms": 55.566776,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 117000
+            },
+            "invalid_source_before_limit": {
+              "samples": 3,
+              "p50_ms": 6.950886,
+              "p95_ms": 9.237597,
+              "max_ms": 9.237597,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 37,
+              "max_initial_vm_steps": 45000
+            },
+            "explicit_person": {
+              "samples": 3,
+              "p50_ms": 5.220173,
+              "p95_ms": 5.38515,
+              "max_ms": 5.38515,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 1,
+              "max_initial_vm_steps": 58000
+            },
+            "explicit_episode": {
+              "samples": 3,
+              "p50_ms": 9.292669,
+              "p95_ms": 16.689396,
+              "max_ms": 16.689396,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 4,
+              "returned_max": 4,
+              "max_initial_acl_checks": 4,
+              "max_initial_vm_steps": 107000
+            },
+            "known_event_time": {
+              "samples": 3,
+              "p50_ms": 10.591263,
+              "p95_ms": 12.628578,
+              "max_ms": 12.628578,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 4,
+              "max_initial_vm_steps": 53000
+            },
+            "explicit_history": {
+              "samples": 3,
+              "p50_ms": 3.471953,
+              "p95_ms": 5.067673,
+              "max_ms": 5.067673,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 2,
+              "max_initial_vm_steps": 17000
+            }
+          },
+          "records": [
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "available",
+              "elapsed_ms": 48.654512,
+              "returned": 2,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 2
+                },
+                "pool_candidates": 2,
+                "acl_checks": 197,
+                "vm_steps_sampled": 65000,
+                "sql_elapsed_ms": 22.69833500031382
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 26.072005,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 118000,
+                "sql_elapsed_ms": 21.69616699757171
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 2.334452,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.4921299987472594
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 55.566776,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 42.13619599977392
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 9.237597,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 45000,
+                "sql_elapsed_ms": 7.15656600004877
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 5.220173,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 58000,
+                "sql_elapsed_ms": 3.3361090027028695
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 9.292669,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 107000,
+                "sql_elapsed_ms": 7.345089001319138
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 10.591263,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 53000,
+                "sql_elapsed_ms": 8.916833998227958
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 5.067673,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 17000,
+                "sql_elapsed_ms": 2.156403999833856
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "available",
+              "elapsed_ms": 20.216924,
+              "returned": 2,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 2
+                },
+                "pool_candidates": 2,
+                "acl_checks": 197,
+                "vm_steps_sampled": 65000,
+                "sql_elapsed_ms": 13.185285999497864
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 28.837686,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 118000,
+                "sql_elapsed_ms": 23.277527001482667
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 2.44862,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.3151240016450174
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 27.394406,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 21.588015002635075
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 6.950886,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 45000,
+                "sql_elapsed_ms": 4.784176999237388
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 4.902185,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 58000,
+                "sql_elapsed_ms": 3.3977610000874847
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 16.689396,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 107000,
+                "sql_elapsed_ms": 14.388360003067646
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 12.628578,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 53000,
+                "sql_elapsed_ms": 10.638233998179203
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 3.206694,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 17000,
+                "sql_elapsed_ms": 1.7256959981750697
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "available",
+              "elapsed_ms": 14.040662,
+              "returned": 2,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 2
+                },
+                "pool_candidates": 2,
+                "acl_checks": 197,
+                "vm_steps_sampled": 65000,
+                "sql_elapsed_ms": 10.484311998880003
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 26.19784,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 118000,
+                "sql_elapsed_ms": 20.966759999282658
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 2.163545,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.27942099768552
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 25.570146,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 20.07512000272982
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 5.966575,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 45000,
+                "sql_elapsed_ms": 4.2716259995359
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 5.38515,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 58000,
+                "sql_elapsed_ms": 3.712975998496404
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 7.010266,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 107000,
+                "sql_elapsed_ms": 5.354845001420472
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 5.630224,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 53000,
+                "sql_elapsed_ms": 4.12194099772023
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 3.471953,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 17000,
+                "sql_elapsed_ms": 1.5684999998484273
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            }
+          ],
+          "instrumented_records": [
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "available",
+              "elapsed_ms": 19.057138,
+              "returned": 2,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 2
+                },
+                "pool_candidates": 2,
+                "acl_checks": 197,
+                "vm_steps_sampled": 65000,
+                "sql_elapsed_ms": 14.20543000131147
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 900,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 65000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='260c837cd379482c90389cc29a4c873a' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 86.279402,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 118000,
+                "sql_elapsed_ms": 75.52136800222797
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 3875,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 118000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"观测\" OR \"测台\" OR \"观测台\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 3.593195,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.6375489974743687
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 65,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 0,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"翡翠\" OR \"考古\" OR \"计划\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 46.739371,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 39.34092100098496
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 3776,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 117000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"天文\" OR \"观测\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 7.84134,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 45000,
+                "sql_elapsed_ms": 5.2693369980261195
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 345,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 45000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"来源\" OR \"权限\" OR \"测试\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='e57c8c8ad91345518c5a38a80931f8ca' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 4.497595,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 58000,
+                "sql_elapsed_ms": 3.157579998514848
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 21,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 58000,
+                "vm_interval": 1000,
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='7c1d0e08240c4d13b576b036e200d79a' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 7.190106,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 107000,
+                "sql_elapsed_ms": 5.761076998169301
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 138,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 107000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"考试\" OR \"结果\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 5.558231,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 53000,
+                "sql_elapsed_ms": 4.044704000989441
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 49,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 53000,
+                "vm_interval": 1000,
+                "executed_time_sql": [
+                  "WITH timed AS MATERIALIZED (\n                SELECT m.id,CASE WHEN r.event_time_precision='day' THEN COALESCE(\n                  CASE WHEN p.writer='memory.episode_step' AND json_valid(r.content)\n                    THEN json_extract(r.content,'$.when') END,substr(r.event_time_start,1,10))\n                  ELSE r.event_time_start END AS at\n                FROM memories m JOIN memory_v2_meta v ON v.memory_id=m.id\n                JOIN memory_revisions r ON r.id=v.current_revision_id\n                JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND r.event_time_precision='day' AND r.event_time_basis IN ('reported','observed')),\n                chosen AS MATERIALIZED (SELECT id FROM timed WHERE at IS NOT NULL\n                  AND ('2026-11-05' IS NULL OR julianday(at)>=julianday('2026-11-05'))\n                  AND ('2026-11-05' IS NULL OR julianday(at)<=julianday('2026-11-05')))\n                SELECT m.id FROM chosen c JOIN memories m ON m.id=c.id\n                WHERE nianqing_candidate_visible(m.id)\n                AND nianqing_candidate_time(m.id,'day') IS NOT NULL\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')>='2026-11-05')\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')<='2026-11-05')\n                ORDER BY nianqing_candidate_time(m.id,'day'),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 3.21769,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 17000,
+                "sql_elapsed_ms": 1.6434819990536198
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 59,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 17000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"以前\" OR \"麦茶\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            }
+          ],
+          "executed_keyword_plans": [
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"观测\" OR \"测台\" OR \"观测台\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"翡翠\" OR \"考古\" OR \"计划\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"天文\" OR \"观测\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"来源\" OR \"权限\" OR \"测试\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"考试\" OR \"结果\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"以前\" OR \"麦茶\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "executed_event_link_plans": [
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='260c837cd379482c90389cc29a4c873a' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='e57c8c8ad91345518c5a38a80931f8ca' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='7c1d0e08240c4d13b576b036e200d79a' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "executed_time_plans": [
+            {
+              "sql": "WITH timed AS MATERIALIZED (\n                SELECT m.id,CASE WHEN r.event_time_precision='day' THEN COALESCE(\n                  CASE WHEN p.writer='memory.episode_step' AND json_valid(r.content)\n                    THEN json_extract(r.content,'$.when') END,substr(r.event_time_start,1,10))\n                  ELSE r.event_time_start END AS at\n                FROM memories m JOIN memory_v2_meta v ON v.memory_id=m.id\n                JOIN memory_revisions r ON r.id=v.current_revision_id\n                JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND r.event_time_precision='day' AND r.event_time_basis IN ('reported','observed')),\n                chosen AS MATERIALIZED (SELECT id FROM timed WHERE at IS NOT NULL\n                  AND ('2026-11-05' IS NULL OR julianday(at)>=julianday('2026-11-05'))\n                  AND ('2026-11-05' IS NULL OR julianday(at)<=julianday('2026-11-05')))\n                SELECT m.id FROM chosen c JOIN memories m ON m.id=c.id\n                WHERE nianqing_candidate_visible(m.id)\n                AND nianqing_candidate_time(m.id,'day') IS NOT NULL\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')>='2026-11-05')\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')<='2026-11-05')\n                ORDER BY nianqing_candidate_time(m.id,'day'),m.id LIMIT 33",
+              "plan": [
+                [
+                  3,
+                  0,
+                  0,
+                  "MATERIALIZE chosen"
+                ],
+                [
+                  6,
+                  3,
+                  0,
+                  "MATERIALIZE timed"
+                ],
+                [
+                  18,
+                  6,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=? AND scope=?)"
+                ],
+                [
+                  42,
+                  6,
+                  46,
+                  "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+                ],
+                [
+                  48,
+                  6,
+                  46,
+                  "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+                ],
+                [
+                  59,
+                  6,
+                  46,
+                  "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+                ],
+                [
+                  95,
+                  3,
+                  43,
+                  "SCAN timed"
+                ],
+                [
+                  122,
+                  0,
+                  40,
+                  "SCAN c"
+                ],
+                [
+                  124,
+                  0,
+                  44,
+                  "SEARCH m USING COVERING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  152,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "concurrent_readers": {
+            "readers": 8,
+            "instrumented": false,
+            "wall_ms": 658.663242,
+            "statuses": {
+              "available": 8
+            },
+            "sql_probe": null,
+            "definition": "Concurrent own SQLite connections; events claimed/finished outside probe; not external cloud concurrency."
+          },
+          "instrumented_concurrent_readers": {
+            "readers": 8,
+            "instrumented": true,
+            "wall_ms": 769.528131,
+            "statuses": {
+              "budget_exhausted": 4,
+              "available": 4
+            },
+            "sql_probe": {
+              "connections": 16,
+              "read_transactions": 8,
+              "sql_statements": 7073,
+              "write_statements": 0,
+              "query_only_enabled": true,
+              "query_only_at_close": false,
+              "vm_steps_lower_bound": 385000,
+              "vm_interval": 1000,
+              "executed_fts_sql": [
+                "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+              ],
+              "executed_event_link_sql": [
+                "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='260c837cd379482c90389cc29a4c873a' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+                "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+              ]
+            },
+            "definition": "Concurrent own SQLite connections; events claimed/finished outside probe; not external cloud concurrency."
+          },
+          "reserved_writer": {
+            "status": "available",
+            "elapsed_ms": 12.664191,
+            "definition": "WAL reader while a separate synthetic connection holds BEGIN IMMEDIATE; no local writes performed. Elapsed includes scheduling/auth/SQL, not an isolated lock-wait measurement."
+          }
+        }
+      },
+      "application_state_unchanged": true,
+      "process_peak_rss_kib": 134036
+    },
+    {
+      "memory_count": 10000,
+      "seeded_seconds": 2.861228444999142,
+      "database_files_bytes": 50330056,
+      "query_plans": {
+        "authorization_udf_placeholder_for_plan_only": true,
+        "keyword": [
+          [
+            6,
+            0,
+            156,
+            "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+          ],
+          [
+            11,
+            0,
+            46,
+            "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+          ],
+          [
+            38,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "reverse_dependency": [
+          [
+            2,
+            0,
+            216,
+            "SCAN memory_links"
+          ]
+        ],
+        "evidence_accessible": [
+          [
+            2,
+            0,
+            0,
+            "CO-ROUTINE sources"
+          ],
+          [
+            6,
+            2,
+            0,
+            "SETUP"
+          ],
+          [
+            7,
+            6,
+            0,
+            "SCAN CONSTANT ROW"
+          ],
+          [
+            20,
+            2,
+            0,
+            "RECURSIVE STEP"
+          ],
+          [
+            22,
+            20,
+            216,
+            "SCAN s"
+          ],
+          [
+            32,
+            20,
+            53,
+            "SEARCH l USING AUTOMATIC COVERING INDEX (derived_id=?)"
+          ],
+          [
+            52,
+            0,
+            216,
+            "SCAN v"
+          ],
+          [
+            54,
+            0,
+            46,
+            "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+          ],
+          [
+            63,
+            0,
+            46,
+            "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+          ],
+          [
+            77,
+            0,
+            0,
+            "BLOOM FILTER ON x (id=?)"
+          ],
+          [
+            88,
+            0,
+            54,
+            "SEARCH x USING AUTOMATIC COVERING INDEX (id=?)"
+          ]
+        ],
+        "owner_scope": [
+          [
+            5,
+            0,
+            62,
+            "SEARCH memories USING INDEX memories_owner_scope (owner=? AND scope=?)"
+          ],
+          [
+            42,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "journal_mode": "wal",
+        "busy_timeout_ms": 10000
+      },
+      "backends": {
+        "legacy": {
+          "latency": {
+            "samples": 27,
+            "p50_ms": 33.67934,
+            "p95_ms": 80.611635,
+            "max_ms": 80.879599,
+            "percentile_method": "nearest rank"
+          },
+          "status_counts": {
+            "budget_exhausted": 9,
+            "available": 18
+          },
+          "by_case": {
+            "sparse_hit_with_unauthorized_competitors": {
+              "samples": 3,
+              "p50_ms": 35.291079,
+              "p95_ms": 43.146691,
+              "max_ms": 43.146691,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 54000
+            },
+            "shared_subword_competition": {
+              "samples": 3,
+              "p50_ms": 33.545543,
+              "p95_ms": 51.404048,
+              "max_ms": 51.404048,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 117000
+            },
+            "expected_empty": {
+              "samples": 3,
+              "p50_ms": 1.705015,
+              "p95_ms": 1.956373,
+              "max_ms": 1.956373,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 0,
+              "max_initial_vm_steps": 0
+            },
+            "broad_authorized_topic": {
+              "samples": 3,
+              "p50_ms": 32.255352,
+              "p95_ms": 35.233362,
+              "max_ms": 35.233362,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 117000
+            },
+            "invalid_source_before_limit": {
+              "samples": 3,
+              "p50_ms": 31.840839,
+              "p95_ms": 33.67934,
+              "max_ms": 33.67934,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 37,
+              "max_initial_vm_steps": 405000
+            },
+            "explicit_person": {
+              "samples": 3,
+              "p50_ms": 35.731681,
+              "p95_ms": 40.485724,
+              "max_ms": 40.485724,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 1,
+              "max_initial_vm_steps": 585000
+            },
+            "explicit_episode": {
+              "samples": 3,
+              "p50_ms": 80.611635,
+              "p95_ms": 80.879599,
+              "max_ms": 80.879599,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 4,
+              "returned_max": 4,
+              "max_initial_acl_checks": 4,
+              "max_initial_vm_steps": 1076000
+            },
+            "known_event_time": {
+              "samples": 3,
+              "p50_ms": 43.632076,
+              "p95_ms": 46.140189,
+              "max_ms": 46.140189,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 4,
+              "max_initial_vm_steps": 529000
+            },
+            "explicit_history": {
+              "samples": 3,
+              "p50_ms": 14.028363,
+              "p95_ms": 26.778884,
+              "max_ms": 26.778884,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 2,
+              "max_initial_vm_steps": 176000
+            }
+          },
+          "records": [
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 43.146691,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 34.016872003121534
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 32.726821,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 26.428126002429053
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 1.956373,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.28050199762219563
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 35.233362,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 29.09254400219652
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 30.117476,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 405000,
+                "sql_elapsed_ms": 28.18594999916968
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 35.731681,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 585000,
+                "sql_elapsed_ms": 33.958493997488404
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 80.879599,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 1076000,
+                "sql_elapsed_ms": 78.76378599758027
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 46.140189,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 529000,
+                "sql_elapsed_ms": 44.32361699946341
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 26.778884,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 176000,
+                "sql_elapsed_ms": 25.026178002008237
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 35.291079,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 24.655979999806732
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 33.545543,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 28.05101800186094
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 1.705015,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.27048700212617405
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 32.255352,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 26.68596399962553
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 31.840839,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 405000,
+                "sql_elapsed_ms": 29.48609600207419
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 40.485724,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 585000,
+                "sql_elapsed_ms": 37.83808100342867
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 80.611635,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 1076000,
+                "sql_elapsed_ms": 78.48699899841449
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 42.956119,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 529000,
+                "sql_elapsed_ms": 40.29725999862421
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 12.454936,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 176000,
+                "sql_elapsed_ms": 10.897103002207587
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 28.78435,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 22.761159998481162
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 51.404048,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 44.38735200164956
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 1.690413,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.25109700072789565
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 29.248369,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 24.005220999242738
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 33.67934,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 405000,
+                "sql_elapsed_ms": 31.26497700213804
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 35.609678,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 585000,
+                "sql_elapsed_ms": 33.90442300224095
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 77.380415,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 1076000,
+                "sql_elapsed_ms": 73.14665600279113
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 43.632076,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 529000,
+                "sql_elapsed_ms": 41.831918999378104
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 14.028363,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 176000,
+                "sql_elapsed_ms": 12.078910000127507
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            }
+          ],
+          "instrumented_records": [
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 34.535672,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 28.70712500225636
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 2105,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 54000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 49.918237,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 40.91036200043163
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 3785,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 117000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"观测\" OR \"测台\" OR \"观测台\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 2.064556,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.5107980032335036
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 38,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 0,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"翡翠\" OR \"考古\" OR \"计划\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 39.387757,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 32.39568400022108
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 3740,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 117000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"天文\" OR \"观测\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "available",
+              "elapsed_ms": 33.116542,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 37,
+                "vm_steps_sampled": 405000,
+                "sql_elapsed_ms": 30.84667299845023
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 291,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 405000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"来源\" OR \"权限\" OR \"测试\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='e57c8c8ad91345518c5a38a80931f8ca' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "available",
+              "elapsed_ms": 37.35916,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 1,
+                "vm_steps_sampled": 585000,
+                "sql_elapsed_ms": 35.57345299850567
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 21,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 585000,
+                "vm_interval": 1000,
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='7c1d0e08240c4d13b576b036e200d79a' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "available",
+              "elapsed_ms": 67.945171,
+              "returned": 4,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 4,
+                  "event0": 4
+                },
+                "pool_candidates": 4,
+                "acl_checks": 4,
+                "vm_steps_sampled": 1076000,
+                "sql_elapsed_ms": 66.050201003236
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 102,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 1076000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"考试\" OR \"结果\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "available",
+              "elapsed_ms": 41.340549,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "time": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 4,
+                "vm_steps_sampled": 529000,
+                "sql_elapsed_ms": 39.45893800118938
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 49,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 529000,
+                "vm_interval": 1000,
+                "executed_time_sql": [
+                  "WITH timed AS MATERIALIZED (\n                SELECT m.id,CASE WHEN r.event_time_precision='day' THEN COALESCE(\n                  CASE WHEN p.writer='memory.episode_step' AND json_valid(r.content)\n                    THEN json_extract(r.content,'$.when') END,substr(r.event_time_start,1,10))\n                  ELSE r.event_time_start END AS at\n                FROM memories m JOIN memory_v2_meta v ON v.memory_id=m.id\n                JOIN memory_revisions r ON r.id=v.current_revision_id\n                JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND r.event_time_precision='day' AND r.event_time_basis IN ('reported','observed')),\n                chosen AS MATERIALIZED (SELECT id FROM timed WHERE at IS NOT NULL\n                  AND ('2026-11-05' IS NULL OR julianday(at)>=julianday('2026-11-05'))\n                  AND ('2026-11-05' IS NULL OR julianday(at)<=julianday('2026-11-05')))\n                SELECT m.id FROM chosen c JOIN memories m ON m.id=c.id\n                WHERE nianqing_candidate_visible(m.id)\n                AND nianqing_candidate_time(m.id,'day') IS NOT NULL\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')>='2026-11-05')\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')<='2026-11-05')\n                ORDER BY nianqing_candidate_time(m.id,'day'),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 13.79993,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 176000,
+                "sql_elapsed_ms": 11.993300999165513
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 41,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 176000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"以前\" OR \"麦茶\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            }
+          ],
+          "executed_keyword_plans": [
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"观测\" OR \"测台\" OR \"观测台\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"翡翠\" OR \"考古\" OR \"计划\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"天文\" OR \"观测\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"来源\" OR \"权限\" OR \"测试\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"考试\" OR \"结果\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"以前\" OR \"麦茶\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "executed_event_link_plans": [
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='e57c8c8ad91345518c5a38a80931f8ca' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='7c1d0e08240c4d13b576b036e200d79a' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "executed_time_plans": [
+            {
+              "sql": "WITH timed AS MATERIALIZED (\n                SELECT m.id,CASE WHEN r.event_time_precision='day' THEN COALESCE(\n                  CASE WHEN p.writer='memory.episode_step' AND json_valid(r.content)\n                    THEN json_extract(r.content,'$.when') END,substr(r.event_time_start,1,10))\n                  ELSE r.event_time_start END AS at\n                FROM memories m JOIN memory_v2_meta v ON v.memory_id=m.id\n                JOIN memory_revisions r ON r.id=v.current_revision_id\n                JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND r.event_time_precision='day' AND r.event_time_basis IN ('reported','observed')),\n                chosen AS MATERIALIZED (SELECT id FROM timed WHERE at IS NOT NULL\n                  AND ('2026-11-05' IS NULL OR julianday(at)>=julianday('2026-11-05'))\n                  AND ('2026-11-05' IS NULL OR julianday(at)<=julianday('2026-11-05')))\n                SELECT m.id FROM chosen c JOIN memories m ON m.id=c.id\n                WHERE nianqing_candidate_visible(m.id)\n                AND nianqing_candidate_time(m.id,'day') IS NOT NULL\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')>='2026-11-05')\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')<='2026-11-05')\n                ORDER BY nianqing_candidate_time(m.id,'day'),m.id LIMIT 33",
+              "plan": [
+                [
+                  3,
+                  0,
+                  0,
+                  "MATERIALIZE chosen"
+                ],
+                [
+                  6,
+                  3,
+                  0,
+                  "MATERIALIZE timed"
+                ],
+                [
+                  18,
+                  6,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=? AND scope=?)"
+                ],
+                [
+                  42,
+                  6,
+                  46,
+                  "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+                ],
+                [
+                  48,
+                  6,
+                  46,
+                  "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+                ],
+                [
+                  59,
+                  6,
+                  46,
+                  "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+                ],
+                [
+                  95,
+                  3,
+                  43,
+                  "SCAN timed"
+                ],
+                [
+                  122,
+                  0,
+                  40,
+                  "SCAN c"
+                ],
+                [
+                  124,
+                  0,
+                  44,
+                  "SEARCH m USING COVERING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  152,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "concurrent_readers": {
+            "readers": 8,
+            "instrumented": false,
+            "wall_ms": 797.677572,
+            "statuses": {
+              "budget_exhausted": 8
+            },
+            "sql_probe": null,
+            "definition": "Concurrent own SQLite connections; events claimed/finished outside probe; not external cloud concurrency."
+          },
+          "instrumented_concurrent_readers": {
+            "readers": 8,
+            "instrumented": true,
+            "wall_ms": 781.017415,
+            "statuses": {
+              "budget_exhausted": 8
+            },
+            "sql_probe": {
+              "connections": 16,
+              "read_transactions": 8,
+              "sql_statements": 7690,
+              "write_statements": 0,
+              "query_only_enabled": true,
+              "query_only_at_close": false,
+              "vm_steps_lower_bound": 180000,
+              "vm_interval": 1000,
+              "executed_fts_sql": [
+                "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+              ]
+            },
+            "definition": "Concurrent own SQLite connections; events claimed/finished outside probe; not external cloud concurrency."
+          },
+          "reserved_writer": {
+            "status": "budget_exhausted",
+            "elapsed_ms": 48.4809,
+            "definition": "WAL reader while a separate synthetic connection holds BEGIN IMMEDIATE; no local writes performed. Elapsed includes scheduling/auth/SQL, not an isolated lock-wait measurement."
+          }
+        }
+      },
+      "application_state_unchanged": true,
+      "process_peak_rss_kib": 147876
+    },
+    {
+      "memory_count": 100000,
+      "seeded_seconds": 32.43422130100225,
+      "database_files_bytes": 491840216,
+      "query_plans": {
+        "authorization_udf_placeholder_for_plan_only": true,
+        "keyword": [
+          [
+            6,
+            0,
+            156,
+            "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+          ],
+          [
+            11,
+            0,
+            46,
+            "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+          ],
+          [
+            38,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "reverse_dependency": [
+          [
+            2,
+            0,
+            216,
+            "SCAN memory_links"
+          ]
+        ],
+        "evidence_accessible": [
+          [
+            2,
+            0,
+            0,
+            "CO-ROUTINE sources"
+          ],
+          [
+            6,
+            2,
+            0,
+            "SETUP"
+          ],
+          [
+            7,
+            6,
+            0,
+            "SCAN CONSTANT ROW"
+          ],
+          [
+            20,
+            2,
+            0,
+            "RECURSIVE STEP"
+          ],
+          [
+            22,
+            20,
+            216,
+            "SCAN s"
+          ],
+          [
+            32,
+            20,
+            53,
+            "SEARCH l USING AUTOMATIC COVERING INDEX (derived_id=?)"
+          ],
+          [
+            52,
+            0,
+            216,
+            "SCAN v"
+          ],
+          [
+            54,
+            0,
+            46,
+            "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+          ],
+          [
+            63,
+            0,
+            46,
+            "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+          ],
+          [
+            77,
+            0,
+            0,
+            "BLOOM FILTER ON x (id=?)"
+          ],
+          [
+            88,
+            0,
+            54,
+            "SEARCH x USING AUTOMATIC COVERING INDEX (id=?)"
+          ]
+        ],
+        "owner_scope": [
+          [
+            5,
+            0,
+            62,
+            "SEARCH memories USING INDEX memories_owner_scope (owner=? AND scope=?)"
+          ],
+          [
+            42,
+            0,
+            0,
+            "USE TEMP B-TREE FOR ORDER BY"
+          ]
+        ],
+        "journal_mode": "wal",
+        "busy_timeout_ms": 10000
+      },
+      "backends": {
+        "legacy": {
+          "latency": {
+            "samples": 27,
+            "p50_ms": 91.302895,
+            "p95_ms": 350.04142,
+            "max_ms": 370.520386,
+            "percentile_method": "nearest rank"
+          },
+          "status_counts": {
+            "budget_exhausted": 21,
+            "available": 6
+          },
+          "by_case": {
+            "sparse_hit_with_unauthorized_competitors": {
+              "samples": 3,
+              "p50_ms": 28.183887,
+              "p95_ms": 44.811639,
+              "max_ms": 44.811639,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 54000
+            },
+            "shared_subword_competition": {
+              "samples": 3,
+              "p50_ms": 43.68927,
+              "p95_ms": 47.890616,
+              "max_ms": 47.890616,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 117000
+            },
+            "expected_empty": {
+              "samples": 3,
+              "p50_ms": 1.683243,
+              "p95_ms": 1.724825,
+              "max_ms": 1.724825,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 0,
+              "max_initial_vm_steps": 0
+            },
+            "broad_authorized_topic": {
+              "samples": 3,
+              "p50_ms": 35.00063,
+              "p95_ms": 56.061061,
+              "max_ms": 56.061061,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 512,
+              "max_initial_vm_steps": 117000
+            },
+            "invalid_source_before_limit": {
+              "samples": 3,
+              "p50_ms": 251.641549,
+              "p95_ms": 252.931679,
+              "max_ms": 252.931679,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 37,
+              "max_initial_vm_steps": 2001000
+            },
+            "explicit_person": {
+              "samples": 3,
+              "p50_ms": 141.001215,
+              "p95_ms": 145.413883,
+              "max_ms": 145.413883,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 1,
+              "max_initial_vm_steps": 2001000
+            },
+            "explicit_episode": {
+              "samples": 3,
+              "p50_ms": 91.302895,
+              "p95_ms": 100.404687,
+              "max_ms": 100.404687,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 4,
+              "max_initial_vm_steps": 2001000
+            },
+            "known_event_time": {
+              "samples": 3,
+              "p50_ms": 350.04142,
+              "p95_ms": 370.520386,
+              "max_ms": 370.520386,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "budget_exhausted": 3
+              },
+              "returned_min": 0,
+              "returned_max": 0,
+              "max_initial_acl_checks": 1,
+              "max_initial_vm_steps": 2001000
+            },
+            "explicit_history": {
+              "samples": 3,
+              "p50_ms": 235.317818,
+              "p95_ms": 254.960541,
+              "max_ms": 254.960541,
+              "percentile_method": "nearest rank",
+              "status_counts": {
+                "available": 3
+              },
+              "returned_min": 1,
+              "returned_max": 1,
+              "max_initial_acl_checks": 2,
+              "max_initial_vm_steps": 1760000
+            }
+          },
+          "records": [
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 44.811639,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 25.505477999104187
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 43.68927,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 38.63919400100713
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 1.724825,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.3464309993432835
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 35.00063,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 30.43153700127732
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "budget_exhausted",
+              "elapsed_ms": 251.641549,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 37,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 247.83580399889615
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "budget_exhausted",
+              "elapsed_ms": 141.001215,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 139.20190900171292
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "budget_exhausted",
+              "elapsed_ms": 91.302895,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 4,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 89.3904479999037
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "budget_exhausted",
+              "elapsed_ms": 350.04142,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 348.1363840000995
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 235.317818,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 1760000,
+                "sql_elapsed_ms": 233.47701400052756
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 24.711207,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 19.501866001519375
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 35.569487,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 30.330254998261807
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 1.683243,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.3438769999775104
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 56.061061,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 50.38418199910666
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "budget_exhausted",
+              "elapsed_ms": 244.637628,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 37,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 242.37840500063612
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "budget_exhausted",
+              "elapsed_ms": 135.855735,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 134.01963300202624
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "budget_exhausted",
+              "elapsed_ms": 100.404687,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 4,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 98.37692699875333
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "budget_exhausted",
+              "elapsed_ms": 331.406507,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 328.73025099979714
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 254.960541,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 1760000,
+                "sql_elapsed_ms": 252.85056700158748
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 28.183887,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 22.297102001175517
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 47.890616,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 41.871727000398096
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 1.662351,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.3144129987049382
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 34.999299,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 28.58890499919653
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "budget_exhausted",
+              "elapsed_ms": 252.931679,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 37,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 250.37757699828944
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "budget_exhausted",
+              "elapsed_ms": 145.413883,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 143.48070499909227
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "budget_exhausted",
+              "elapsed_ms": 88.323954,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 4,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 86.40104200094356
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "budget_exhausted",
+              "elapsed_ms": 370.520386,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 368.5756099985156
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 232.65532,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 1760000,
+                "sql_elapsed_ms": 230.69100999782677
+              },
+              "ranking_policy": null,
+              "sql_probe": null,
+              "scope_or_source_violations": []
+            }
+          ],
+          "instrumented_records": [
+            {
+              "id": "sparse_hit_with_unauthorized_competitors",
+              "status": "budget_exhausted",
+              "elapsed_ms": 30.530109,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 54000,
+                "sql_elapsed_ms": 25.390365997736808
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 2117,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 54000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "shared_subword_competition",
+              "status": "budget_exhausted",
+              "elapsed_ms": 42.759986,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 37.350218000938185
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 3815,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 117000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"观测\" OR \"测台\" OR \"观测台\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "expected_empty",
+              "status": "available",
+              "elapsed_ms": 1.96727,
+              "returned": 0,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0
+                },
+                "pool_candidates": 0,
+                "acl_checks": 0,
+                "vm_steps_sampled": 0,
+                "sql_elapsed_ms": 0.43430400182842277
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 47,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 0,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"翡翠\" OR \"考古\" OR \"计划\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "broad_authorized_topic",
+              "status": "budget_exhausted",
+              "elapsed_ms": 46.230378,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 512,
+                "vm_steps_sampled": 117000,
+                "sql_elapsed_ms": 41.2634549975337
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 3752,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 117000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"天文\" OR \"观测\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "invalid_source_before_limit",
+              "status": "budget_exhausted",
+              "elapsed_ms": 263.096946,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 37,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 252.1876950013393
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 306,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 2001000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"来源\" OR \"权限\" OR \"测试\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='e57c8c8ad91345518c5a38a80931f8ca' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_person",
+              "status": "budget_exhausted",
+              "elapsed_ms": 147.339975,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 140.42365999921458
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 17,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 2001000,
+                "vm_interval": 1000
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_episode",
+              "status": "budget_exhausted",
+              "elapsed_ms": 102.215661,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 4,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 98.57523399841739
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 103,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 2001000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"考试\" OR \"结果\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ],
+                "executed_event_link_sql": [
+                  "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "known_event_time",
+              "status": "budget_exhausted",
+              "elapsed_ms": 301.071404,
+              "returned": 0,
+              "truncated": true,
+              "production_metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 299.106316997495
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 18,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 2001000,
+                "vm_interval": 1000,
+                "executed_time_sql": [
+                  "WITH timed AS MATERIALIZED (\n                SELECT m.id,CASE WHEN r.event_time_precision='day' THEN COALESCE(\n                  CASE WHEN p.writer='memory.episode_step' AND json_valid(r.content)\n                    THEN json_extract(r.content,'$.when') END,substr(r.event_time_start,1,10))\n                  ELSE r.event_time_start END AS at\n                FROM memories m JOIN memory_v2_meta v ON v.memory_id=m.id\n                JOIN memory_revisions r ON r.id=v.current_revision_id\n                JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND r.event_time_precision='day' AND r.event_time_basis IN ('reported','observed')),\n                chosen AS MATERIALIZED (SELECT id FROM timed WHERE at IS NOT NULL\n                  AND ('2026-11-05' IS NULL OR julianday(at)>=julianday('2026-11-05'))\n                  AND ('2026-11-05' IS NULL OR julianday(at)<=julianday('2026-11-05')))\n                SELECT m.id FROM chosen c JOIN memories m ON m.id=c.id\n                WHERE nianqing_candidate_visible(m.id)\n                AND nianqing_candidate_time(m.id,'day') IS NOT NULL\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')>='2026-11-05')\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')<='2026-11-05')\n                ORDER BY nianqing_candidate_time(m.id,'day'),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            },
+            {
+              "id": "explicit_history",
+              "status": "available",
+              "elapsed_ms": 221.007007,
+              "returned": 1,
+              "truncated": false,
+              "production_metrics": {
+                "route_candidates": {
+                  "keyword": 0,
+                  "history_keyword": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 2,
+                "vm_steps_sampled": 1760000,
+                "sql_elapsed_ms": 219.02821099865832
+              },
+              "ranking_policy": null,
+              "sql_probe": {
+                "connections": 2,
+                "read_transactions": 1,
+                "sql_statements": 47,
+                "write_statements": 0,
+                "query_only_enabled": true,
+                "query_only_at_close": false,
+                "vm_steps_lower_bound": 1760000,
+                "vm_interval": 1000,
+                "executed_fts_sql": [
+                  "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"以前\" OR \"麦茶\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+                ]
+              },
+              "scope_or_source_violations": []
+            }
+          ],
+          "executed_keyword_plans": [
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"观测\" OR \"测台\" OR \"观测台\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"翡翠\" OR \"考古\" OR \"计划\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"天文\" OR \"观测\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"来源\" OR \"权限\" OR \"测试\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"考试\" OR \"结果\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"以前\" OR \"麦茶\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33",
+              "plan": [
+                [
+                  6,
+                  0,
+                  156,
+                  "SCAN memory_fts VIRTUAL TABLE INDEX 0:M2"
+                ],
+                [
+                  11,
+                  0,
+                  46,
+                  "SEARCH m USING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  38,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "executed_event_link_plans": [
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='e57c8c8ad91345518c5a38a80931f8ca' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            },
+            {
+              "sql": "SELECT m.id FROM memory_links l JOIN memories m ON m.id=l.derived_id\n            WHERE l.source_id='647a4e7d32f24bc3bae57d732192d62e' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner'\n              AND m.kind='context' AND m.key LIKE 'episode-link:%'\n              AND nianqing_candidate_visible(m.id)\n            ORDER BY m.updated_at DESC,m.id LIMIT 65",
+              "plan": [
+                [
+                  6,
+                  0,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=?)"
+                ],
+                [
+                  21,
+                  0,
+                  45,
+                  "SEARCH l USING COVERING INDEX sqlite_autoindex_memory_links_1 (source_id=? AND derived_id=?)"
+                ],
+                [
+                  37,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "executed_time_plans": [
+            {
+              "sql": "WITH timed AS MATERIALIZED (\n                SELECT m.id,CASE WHEN r.event_time_precision='day' THEN COALESCE(\n                  CASE WHEN p.writer='memory.episode_step' AND json_valid(r.content)\n                    THEN json_extract(r.content,'$.when') END,substr(r.event_time_start,1,10))\n                  ELSE r.event_time_start END AS at\n                FROM memories m JOIN memory_v2_meta v ON v.memory_id=m.id\n                JOIN memory_revisions r ON r.id=v.current_revision_id\n                JOIN memory_revision_provenance p ON p.revision_id=r.id WHERE m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND r.event_time_precision='day' AND r.event_time_basis IN ('reported','observed')),\n                chosen AS MATERIALIZED (SELECT id FROM timed WHERE at IS NOT NULL\n                  AND ('2026-11-05' IS NULL OR julianday(at)>=julianday('2026-11-05'))\n                  AND ('2026-11-05' IS NULL OR julianday(at)<=julianday('2026-11-05')))\n                SELECT m.id FROM chosen c JOIN memories m ON m.id=c.id\n                WHERE nianqing_candidate_visible(m.id)\n                AND nianqing_candidate_time(m.id,'day') IS NOT NULL\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')>='2026-11-05')\n                AND ('2026-11-05' IS NULL OR nianqing_candidate_time(m.id,'day')<='2026-11-05')\n                ORDER BY nianqing_candidate_time(m.id,'day'),m.id LIMIT 33",
+              "plan": [
+                [
+                  3,
+                  0,
+                  0,
+                  "MATERIALIZE chosen"
+                ],
+                [
+                  6,
+                  3,
+                  0,
+                  "MATERIALIZE timed"
+                ],
+                [
+                  18,
+                  6,
+                  62,
+                  "SEARCH m USING INDEX memories_owner_scope (owner=? AND scope=?)"
+                ],
+                [
+                  42,
+                  6,
+                  46,
+                  "SEARCH v USING INDEX sqlite_autoindex_memory_v2_meta_1 (memory_id=?)"
+                ],
+                [
+                  48,
+                  6,
+                  46,
+                  "SEARCH r USING INDEX sqlite_autoindex_memory_revisions_1 (id=?)"
+                ],
+                [
+                  59,
+                  6,
+                  46,
+                  "SEARCH p USING INDEX sqlite_autoindex_memory_revision_provenance_1 (revision_id=?)"
+                ],
+                [
+                  95,
+                  3,
+                  43,
+                  "SCAN timed"
+                ],
+                [
+                  122,
+                  0,
+                  40,
+                  "SCAN c"
+                ],
+                [
+                  124,
+                  0,
+                  44,
+                  "SEARCH m USING COVERING INDEX sqlite_autoindex_memories_1 (id=?)"
+                ],
+                [
+                  152,
+                  0,
+                  0,
+                  "USE TEMP B-TREE FOR ORDER BY"
+                ]
+              ]
+            }
+          ],
+          "concurrent_readers": {
+            "readers": 8,
+            "instrumented": false,
+            "wall_ms": 782.461009,
+            "statuses": {
+              "budget_exhausted": 8
+            },
+            "sql_probe": null,
+            "definition": "Concurrent own SQLite connections; events claimed/finished outside probe; not external cloud concurrency."
+          },
+          "instrumented_concurrent_readers": {
+            "readers": 8,
+            "instrumented": true,
+            "wall_ms": 775.101977,
+            "statuses": {
+              "budget_exhausted": 8
+            },
+            "sql_probe": {
+              "connections": 16,
+              "read_transactions": 8,
+              "sql_statements": 7168,
+              "write_statements": 0,
+              "query_only_enabled": true,
+              "query_only_at_close": false,
+              "vm_steps_lower_bound": 162000,
+              "vm_interval": 1000,
+              "executed_fts_sql": [
+                "SELECT m.id FROM memory_fts JOIN memories m ON m.id=memory_fts.memory_id WHERE memory_fts MATCH '\"星港\" OR \"预约\"' AND m.owner='qq:m3b-scale-owner' AND m.origin_scope='private:m3b-scale-owner' AND m.scope IN ('private:m3b-scale-owner', '@shared') AND nianqing_candidate_visible(m.id) ORDER BY bm25(memory_fts),m.id LIMIT 33"
+              ]
+            },
+            "definition": "Concurrent own SQLite connections; events claimed/finished outside probe; not external cloud concurrency."
+          },
+          "reserved_writer": {
+            "status": "budget_exhausted",
+            "elapsed_ms": 24.059594,
+            "definition": "WAL reader while a separate synthetic connection holds BEGIN IMMEDIATE; no local writes performed. Elapsed includes scheduling/auth/SQL, not an isolated lock-wait measurement."
+          }
+        }
+      },
+      "application_state_unchanged": true,
+      "process_peak_rss_kib": 154872
+    }
+  ],
+  "source_manifest": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/dependency_impact.py": "2c7898a89fabfab81e4b9785555983b0a8de403acd3e0a0c3f53f2004596de8b",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "1db504a5076db8f56cb39cdffc31e84aa5cfd7ec5325750e9603538cf85c9f42",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "5cbf8c82398058648fcfeaebd2b45e0d94169571297a87f4df808e023b466847",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "40feb0859e1f20855cb1c5d26cf6f9c848bcb3560c0fa99bf191084cb3ca9e42",
+    "nianqing/memory_candidates.py": "94e206ba8458182b87135d8200c7f14715952030fc74fc7b9d1f82d1d2b0a4c2",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "3b6ded41727af1e67720730b8c5b93a2b12ec7c15d9d6c2b78ad54aeba984e18",
+    "nianqing/memory_fusion.py": "6781a4c7e5423ea19b7c2d16315b3cc79c6f1eb5424a8ed881dd2efeb783db96",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "1a7b4dd29d3801c9a3186bbd721d0ccd04a8a001692514bdb28573d1058f8526",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "scripts/benchmark_memory_candidates.py": "5baab19e726b66445984432d956329628a3c1f9e08b67a61448515b78310e873",
+    "scripts/benchmark_memory_ranking_scale.py": "84683079d7877346caaa6543801ad3241545a62f119fbb42c4bcdd7900c80cba"
+  },
+  "source_manifest_unchanged_during_run": true,
+  "measurement_limits": [
+    "Only synthetic temporary SQLite databases; no QQ/provider/user data.",
+    "Fixture UUIDs use the seeded existing benchmark helper only inside this process; noise IDs use seed+1; no source files are altered.",
+    "Latency and primary concurrent throughput exclude ReadProbe; separate instrumented_records/concurrent probes carry observer overhead. OS caches not flushed.",
+    "Broad-hit budget_exhausted is a safe bounded refusal, never scored as successful relevance/empty result.",
+    "RSS is the process high-water mark including imports/seeding/previous scales, not per-query allocations.",
+    "No persistent query cache or identity merge; EXPLAIN placeholder UDF is never used to execute authorized results.",
+    "Harness events/runs/audit excluded from application fingerprint; all retrieval SQL writes must be zero.",
+    "No actual Windows/SSD, real AstrBot/QQ or external-service qualification is implied."
+  ]
+}

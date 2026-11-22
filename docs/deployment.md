@@ -1,5 +1,9 @@
 # 安装、配置与 Memory V2.1 恢复兼容验收
 
+当前M3-B交付v0.6.0a35 / Schema9，仍用Python3.12与AstrBot4.29.4；无新运行依赖、模型下载、凭据或数据库升级。新[排序接口](memory-v2/M3-B-ranking.md)只在受信开发入口显式选择，`memory_fusion_enabled=false`与`prepare(...,rank=False)`默认保持，普通聊天继续原安全检索。测试中开启不代表生产启用，不在本轮要求用户开云服务或采购硬件。
+
+回退保持本版代码，将融合开关设回false并应用；不要降级Schema或程序、恢复旧备份或移除独立删除登记。候选失败保留能核验的有限历史，stale来源/权限变化必须拒绝提交。新排序的合成召回和并发性能仍有限制，见[验收](memory-v2/M3-B-results.md)，不据合成数字开启真实QQ/私人/付费模型。正式恢复激活继续关闭，Trusted Checkpoint外部测试仍需独立授权。以下各版部署记录保留历史语义。
+
 本轮[在线pending可信对账](memory-v2/online-pending-intent-reconciliation.md)为v0.6.0a34 / Schema9，无Schema迁移或新配置/Provider。新journal details需要a34阅读器；旧a33会安全拒读，不能降级修复。对账只通过受信管理代码显式调用Storage.reconcile_privacy，并提供可靠保留的当前checkpoint；启动只验证，不自动清pending。
 
 当前文件与冻结实例不符、复制/隔离库、旧无证明、非私人动作或实际结果不确定时拒绝。不可手动移除marker、重置journal、补完成标记或拿旧镜像自己的head自证最新。已完成记录不妨碍正常数据迁移；迁移后的旧pending仍需未来受信审查，不是本轮跨设备能力。融合默认关闭、正式恢复关闭，实测见[报告](memory-v2/baselines/online-pending-intent-reconciliation.json)。以下旧部署记录保留。

@@ -1,0 +1,830 @@
+{
+  "study": "isolated non-neural character TF-IDF versus truncated-SVD LSA",
+  "experiment_sha256": "64d527d17e1bfe550298419dffa49531b2904eea603221e144c9884d751c494f",
+  "corpus_sha256": "3206b74c72787d55630df84c7cc100a0fce34b52b9cfa50ea34b29409a073a31",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0",
+    "numeric_thread_limit": 1,
+    "dependency_install_performed": false
+  },
+  "documents": 12,
+  "unlabeled_training_documents": 36,
+  "development_queries": 4,
+  "heldout_queries": 22,
+  "parameter_selection": "development MRR + empty accuracy; ties prefer fewer components then higher threshold; heldout labels not used in fit/selection",
+  "training_disclosure": "Synthetic unlabelled corpus explicitly includes bilingual topic bridges and evaluation vocabulary. Only queries/labels are held out, not the topic concepts. This is an illustrative corpus-specific result, not pretrained neural inference, natural-language generalization or independent human annotation.",
+  "metric_definition": "Recall/MRR/nDCG and fixed-denominator Precision@k average over 18 nonempty heldout queries; empty accuracy over four empty queries. Each positive has one relevant item, so max Precision@5=0.2, Precision@10=0.1. Irrelevant fraction covers all returned items including empty queries.",
+  "lexical_tfidf": {
+    "recall_at_5": 0.2777777777777778,
+    "recall_at_10": 0.2777777777777778,
+    "precision_at_5": 0.05555555555555556,
+    "precision_at_10": 0.02777777777777778,
+    "mrr": 0.2777777777777778,
+    "ndcg_at_10": 0.2777777777777778,
+    "empty_correct_rate": 1,
+    "empty_false_positive_queries": 0,
+    "returned_candidates": 5,
+    "relevant_returned_candidates": 5,
+    "irrelevant_candidate_fraction": 0.0,
+    "latency_ms_p50": 0.2666160016815411,
+    "latency_ms_p95": 0.42385525066492846,
+    "queries": [
+      {
+        "id": "lex-astro",
+        "kind": "lexical",
+        "expected": [
+          "astro"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-code",
+        "kind": "lexical",
+        "expected": [
+          "code"
+        ],
+        "retrieved": [
+          "code"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-cake",
+        "kind": "lexical",
+        "expected": [
+          "cake"
+        ],
+        "retrieved": [
+          "cake"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-hike",
+        "kind": "lexical",
+        "expected": [
+          "hike"
+        ],
+        "retrieved": [
+          "hike"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-cats",
+        "kind": "lexical",
+        "expected": [
+          "cats"
+        ],
+        "retrieved": [
+          "cats"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-chess",
+        "kind": "lexical",
+        "expected": [
+          "chess"
+        ],
+        "retrieved": [
+          "chess"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-music",
+        "kind": "synonym",
+        "expected": [
+          "music"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-code",
+        "kind": "synonym",
+        "expected": [
+          "code"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-cats",
+        "kind": "synonym",
+        "expected": [
+          "cats"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-garden",
+        "kind": "synonym",
+        "expected": [
+          "garden"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-photo",
+        "kind": "synonym",
+        "expected": [
+          "photo"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-train",
+        "kind": "synonym",
+        "expected": [
+          "train"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-astro",
+        "kind": "cross_language",
+        "expected": [
+          "astro"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-music",
+        "kind": "cross_language",
+        "expected": [
+          "music"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-hike",
+        "kind": "cross_language",
+        "expected": [
+          "hike"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-books",
+        "kind": "cross_language",
+        "expected": [
+          "books"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-swim",
+        "kind": "cross_language",
+        "expected": [
+          "swim"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-chess",
+        "kind": "cross_language",
+        "expected": [
+          "chess"
+        ],
+        "retrieved": [],
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": null
+      },
+      {
+        "id": "empty-general",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": true
+      },
+      {
+        "id": "empty-unseen",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": true
+      },
+      {
+        "id": "empty-context",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": true
+      },
+      {
+        "id": "empty-date",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": true
+      }
+    ],
+    "selected_threshold": 0.2,
+    "development_mrr": 0.3333333333333333
+  },
+  "lsa": {
+    "recall_at_5": 1.0,
+    "recall_at_10": 1.0,
+    "precision_at_5": 0.2,
+    "precision_at_10": 0.1,
+    "mrr": 0.9444444444444444,
+    "ndcg_at_10": 0.9589921948412731,
+    "empty_correct_rate": 0.75,
+    "empty_false_positive_queries": 1,
+    "returned_candidates": 73,
+    "relevant_returned_candidates": 18,
+    "irrelevant_candidate_fraction": 0.7534246575342466,
+    "latency_ms_p50": 0.3038675004063407,
+    "latency_ms_p95": 0.4164001476965495,
+    "queries": [
+      {
+        "id": "lex-astro",
+        "kind": "lexical",
+        "expected": [
+          "astro"
+        ],
+        "retrieved": [
+          "astro",
+          "chess",
+          "cats",
+          "music"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-code",
+        "kind": "lexical",
+        "expected": [
+          "code"
+        ],
+        "retrieved": [
+          "code"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-cake",
+        "kind": "lexical",
+        "expected": [
+          "cake"
+        ],
+        "retrieved": [
+          "cake",
+          "hike",
+          "books",
+          "garden",
+          "photo"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-hike",
+        "kind": "lexical",
+        "expected": [
+          "hike"
+        ],
+        "retrieved": [
+          "hike",
+          "cake",
+          "books",
+          "train"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-cats",
+        "kind": "lexical",
+        "expected": [
+          "cats"
+        ],
+        "retrieved": [
+          "cats",
+          "astro",
+          "chess"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "lex-chess",
+        "kind": "lexical",
+        "expected": [
+          "chess"
+        ],
+        "retrieved": [
+          "chess",
+          "astro",
+          "cats",
+          "train"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-music",
+        "kind": "synonym",
+        "expected": [
+          "music"
+        ],
+        "retrieved": [
+          "music",
+          "swim",
+          "astro"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-code",
+        "kind": "synonym",
+        "expected": [
+          "code"
+        ],
+        "retrieved": [
+          "code"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-cats",
+        "kind": "synonym",
+        "expected": [
+          "cats"
+        ],
+        "retrieved": [
+          "cats",
+          "astro",
+          "chess"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-garden",
+        "kind": "synonym",
+        "expected": [
+          "garden"
+        ],
+        "retrieved": [
+          "garden",
+          "photo",
+          "cake",
+          "books",
+          "swim"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-photo",
+        "kind": "synonym",
+        "expected": [
+          "photo"
+        ],
+        "retrieved": [
+          "photo",
+          "garden",
+          "swim",
+          "cake"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "sem-train",
+        "kind": "synonym",
+        "expected": [
+          "train"
+        ],
+        "retrieved": [
+          "train",
+          "books",
+          "hike",
+          "chess"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-astro",
+        "kind": "cross_language",
+        "expected": [
+          "astro"
+        ],
+        "retrieved": [
+          "chess",
+          "astro",
+          "cats",
+          "music"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-music",
+        "kind": "cross_language",
+        "expected": [
+          "music"
+        ],
+        "retrieved": [
+          "swim",
+          "music",
+          "garden",
+          "photo",
+          "books"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6309297535714575,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-hike",
+        "kind": "cross_language",
+        "expected": [
+          "hike"
+        ],
+        "retrieved": [
+          "hike",
+          "cake",
+          "books",
+          "train",
+          "garden"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-books",
+        "kind": "cross_language",
+        "expected": [
+          "books"
+        ],
+        "retrieved": [
+          "books",
+          "cake",
+          "garden",
+          "hike"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-swim",
+        "kind": "cross_language",
+        "expected": [
+          "swim"
+        ],
+        "retrieved": [
+          "swim",
+          "photo",
+          "music",
+          "garden"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "cross-chess",
+        "kind": "cross_language",
+        "expected": [
+          "chess"
+        ],
+        "retrieved": [
+          "chess",
+          "astro",
+          "cats",
+          "books",
+          "train"
+        ],
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "precision_at_5": 0.2,
+        "precision_at_10": 0.1,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "empty_correct": null
+      },
+      {
+        "id": "empty-general",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [
+          "books",
+          "cake",
+          "hike",
+          "train",
+          "garden"
+        ],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": false
+      },
+      {
+        "id": "empty-unseen",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": true
+      },
+      {
+        "id": "empty-context",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": true
+      },
+      {
+        "id": "empty-date",
+        "kind": "empty",
+        "expected": [],
+        "retrieved": [],
+        "recall_at_5": null,
+        "recall_at_10": null,
+        "precision_at_5": 0.0,
+        "precision_at_10": 0.0,
+        "mrr": 0,
+        "ndcg_at_10": 0,
+        "empty_correct": true
+      }
+    ],
+    "selected_components": 4,
+    "selected_threshold": 0.5,
+    "development_mrr": 1.0
+  },
+  "total_fit_and_measure_seconds": 0.08417673100120737,
+  "process_peak_rss_kib_linux": 125648,
+  "neural_embedding_tested": false,
+  "real_model_weights_loaded": false,
+  "cpu_neural_inference_tested": false,
+  "windows_execution_tested": false,
+  "business_memory_store_used": false,
+  "privacy_permission_validation_tested": false,
+  "model_vector_storage_estimates_bytes_float32": {
+    "1000": {
+      "384": 1536000,
+      "512": 2048000,
+      "768": 3072000
+    },
+    "10000": {
+      "384": 15360000,
+      "512": 20480000,
+      "768": 30720000
+    },
+    "100000": {
+      "384": 153600000,
+      "512": 204800000,
+      "768": 307200000
+    }
+  },
+  "storage_estimate_scope": "Vectors only; excludes model, index, metadata, duplicate revisions, process and DB overhead. Not a measured neural memory footprint."
+}

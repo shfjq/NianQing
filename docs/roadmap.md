@@ -1,5 +1,9 @@
 # 需求追踪与阶段路线图
 
+2026-11-22当前交付：[M3-B多维记忆检索与可解释排序](memory-v2/M3-B-ranking.md)，v0.6.0a35 / Schema9，无迁移。FTS/人物/事件/已知时间候选在硬权限和确切证据核验后排序，相关性与可信度分开，完整C3冲突/待核实/历史状态保留。新增独立封存合成集、序数策略对照、1k/10k/100k查询计划/并发与只读验证；实际指标和限制以[验收报告](memory-v2/M3-B-results.md)为准，不把合成标签称为真实人工或QQ准确率。
+
+下一建议入口**M3-C受信上下文选择与压缩**：先冻结哪些内容可被压缩、实际读取回执及冲突/否定/时间/来源保留规则，复用已有预算，不由摘要绕过D2历史门。M3-B没有引入神经Embedding，语义零词重合、开放关系网络、全库最优排序及Windows高并发仍未验收。融合与rank默认关闭；未达到真实启用资格，不自动进入M3-C/M4。Trusted Checkpoint Phase 2-B仍须独立测试环境授权，正式恢复关闭；M4、D1—D5、P6—P8、T1-C/D/E、未覆盖writer、跨设备可信新鲜度与SSD量产全部保留。以下路线和“下一入口”为原历史时点记录。
+
 2026-11-22当前交付：[Phase 2-A最终审查](memory-v2/trusted-checkpoint-phase2a-final-review.md)与[Phase 2-B执行手册](memory-v2/trusted-checkpoint-phase2b-runbook.md)。基线f8a58f7，仅文档，业务a34/Schema9不变。[独立性16项证据](memory-v2/trusted-checkpoint-independence-checklist.md)均未提供，[I07修订建议](memory-v2/trusted-checkpoint-I07-proposal.md)未接受/未应用，[权限/预算/区域/资源](memory-v2/trusted-checkpoint-phase2b-access-budget.md)未获授权；22个外部用例全部NOT_RUN。未重跑模型36项或业务2038项，真实云请求/资源0，不索取密钥。
 
 下一独立入口仍是**用户明确提供隔离测试环境授权后**才开展Phase 2-B：先按G-EXPERIMENT做受限原语与独立性取证，完整协议资格另需G-I07/G-INDEPENDENCE/G-PROTOCOL，不把不同厂商/本地模型当独立证明。预算示例不是支出授权或硬封顶；见证/全域回滚与未知结果不放宽。第三根/硬件进一步保全只是条件性后续方案，不能简单多数票选根。生产接入、恢复和融合继续关闭，本轮完成停止等待授权。以下旧路线均保留历史语义，全部M3-B/C/M4、D1—D5、P6—P8、T1-C/D/E与SSD任务保留。

@@ -1,5 +1,7 @@
 # 念晴（NianQing）
 
+当前交付：**Memory V2.1 M3-B，v0.6.0a35 / Schema9**。[多维排序](docs/memory-v2/M3-B-ranking.md)复用原SQLite/FTS5、受信人物与事件、真实已知时间，新增证据分离的可解释排序及完整事件来源重核；没有数据库迁移、新模型依赖或QQ改动。[质量/性能/完整回归与限制](docs/memory-v2/M3-B-results.md)分别报告合成数据和真实AstrBot框架替身，不能等同真实QQ或真实模型验收。**融合与rank默认关闭，正式恢复继续关闭**，本轮不创建云资源、开通付费服务或进入M3-C。以下阶段数字和“本轮”均保留历史语义。
+
 本轮完成[Trusted Checkpoint Phase 2-A最终审查与2-B准入准备](docs/memory-v2/trusted-checkpoint-phase2a-final-review.md)，仅文档。独立故障域证据、I07费用建议及权限/预算/真实云测试手册已保存；**尚未获得外部测试授权，没有云API调用、资源创建或密钥接收**，未重跑原模型/业务回归。运行仍a34/Schema9，融合与正式恢复关闭，等待用户授权后再开始2-B。以下阶段数字均保留其历史范围。
 
 本轮完成[Trusted Checkpoint Phase 2-A：云锚点选型与隔离原型准备](docs/memory-v2/trusted-checkpoint-phase2a-selection.md)：建议DynamoDB区域强一致主存储 + Cloudflare DO独立见证作为后续隔离实测候选；**真实故障域独立性尚未证明，未部署云服务或接生产**。[本地模型](experiments/trusted_checkpoint_phase2a/README.md)36项检查通过，真实云测试0；业务完整回归未重跑。运行仍v0.6.0a34 / Schema9，业务代码/配置未改，融合与正式恢复继续关闭。Phase 1总体已接受，本轮结束停止，等待审阅，不自动进入Phase 2-B。
