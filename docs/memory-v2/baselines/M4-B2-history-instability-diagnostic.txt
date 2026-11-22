@@ -1,0 +1,29 @@
+1000 baseline complete
+1000 materialized complete
+1000 indexed complete
+1000 leaf_proof complete
+10000 baseline complete
+10000 materialized complete
+10000 indexed complete
+10000 leaf_proof complete
+Traceback (most recent call last):
+  File "/workspace/NianQing/experiments/memory_m4b2/performance.py", line 342, in <module>
+    main()
+  File "/workspace/NianQing/experiments/memory_m4b2/performance.py", line 338, in main
+    asyncio.run(run(p.parse_args()))
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/NianQing/experiments/memory_m4b2/performance.py", line 309, in run
+    rows.append(await one(size, args.repeats, Path(d) / "scale.sqlite3"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/NianQing/experiments/memory_m4b2/performance.py", line 232, in one
+    assert record["exact_reference_equal"], (size, variant, case[0])
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (100000, 'baseline', 'history')

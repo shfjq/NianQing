@@ -1,0 +1,51 @@
+{
+  "synthetic_size": 10000,
+  "production_change": false,
+  "results": [
+    {
+      "variant": "none",
+      "latency": {
+        "samples": 5,
+        "p50_ms": 621.5344719967106,
+        "p95_ms": 673.6032490007346,
+        "max_ms": 673.6032490007346,
+        "percentile_method": "nearest rank"
+      },
+      "exact_reference_equal": true
+    },
+    {
+      "variant": "reverse_only",
+      "latency": {
+        "samples": 5,
+        "p50_ms": 407.5717870000517,
+        "p95_ms": 428.10357899725204,
+        "max_ms": 428.10357899725204,
+        "percentile_method": "nearest rank"
+      },
+      "exact_reference_equal": true
+    },
+    {
+      "variant": "head_only",
+      "latency": {
+        "samples": 5,
+        "p50_ms": 676.1765609990107,
+        "p95_ms": 690.5773440012126,
+        "max_ms": 690.5773440012126,
+        "percentile_method": "nearest rank"
+      },
+      "exact_reference_equal": true
+    },
+    {
+      "variant": "both",
+      "latency": {
+        "samples": 5,
+        "p50_ms": 416.32157799904235,
+        "p95_ms": 426.7568389986991,
+        "max_ms": 426.7568389986991,
+        "percentile_method": "nearest rank"
+      },
+      "exact_reference_equal": true
+    }
+  ],
+  "note": "Unobserved prepare, five repeats, original complete result and all gates retained; only temporary indexes differ."
+}

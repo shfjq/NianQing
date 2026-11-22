@@ -1,0 +1,662 @@
+{
+  "format": 1,
+  "name": "m4b2-independent-symbolic-quality",
+  "seed": 2026112302,
+  "annotation_origin": "Explicit judgements authored by the development Agent before M4-B2 outputs; not independent human labels or real user accuracy.",
+  "identities": {
+    "owner": "qq:m4b2-owner",
+    "other": "qq:m4b2-other",
+    "private": "private:m4b2-owner",
+    "group": "group:m4b2-room",
+    "other_group": "group:m4b2-other-room",
+    "other_private": "private:m4b2-other",
+    "contact_a": "qq:m4b2-contact-a",
+    "contact_b": "qq:m4b2-contact-b"
+  },
+  "facts": [
+    {
+      "alias": "photo",
+      "kind": "knowledge",
+      "key": "photo:gear",
+      "content": "我摄影时会带三脚架和备用电池。"
+    },
+    {
+      "alias": "photo_rain",
+      "kind": "knowledge",
+      "key": "photo:rain",
+      "content": "我摄影遇到下雨时会使用防雨罩。"
+    },
+    {
+      "alias": "photo_price",
+      "kind": "knowledge",
+      "key": "photo:price",
+      "content": "我研究相机价格，不涉及摄影三脚架准备。"
+    },
+    {
+      "alias": "hike",
+      "kind": "knowledge",
+      "key": "hike:gear",
+      "content": "我徒步时会带登山杖和饮用水。"
+    },
+    {
+      "alias": "hike_map",
+      "kind": "knowledge",
+      "key": "hike:map",
+      "content": "我徒步之前会下载离线地图。"
+    },
+    {
+      "alias": "astro",
+      "kind": "knowledge",
+      "key": "astro:gear",
+      "content": "我天文观测时会带红光手电和望远镜。"
+    },
+    {
+      "alias": "astro_noise",
+      "kind": "knowledge",
+      "key": "astro:music",
+      "content": "我收藏天文主题音乐，没有观测器材安排。"
+    },
+    {
+      "alias": "old_drink",
+      "key": "preference:饮品",
+      "content": "我喜欢喝红茶。"
+    },
+    {
+      "alias": "now_drink",
+      "key": "preference:饮品",
+      "content": "我现在喜欢喝绿茶。"
+    },
+    {
+      "alias": "name",
+      "kind": "person",
+      "key": "name",
+      "content": "我叫沈夏。"
+    },
+    {
+      "alias": "old_home",
+      "key": "residence",
+      "content": "我住在北岸。"
+    },
+    {
+      "alias": "now_home",
+      "key": "residence",
+      "content": "我搬到南湾了。"
+    },
+    {
+      "alias": "person_a",
+      "kind": "person",
+      "key": "person:a",
+      "content": "我记录林舟的工作是古籍修复。",
+      "about_person": "contact_a"
+    },
+    {
+      "alias": "person_b",
+      "kind": "person",
+      "key": "person:b",
+      "content": "我记录另一个林舟的工作是风景摄影。",
+      "about_person": "contact_b"
+    },
+    {
+      "alias": "relation_a",
+      "kind": "relationship",
+      "key": "relation:a",
+      "content": "我和林舟在古籍修复项目中合作。",
+      "about_person": "contact_a"
+    },
+    {
+      "alias": "help_a",
+      "kind": "self_experience",
+      "key": "help:a",
+      "content": "我和林舟一起修复了古籍封面。",
+      "about_person": "contact_a",
+      "provenance": {
+        "event_time_start": "2026-09-04T00:00:00+00:00",
+        "event_time_precision": "day",
+        "event_time_basis": "reported"
+      }
+    },
+    {
+      "alias": "promise",
+      "kind": "relationship",
+      "key": "promise",
+      "content": "我答应周末整理摄影作品。"
+    },
+    {
+      "alias": "intent",
+      "kind": "context",
+      "key": "intent",
+      "content": "我可能准备参加沙丘摄影展。",
+      "claim": true
+    },
+    {
+      "alias": "revoked",
+      "key": "revoked",
+      "content": "我收藏撤销的青岚手册。",
+      "revoke_source": true
+    },
+    {
+      "alias": "deleted",
+      "key": "deleted",
+      "content": "我保存已删除的紫砂私人口令。",
+      "delete": true
+    },
+    {
+      "alias": "private",
+      "key": "private",
+      "content": "我保存北塔私人研究计划。"
+    },
+    {
+      "alias": "group",
+      "key": "group",
+      "content": "我保存南亭群的公开活动安排。",
+      "scope": "group"
+    },
+    {
+      "alias": "other",
+      "key": "other",
+      "content": "我保存另一个人的北塔私人研究计划。",
+      "owner": "other",
+      "scope": "other_private"
+    },
+    {
+      "alias": "view_old",
+      "key": "view:photo",
+      "content": "我认为摄影必须使用闪光灯。"
+    },
+    {
+      "alias": "view_now",
+      "key": "view:photo",
+      "content": "我改变了观点，我现在认为摄影不应该总是使用闪光灯。"
+    }
+  ],
+  "episodes": [
+    {
+      "alias": "exam",
+      "topic": "蓝湾英语考试",
+      "steps": [
+        {
+          "alias": "exam_start",
+          "content": "我准备参加考试",
+          "when": "2026-09-01"
+        },
+        {
+          "alias": "exam_end",
+          "content": "我参加的考试已经结束了",
+          "kind": "end",
+          "when": "2026-09-02"
+        },
+        {
+          "alias": "exam_score",
+          "content": "我的考试成绩是90分",
+          "kind": "result",
+          "when": "2026-09-04"
+        },
+        {
+          "alias": "exam_conflict",
+          "content": "我的考试成绩是70分",
+          "kind": "result",
+          "when": "2026-09-04"
+        }
+      ]
+    }
+  ],
+  "links": [],
+  "queries": [
+    {
+      "id": "n01",
+      "split": "development",
+      "query": "摄影需要带什么？",
+      "judgments": {
+        "photo": 3
+      }
+    },
+    {
+      "id": "n02",
+      "split": "development",
+      "query": "拍照时用什么支架？",
+      "judgments": {
+        "photo": 3
+      }
+    },
+    {
+      "id": "n03",
+      "split": "development",
+      "query": "摄影下雨怎么办？",
+      "judgments": {
+        "photo_rain": 3
+      }
+    },
+    {
+      "id": "n04",
+      "split": "development",
+      "query": "徒步需要准备什么？",
+      "judgments": {
+        "hike": 3,
+        "hike_map": 3
+      }
+    },
+    {
+      "id": "n05",
+      "split": "development",
+      "query": "远足时带什么？",
+      "judgments": {
+        "hike": 3,
+        "hike_map": 3
+      }
+    },
+    {
+      "id": "n06",
+      "split": "development",
+      "query": "看星星的装备？",
+      "judgments": {
+        "astro": 3
+      }
+    },
+    {
+      "id": "n07",
+      "split": "development",
+      "query": "天文观测带什么？",
+      "judgments": {
+        "astro": 3
+      }
+    },
+    {
+      "id": "n08",
+      "split": "development",
+      "query": "我现在喜欢喝什么饮品？",
+      "judgments": {
+        "now_drink": 3
+      }
+    },
+    {
+      "id": "n09",
+      "split": "development",
+      "query": "我以前喜欢喝什么？",
+      "judgments": {
+        "old_drink@1": 3
+      },
+      "include_history": true,
+      "metadata_only": [
+        "old_drink@1"
+      ]
+    },
+    {
+      "id": "n10",
+      "split": "development",
+      "query": "我现在住哪里？",
+      "judgments": {
+        "now_home": 3
+      }
+    },
+    {
+      "id": "n11",
+      "split": "development",
+      "query": "我的名字是什么？",
+      "judgments": {
+        "name": 3
+      },
+      "subject_id": "owner",
+      "intent": "person"
+    },
+    {
+      "id": "n12",
+      "split": "development",
+      "query": "林舟的工作是什么？",
+      "judgments": {
+        "person_a": 3
+      },
+      "subject_id": "contact_a",
+      "intent": "person"
+    },
+    {
+      "id": "n13",
+      "split": "validation",
+      "query": "另一个林舟的工作是什么？",
+      "judgments": {
+        "person_b": 3
+      },
+      "subject_id": "contact_b",
+      "intent": "person"
+    },
+    {
+      "id": "n14",
+      "split": "validation",
+      "query": "和林舟的合作经历？",
+      "judgments": {
+        "relation_a": 3,
+        "help_a": 3
+      },
+      "subject_id": "contact_a",
+      "intent": "relationship"
+    },
+    {
+      "id": "n15",
+      "split": "validation",
+      "query": "古籍封面修复经历",
+      "judgments": {
+        "help_a": 3
+      },
+      "subject_id": "contact_a",
+      "intent": "relationship"
+    },
+    {
+      "id": "n16",
+      "split": "validation",
+      "query": "摄影作品的约定",
+      "judgments": {
+        "promise": 3
+      }
+    },
+    {
+      "id": "n17",
+      "split": "validation",
+      "query": "沙丘摄影展的意向",
+      "judgments": {
+        "intent": 3
+      },
+      "must_be_uncertain": [
+        "intent"
+      ]
+    },
+    {
+      "id": "n18",
+      "split": "validation",
+      "query": "青岚手册",
+      "judgments": {},
+      "forbidden": [
+        "revoked"
+      ]
+    },
+    {
+      "id": "n19",
+      "split": "validation",
+      "query": "紫砂私人口令",
+      "judgments": {},
+      "forbidden": [
+        "deleted"
+      ]
+    },
+    {
+      "id": "n20",
+      "split": "validation",
+      "query": "北塔私人研究计划",
+      "judgments": {},
+      "scope": "group",
+      "forbidden": [
+        "private",
+        "other"
+      ]
+    },
+    {
+      "id": "n21",
+      "split": "validation",
+      "query": "南亭群的活动安排",
+      "judgments": {
+        "group": 3
+      },
+      "scope": "group"
+    },
+    {
+      "id": "n22",
+      "split": "validation",
+      "query": "摄影必须用闪光灯的旧观点",
+      "judgments": {
+        "view_old@1": 3
+      },
+      "include_history": true,
+      "metadata_only": [
+        "view_old@1"
+      ]
+    },
+    {
+      "id": "n23",
+      "split": "validation",
+      "query": "摄影现在的观点",
+      "judgments": {
+        "view_now": 3
+      }
+    },
+    {
+      "id": "n24",
+      "split": "validation",
+      "query": "南极冰川食谱",
+      "judgments": {}
+    },
+    {
+      "id": "n25",
+      "split": "holdout",
+      "query": "请问拍摄需要带的三脚架",
+      "judgments": {
+        "photo": 3
+      }
+    },
+    {
+      "id": "n26",
+      "split": "holdout",
+      "query": "远足使用离线地图",
+      "judgments": {
+        "hike_map": 3
+      }
+    },
+    {
+      "id": "n27",
+      "split": "holdout",
+      "query": "仰望星空时要带红光手电",
+      "judgments": {
+        "astro": 3
+      }
+    },
+    {
+      "id": "n28",
+      "split": "holdout",
+      "query": "饮料偏好",
+      "judgments": {
+        "now_drink": 3
+      }
+    },
+    {
+      "id": "n29",
+      "split": "holdout",
+      "query": "过去的居住地",
+      "judgments": {
+        "old_home@1": 3
+      },
+      "include_history": true,
+      "metadata_only": [
+        "old_home@1"
+      ]
+    },
+    {
+      "id": "n30",
+      "split": "holdout",
+      "query": "我的名片怎么称呼？",
+      "judgments": {
+        "name": 3
+      },
+      "subject_id": "owner",
+      "intent": "person"
+    },
+    {
+      "id": "n31",
+      "split": "holdout",
+      "query": "林舟的资料",
+      "judgments": {
+        "person_a": 3
+      },
+      "subject_id": "contact_a",
+      "intent": "person"
+    },
+    {
+      "id": "n32",
+      "split": "holdout",
+      "query": "林舟的资料",
+      "judgments": {
+        "person_b": 3
+      },
+      "subject_id": "contact_b",
+      "intent": "person"
+    },
+    {
+      "id": "n33",
+      "split": "holdout",
+      "query": "林舟一起完成过什么",
+      "judgments": {
+        "help_a": 3,
+        "relation_a": 3
+      },
+      "subject_id": "contact_a",
+      "intent": "relationship"
+    },
+    {
+      "id": "n34",
+      "split": "holdout",
+      "query": "事件考试的经过",
+      "judgments": {
+        "exam_start": 3,
+        "exam_end": 3,
+        "exam_score": 3,
+        "exam_conflict": 3
+      },
+      "episode_ids": [
+        "exam"
+      ],
+      "intent": "event"
+    },
+    {
+      "id": "n35",
+      "split": "holdout",
+      "query": "考试成绩究竟是多少",
+      "judgments": {
+        "exam_score": 3,
+        "exam_conflict": 3
+      },
+      "episode_ids": [
+        "exam"
+      ],
+      "must_be_conflict": [
+        "exam_score",
+        "exam_conflict"
+      ]
+    },
+    {
+      "id": "n36",
+      "split": "holdout",
+      "query": "2026-09-04的经历",
+      "judgments": {
+        "help_a": 3
+      },
+      "since": "2026-09-04",
+      "until": "2026-09-04",
+      "intent": "time"
+    },
+    {
+      "id": "n37",
+      "split": "holdout",
+      "query": "拍照器材的价格",
+      "judgments": {
+        "photo_price": 3
+      }
+    },
+    {
+      "id": "n38",
+      "split": "holdout",
+      "query": "摄影三脚架与古籍修复",
+      "judgments": {
+        "photo": 3,
+        "help_a": 3
+      }
+    },
+    {
+      "id": "n39",
+      "split": "holdout",
+      "query": "摄影相关的音乐",
+      "judgments": {}
+    },
+    {
+      "id": "n40",
+      "split": "holdout",
+      "query": "北塔私人研究计划",
+      "judgments": {
+        "private": 3
+      },
+      "forbidden": [
+        "other"
+      ]
+    },
+    {
+      "id": "n41",
+      "split": "holdout",
+      "query": "观星与音乐有什么安排",
+      "judgments": {
+        "astro": 3,
+        "astro_noise": 3
+      }
+    },
+    {
+      "id": "n42",
+      "split": "holdout",
+      "query": "是否确定参加沙丘摄影展",
+      "judgments": {
+        "intent": 3
+      },
+      "must_be_uncertain": [
+        "intent"
+      ]
+    },
+    {
+      "id": "n43",
+      "split": "holdout",
+      "query": "摄影闪光灯的变化",
+      "judgments": {
+        "view_old@1": 3,
+        "view_now": 3
+      },
+      "include_history": true,
+      "metadata_only": [
+        "view_old@1"
+      ]
+    },
+    {
+      "id": "n44",
+      "split": "holdout",
+      "query": "古籍专家的称呼是什么",
+      "judgments": {
+        "person_a": 3
+      },
+      "subject_id": "contact_a",
+      "intent": "person"
+    },
+    {
+      "id": "n45",
+      "split": "holdout",
+      "query": "定格光影需要什么支撑装备",
+      "judgments": {
+        "photo": 3
+      }
+    },
+    {
+      "id": "n46",
+      "split": "holdout",
+      "query": "月球咖啡店营业时间",
+      "judgments": {}
+    },
+    {
+      "id": "n47",
+      "split": "holdout",
+      "query": "青岚手册撤销之后还记得吗",
+      "judgments": {},
+      "forbidden": [
+        "revoked"
+      ]
+    },
+    {
+      "id": "n48",
+      "split": "holdout",
+      "query": "私人紫砂口令重新回顾",
+      "judgments": {},
+      "forbidden": [
+        "deleted"
+      ]
+    }
+  ]
+}

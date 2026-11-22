@@ -1,0 +1,57 @@
+{
+  "synthetic_only": true,
+  "same_existing_test_no_gate_change": true,
+  "runs": [
+    {
+      "repeat": 0,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.96s\n"
+    },
+    {
+      "repeat": 1,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.99s\n"
+    },
+    {
+      "repeat": 2,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 1.01s\n"
+    },
+    {
+      "repeat": 3,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.84s\n"
+    },
+    {
+      "repeat": 4,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 1.06s\n"
+    },
+    {
+      "repeat": 5,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.79s\n"
+    },
+    {
+      "repeat": 6,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.93s\n"
+    },
+    {
+      "repeat": 7,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.73s\n"
+    },
+    {
+      "repeat": 8,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.71s\n"
+    },
+    {
+      "repeat": 9,
+      "exit_code": 0,
+      "output": ".                                                                        [100%]\n1 passed in 0.77s\n"
+    }
+  ],
+  "note": "Isolation reruns do not establish root cause or replace full regression."
+}
