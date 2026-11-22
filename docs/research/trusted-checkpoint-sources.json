@@ -1,0 +1,191 @@
+{
+  "review": "跨回滚域可信检查点架构设计（仅文档）",
+  "date": "2026-11-22 Asia/Shanghai",
+  "baseline_commit": "599896bd1cf6129628ef29c6239434b5dcdd761e",
+  "runtime_version": "0.6.0a34",
+  "schema": 9,
+  "scope": "Architecture research and code review only; no implementation, dependencies, services, database or user data changes.",
+  "source_access": "Official web domains could not be retrieved under enforced restricted network policy. Official GitHub repositories were read through already allowed destinations; no network grants or proxy bypass were used.",
+  "verified_official_sources": [
+    {
+      "id": "S1",
+      "repository": "MicrosoftDocs/sdk-api",
+      "commit": "656e9656bfaef34dd29cd7ee9e1146aec17e924c",
+      "path": "sdk-api-src/content/dpapi/nf-dpapi-cryptprotectdata.md",
+      "permalink": "https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/dpapi/nf-dpapi-cryptprotectdata.md",
+      "sha256": "3f7c77247a816e9402660a65009e53aba531ac164664e60667eddc0b23e5dc04",
+      "bytes": 7948,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "Microsoft API documentation",
+      "reviewed_use": "普通DPAPI的凭据/电脑绑定与漫游例外",
+      "relevant_lines": [
+        50,
+        103
+      ],
+      "physical_validation": false
+    },
+    {
+      "id": "S2",
+      "repository": "w3c/webauthn",
+      "commit": "d12a3f32e8dfc53c3ef9b4973b0797b4b1b538b8",
+      "path": "index.bs",
+      "permalink": "https://github.com/w3c/webauthn/blob/d12a3f32e8dfc53c3ef9b4973b0797b4b1b538b8/index.bs",
+      "sha256": "a7c4dcae9078b83064f8a776b469fd5998c99243fd49d661a4513dbf44157835",
+      "bytes": 689997,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "W3C editor source; not a verified published Recommendation",
+      "reviewed_use": "签名计数器辅助克隆检测，可恒零，不是通用单调检查点寄存器",
+      "relevant_lines": [
+        4805,
+        4831
+      ],
+      "physical_validation": false
+    },
+    {
+      "id": "S3",
+      "repository": "etcd-io/website",
+      "commit": "e60635a46b57b7d74ca80c52c59aa0d37bed01a8",
+      "path": "content/en/docs/v3.6/learning/api_guarantees.md",
+      "permalink": "https://github.com/etcd-io/website/blob/e60635a46b57b7d74ca80c52c59aa0d37bed01a8/content/en/docs/v3.6/learning/api_guarantees.md",
+      "sha256": "a5620e4f799194e754760e0dbb2449edd1b821ca6724fcda2ec26d920e441891",
+      "bytes": 7503,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "etcd v3.6 official documentation",
+      "reviewed_use": "严格序列化/耐久、默认线性化与陈旧serializable读取及Watch区别",
+      "relevant_lines": [
+        38,
+        114
+      ],
+      "physical_validation": false
+    },
+    {
+      "id": "S4",
+      "repository": "microsoft/ms-tpm-20-ref",
+      "commit": "ee21db0a941decd3cac67925ea3310873af60ab3",
+      "path": "TPMCmd/tpm/src/command/NVStorage/NV_Increment.c",
+      "permalink": "https://github.com/microsoft/ms-tpm-20-ref/blob/ee21db0a941decd3cac67925ea3310873af60ab3/TPMCmd/tpm/src/command/NVStorage/NV_Increment.c",
+      "sha256": "187bdc69c7dae7a42975c1b0b80a4822505fc27368bd384b21f2ec4d320795a2",
+      "bytes": 2210,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "Microsoft TPM reference implementation; not hardware certification",
+      "reviewed_use": "NV计数、访问权限、限流/持久化限制候选原语",
+      "relevant_lines": [
+        1,
+        67
+      ],
+      "physical_validation": false
+    },
+    {
+      "id": "S5",
+      "repository": "microsoft/ms-tpm-20-ref",
+      "commit": "ee21db0a941decd3cac67925ea3310873af60ab3",
+      "path": "TPMCmd/tpm/src/command/NVStorage/NV_Certify.c",
+      "permalink": "https://github.com/microsoft/ms-tpm-20-ref/blob/ee21db0a941decd3cac67925ea3310873af60ab3/TPMCmd/tpm/src/command/NVStorage/NV_Certify.c",
+      "sha256": "85888fe3e04e8b4ad07dd6861f868816eb6beb9bd3afa14113d318db03a11422",
+      "bytes": 4622,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "Microsoft TPM reference implementation; not hardware certification",
+      "reviewed_use": "NV签署与qualifyingData，需真实签名/挑战/索引验证",
+      "relevant_lines": [
+        1,
+        113
+      ],
+      "physical_validation": false
+    },
+    {
+      "id": "S6",
+      "repository": "MicrochipTech/cryptoauthlib",
+      "commit": "d0b9a77be7372db3bd5ebb1edc321b1374f311a6",
+      "path": "lib/calib/calib_counter.c",
+      "permalink": "https://github.com/MicrochipTech/cryptoauthlib/blob/d0b9a77be7372db3bd5ebb1edc321b1374f311a6/lib/calib/calib_counter.c",
+      "sha256": "4d74f4fccae596e5afd74d7a498c315110d4024becdab321708cae1f78fe4bfe",
+      "bytes": 5795,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "Microchip official SDK source; not a selected product datasheet",
+      "reviewed_use": "部分CA型号单调计数API，不证明完整checkpoint设备资格",
+      "relevant_lines": [
+        1,
+        70
+      ],
+      "physical_validation": false
+    },
+    {
+      "id": "S7",
+      "repository": "MicrochipTech/cryptoauthlib",
+      "commit": "d0b9a77be7372db3bd5ebb1edc321b1374f311a6",
+      "path": "lib/calib/calib_command.h",
+      "permalink": "https://github.com/MicrochipTech/cryptoauthlib/blob/d0b9a77be7372db3bd5ebb1edc321b1374f311a6/lib/calib/calib_command.h",
+      "sha256": "8d9733cc2da9502edc3cc26e68f55789ec865edc22bca4ad7631fcfc2ef950a1",
+      "bytes": 56594,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "Microchip official SDK constants; device-specific",
+      "reviewed_use": "不同counter上限，不等于写寿命或多角色能力",
+      "relevant_lines": [
+        388,
+        402
+      ],
+      "physical_validation": false
+    },
+    {
+      "id": "S8",
+      "repository": "python/cpython",
+      "commit": "40533a46d2dcef742cd56d6e4098da23c813a518",
+      "path": "Doc/library/sqlite3.rst",
+      "permalink": "https://github.com/python/cpython/blob/40533a46d2dcef742cd56d6e4098da23c813a518/Doc/library/sqlite3.rst",
+      "sha256": "ae534aa61fb6ab8d7bff2e7d33ac3f79e3b06e18acf4ec8081250ef7ff542d76",
+      "bytes": 92590,
+      "matches_initial_download": true,
+      "verified": true,
+      "classification": "CPython 3.12 official documentation",
+      "reviewed_use": "成熟SQLite backup API，非随意拷贝运行中主文件",
+      "relevant_lines": [
+        1109,
+        1145
+      ],
+      "physical_validation": false
+    }
+  ],
+  "not_verified_online": [
+    "Canonical Microsoft TPM overview/fundamentals pages",
+    "TCG formal TPM library specification pages",
+    "Official timestamp RFC pages",
+    "Selected hardware product datasheets, pricing, lifetime and Windows qualification"
+  ],
+  "qualification": "Reference implementations and an editor draft are not product certifications or a substitute for the relevant published specification and real hardware tests.",
+  "reviewed_runtime_sha256": {
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9"
+  },
+  "implementation_status": {
+    "trusted_checkpoint_service": false,
+    "hardware_authority": false,
+    "windows_tpm_integration": false,
+    "portable_vault": false,
+    "schema_change": false,
+    "business_code_change": false,
+    "restore_activation": false,
+    "memory_fusion_default": false
+  },
+  "validation_scope": {
+    "business_regression_run_this_round": false,
+    "historical_baseline_only": {
+      "passed": 2038,
+      "failed": 0,
+      "skipped": 0
+    },
+    "hardware_or_cloud_service_test": false,
+    "document_links_json_and_docs_only_diff": "verified separately before delivery"
+  }
+}

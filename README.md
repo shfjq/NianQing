@@ -1,5 +1,7 @@
 # 念晴（NianQing）
 
+本轮仅交付待审阅的[便携SSD可信检查点架构设计](docs/memory-v2/trusted-checkpoint-architecture.md)，包括A—D取舍、威胁模型、十类异常准入和实施计划。[资料核验](docs/research/trusted-checkpoint-sources.json)不代表功能已实现；运行代码仍v0.6.0a34 / Schema9，融合与正式恢复继续关闭。本轮未重跑业务回归，以下2038项为a34历史验收结果。
+
 当前交付：[在线pending intent可信对账](docs/memory-v2/online-pending-intent-reconciliation.md)，**v0.6.0a34 / Schema9**。有完整证明的私人删除/来源撤销可受信重放或补完成；未知、旧无证明、非私人动作和错误权威库均拒绝。专项165项、完整回归2038项通过，0失败、0跳过。融合与正式恢复继续关闭。[实测报告](docs/memory-v2/baselines/online-pending-intent-reconciliation.json)及[进度](PROGRESS.md)保存范围与风险；独立跨回滚域可信检查点仍留后续。
 
 上轮交付（历史记录）：[D2-B2-B2-A writer来源审计与最小补强](docs/memory-v2/M3-A2-D2-B2-B2-A-writer-sources.md)，**v0.6.0a33 / Schema9**。仅补可信人格写入的精确来源版本及消费核验，复用原事务与隐私清理；其余writer按风险登记。专项306项、最终完整回归1990项通过，0失败、0跳过。测试与诊断见[本轮报告](docs/memory-v2/baselines/M3-A2-D2-B2-B2-A-writer-sources.json)和[进度](PROGRESS.md)。融合默认关闭、正式恢复关闭；在线pending intent、跨回滚域检查点及全部后续规划保留。

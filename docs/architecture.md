@@ -1,5 +1,9 @@
 # 念晴架构与边界
 
+2026-11-22本轮**仅设计、待审阅**：[跨回滚域可信检查点架构](memory-v2/trusted-checkpoint-architecture.md)。运行代码仍为599896b对应的v0.6.0a34 / Schema9，未新增服务、依赖、密钥库或安全门。推荐云端强一致元数据根作为便携基础方案，独立硬件离线根须资格验证和唯一authority交接；Windows TPM仅作可选本机保护，不能承担任意Windows迁移的唯一根。
+
+设计明确普通签名/哈希链/时戳与现场单调新鲜度的区别、明文旧程序和恶意宿主的限制、元数据不能重建丢失删除日志，以及无网络无合格硬件时严格模式须拒绝私人状态读取。外部checkpoint是既有恢复门之外的必要条件，不能替代a34的来源/版本/pending/隔离检查；正式恢复与融合仍关闭。[官方资料核验](research/trusted-checkpoint-sources.json)记录8份固定commit来源，不代表硬件或服务已验收。后续分阶段计划均未实施，以下运行交付保持。
+
 2026-11-22：[在线pending intent可信对账](memory-v2/online-pending-intent-reconciliation.md)，v0.6.0a34 / Schema9。`privacy_proof.py`在原journal登记无正文确切版本/范围及本地文件实例摘要；原SQLite事务追加intent绑定。`privacy_reconciliation.py`只在受信显式入口选择在线库、核验最新可信checkpoint，提交已证明的私人清理后再次锁内核验，才追加completed；启动只校验，不自动重放。复用既有依赖闭包、删除、历史和排队安全门，不新增权威库或修改Schema/迁移。
 
 未知或旧无证明、非私人纠错/共享、不匹配标记、残留、过期head与复制/隔离副本均拒绝自动对账。文件实例仅保护当前同一文件，不是跨设备新鲜度或整盘回滚根；新journal details旧程序会拒读，需固定a34。M3-B/C、M4和全部后续规划保留，融合/正式恢复均关闭。以下历史增量保持。
