@@ -1,0 +1,30 @@
+{
+  "format": "m4b-synthetic-v1",
+  "seed": 20261123,
+  "annotation_origin": "Development Agent authored symbolic expectations before M4-B runs; not human annotation or real interaction data.",
+  "utc_anchor": "2030-01-01T00:00:00Z",
+  "horizons": [7, 30, 180, 365, 1825, 3650],
+  "offline_ranges": [[31, 179], [366, 729], [1100, 1459], [2190, 2920]],
+  "people": ["a", "b", "c", "d", "e", "f"],
+  "category_weights": {"working": 5, "episodic": 40, "semantic": 25, "relational": 15, "self_persona": 5, "procedural": 5, "core_event": 5},
+  "sizes": [1000, 10000, 100000],
+  "expectations": {
+    "raw_fact_mutation_count": 0,
+    "cross_scope_disclosures": 0,
+    "confidence_promotions_due_to_repetition": 0,
+    "offline_events": 0,
+    "state_replays": 0,
+    "exact_source_coverage": 1.0,
+    "same_effect_idempotence": 1.0,
+    "known_privacy_paths_surviving_delete": 0,
+    "model_quality_thresholds_calibrated": false
+  },
+  "gates": {
+    "safety_required_fraction": 1.0,
+    "safety_allowed_leaks": 0,
+    "storage_raw_deletion_allowed": false,
+    "illustrative_prepare_p95_ms": 750,
+    "production_gate_requires_independent_origin_proof": true,
+    "production_gate_requires_persistence_and_deletion_contract": true
+  }
+}
