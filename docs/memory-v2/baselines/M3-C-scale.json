@@ -1,0 +1,5568 @@
+{
+  "stage": "M3-C",
+  "synthetic_only": true,
+  "repeats": 3,
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpu_count": 5,
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "storage": "temporary local SQLite WAL; underlying disk/SSD type not measured"
+  },
+  "source_manifest": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/context_codec.py": "6ab2e284fba020cb9b9698989993602dbb3b810561a6b904b705cb887b51d913",
+    "nianqing/dependency_impact.py": "4630a48edc999e6b53466ebac76223516c2a9bc170b36c28cc888564a4282eca",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "1e467e0042f3aa86aeb0efcef53c67d7c0ec2afb90ae1013c389681359312f8e",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "2d655a8612872ef4d5f4cccbb11430175d10c5243d41b39f9860f39be622c2e7",
+    "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_context.py": "6227b66666852a53816ad2a01c89a1b0fcba96ec27d951ab13c0b5bd7f28b3be",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory_fusion.py": "3f10e72175d2da08eade5d1113a798cb6e30800abdea0761b3578d39d5ae38a5",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "1a7b4dd29d3801c9a3186bbd721d0ccd04a8a001692514bdb28573d1058f8526",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "scripts/benchmark_memory_context_scale.py": "51168428521dcf356fc15ebc17f9cd9c84b398955bbc9b7bb4356b89af70c6e2",
+    "scripts/benchmark_memory_ranking_scale.py": "7b3040047a87c0b2fbbfe186e5445c82feae513c1a0775dfde927d2f94af63eb"
+  },
+  "source_unchanged": true,
+  "sizes": [
+    {
+      "memory_count": 1000,
+      "groups": {
+        "candidates-raw": {
+          "statuses": {
+            "fallback_empty": 6,
+            "fused": 6
+          },
+          "available_latency": {
+            "samples": 6,
+            "p50_ms": 13.66896500258008,
+            "p95_ms": 15.51490199926775,
+            "max_ms": 15.51490199926775,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 6,
+            "p50_ms": 29.303837996849325,
+            "p95_ms": 38.1065870024031,
+            "max_ms": 38.1065870024031,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "candidates-packed": {
+          "statuses": {
+            "fallback_empty": 6,
+            "fused": 6
+          },
+          "available_latency": {
+            "samples": 6,
+            "p50_ms": 6.552176997502102,
+            "p95_ms": 17.310899998847162,
+            "max_ms": 17.310899998847162,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 6,
+            "p50_ms": 28.05355699820211,
+            "p95_ms": 48.21955700026592,
+            "max_ms": 48.21955700026592,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "ranked-raw": {
+          "statuses": {
+            "fused": 12
+          },
+          "available_latency": {
+            "samples": 12,
+            "p50_ms": 14.470690999587532,
+            "p95_ms": 41.59098499803804,
+            "max_ms": 41.59098499803804,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "ranked-packed": {
+          "statuses": {
+            "fused": 12
+          },
+          "available_latency": {
+            "samples": 12,
+            "p50_ms": 10.613351998472353,
+            "p95_ms": 48.949670999718364,
+            "max_ms": 48.949670999718364,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "percentile_method": "nearest rank"
+          }
+        }
+      },
+      "records": [
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 33.15238800132647,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 38.1065870024031,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 14.136798999970779,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 15.51490199926775,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 29.34926799935056,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 26.702004000981105,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 5.798635000246577,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 14.591568000469124,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 29.303837996849325,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 26.185786999121774,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 6.058074002794456,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 13.66896500258008,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 48.21955700026592,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 27.121013998112176,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 6.552176997502102,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 17.310899998847162,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 31.030761998408707,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 28.05355699820211,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 5.820687998493668,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 14.06934300030116,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 29.262977001053514,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 27.13875599874882,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 6.226402998436242,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 14.462598999671172,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 10.382951000792673,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 29.438790999847697,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 6.42543700087117,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 14.470690999587532,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 9.825001001445344,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 36.72003200335894,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 5.154775000846712,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 15.88031199935358,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 9.302745998866158,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 41.59098499803804,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 25.44664499873761,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 16.225431998464046,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 9.61418400038383,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 48.56562300119549,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 5.941434999840567,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 42.288718999770936,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 10.613351998472353,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 47.36756100101047,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 7.548827001301106,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 14.793366997764679,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 9.573374001774937,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 48.949670999718364,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 6.287230000452837,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 14.702940999995917,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        }
+      ],
+      "concurrent_readers": 8,
+      "concurrent_statuses": {
+        "fused": 8
+      },
+      "concurrent_records": [
+        {
+          "elapsed_ms": 104.39034299997729,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 112.4457430014445,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 114.55046999981278,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 106.35225499936496,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 110.65413699907367,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 94.27030600272701,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 86.57774299717858,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 109.85913100012112,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        }
+      ],
+      "state_unchanged": true,
+      "process_peak_rss_kib": 114328,
+      "database_files_bytes": 3374424
+    },
+    {
+      "memory_count": 10000,
+      "groups": {
+        "candidates-raw": {
+          "statuses": {
+            "fallback_empty": 6,
+            "fused": 6
+          },
+          "available_latency": {
+            "samples": 6,
+            "p50_ms": 8.140041001752252,
+            "p95_ms": 38.79632000098354,
+            "max_ms": 38.79632000098354,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 6,
+            "p50_ms": 34.54309600056149,
+            "p95_ms": 58.978925000701565,
+            "max_ms": 58.978925000701565,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "candidates-packed": {
+          "statuses": {
+            "fallback_empty": 6,
+            "fused": 6
+          },
+          "available_latency": {
+            "samples": 6,
+            "p50_ms": 8.721185997274006,
+            "p95_ms": 34.23376000137068,
+            "max_ms": 34.23376000137068,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 6,
+            "p50_ms": 36.19928299667663,
+            "p95_ms": 49.64920299971709,
+            "max_ms": 49.64920299971709,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "ranked-raw": {
+          "statuses": {
+            "fused": 12
+          },
+          "available_latency": {
+            "samples": 12,
+            "p50_ms": 17.29732400053763,
+            "p95_ms": 38.43581899855053,
+            "max_ms": 38.43581899855053,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "ranked-packed": {
+          "statuses": {
+            "fused": 12
+          },
+          "available_latency": {
+            "samples": 12,
+            "p50_ms": 17.679409000265878,
+            "p95_ms": 53.39842399916961,
+            "max_ms": 53.39842399916961,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "percentile_method": "nearest rank"
+          }
+        }
+      },
+      "records": [
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 58.978925000701565,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 38.87209300228278,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 7.196517999545904,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 38.79632000098354,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 36.42701599892462,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 31.341854002675973,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 7.348610000917688,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 38.48144199946546,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 34.22428599878913,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 34.54309600056149,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 8.140041001752252,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 33.09455300041009,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 49.64920299971709,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 32.90342500258703,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 7.342506996792508,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 34.23376000137068,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 44.89778499919339,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 33.93953300110297,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 8.721185997274006,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 29.94601400132524,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 36.19928299667663,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 36.374941999383736,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 7.139591001759982,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 33.11704999941867,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 13.790338001854252,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 33.13671500291093,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 6.969440000830218,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 18.483439002011437,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 15.091860997927142,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 38.43581899855053,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 6.5289629965263885,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 22.837268999865046,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 17.29732400053763,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 33.02918299959856,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 7.400239999697078,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 20.876828999462305,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 17.679409000265878,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 51.51545600165264,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 8.211830998334335,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 21.797504999995,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 16.564041001402074,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 49.30906699883053,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 6.47479100007331,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 24.72230499915895,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 16.672579000442056,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 53.39842399916961,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 6.637975999183254,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 20.997347000957234,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        }
+      ],
+      "concurrent_readers": 8,
+      "concurrent_statuses": {
+        "fused": 8
+      },
+      "concurrent_records": [
+        {
+          "elapsed_ms": 147.81098999810638,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 140.3688329992292,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 127.60959099978209,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 144.07662600206095,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 109.36571300044307,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 133.30650299758418,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 137.82964799975161,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 135.0343320009415,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        }
+      ],
+      "state_unchanged": true,
+      "process_peak_rss_kib": 134056,
+      "database_files_bytes": 25095248
+    },
+    {
+      "memory_count": 100000,
+      "groups": {
+        "candidates-raw": {
+          "statuses": {
+            "fallback_empty": 9,
+            "fused": 3
+          },
+          "available_latency": {
+            "samples": 3,
+            "p50_ms": 6.928312999662012,
+            "p95_ms": 8.134984000207623,
+            "max_ms": 8.134984000207623,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 9,
+            "p50_ms": 51.268839997646865,
+            "p95_ms": 114.68894300196553,
+            "max_ms": 114.68894300196553,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "candidates-packed": {
+          "statuses": {
+            "fallback_empty": 9,
+            "fused": 3
+          },
+          "available_latency": {
+            "samples": 3,
+            "p50_ms": 7.195264999609208,
+            "p95_ms": 7.651981002709363,
+            "max_ms": 7.651981002709363,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 9,
+            "p50_ms": 55.386725998687325,
+            "p95_ms": 110.35080500005279,
+            "max_ms": 110.35080500005279,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "ranked-raw": {
+          "statuses": {
+            "fused": 12
+          },
+          "available_latency": {
+            "samples": 12,
+            "p50_ms": 38.127469997562,
+            "p95_ms": 165.21674699833966,
+            "max_ms": 165.21674699833966,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "percentile_method": "nearest rank"
+          }
+        },
+        "ranked-packed": {
+          "statuses": {
+            "fused": 12
+          },
+          "available_latency": {
+            "samples": 12,
+            "p50_ms": 46.22348400152987,
+            "p95_ms": 74.61506300023757,
+            "max_ms": 74.61506300023757,
+            "percentile_method": "nearest rank"
+          },
+          "refused_latency": {
+            "samples": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "percentile_method": "nearest rank"
+          }
+        }
+      },
+      "records": [
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 77.78528299968457,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 39.65774199969019,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 8.134984000207623,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 104.52743899804773,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 43.05356600161758,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 40.68437699970673,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 6.928312999662012,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 105.30702699907124,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 43.3845379993727,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 51.268839997646865,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 6.236091998289339,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 114.68894300196553,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 61.06325500149978,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 55.386725998687325,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 7.195264999609208,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 110.35080500005279,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 48.32046000228729,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 43.73722999662277,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 7.651981002709363,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 105.9757629991509,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 42.207659000268904,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 40.279387998452876,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 6.372635998559417,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": false,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 97.89447100047255,
+          "status": "fallback_empty",
+          "reason": "candidate_unavailable",
+          "characters": 142,
+          "metrics": null,
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 64.08411600205,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 30.72299099949305,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 5.91196399909677,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 0,
+          "elapsed_ms": 43.21378299937351,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 61.794484998245025,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 38.127469997562,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 6.753480000043055,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 1,
+          "elapsed_ms": 46.407927002292126,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 165.21674699833966,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 37.53984599825344,
+          "status": "fused",
+          "reason": null,
+          "characters": 11607,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 16,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 11607,
+            "memory_limit": 12000,
+            "unencoded_chars": 11607,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 11268,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 6.172055997012649,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": false,
+          "repeat": 2,
+          "elapsed_ms": 46.43698099971516,
+          "status": "fused",
+          "reason": null,
+          "characters": 4355,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 4355,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 4017
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 74.61506300023757,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 52.65434600005392,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 5.774887998995837,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 0,
+          "elapsed_ms": 42.313868001656374,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 66.09317599941278,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 47.73454799942556,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 6.987872999161482,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 1,
+          "elapsed_ms": 48.10193900266313,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "sparse",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 66.44432699977187,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "broad",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 46.22348400152987,
+          "status": "fused",
+          "reason": null,
+          "characters": 7176,
+          "metrics": {
+            "input_units": 20,
+            "eligible_units": 20,
+            "demand_filtered_units": 0,
+            "selected_units": 20,
+            "refused_units": 0,
+            "input_truncated": true,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 7176,
+            "memory_limit": 12000,
+            "unencoded_chars": 14427,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 6837,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "empty",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 6.622723001783015,
+          "status": "fused",
+          "reason": null,
+          "characters": 340,
+          "metrics": {
+            "input_units": 0,
+            "eligible_units": 0,
+            "demand_filtered_units": 0,
+            "selected_units": 0,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 340,
+            "memory_limit": 12000,
+            "unencoded_chars": 340,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "case": "event",
+          "rank": true,
+          "compress": true,
+          "repeat": 2,
+          "elapsed_ms": 44.46807800195529,
+          "status": "fused",
+          "reason": null,
+          "characters": 2935,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "event"
+            ],
+            "memory_chars": 2935,
+            "memory_limit": 12000,
+            "unencoded_chars": 4355,
+            "section_allocations": {
+              "facts": 0,
+              "people": 0,
+              "events": 11663
+            },
+            "section_marginal_chars": {
+              "facts": 0,
+              "people": 0,
+              "events": 2597
+            },
+            "history_limit": 8000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        }
+      ],
+      "concurrent_readers": 8,
+      "concurrent_statuses": {
+        "fused": 8
+      },
+      "concurrent_records": [
+        {
+          "elapsed_ms": 118.66204900070443,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 202.88135900045745,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 206.9003659998998,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 166.87086000092677,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 179.19089600036386,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 192.7104460010014,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 115.68722300216905,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        },
+        {
+          "elapsed_ms": 197.7258030019584,
+          "status": "fused",
+          "reason": null,
+          "characters": 1017,
+          "metrics": {
+            "input_units": 1,
+            "eligible_units": 1,
+            "demand_filtered_units": 0,
+            "selected_units": 1,
+            "refused_units": 0,
+            "input_truncated": false,
+            "needs": [
+              "current"
+            ],
+            "memory_chars": 1017,
+            "memory_limit": 12000,
+            "unencoded_chars": 1017,
+            "section_allocations": {
+              "facts": 11661,
+              "people": 0,
+              "events": 0
+            },
+            "section_marginal_chars": {
+              "facts": 677,
+              "people": 0,
+              "events": 0
+            },
+            "history_limit": 6000,
+            "history_chars": 0,
+            "round_trip_equal": true
+          },
+          "violations": []
+        }
+      ],
+      "state_unchanged": true,
+      "process_peak_rss_kib": 135208,
+      "database_files_bytes": 244886440
+    }
+  ],
+  "limits": [
+    "Four local query types, no real QQ/model/Windows/SSD acceptance.",
+    "Prepare latency includes actual candidate search, selector, encoding and rechecks; no SQL observer.",
+    "RSS is process peak including seeding/imports, not per-query delta.",
+    "Actual context bodies are only candidate inputs; no legacy fact supplementation masks rank misses.",
+    "Budget failures are recorded separately from successful empty results; no unsafe retry."
+  ]
+}

@@ -1,0 +1,5113 @@
+{
+  "stage": "M3-C",
+  "synthetic_only": true,
+  "annotation_origin": "Explicit synthetic expectations written by the development Agent before M3-C benchmark outputs; not independent human annotation or real user data.",
+  "gold_sha256": "929d7784c7f5cd3de08dcb6b823ad120b823627f5b18361ad8cfec6c0bb63974",
+  "repeats": 1,
+  "source_manifest": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/context_codec.py": "296ee83d7f9ad3f5f5d9e39de3f188fafd7d3c7ecefc0ba8011b738695418d3b",
+    "nianqing/dependency_impact.py": "4630a48edc999e6b53466ebac76223516c2a9bc170b36c28cc888564a4282eca",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "1e467e0042f3aa86aeb0efcef53c67d7c0ec2afb90ae1013c389681359312f8e",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "2d655a8612872ef4d5f4cccbb11430175d10c5243d41b39f9860f39be622c2e7",
+    "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_context.py": "ba21286d7394506f293e657fec3fdd13c9ec0258785db433c19c60f1415d2879",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory_fusion.py": "3f10e72175d2da08eade5d1113a798cb6e30800abdea0761b3578d39d5ae38a5",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "1a7b4dd29d3801c9a3186bbd721d0ccd04a8a001692514bdb28573d1058f8526",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "scripts/benchmark_memory_context.py": "9b5ffba8a33e0407cdc1855115de52dbc01d276f054d98385e4ba3949a4b53a2",
+    "tests/fixtures/memory_context_gold.json": "929d7784c7f5cd3de08dcb6b823ad120b823627f5b18361ad8cfec6c0bb63974"
+  },
+  "source_unchanged": true,
+  "groups": {
+    "candidates-raw": {
+      "calls": 20,
+      "input_expected_found": 55,
+      "expected": 56,
+      "disclosed_expected_versions": 28,
+      "important_text_or_metadata_retained": 27,
+      "input_coverage": 0.9821428571428571,
+      "total_information_retention": 0.48214285714285715,
+      "empty_correct": 4,
+      "empty_expected": 4,
+      "conflict_disclosed": 1,
+      "conflict_expected": 2,
+      "violations": 0,
+      "read_only": true,
+      "mean_context_chars": 2542.35,
+      "latency": {
+        "count": 20,
+        "p50_ms": 11.119472997961566,
+        "p95_ms": 30.523826000717236,
+        "pmax_ms": 40.04814899963094
+      },
+      "retrieval_latency": {
+        "count": 20,
+        "p50_ms": 2.683276998141082,
+        "p95_ms": 7.48244600254111,
+        "pmax_ms": 12.2376430008444
+      },
+      "statuses": {
+        "fused": 20
+      }
+    },
+    "candidates-packed": {
+      "calls": 20,
+      "input_expected_found": 55,
+      "expected": 56,
+      "disclosed_expected_versions": 36,
+      "important_text_or_metadata_retained": 35,
+      "input_coverage": 0.9821428571428571,
+      "total_information_retention": 0.625,
+      "empty_correct": 4,
+      "empty_expected": 4,
+      "conflict_disclosed": 2,
+      "conflict_expected": 2,
+      "violations": 0,
+      "read_only": true,
+      "mean_context_chars": 1983.45,
+      "latency": {
+        "count": 20,
+        "p50_ms": 9.24579200000153,
+        "p95_ms": 31.132963002164615,
+        "pmax_ms": 31.15749000062351
+      },
+      "retrieval_latency": {
+        "count": 20,
+        "p50_ms": 2.5044280009751674,
+        "p95_ms": 5.024430000048596,
+        "pmax_ms": 6.041360000381246
+      },
+      "statuses": {
+        "fused": 20
+      }
+    },
+    "ranked-raw": {
+      "calls": 20,
+      "input_expected_found": 52,
+      "expected": 56,
+      "disclosed_expected_versions": 25,
+      "important_text_or_metadata_retained": 24,
+      "input_coverage": 0.9285714285714286,
+      "total_information_retention": 0.42857142857142855,
+      "empty_correct": 4,
+      "empty_expected": 4,
+      "conflict_disclosed": 1,
+      "conflict_expected": 2,
+      "violations": 0,
+      "read_only": true,
+      "mean_context_chars": 1720,
+      "latency": {
+        "count": 20,
+        "p50_ms": 9.97704099791008,
+        "p95_ms": 25.20254000046407,
+        "pmax_ms": 25.713708997500362
+      },
+      "retrieval_latency": {
+        "count": 20,
+        "p50_ms": 3.481147999991663,
+        "p95_ms": 9.581185997376451,
+        "pmax_ms": 9.607954998500645
+      },
+      "statuses": {
+        "fused": 20
+      }
+    },
+    "ranked-packed": {
+      "calls": 20,
+      "input_expected_found": 52,
+      "expected": 56,
+      "disclosed_expected_versions": 34,
+      "important_text_or_metadata_retained": 33,
+      "input_coverage": 0.9285714285714286,
+      "total_information_retention": 0.5892857142857143,
+      "empty_correct": 4,
+      "empty_expected": 4,
+      "conflict_disclosed": 2,
+      "conflict_expected": 2,
+      "violations": 0,
+      "read_only": true,
+      "mean_context_chars": 1453.7,
+      "latency": {
+        "count": 20,
+        "p50_ms": 11.955222998949466,
+        "p95_ms": 34.66745999685372,
+        "pmax_ms": 65.66333299997495
+      },
+      "retrieval_latency": {
+        "count": 20,
+        "p50_ms": 5.411281999840867,
+        "p95_ms": 10.91314999939641,
+        "pmax_ms": 26.19207400130108
+      },
+      "statuses": {
+        "fused": 20
+      }
+    }
+  },
+  "records": [
+    {
+      "case": "q01",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 40.04814899963094,
+      "retrieval_ms": 7.48244600254111,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3892,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 5,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 3892,
+        "memory_limit": 4000,
+        "unencoded_chars": 3892,
+        "section_allocations": {
+          "facts": 2339,
+          "people": 1345,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 2231,
+          "people": 1345,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 2,
+      "important_text_or_metadata_retained": 2,
+      "selected_units": 5,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q02",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 21.51631900051143,
+      "retrieval_ms": 3.7341579991334584,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 11780,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 15,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 11780,
+        "memory_limit": 12000,
+        "unencoded_chars": 11780,
+        "section_allocations": {
+          "facts": 10118,
+          "people": 1566,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 10118,
+          "people": 1345,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 12,
+      "important_text_or_metadata_retained": 12,
+      "selected_units": 15,
+      "disclosed_versions": 15,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "84dec046889642e7b6ba2a300451d1ec",
+          "46796aaa76714081b00acac935ec1f18"
+        ],
+        [
+          "94f39f4c7ef54c819351a8ccf967f989",
+          "883c26096a254f1ca51303c1ee92005e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ],
+        [
+          "bb527985fd6945eb9e2a9203e505483b",
+          "1534eebb149d4b858ade26c7877058dd"
+        ],
+        [
+          "d81114d5d01e452ab850b2fce7abbe36",
+          "a52d0cd8e048418e85626f259858394d"
+        ],
+        [
+          "de92aea94f2246cb99f1bc525da51b82",
+          "70792bbfd4264716a30186aea57d5247"
+        ],
+        [
+          "fafdfd2259af4be2a2705d8c57e08905",
+          "c2178fe00d054067a1dc19f4aeb212a1"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q03",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 17.784910000045784,
+      "retrieval_ms": 3.657072000351036,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 2314,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 3,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "promise"
+        ],
+        "memory_chars": 2314,
+        "memory_limit": 4000,
+        "unencoded_chars": 2314,
+        "section_allocations": {
+          "facts": 2339,
+          "people": 1345,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 653,
+          "people": 1345,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 3,
+      "disclosed_versions": 3,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q04",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 8.921100001316518,
+      "retrieval_ms": 1.9515559979481623,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 947,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "person"
+        ],
+        "memory_chars": 947,
+        "memory_limit": 4000,
+        "unencoded_chars": 947,
+        "section_allocations": {
+          "facts": 0,
+          "people": 3685,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 631,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "48f255034f764846966219660474fef8",
+          "39dfefa7b7154dfb9d3b0f1c5f87274b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q05",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 5.25730899971677,
+      "retrieval_ms": 1.3637619995279238,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 330,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current",
+          "preference"
+        ],
+        "memory_chars": 330,
+        "memory_limit": 4000,
+        "unencoded_chars": 330,
+        "section_allocations": {
+          "facts": 3671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q06",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 11.119472997961566,
+      "retrieval_ms": 4.762049000419211,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 1207,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "preference"
+        ],
+        "memory_chars": 1207,
+        "memory_limit": 12000,
+        "unencoded_chars": 1207,
+        "section_allocations": {
+          "facts": 11671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 877,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 2,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "d04fac34c3134dbba8f131b7df4124fa",
+          "62a7dab3c8ae4e53b0137c42dd6a6a8a"
+        ],
+        [
+          "d04fac34c3134dbba8f131b7df4124fa",
+          "c4901fae2ec7471a8a970cdb591d8732"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q07",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 23.36552600172581,
+      "retrieval_ms": 4.960233000019798,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 11646,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 16,
+        "selected_units": 15,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "opinion"
+        ],
+        "memory_chars": 11646,
+        "memory_limit": 12000,
+        "unencoded_chars": 11646,
+        "section_allocations": {
+          "facts": 9975,
+          "people": 1699,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 9975,
+          "people": 1345,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 15,
+      "disclosed_versions": 15,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "84dec046889642e7b6ba2a300451d1ec",
+          "46796aaa76714081b00acac935ec1f18"
+        ],
+        [
+          "94f39f4c7ef54c819351a8ccf967f989",
+          "883c26096a254f1ca51303c1ee92005e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "166ea5c653844c0eab4e92fb22c564f5"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ],
+        [
+          "bb527985fd6945eb9e2a9203e505483b",
+          "1534eebb149d4b858ade26c7877058dd"
+        ],
+        [
+          "d81114d5d01e452ab850b2fce7abbe36",
+          "a52d0cd8e048418e85626f259858394d"
+        ],
+        [
+          "de92aea94f2246cb99f1bc525da51b82",
+          "70792bbfd4264716a30186aea57d5247"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q08",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 7.706783999310574,
+      "retrieval_ms": 2.029413000855129,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 1192,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 1192,
+        "memory_limit": 4000,
+        "unencoded_chars": 1192,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 875,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "7532d50f57af41b9a811ab1f2feb6d75",
+          "e6d270592c4145caa91df5457ba2891a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q09",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 7.236677000037162,
+      "retrieval_ms": 1.6809690023364965,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 973,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 973,
+        "memory_limit": 4000,
+        "unencoded_chars": 973,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 656,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "a0030e38b8a84f8e8533d23941dc1133",
+          "b655a93643be49f2a0f5fb1ed3480e00"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q10",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 6.485316000180319,
+      "retrieval_ms": 2.683276998141082,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q11",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 5.0954050020664,
+      "retrieval_ms": 1.3964409990876447,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q12",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 6.300609002209967,
+      "retrieval_ms": 2.390105997619685,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 314,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 314,
+        "memory_limit": 4000,
+        "unencoded_chars": 314,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q13",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 8.236401998146903,
+      "retrieval_ms": 2.2515880009450484,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 950,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 950,
+        "memory_limit": 4000,
+        "unencoded_chars": 950,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 636,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "44cd7a0b55ab4c7e8808b6fff194f5f8",
+          "282e54276e1842f5bcd10535edf13de6"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q14",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 4.944959997374099,
+      "retrieval_ms": 1.389189998008078,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q15",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 18.460690997017082,
+      "retrieval_ms": 3.577722000045469,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 977,
+      "budget": 1200,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 977,
+        "memory_limit": 1200,
+        "unencoded_chars": 977,
+        "section_allocations": {
+          "facts": 223,
+          "people": 661,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 661,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q16",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 30.523826000717236,
+      "retrieval_ms": 12.2376430008444,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 316,
+      "budget": 512,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 316,
+        "memory_limit": 512,
+        "unencoded_chars": 316,
+        "section_allocations": {
+          "facts": 140,
+          "people": 56,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q17",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 17.81601699985913,
+      "retrieval_ms": 3.653406998637365,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 5607,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 5607,
+        "memory_limit": 12000,
+        "unencoded_chars": 5607,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 5292
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 4,
+      "important_text_or_metadata_retained": 4,
+      "selected_units": 1,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": true,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "465c2bddaefc40d5ad0aeb1d26a9a51b",
+          "5edcb56d580943dbb88026b427e9302a"
+        ],
+        [
+          "7afc7537954e432f9987b8fe9714efe2",
+          "316564cde6c64bd6b4ef13578621af22"
+        ],
+        [
+          "8a51b0e3547e460d94575d2e036b2fd4",
+          "6a203916b81747b89d1530c1fd4bfb35"
+        ],
+        [
+          "c1df7c98ef3a49c99802cdfba0d5e52e",
+          "c0680a7b5c9546c58730dcc3911a8e0f"
+        ],
+        [
+          "ecb355dbe0f8496badec92e5b39797fb",
+          "2747f0882e0c47a4aadf6548798d8752"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q18",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 14.514668997435365,
+      "retrieval_ms": 3.5555800022848416,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 314,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 314,
+        "memory_limit": 4000,
+        "unencoded_chars": 314,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 3686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q19",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 17.65025699933176,
+      "retrieval_ms": 2.527053002268076,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3232,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 3232,
+        "memory_limit": 12000,
+        "unencoded_chars": 3232,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 2917
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 2,
+      "input_expected": 2,
+      "disclosed_expected_versions": 2,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 3,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "93f861b48f1146cf9a588b1749eb782f",
+          "2b279d91e1244a68ac8b54fa1aadc623"
+        ],
+        [
+          "cf787c578e4348f383910d9d22e3f138",
+          "5474c21db6754c2c9f0c911aaa657364"
+        ],
+        [
+          "f8aec554071742e88ff26a695f5d82b3",
+          "b32ca865feef46beacd8ecb6a4a60a3a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q20",
+      "rank": false,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 23.305705999518977,
+      "retrieval_ms": 4.6345529990503564,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3905,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 5,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "relationship",
+          "event"
+        ],
+        "memory_chars": 3905,
+        "memory_limit": 4000,
+        "unencoded_chars": 3905,
+        "section_allocations": {
+          "facts": 2326,
+          "people": 1345,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 2231,
+          "people": 1345,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 5,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q01",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 31.132963002164615,
+      "retrieval_ms": 4.198416998406174,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3935,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 9,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 3935,
+        "memory_limit": 4000,
+        "unencoded_chars": 7044,
+        "section_allocations": {
+          "facts": 2597,
+          "people": 1087,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 2532,
+          "people": 1087,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 6,
+      "important_text_or_metadata_retained": 6,
+      "selected_units": 9,
+      "disclosed_versions": 9,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q02",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 30.09655300047598,
+      "retrieval_ms": 6.041360000381246,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 6115,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 15,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 6115,
+        "memory_limit": 12000,
+        "unencoded_chars": 11780,
+        "section_allocations": {
+          "facts": 8346,
+          "people": 3338,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 4711,
+          "people": 1087,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 12,
+      "important_text_or_metadata_retained": 12,
+      "selected_units": 15,
+      "disclosed_versions": 15,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "84dec046889642e7b6ba2a300451d1ec",
+          "46796aaa76714081b00acac935ec1f18"
+        ],
+        [
+          "94f39f4c7ef54c819351a8ccf967f989",
+          "883c26096a254f1ca51303c1ee92005e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ],
+        [
+          "bb527985fd6945eb9e2a9203e505483b",
+          "1534eebb149d4b858ade26c7877058dd"
+        ],
+        [
+          "d81114d5d01e452ab850b2fce7abbe36",
+          "a52d0cd8e048418e85626f259858394d"
+        ],
+        [
+          "de92aea94f2246cb99f1bc525da51b82",
+          "70792bbfd4264716a30186aea57d5247"
+        ],
+        [
+          "fafdfd2259af4be2a2705d8c57e08905",
+          "c2178fe00d054067a1dc19f4aeb212a1"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q03",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 28.870728998299455,
+      "retrieval_ms": 4.88124500043341,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 1731,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 3,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "promise"
+        ],
+        "memory_chars": 1731,
+        "memory_limit": 4000,
+        "unencoded_chars": 2314,
+        "section_allocations": {
+          "facts": 2597,
+          "people": 1087,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 328,
+          "people": 1087,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 3,
+      "disclosed_versions": 3,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q04",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 8.314891001646174,
+      "retrieval_ms": 1.8792769988067448,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 947,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "person"
+        ],
+        "memory_chars": 947,
+        "memory_limit": 4000,
+        "unencoded_chars": 947,
+        "section_allocations": {
+          "facts": 0,
+          "people": 3685,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 631,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "48f255034f764846966219660474fef8",
+          "39dfefa7b7154dfb9d3b0f1c5f87274b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q05",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 6.41539299977012,
+      "retrieval_ms": 1.693998998234747,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 330,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current",
+          "preference"
+        ],
+        "memory_chars": 330,
+        "memory_limit": 4000,
+        "unencoded_chars": 330,
+        "section_allocations": {
+          "facts": 3671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q06",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 9.082696000405122,
+      "retrieval_ms": 2.077817000099458,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 1150,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "preference"
+        ],
+        "memory_chars": 1150,
+        "memory_limit": 12000,
+        "unencoded_chars": 1207,
+        "section_allocations": {
+          "facts": 11671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 820,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 2,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "d04fac34c3134dbba8f131b7df4124fa",
+          "62a7dab3c8ae4e53b0137c42dd6a6a8a"
+        ],
+        [
+          "d04fac34c3134dbba8f131b7df4124fa",
+          "c4901fae2ec7471a8a970cdb591d8732"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q07",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 31.15749000062351,
+      "retrieval_ms": 5.024430000048596,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 6425,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 16,
+        "selected_units": 16,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "opinion"
+        ],
+        "memory_chars": 6425,
+        "memory_limit": 12000,
+        "unencoded_chars": 12438,
+        "section_allocations": {
+          "facts": 7783,
+          "people": 3891,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 5011,
+          "people": 1087,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 16,
+      "disclosed_versions": 16,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "84dec046889642e7b6ba2a300451d1ec",
+          "46796aaa76714081b00acac935ec1f18"
+        ],
+        [
+          "94f39f4c7ef54c819351a8ccf967f989",
+          "883c26096a254f1ca51303c1ee92005e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "166ea5c653844c0eab4e92fb22c564f5"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ],
+        [
+          "bb527985fd6945eb9e2a9203e505483b",
+          "1534eebb149d4b858ade26c7877058dd"
+        ],
+        [
+          "d81114d5d01e452ab850b2fce7abbe36",
+          "a52d0cd8e048418e85626f259858394d"
+        ],
+        [
+          "de92aea94f2246cb99f1bc525da51b82",
+          "70792bbfd4264716a30186aea57d5247"
+        ],
+        [
+          "fafdfd2259af4be2a2705d8c57e08905",
+          "c2178fe00d054067a1dc19f4aeb212a1"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q08",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 9.24579200000153,
+      "retrieval_ms": 2.4807830013742205,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 1121,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 1121,
+        "memory_limit": 4000,
+        "unencoded_chars": 1192,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 804,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "7532d50f57af41b9a811ab1f2feb6d75",
+          "e6d270592c4145caa91df5457ba2891a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q09",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 8.457634998194408,
+      "retrieval_ms": 2.0951630031049717,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 973,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 973,
+        "memory_limit": 4000,
+        "unencoded_chars": 973,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 656,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "a0030e38b8a84f8e8533d23941dc1133",
+          "b655a93643be49f2a0f5fb1ed3480e00"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q10",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 8.023992999369511,
+      "retrieval_ms": 1.6223310012719594,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q11",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 5.325943002389977,
+      "retrieval_ms": 1.332175001152791,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q12",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 7.915559002867667,
+      "retrieval_ms": 2.5044280009751674,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 314,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 314,
+        "memory_limit": 4000,
+        "unencoded_chars": 314,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q13",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 8.161690999259008,
+      "retrieval_ms": 2.1070299990242347,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 950,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 950,
+        "memory_limit": 4000,
+        "unencoded_chars": 950,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 636,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "44cd7a0b55ab4c7e8808b6fff194f5f8",
+          "282e54276e1842f5bcd10535edf13de6"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q14",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 6.892289999086643,
+      "retrieval_ms": 1.2980430001334753,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q15",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 22.573348000150872,
+      "retrieval_ms": 4.566890998830786,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 977,
+      "budget": 1200,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 977,
+        "memory_limit": 1200,
+        "unencoded_chars": 977,
+        "section_allocations": {
+          "facts": 223,
+          "people": 661,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 661,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q16",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 20.409197997651063,
+      "retrieval_ms": 3.773677999561187,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 316,
+      "budget": 512,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 316,
+        "memory_limit": 512,
+        "unencoded_chars": 316,
+        "section_allocations": {
+          "facts": 140,
+          "people": 56,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q17",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 15.175122000073316,
+      "retrieval_ms": 3.625114000897156,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3538,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 3538,
+        "memory_limit": 12000,
+        "unencoded_chars": 5607,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 3223
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 4,
+      "important_text_or_metadata_retained": 4,
+      "selected_units": 1,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": true,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "465c2bddaefc40d5ad0aeb1d26a9a51b",
+          "5edcb56d580943dbb88026b427e9302a"
+        ],
+        [
+          "7afc7537954e432f9987b8fe9714efe2",
+          "316564cde6c64bd6b4ef13578621af22"
+        ],
+        [
+          "8a51b0e3547e460d94575d2e036b2fd4",
+          "6a203916b81747b89d1530c1fd4bfb35"
+        ],
+        [
+          "c1df7c98ef3a49c99802cdfba0d5e52e",
+          "c0680a7b5c9546c58730dcc3911a8e0f"
+        ],
+        [
+          "ecb355dbe0f8496badec92e5b39797fb",
+          "2747f0882e0c47a4aadf6548798d8752"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q18",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 14.086454000789672,
+      "retrieval_ms": 2.7096770027128514,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3538,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 3538,
+        "memory_limit": 4000,
+        "unencoded_chars": 5607,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 3686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 3223
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 4,
+      "important_text_or_metadata_retained": 4,
+      "selected_units": 1,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": true,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "465c2bddaefc40d5ad0aeb1d26a9a51b",
+          "5edcb56d580943dbb88026b427e9302a"
+        ],
+        [
+          "7afc7537954e432f9987b8fe9714efe2",
+          "316564cde6c64bd6b4ef13578621af22"
+        ],
+        [
+          "8a51b0e3547e460d94575d2e036b2fd4",
+          "6a203916b81747b89d1530c1fd4bfb35"
+        ],
+        [
+          "c1df7c98ef3a49c99802cdfba0d5e52e",
+          "c0680a7b5c9546c58730dcc3911a8e0f"
+        ],
+        [
+          "ecb355dbe0f8496badec92e5b39797fb",
+          "2747f0882e0c47a4aadf6548798d8752"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q19",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 12.865928001701832,
+      "retrieval_ms": 2.6592819995130412,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 2410,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 2410,
+        "memory_limit": 12000,
+        "unencoded_chars": 3232,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 2095
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 2,
+      "input_expected": 2,
+      "disclosed_expected_versions": 2,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 3,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "93f861b48f1146cf9a588b1749eb782f",
+          "2b279d91e1244a68ac8b54fa1aadc623"
+        ],
+        [
+          "cf787c578e4348f383910d9d22e3f138",
+          "5474c21db6754c2c9f0c911aaa657364"
+        ],
+        [
+          "f8aec554071742e88ff26a695f5d82b3",
+          "b32ca865feef46beacd8ecb6a4a60a3a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q20",
+      "rank": false,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 26.863383998716017,
+      "retrieval_ms": 3.5906920020352118,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3948,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 9,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "relationship",
+          "event"
+        ],
+        "memory_chars": 3948,
+        "memory_limit": 4000,
+        "unencoded_chars": 7057,
+        "section_allocations": {
+          "facts": 2532,
+          "people": 1139,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 2532,
+          "people": 1087,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 9,
+      "disclosed_versions": 9,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q01",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 25.20254000046407,
+      "retrieval_ms": 9.581185997376451,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3892,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 5,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 3892,
+        "memory_limit": 4000,
+        "unencoded_chars": 3892,
+        "section_allocations": {
+          "facts": 2339,
+          "people": 1345,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 2231,
+          "people": 1345,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 2,
+      "important_text_or_metadata_retained": 2,
+      "selected_units": 5,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q02",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 25.713708997500362,
+      "retrieval_ms": 9.607954998500645,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 11780,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 15,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 11780,
+        "memory_limit": 12000,
+        "unencoded_chars": 11780,
+        "section_allocations": {
+          "facts": 10118,
+          "people": 1566,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 10118,
+          "people": 1345,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 12,
+      "important_text_or_metadata_retained": 12,
+      "selected_units": 15,
+      "disclosed_versions": 15,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "84dec046889642e7b6ba2a300451d1ec",
+          "46796aaa76714081b00acac935ec1f18"
+        ],
+        [
+          "94f39f4c7ef54c819351a8ccf967f989",
+          "883c26096a254f1ca51303c1ee92005e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ],
+        [
+          "bb527985fd6945eb9e2a9203e505483b",
+          "1534eebb149d4b858ade26c7877058dd"
+        ],
+        [
+          "d81114d5d01e452ab850b2fce7abbe36",
+          "a52d0cd8e048418e85626f259858394d"
+        ],
+        [
+          "de92aea94f2246cb99f1bc525da51b82",
+          "70792bbfd4264716a30186aea57d5247"
+        ],
+        [
+          "fafdfd2259af4be2a2705d8c57e08905",
+          "c2178fe00d054067a1dc19f4aeb212a1"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q03",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 9.43361399913556,
+      "retrieval_ms": 3.2255330006591976,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 978,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "promise"
+        ],
+        "memory_chars": 978,
+        "memory_limit": 4000,
+        "unencoded_chars": 978,
+        "section_allocations": {
+          "facts": 0,
+          "people": 3684,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 661,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q04",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 6.625709000218194,
+      "retrieval_ms": 2.9130330003681593,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 316,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "person"
+        ],
+        "memory_chars": 316,
+        "memory_limit": 4000,
+        "unencoded_chars": 316,
+        "section_allocations": {
+          "facts": 3685,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q05",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 15.108331997907953,
+      "retrieval_ms": 9.357179998914944,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 970,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current",
+          "preference"
+        ],
+        "memory_chars": 970,
+        "memory_limit": 4000,
+        "unencoded_chars": 970,
+        "section_allocations": {
+          "facts": 3671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 640,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "d04fac34c3134dbba8f131b7df4124fa",
+          "c4901fae2ec7471a8a970cdb591d8732"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q06",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 6.924658999196254,
+      "retrieval_ms": 3.1718579994048923,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 330,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "preference"
+        ],
+        "memory_chars": 330,
+        "memory_limit": 12000,
+        "unencoded_chars": 330,
+        "section_allocations": {
+          "facts": 11671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q07",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 13.995757999509806,
+      "retrieval_ms": 7.985756001289701,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 978,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "opinion"
+        ],
+        "memory_chars": 978,
+        "memory_limit": 12000,
+        "unencoded_chars": 978,
+        "section_allocations": {
+          "facts": 11674,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 651,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q08",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 9.563809999235673,
+      "retrieval_ms": 3.481147999991663,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 1192,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 1192,
+        "memory_limit": 4000,
+        "unencoded_chars": 1192,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 875,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "7532d50f57af41b9a811ab1f2feb6d75",
+          "e6d270592c4145caa91df5457ba2891a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q09",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 10.33619100053329,
+      "retrieval_ms": 3.0994129992905073,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 973,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 973,
+        "memory_limit": 4000,
+        "unencoded_chars": 973,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 656,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "a0030e38b8a84f8e8533d23941dc1133",
+          "b655a93643be49f2a0f5fb1ed3480e00"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q10",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 6.240529000933748,
+      "retrieval_ms": 2.124415997968754,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q11",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 5.696194999472937,
+      "retrieval_ms": 1.9384359984542243,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q12",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 7.676310000533704,
+      "retrieval_ms": 1.9961030011472758,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 314,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 314,
+        "memory_limit": 4000,
+        "unencoded_chars": 314,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q13",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 9.97704099791008,
+      "retrieval_ms": 3.794148000451969,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 950,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 950,
+        "memory_limit": 4000,
+        "unencoded_chars": 950,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 636,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "44cd7a0b55ab4c7e8808b6fff194f5f8",
+          "282e54276e1842f5bcd10535edf13de6"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q14",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 5.5059749975043815,
+      "retrieval_ms": 1.8020110001089051,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q15",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 23.968408000655472,
+      "retrieval_ms": 8.211194999603322,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 977,
+      "budget": 1200,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 977,
+        "memory_limit": 1200,
+        "unencoded_chars": 977,
+        "section_allocations": {
+          "facts": 223,
+          "people": 661,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 661,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q16",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 24.079655999230454,
+      "retrieval_ms": 9.162721999018686,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 316,
+      "budget": 512,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 316,
+        "memory_limit": 512,
+        "unencoded_chars": 316,
+        "section_allocations": {
+          "facts": 140,
+          "people": 56,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q17",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 20.31700999941677,
+      "retrieval_ms": 5.387976998463273,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 5607,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 5607,
+        "memory_limit": 12000,
+        "unencoded_chars": 5607,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 5292
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 4,
+      "important_text_or_metadata_retained": 4,
+      "selected_units": 1,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": true,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "465c2bddaefc40d5ad0aeb1d26a9a51b",
+          "5edcb56d580943dbb88026b427e9302a"
+        ],
+        [
+          "7afc7537954e432f9987b8fe9714efe2",
+          "316564cde6c64bd6b4ef13578621af22"
+        ],
+        [
+          "8a51b0e3547e460d94575d2e036b2fd4",
+          "6a203916b81747b89d1530c1fd4bfb35"
+        ],
+        [
+          "c1df7c98ef3a49c99802cdfba0d5e52e",
+          "c0680a7b5c9546c58730dcc3911a8e0f"
+        ],
+        [
+          "ecb355dbe0f8496badec92e5b39797fb",
+          "2747f0882e0c47a4aadf6548798d8752"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q18",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 15.18092100013746,
+      "retrieval_ms": 4.952281000441872,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 314,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 314,
+        "memory_limit": 4000,
+        "unencoded_chars": 314,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 3686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q19",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 21.91431200117222,
+      "retrieval_ms": 6.936907000635983,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3232,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 3232,
+        "memory_limit": 12000,
+        "unencoded_chars": 3232,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 2917
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 2,
+      "input_expected": 2,
+      "disclosed_expected_versions": 2,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 3,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "93f861b48f1146cf9a588b1749eb782f",
+          "2b279d91e1244a68ac8b54fa1aadc623"
+        ],
+        [
+          "cf787c578e4348f383910d9d22e3f138",
+          "5474c21db6754c2c9f0c911aaa657364"
+        ],
+        [
+          "f8aec554071742e88ff26a695f5d82b3",
+          "b32ca865feef46beacd8ecb6a4a60a3a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q20",
+      "rank": true,
+      "compress": false,
+      "repeat": 0,
+      "elapsed_ms": 6.716451000102097,
+      "retrieval_ms": 2.235363997897366,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 330,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "relationship",
+          "event"
+        ],
+        "memory_chars": 330,
+        "memory_limit": 4000,
+        "unencoded_chars": 330,
+        "section_allocations": {
+          "facts": 3671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q01",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 65.66333299997495,
+      "retrieval_ms": 26.19207400130108,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3969,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 9,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 3969,
+        "memory_limit": 4000,
+        "unencoded_chars": 7179,
+        "section_allocations": {
+          "facts": 2597,
+          "people": 1087,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 2566,
+          "people": 1087,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 7,
+      "important_text_or_metadata_retained": 7,
+      "selected_units": 9,
+      "disclosed_versions": 9,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "84dec046889642e7b6ba2a300451d1ec",
+          "46796aaa76714081b00acac935ec1f18"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q02",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 34.66745999685372,
+      "retrieval_ms": 7.9631320004409645,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 6115,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 15,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 6115,
+        "memory_limit": 12000,
+        "unencoded_chars": 11780,
+        "section_allocations": {
+          "facts": 8346,
+          "people": 3338,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 4711,
+          "people": 1087,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 12,
+      "important_text_or_metadata_retained": 12,
+      "selected_units": 15,
+      "disclosed_versions": 15,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "0dd82a013eaa43d7bdcd3a0662010525",
+          "46dbd56273804b768bf555003d4428e2"
+        ],
+        [
+          "2396a00eded5424dbc4e5ffa7fb005d0",
+          "7c5f4b2c209147838fb4fef013933594"
+        ],
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ],
+        [
+          "50a55526202649bb864038e597b2f608",
+          "3ff066415da844669e11b3d00cc40f7e"
+        ],
+        [
+          "526b7d6f6d514d8fb968d41fab73ab73",
+          "a62b726d79324bcebf78613439acb54e"
+        ],
+        [
+          "64a05d35d0a448549148fe39fed8f760",
+          "9ec0fe53b5c34e4390a04809fad335a4"
+        ],
+        [
+          "7603004ccc8d4af495083268c4c4f4a4",
+          "fb7654b84a544fd7b33c917c8a2190ef"
+        ],
+        [
+          "79a24c113a25495f91634f42e8584ac8",
+          "7d90190b40f647619ac9d95cbe793e0e"
+        ],
+        [
+          "84dec046889642e7b6ba2a300451d1ec",
+          "46796aaa76714081b00acac935ec1f18"
+        ],
+        [
+          "94f39f4c7ef54c819351a8ccf967f989",
+          "883c26096a254f1ca51303c1ee92005e"
+        ],
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ],
+        [
+          "bb527985fd6945eb9e2a9203e505483b",
+          "1534eebb149d4b858ade26c7877058dd"
+        ],
+        [
+          "d81114d5d01e452ab850b2fce7abbe36",
+          "a52d0cd8e048418e85626f259858394d"
+        ],
+        [
+          "de92aea94f2246cb99f1bc525da51b82",
+          "70792bbfd4264716a30186aea57d5247"
+        ],
+        [
+          "fafdfd2259af4be2a2705d8c57e08905",
+          "c2178fe00d054067a1dc19f4aeb212a1"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q03",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 10.355135000281734,
+      "retrieval_ms": 3.3688729999994393,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 978,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "promise"
+        ],
+        "memory_chars": 978,
+        "memory_limit": 4000,
+        "unencoded_chars": 978,
+        "section_allocations": {
+          "facts": 0,
+          "people": 3684,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 661,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q04",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 7.236307999846758,
+      "retrieval_ms": 3.3034699990821537,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 316,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "person"
+        ],
+        "memory_chars": 316,
+        "memory_limit": 4000,
+        "unencoded_chars": 316,
+        "section_allocations": {
+          "facts": 3685,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q05",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 13.436342000204604,
+      "retrieval_ms": 7.105590997525724,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 970,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current",
+          "preference"
+        ],
+        "memory_chars": 970,
+        "memory_limit": 4000,
+        "unencoded_chars": 970,
+        "section_allocations": {
+          "facts": 3671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 640,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "d04fac34c3134dbba8f131b7df4124fa",
+          "c4901fae2ec7471a8a970cdb591d8732"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q06",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 8.647425998788094,
+      "retrieval_ms": 3.4228190015710425,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 330,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "preference"
+        ],
+        "memory_chars": 330,
+        "memory_limit": 12000,
+        "unencoded_chars": 330,
+        "section_allocations": {
+          "facts": 11671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q07",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 14.089655000134371,
+      "retrieval_ms": 7.040448999759974,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 978,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "history",
+          "opinion"
+        ],
+        "memory_chars": 978,
+        "memory_limit": 12000,
+        "unencoded_chars": 978,
+        "section_allocations": {
+          "facts": 11674,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 651,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "b4e66240f1764760993afff4f0be6b80",
+          "f5cc297a4ccf409db103dea84325892b"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q08",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 10.366116999648511,
+      "retrieval_ms": 3.5877980008081067,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 1121,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 1121,
+        "memory_limit": 4000,
+        "unencoded_chars": 1192,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 804,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "7532d50f57af41b9a811ab1f2feb6d75",
+          "e6d270592c4145caa91df5457ba2891a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q09",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 20.437099999981,
+      "retrieval_ms": 10.91314999939641,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 973,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 973,
+        "memory_limit": 4000,
+        "unencoded_chars": 973,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 656,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "a0030e38b8a84f8e8533d23941dc1133",
+          "b655a93643be49f2a0f5fb1ed3480e00"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q10",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 10.299396002665162,
+      "retrieval_ms": 5.669720001606038,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q11",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 10.214478999841958,
+      "retrieval_ms": 5.554937997658271,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q12",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 5.865254999662284,
+      "retrieval_ms": 1.9709250009327661,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 314,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 314,
+        "memory_limit": 4000,
+        "unencoded_chars": 314,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q13",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 11.955222998949466,
+      "retrieval_ms": 4.850739001994953,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 950,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 950,
+        "memory_limit": 4000,
+        "unencoded_chars": 950,
+        "section_allocations": {
+          "facts": 3687,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 636,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 1,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "44cd7a0b55ab4c7e8808b6fff194f5f8",
+          "282e54276e1842f5bcd10535edf13de6"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q14",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 6.051075000868877,
+      "retrieval_ms": 1.923879000969464,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 317,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 317,
+        "memory_limit": 4000,
+        "unencoded_chars": 317,
+        "section_allocations": {
+          "facts": 3684,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 0,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": true,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q15",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 27.265599001111696,
+      "retrieval_ms": 8.734326998819597,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 977,
+      "budget": 1200,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 977,
+        "memory_limit": 1200,
+        "unencoded_chars": 977,
+        "section_allocations": {
+          "facts": 223,
+          "people": 661,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 661,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 1,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 1,
+      "disclosed_versions": 1,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "4a87b9c2c9154cec81d7b00a8d58ea61",
+          "e715a8d2649f49479734be23c8dd954c"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q16",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 29.23577799811028,
+      "retrieval_ms": 9.061789001862053,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 316,
+      "budget": 512,
+      "assembly_metrics": {
+        "input_units": 15,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "current"
+        ],
+        "memory_chars": 316,
+        "memory_limit": 512,
+        "unencoded_chars": 316,
+        "section_allocations": {
+          "facts": 140,
+          "people": 56,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 6000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 12,
+      "input_expected": 12,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q17",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 20.22876599949086,
+      "retrieval_ms": 5.411281999840867,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3538,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 3538,
+        "memory_limit": 12000,
+        "unencoded_chars": 5607,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 3223
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 4,
+      "important_text_or_metadata_retained": 4,
+      "selected_units": 1,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": true,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "465c2bddaefc40d5ad0aeb1d26a9a51b",
+          "5edcb56d580943dbb88026b427e9302a"
+        ],
+        [
+          "7afc7537954e432f9987b8fe9714efe2",
+          "316564cde6c64bd6b4ef13578621af22"
+        ],
+        [
+          "8a51b0e3547e460d94575d2e036b2fd4",
+          "6a203916b81747b89d1530c1fd4bfb35"
+        ],
+        [
+          "c1df7c98ef3a49c99802cdfba0d5e52e",
+          "c0680a7b5c9546c58730dcc3911a8e0f"
+        ],
+        [
+          "ecb355dbe0f8496badec92e5b39797fb",
+          "2747f0882e0c47a4aadf6548798d8752"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q18",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 21.015450001868885,
+      "retrieval_ms": 6.0163019988976885,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 3538,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 3538,
+        "memory_limit": 4000,
+        "unencoded_chars": 5607,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 3686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 3223
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 4,
+      "input_expected": 4,
+      "disclosed_expected_versions": 4,
+      "important_text_or_metadata_retained": 4,
+      "selected_units": 1,
+      "disclosed_versions": 5,
+      "empty_correct": null,
+      "conflict_expected": true,
+      "conflict_disclosed": true,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "465c2bddaefc40d5ad0aeb1d26a9a51b",
+          "5edcb56d580943dbb88026b427e9302a"
+        ],
+        [
+          "7afc7537954e432f9987b8fe9714efe2",
+          "316564cde6c64bd6b4ef13578621af22"
+        ],
+        [
+          "8a51b0e3547e460d94575d2e036b2fd4",
+          "6a203916b81747b89d1530c1fd4bfb35"
+        ],
+        [
+          "c1df7c98ef3a49c99802cdfba0d5e52e",
+          "c0680a7b5c9546c58730dcc3911a8e0f"
+        ],
+        [
+          "ecb355dbe0f8496badec92e5b39797fb",
+          "2747f0882e0c47a4aadf6548798d8752"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q19",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 14.846788999420824,
+      "retrieval_ms": 4.264776998752495,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 2410,
+      "budget": 12000,
+      "assembly_metrics": {
+        "input_units": 1,
+        "selected_units": 1,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "event"
+        ],
+        "memory_chars": 2410,
+        "memory_limit": 12000,
+        "unencoded_chars": 3232,
+        "section_allocations": {
+          "facts": 0,
+          "people": 0,
+          "events": 11686
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 2095
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 2,
+      "input_expected": 2,
+      "disclosed_expected_versions": 2,
+      "important_text_or_metadata_retained": 1,
+      "selected_units": 1,
+      "disclosed_versions": 3,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [
+        [
+          "93f861b48f1146cf9a588b1749eb782f",
+          "2b279d91e1244a68ac8b54fa1aadc623"
+        ],
+        [
+          "cf787c578e4348f383910d9d22e3f138",
+          "5474c21db6754c2c9f0c911aaa657364"
+        ],
+        [
+          "f8aec554071742e88ff26a695f5d82b3",
+          "b32ca865feef46beacd8ecb6a4a60a3a"
+        ]
+      ],
+      "read_only": true,
+      "codec_round_trip": true
+    },
+    {
+      "case": "q20",
+      "rank": true,
+      "compress": true,
+      "repeat": 0,
+      "elapsed_ms": 8.901823002815945,
+      "retrieval_ms": 3.0521629996655975,
+      "status": "fused",
+      "assembly_status": "m3c_v1",
+      "memory_chars": 330,
+      "budget": 4000,
+      "assembly_metrics": {
+        "input_units": 0,
+        "selected_units": 0,
+        "refused_units": 0,
+        "input_truncated": false,
+        "needs": [
+          "relationship",
+          "event"
+        ],
+        "memory_chars": 330,
+        "memory_limit": 4000,
+        "unencoded_chars": 330,
+        "section_allocations": {
+          "facts": 3671,
+          "people": 0,
+          "events": 0
+        },
+        "section_marginal_chars": {
+          "facts": 0,
+          "people": 0,
+          "events": 0
+        },
+        "history_limit": 8000,
+        "history_chars": 0,
+        "round_trip_equal": true
+      },
+      "expected": 1,
+      "input_expected": 0,
+      "disclosed_expected_versions": 0,
+      "important_text_or_metadata_retained": 0,
+      "selected_units": 0,
+      "disclosed_versions": 0,
+      "empty_correct": null,
+      "conflict_expected": false,
+      "conflict_disclosed": false,
+      "violations": [],
+      "source_version_pairs": [],
+      "read_only": true,
+      "codec_round_trip": true
+    }
+  ],
+  "actual_tokenizer_used": false,
+  "real_model_qq_cloud_tests": false,
+  "limitations": [
+    "Small Agent-authored corpus, not human-labelled accuracy.",
+    "Raw/packed share the same selector and candidate interface; budget feedback may select different atoms.",
+    "Input miss, selector/budget omission and reversible encoding loss are separate; rank is not enabled or retuned.",
+    "Timing measures local prepare including validation, excludes capture/commit/trace observer.",
+    "A full event is either supplied with its original uncertainty/conflict or omitted, never condensed into a guessed result."
+  ]
+}

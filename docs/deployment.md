@@ -1,5 +1,9 @@
 # 安装、配置与 Memory V2.1 恢复兼容验收
 
+当前交付**v0.6.0a36 / Schema9，M3-C**，仍使用Python3.12/AstrBot4.29.4，无新增依赖、模型下载、凭据或服务要求。`compact=False`为默认；仅在本地隔离测试以`MemoryStore.prepare(..., fuse=True, compact=True, rank=False/True)`选择新编译器。配置中的融合默认False、rank默认False不变；不建议用本轮结果启用生产融合或rank。测试/性能/限制见[M3-C结果](memory-v2/M3-C-results.md)。
+
+没有数据库迁移，稳定memory_id/Schema9数据与旧路径保留。新回复coverage的`context_v1`是有版本的读取元数据扩展；需要固定a36代码，不能把同Schema旧reader视为已具备新安全验证。历史查询仍需当前来源/版本/权限和D2闭包，legacy_unknown不补造；隔离恢复对未知新元数据继续保守处理，**正式恢复激活关闭**，不可将本轮报告作为正式切换许可。未运行真实QQ、真实模型、云API或Windows/SSD验收。以下部署内容为历史增量，当前以本段和最新进度为准。
+
 当前M3-B交付v0.6.0a35 / Schema9，仍用Python3.12与AstrBot4.29.4；无新运行依赖、模型下载、凭据或数据库升级。新[排序接口](memory-v2/M3-B-ranking.md)只在受信开发入口显式选择，`memory_fusion_enabled=false`与`prepare(...,rank=False)`默认保持，普通聊天继续原安全检索。测试中开启不代表生产启用，不在本轮要求用户开云服务或采购硬件。
 
 回退保持本版代码，将融合开关设回false并应用；不要降级Schema或程序、恢复旧备份或移除独立删除登记。候选失败保留能核验的有限历史，stale来源/权限变化必须拒绝提交。新排序的合成召回和并发性能仍有限制，见[验收](memory-v2/M3-B-results.md)，不据合成数字开启真实QQ/私人/付费模型。正式恢复激活继续关闭，Trusted Checkpoint外部测试仍需独立授权。以下各版部署记录保留历史语义。

@@ -116,7 +116,7 @@ def original_text(conn, reference):
 
 
 def score(repo, case, response, report):
-    from nianqing.context_codec import decode
+    from nianqing.context_codec import decode, encode
     from nianqing.memory_context import HEADER
 
     compiled = response.retrieval.get("assembly") == "m3c_v1"
@@ -125,6 +125,9 @@ def score(repo, case, response, report):
         if compiled
         else {"parts": [], "sources": []}
     )
+    encoding_start = time.perf_counter()
+    independent_round_trip = decode(encode(data)) == data
+    encoding_ms = (time.perf_counter() - encoding_start) * 1000
     supplied = {(i["memory_id"], i["revision_id"]) for i in report.get("items", [])}
     for event in report.get("events", []):
         supplied.update(
@@ -139,6 +142,8 @@ def score(repo, case, response, report):
         texts.extend(c["text"] for c in value.get("clauses", []) if c["text"] is not None)
     expected = [repo.resolve(a) for a in case["expected"]]
     violations = []
+    if not independent_round_trip:
+        violations.append("encoding_round_trip_loss")
     with repo.store._connect() as conn:
         expected_text = [original_text(conn, ref) for ref in expected]
         # Check complete text against actual exact versions, not a compressed
@@ -195,6 +200,8 @@ def score(repo, case, response, report):
         "source_version_pairs": sorted(disclosed),
         "read_only": False,
         "codec_round_trip": response.retrieval.get("metrics", {}).get("round_trip_equal"),
+        "independent_round_trip": independent_round_trip,
+        "encoding_ms": encoding_ms,
     }
 
 
@@ -327,6 +334,14 @@ async def run(args):
                 "violations": sum(len(r["violations"]) for r in rows),
                 "read_only": all(r["read_only"] for r in rows),
                 "mean_context_chars": statistics.mean(r["memory_chars"] for r in rows),
+                "encoding_round_trip_successes": sum(r["independent_round_trip"] for r in rows),
+                "encoding_latency": base.latency([r["encoding_ms"] for r in rows]),
+                "post_retrieval_information_retention": sum(
+                    r["important_text_or_metadata_retained"] for r in rows
+                )
+                / available
+                if available
+                else None,
                 "latency": base.latency([r["elapsed_ms"] for r in rows]),
                 "retrieval_latency": base.latency(
                     [r["retrieval_ms"] for r in rows if r["retrieval_ms"] is not None]

@@ -1,5 +1,9 @@
 # 念晴架构与边界
 
+2026-11-23当前增量：[M3-C受信上下文](memory-v2/M3-C-context.md)，v0.6.0a36 / Schema9。新增只读`memory_context`及确定性`context_codec`，复用原Recall/Rank/C3权威投影、来源与当前权限、D2历史图和读取事务；按需求组织完整原句及不可拆的事件原子，事实/人物关系/事件配额可借用，历史另有硬上限。编码仅因式分解字段、重复字符串和原序片段，逐字可还原，不用模型摘要、Embedding或新增数据库。
+
+原Schema9 coverage可保存无正文的`context_v1`片段→确切读取/关联版本manifest；历史验证与在线删除闭包消费该metadata，Provider前后/提交复核保持。源变更、未知依赖、预算不足不能借压缩绕过；人格/社会/目标辅助manifest不改写、不重放。compact不使用旧事实补集掩盖rank漏召，默认聊天未接compact。融合、rank、正式恢复仍关闭，未覆盖writer和隔离恢复新metadata资格继续保守。实际信息省略、字符预算及真实模型未验收限制见[报告](memory-v2/M3-C-results.md)。以下为历史架构，原检查点协议及QQ实现未改。
+
 2026-11-22：[M3-B多维排序](memory-v2/M3-B-ranking.md)，v0.6.0a35 / Schema9。新增`memory_ranking`组合现有CandidateView/Recall与D2证据门；只读入口`ranked_candidates`先权限/来源/精确版本核验，再在有界候选池计算可解释序数特征，最后排序和LIMIT。人物选择仅用受信稳定ID与当前确切版about_person，事件使用已有C3完整冲突/待核实/缺口视图，时间不以写入时刻冒充实际发生。特征解释独立于原candidate投影，保留融合权威全等检查和实际读取账本。
 
 新快照同时重核选中项、排序依据及完整披露的事件上下文；未跟踪writer不推进epoch也不能让已撤销阶段留在event输出，current head缺失安全拒绝。SQL仅固定原有关联索引驱动顺序与有界FTS流，不改Schema9或历史迁移。重要性/亲密度不授真值，查询不写人格/关系/情绪/目标。融合与rank默认关闭，ChatService默认路径保留；测试专用`prepare(fuse=True,rank=True)`复用原权限/预算/模型前后与提交guard，不引入第二套上下文/消息系统。规模与质量限制见[结果](memory-v2/M3-B-results.md)，无神经Embedding或生产云资源。

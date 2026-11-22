@@ -478,6 +478,106 @@ def test_repeated_sentences_are_factored_without_changing_their_order():
     assert len(dumps(encoded)) < len(dumps({"codec": "nq-context/raw1", "data": values})) * 0.6
 
 
+def test_codec_rejects_small_input_with_unbounded_expanded_text():
+    packed = {
+        "codec": "nq-context/1",
+        "schemas": [],
+        "strings": ["字" * 5000],
+        "data": [1, *[[2, 0] for _ in range(1000)]],
+    }
+    with pytest.raises(ValueError, match="Expanded"):
+        decode(packed)
+
+
+def test_codec_rejects_excessively_deep_input_without_recursing_forever():
+    value = []
+    for _ in range(100):
+        value = [value]
+    with pytest.raises(ValueError):
+        encode(value)
+
+
+@pytest.mark.parametrize("rank", [False, True])
+async def test_two_similar_events_keep_explicit_domain_in_payload_and_reads(repo, rank):
+    from test_episode_links import discover
+
+    repo.memory.settings = Settings(memory_fusion_max_chars=12000)
+    a = await start(repo, "a", topic="英语考试")
+    b = await start(repo, "b", topic="英语考试")
+    source = await repo.put(
+        "source", "我参加的英语考试已经结束了", key="ended", kind="recent_event"
+    )
+    links = await discover(repo, source)
+    chosen = next(i for i in links["items"] if i["episode_id"] == a["episode_id"])
+    assert (await decide(repo, chosen))["status"] == "confirmed"
+    context = await prepare(repo, f"事件 {b['episode_id']}", rank=rank)
+    assert a["episode_id"] not in context.memory_prompt
+    assert source not in context.memory_prompt
+    await repo.memory.capture_reads(OWNER, PRIVATE, context)
+    assert source not in {r[0] for r in context.read_receipt.memories}
+    assert a["episode_id"] not in {r[0] for r in context.read_receipt.memories}
+
+
+async def test_summary_sources_remain_in_actual_dependencies_and_delete_closure(repo):
+    a = await repo.put("tea", "我喜欢紫晶山茶", key="tea")
+    b = await repo.put("stars", "我喜欢观星", key="stars")
+    summary = await repo.memory.summarize(OWNER, PRIVATE, [a, b])
+    context = await prepare(repo, "紫晶山茶", limit=20)
+    await repo.memory.capture_reads(OWNER, PRIVATE, context)
+    ids = {r[0] for r in context.read_receipt.memories}
+    assert summary in ids and {a, b} <= ids
+    assert await commit(repo, "query", context, reply="这里使用了紫晶山茶的摘要")
+    assert await repo.memory.delete(OWNER, PRIVATE, a)
+    assert summary not in {r["id"] for r in repo.rows("memories")}
+    assert not rows(repo, "dialogue", "query")
+
+
+async def test_high_priority_atom_can_borrow_before_trivia_fills_quota(repo):
+    repo.memory.settings = Settings(memory_fusion_max_chars=2000)
+    high = await repo.put(
+        "important",
+        "我和你一起整理山茶资料。" + "这是我们实际合作的完整记录。" * 10,
+        key="important",
+        kind="relationship",
+    )
+    for n in range(4):
+        await repo.put(f"trivia-{n}", f"我记录山茶第{n}条琐事", key=f"trivia-{n}", kind="knowledge")
+    context = await prepare(repo, "山茶", limit=20, compress=False)
+    assert high in {s["memory_id"] for s in document(context)["sources"]}
+    assert document(context)["parts"][0]["section"] == "people"
+
+
+async def test_compiler_cancellation_keeps_database_read_only(repo, monkeypatch):
+    import threading
+
+    import nianqing.memory_context as compiler
+
+    await repo.put("tea", "我喜欢紫晶山茶")
+    entered, release, finished = threading.Event(), threading.Event(), threading.Event()
+    original = compiler.encode
+
+    def block(value):
+        entered.set()
+        if not release.wait(5):
+            raise ValueError("synthetic cancellation timeout")
+        result = original(value)
+        finished.set()
+        return result
+
+    monkeypatch.setattr(compiler, "encode", block)
+    task = asyncio.create_task(prepare(repo, "紫晶山茶"))
+    try:
+        assert await asyncio.to_thread(entered.wait, 5)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    finally:
+        release.set()
+    assert await asyncio.to_thread(finished.wait, 5)
+    assert rows(repo, "dialogue_read_receipts", "query") == []
+    assert rows(repo, "dialogue_memory_reads", "query") == []
+
+
 async def test_failed_reply_transaction_rolls_back_manifest_and_reads(repo):
     await repo.put("tea", "我喜欢紫晶山茶")
     context = await prepare(repo, "紫晶山茶")

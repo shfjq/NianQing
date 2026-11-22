@@ -23,7 +23,10 @@ def dumps(value):
 
 def encode(value):
     raw = {"codec": "nq-context/raw1", "data": value}
-    original = dumps(raw)
+    try:
+        original = dumps(raw)
+    except (RecursionError, TypeError, OverflowError) as exc:
+        raise ValueError("Invalid bounded context value") from exc
     if len(original) > MAX_CHARS:
         raise ValueError("Context encoding budget exceeded")
     strings, nodes = Counter(), 0
@@ -47,7 +50,14 @@ def encode(value):
             raise ValueError("Not a JSON context value")
 
     visit(value)
-    repeated = sorted(s for s, count in strings.items() if count > 1 and len(s) >= 20)
+    # Factor metadata as well as long quotations only when its conservative
+    # wire cost wins. This uses byte-format arithmetic, not semantic labels.
+    reference_cost = len(dumps([2, MAX_NODES]))
+    repeated = sorted(
+        s
+        for s, count in strings.items()
+        if count > 1 and count * (len(dumps(s)) - reference_cost) > len(dumps(s)) + 1
+    )
     indexes = {s: i for i, s in enumerate(repeated)}
     schemas, schema_ids = [], {}
 
@@ -78,7 +88,11 @@ def encode(value):
 
 
 def decode(envelope):
-    if len(dumps(envelope)) > MAX_CHARS:
+    try:
+        size = len(dumps(envelope))
+    except (RecursionError, TypeError, OverflowError) as exc:
+        raise ValueError("Invalid bounded context encoding") from exc
+    if size > MAX_CHARS:
         raise ValueError("Context decoding budget exceeded")
     if not isinstance(envelope, dict):
         raise ValueError("Invalid context encoding")
@@ -111,14 +125,23 @@ def decode(envelope):
         )
     ):
         raise ValueError("Invalid context dictionaries")
-    nodes = 0
+    nodes, expanded = 0, 0
+
+    def charge(chars):
+        nonlocal expanded
+        expanded += chars
+        if expanded > MAX_CHARS:
+            raise ValueError("Expanded context budget exceeded")
 
     def unpack(v, depth=0):
         nonlocal nodes
         nodes += 1
+        charge(2)
         if nodes > MAX_NODES or depth > MAX_DEPTH:
             raise ValueError("Context decoding budget exceeded")
         if not isinstance(v, list):
+            if isinstance(v, str):
+                charge(len(v))
             return v
         if not v or type(v[0]) is not int:
             raise ValueError("Invalid context node")
@@ -131,10 +154,12 @@ def decode(envelope):
             return "".join(parts)
         if len(v) >= 2 and type(v[1]) is int and v[0] == 0 and 0 <= v[1] < len(schemas):
             keys = schemas[v[1]]
+            charge(sum(len(k) for k in keys))
             if len(v) != len(keys) + 2:
                 raise ValueError("Invalid context object")
             return dict(zip(keys, (unpack(c, depth + 1) for c in v[2:]), strict=True))
         if len(v) == 2 and v[0] == 2 and type(v[1]) is int and 0 <= v[1] < len(strings):
+            charge(len(strings[v[1]]))
             return strings[v[1]]
         raise ValueError("Invalid context reference")
 

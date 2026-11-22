@@ -1,5 +1,9 @@
 # Memory V2 长期记忆基准计划（M0设计，尚未实施）
 
+2026-11-23新增[M3-C上下文验收](M3-C-results.md)：独立Agent合成spec18类与gold20问冻结，原gold20/gold22及M3-B数据不改。实际比较原候选/rank × raw/可逆编码四组，共240次；分别统计输入覆盖、整体和已召回条件下信息保留、冲突整体可见性、逐字还原、实际读取/隐私、字符预算与检索/编码/prepare延迟。1k/10k/100k各48次与8并发验证状态只读、来源和内存；不能拿拒绝的快速退空作质量相当的性能比较。
+
+最终[质量JSON](baselines/M3-C-quality.json)、[规模JSON](baselines/M3-C-scale.json)与[实际测试记录](baselines/M3-C-verification.json)绑定源文件哈希；初始/开发报告单独保留，不宣称同一次正式运行。尚无独立人工标签、真实模型Token/压缩理解、真实QQ或Windows/SSD验收。融合/rank/正式恢复均不启用，M4等后续基准仍待下一指令。以下为M0及历次追加的历史计划与结果。
+
 2026-11-22 M3-B增量：[独立48条分级合成集](M3-B-dataset.md)、[排序与安全契约](M3-B-ranking.md)、[最终结果](M3-B-results.md)。标签由另一Agent在看到输出前写定并封存，用户已确认本轮使用；不是用户标注或真实人工评审。原gold20、gold22、多轮观察集及历史报告不修改。开发/验证选择预声明序数策略，保留验证诊断和封存前源码记录，最终holdout不反向调参。Recall/Precision@5/10、nDCG@10、MRR、空集、误召回、冲突保真与证据召回、全响应权限/确切版本及延迟分别报告；precision分母固定k，预算拒绝不算空集正确。
 
 复现脚本：`scripts/benchmark_memory_ranking.py`、`scripts/benchmark_memory_ranking_scale.py`、`scripts/measure_memory_ranking_context.py`。规模测量分真基线932875b、当前旧API和新排序；无trace的延迟与SQL观测分开，成功/拒绝分层，另测8并行读及WAL写事务下读。上下文用量测真实prepare产生的prompt/history字符和读取账本，响应诊断JSON不算模型输入，没有精确Tokenizer则不宣称实际Token。无用户数据、付费API、真实QQ或Windows/SSD实机验收。以下为各阶段原始计划/结果，不能将原“未实施”覆盖本次有限实现。
