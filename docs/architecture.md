@@ -1,5 +1,9 @@
 # 念晴架构与边界
 
+2026-11-23新增设计：[M4-A生命周期架构](memory-v2/M4-A-architecture.md)、[当前代码与Schema9审查](memory-v2/M4-A-code-audit.md)。原事件/阶段总结/稳定解释分层，确切证据与认知版本可追溯；注意活跃度独立于事实真实性，归档仍在同库授权搜索，隐私删除继续走D2/journal闭包。人格/关系/情绪/目标保持原权威，P4队列、时间及预算复用，不新增调度器或写状态副作用。
+
+本轮仅独立符号模型和文档，业务仍a36/Schema9；未来持久attention/maintenance操作metadata提案先审，不实际迁移。[模拟与未覆盖限制](memory-v2/M4-A-results.md)明确独立来源/语义/真实断电与全回滚域无法自证边界，原fusion/rank/compact、正式恢复关闭及冻结检查点协议不变。以下为原架构历史。
+
 2026-11-23当前增量：[M3-C受信上下文](memory-v2/M3-C-context.md)，v0.6.0a36 / Schema9。新增只读`memory_context`及确定性`context_codec`，复用原Recall/Rank/C3权威投影、来源与当前权限、D2历史图和读取事务；按需求组织完整原句及不可拆的事件原子，事实/人物关系/事件配额可借用，历史另有硬上限。编码仅因式分解字段、重复字符串和原序片段，逐字可还原，不用模型摘要、Embedding或新增数据库。
 
 原Schema9 coverage可保存无正文的`context_v1`片段→确切读取/关联版本manifest；历史验证与在线删除闭包消费该metadata，Provider前后/提交复核保持。源变更、未知依赖、预算不足不能借压缩绕过；人格/社会/目标辅助manifest不改写、不重放。compact不使用旧事实补集掩盖rank漏召，默认聊天未接compact。融合、rank、正式恢复仍关闭，未覆盖writer和隔离恢复新metadata资格继续保守。实际信息省略、字符预算及真实模型未验收限制见[报告](memory-v2/M3-C-results.md)。以下为历史架构，原检查点协议及QQ实现未改。

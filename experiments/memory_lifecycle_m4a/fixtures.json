@@ -1,0 +1,31 @@
+{
+  "format": "m4a-synthetic-scenarios-v1",
+  "annotation_origin": "Development Agent authored explicit symbolic scenarios before first model run; not independent human annotation, user data or a semantic benchmark.",
+  "utc_anchor": "2030-01-01T00:00:00Z",
+  "horizon_days": [0, 7, 30, 180, 365, 1825],
+  "offline_ranges_inclusive": [[31, 179], [366, 729], [1100, 1459]],
+  "policy_multipliers": [1, 2, 4],
+  "scenarios": [
+    {"id": "L01", "name": "重复事实", "assertion": "same event/version is idempotent; repeated references and same lineage give no confidence increase"},
+    {"id": "L02", "name": "相似但不同的事件", "assertion": "different explicit episode IDs remain separate; no semantic auto-merge"},
+    {"id": "L03", "name": "偏好改变", "assertion": "same memory identity, new revision, past superseded not false"},
+    {"id": "L04", "name": "长期未提及重要人物", "assertion": "verified important-person pin survives five years without reads"},
+    {"id": "L05", "name": "重大事件", "assertion": "core event exempt from ordinary decay but not privacy deletion"},
+    {"id": "L06", "name": "琐事降权", "assertion": "attention decreases while source body, confidence, identity and version remain unchanged"},
+    {"id": "L07", "name": "归档检索及再激活", "assertion": "explicit search can find archive; trusted new related event reactivates attention only"},
+    {"id": "L08", "name": "新证据修正旧解释", "assertion": "conflicting evidence preserves original events and old interpretation history"},
+    {"id": "L09", "name": "独立证据巩固", "assertion": "distinct original roots over known span may support an inferred interpretation, never a new observed fact"},
+    {"id": "L10", "name": "多人信息隔离", "assertion": "no cross-person or cross-scene reads/aggregation"},
+    {"id": "L11", "name": "观点变化", "assertion": "version change retains legal previous statement without current truth substitution"},
+    {"id": "L12", "name": "关系变化", "assertion": "attention operation cannot apply trust or affection changes"},
+    {"id": "L13", "name": "人格成长", "assertion": "no automatic persona writer; core and confirmed source authority unchanged"},
+    {"id": "L14", "name": "未确认信息", "assertion": "AI/third-party/unconfirmed inputs remain pending; AI summaries are not new evidence"},
+    {"id": "L15", "name": "隐私删除", "assertion": "remove exact roots, all historical versions/copies and transitive derived bodies; idempotent tombstones"},
+    {"id": "L16", "name": "任务失败", "assertion": "staged transaction failure preserves input and prepared evidence; retry is controlled"},
+    {"id": "L17", "name": "重复巩固", "assertion": "same operation/effect returns original result without new state effects"},
+    {"id": "L18", "name": "停机恢复", "assertion": "elapsed time can affect attention but generates no new activity or interactions"},
+    {"id": "L19", "name": "备份恢复", "assertion": "synthetic quarantine requires explicit trusted latest deletion fixture; old floor cannot prove freshness"},
+    {"id": "L20", "name": "模型更换", "assertion": "changing an opaque backend label cannot change evidence, identities, versioning or policy result"}
+  ],
+  "not_verified": ["production authentication", "semantic extraction", "SQLite production migration", "production deletion/recovery", "real-world years", "hardware durability", "cross-device freshness", "real model accuracy"]
+}
