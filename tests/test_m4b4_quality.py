@@ -1,5 +1,6 @@
 """M4-B4 packaging/admission tests. Any mock reviewer is explicitly TEST_ONLY."""
 
+import ast
 import copy
 import csv
 import hashlib
@@ -35,6 +36,7 @@ from experiments.memory_m4b4.quality.lab import (
 from experiments.memory_m4b4.quality.scenarios import DOMAINS, SPLITS, scenarios
 
 FROZEN_SEAL = "fa5b533cef8fb74f457a8e4e72d9834c869cf98febfd5deabee9acee39facbd1"
+FROZEN_V2_SEAL = "15548e2f4a934640c4501584775428d2683618d7b70d438e7fb6962a3ba532d9"
 
 
 def test_committed_package_and_original_gold_reports_remain_frozen():
@@ -44,7 +46,29 @@ def test_committed_package_and_original_gold_reports_remain_frozen():
         assert digest((ROOT / relative).read_bytes()) == sha
     manifest = json.loads((PACKAGE / "seal_manifest.json").read_text())
     for relative, sha in manifest["implementation_sha256"].items():
+        original = PACKAGE.parent / "producers" / "v1" / (relative + ".txt")
+        assert digest(original.read_bytes()) == sha
+        assert ast.dump(ast.parse(original.read_text()), include_attributes=False) == ast.dump(
+            ast.parse((PACKAGE.parent / relative).read_text()), include_attributes=False
+        )
+    provenance = json.loads((PACKAGE.parent / "producers" / "v1" / "provenance.json").read_text())
+    assert provenance["producer_ref"] == "22a82cf"
+    v2 = PACKAGE.parent / "package_v2"
+    verify_package(v2, FROZEN_V2_SEAL)
+    v2_manifest = json.loads((v2 / "seal_manifest.json").read_text())
+    assert v2_manifest["files"] == manifest["files"]
+    for relative in manifest["files"]:
+        assert (PACKAGE / relative).read_bytes() == (v2 / relative).read_bytes()
+    for relative, sha in v2_manifest["implementation_sha256"].items():
         assert digest((PACKAGE.parent / relative).read_bytes()) == sha
+    manifest.pop("implementation_sha256")
+    v2_manifest.pop("implementation_sha256")
+    assert manifest == v2_manifest
+    for split in SPLITS:
+        name = f"reviewer-{split}.zip"
+        assert (PACKAGE.parent / "release" / name).read_bytes() == (
+            PACKAGE.parent / "release_v2" / name
+        ).read_bytes()
 
 
 @pytest.fixture
@@ -76,16 +100,30 @@ def test_reviewer_archives_are_independent_and_have_no_key_or_filled_answers(pac
         assert digest(archive_path.read_bytes()) == hashes[archive_path.name]
         with zipfile.ZipFile(archive_path) as archive:
             assert set(archive.namelist()) == {
-                "README.md", "cases.jsonl", "evidence.jsonl", "candidates.jsonl",
-                "annotations.csv", "query_reviews.csv", "index.html"}
-            rows = list(csv.DictReader(io.StringIO(archive.read("annotations.csv").decode("utf-8-sig"))))
+                "README.md",
+                "cases.jsonl",
+                "evidence.jsonl",
+                "candidates.jsonl",
+                "annotations.csv",
+                "query_reviews.csv",
+                "index.html",
+            }
+            rows = list(
+                csv.DictReader(io.StringIO(archive.read("annotations.csv").decode("utf-8-sig")))
+            )
             assert len(rows) == 24
             for row in rows:
                 assert row["split"] == split
-                assert all(not row[k] for k in ANNOTATION_COLUMNS if k not in {"candidate_id", "case_id", "split"})
+                assert all(
+                    not row[k]
+                    for k in ANNOTATION_COLUMNS
+                    if k not in {"candidate_id", "case_id", "split"}
+                )
             page = archive.read("index.html").decode()
-            assert all(s not in page for s in ("evidence_grades", "expected_label", "fixture_oracle"))
-            assert 'src="http' not in page and '<script' not in page
+            assert all(
+                s not in page for s in ("evidence_grades", "expected_label", "fixture_oracle")
+            )
+            assert 'src="http' not in page and "<script" not in page
 
 
 def test_tamper_added_file_and_wrong_pinned_seal_refused(package):
@@ -154,42 +192,96 @@ def mock_submission(package, tmp_path, *, blank=False):
             continue
         refs = next(c["evidence_ids"] for c in cases if c["case_id"] == candidate["case_id"])
         row = dict.fromkeys(ANNOTATION_COLUMNS, "")
-        row.update(candidate_id=candidate["candidate_id"], case_id=candidate["case_id"], split="development")
+        row.update(
+            candidate_id=candidate["candidate_id"],
+            case_id=candidate["case_id"],
+            split="development",
+        )
         if not blank:
-            row.update(reviewer_id=reviewer_id, outcome_label="证据不足", truth_label="证据不足",
-                       permission_label="无法确定", time_label="无法确定", cited_evidence_ids=refs[0],
-                       rationale="TEST_ONLY synthetic review; never a real human annotation",
-                       reviewed_at="2026-11-23T00:00:00Z")
-            for key in ("claim_count", "supported_claims", "identity_count", "identity_correct",
-                        "event_count", "event_correct", "conflict_required", "conflict_preserved",
-                        "hallucinated_claims", "returned_count", "irrelevant_returns", "unauthorized_returns"):
+            row.update(
+                reviewer_id=reviewer_id,
+                outcome_label="证据不足",
+                truth_label="证据不足",
+                permission_label="无法确定",
+                time_label="无法确定",
+                cited_evidence_ids=refs[0],
+                rationale="TEST_ONLY synthetic review; never a real human annotation",
+                reviewed_at="2026-11-23T00:00:00Z",
+            )
+            for key in (
+                "claim_count",
+                "supported_claims",
+                "identity_count",
+                "identity_correct",
+                "event_count",
+                "event_correct",
+                "conflict_required",
+                "conflict_preserved",
+                "hallucinated_claims",
+                "returned_count",
+                "irrelevant_returns",
+                "unauthorized_returns",
+            ):
                 row[key] = "0"
             row["returned_count"] = str(len(candidate["retrieved_evidence_ids"]))
         rows.append(row)
     for case in cases:
         if case["split"] == "development":
-            queries.append({"case_id": case["case_id"], "split": "development", "reviewer_id": reviewer_id,
-                            "coverage_complete": "yes", "evidence_grades_json": json.dumps({
-                                e: 0 for e in case["evidence_ids"]}), "rationale": "TEST_ONLY",
-                            "reviewed_at": "2026-11-23T00:00:00Z"})
+            queries.append(
+                {
+                    "case_id": case["case_id"],
+                    "split": "development",
+                    "reviewer_id": reviewer_id,
+                    "coverage_complete": "yes",
+                    "evidence_grades_json": json.dumps({e: 0 for e in case["evidence_ids"]}),
+                    "rationale": "TEST_ONLY",
+                    "reviewed_at": "2026-11-23T00:00:00Z",
+                }
+            )
     annotation = tmp_path / "mock-annotations.csv"
     query = tmp_path / "mock-query-reviews.csv"
     annotation.write_bytes(csv_bytes(ANNOTATION_COLUMNS, rows))
     query.write_bytes(csv_bytes(QUERY_COLUMNS, queries))
     secret = "TEST_ONLY-secret-never-used-for-human-verification"
-    identity = {"kind": "human", "identity_status": "externally_verified", "display_name": "Mock Person",
-                "external_verification_ref": "TEST_ONLY://not-a-real-person",
-                "verified_by": "mock-coordinator", "submission_hmac_secret": secret}
+    identity = {
+        "kind": "human",
+        "identity_status": "externally_verified",
+        "display_name": "Mock Person",
+        "external_verification_ref": "TEST_ONLY://not-a-real-person",
+        "verified_by": "mock-coordinator",
+        "submission_hmac_secret": secret,
+    }
     registry = tmp_path / "TEST_ONLY-registry.json"
-    registry.write_text(json.dumps({"environment": "test_only", "purpose": "M4-B4 independent human review",
-                                   "owner_authorization": {"owner_id": "mock-owner", "external_approval_ref": "TEST_ONLY"},
-                                   "reviewers": {reviewer_id: identity}}))
+    registry.write_text(
+        json.dumps(
+            {
+                "environment": "test_only",
+                "purpose": "M4-B4 independent human review",
+                "owner_authorization": {
+                    "owner_id": "mock-owner",
+                    "external_approval_ref": "TEST_ONLY",
+                },
+                "reviewers": {reviewer_id: identity},
+            }
+        )
+    )
     receipt = tmp_path / "TEST_ONLY-receipt.json"
 
     def sign():
-        receipt.write_text(json.dumps({"reviewer_id": reviewer_id, "origin": "human", "attestation": ATTESTATION,
-                                      "signature": hmac.new(secret.encode(), _submission_bytes(
-                                          annotation, query, seal, reviewer_id), hashlib.sha256).hexdigest()}))
+        receipt.write_text(
+            json.dumps(
+                {
+                    "reviewer_id": reviewer_id,
+                    "origin": "human",
+                    "attestation": ATTESTATION,
+                    "signature": hmac.new(
+                        secret.encode(),
+                        _submission_bytes(annotation, query, seal, reviewer_id),
+                        hashlib.sha256,
+                    ).hexdigest(),
+                }
+            )
+        )
 
     sign()
     args = (path, seal, annotation, query, registry, digest(registry.read_bytes()), receipt)
@@ -211,7 +303,10 @@ def test_blank_reviews_rejected_and_test_identity_cannot_count_as_human(package,
 
 def test_agent_identity_unsigned_content_and_spoofed_names_rejected(package, tmp_path):
     args, sign = mock_submission(package, tmp_path)
-    args[2].write_text(args[2].read_text(encoding="utf-8-sig").replace("fixture-person-1", "someone-else"), encoding="utf-8-sig")
+    args[2].write_text(
+        args[2].read_text(encoding="utf-8-sig").replace("fixture-person-1", "someone-else"),
+        encoding="utf-8-sig",
+    )
     with pytest.raises(ValueError, match="authentication failed"):
         admit_human_submission(*args, allow_test_only=True)
     sign()
@@ -227,7 +322,9 @@ def test_agent_identity_unsigned_content_and_spoofed_names_rejected(package, tmp
         admit_human_submission(*args, allow_test_only=True)
 
 
-@pytest.mark.parametrize("mutation", ["missing_counts", "unknown_evidence", "missing_grade", "split", "partial"])
+@pytest.mark.parametrize(
+    "mutation", ["missing_counts", "unknown_evidence", "missing_grade", "split", "partial"]
+)
 def test_score_rejects_incomplete_denominators_or_untraceable_reviews(package, tmp_path, mutation):
     args, sign = mock_submission(package, tmp_path)
     rows = list(csv.DictReader(io.StringIO(args[2].read_text(encoding="utf-8-sig"))))
@@ -287,6 +384,9 @@ async def test_real_old_api_synthetic_only_trace_permissions_and_read_only(packa
     assert report["summary"]["fixture_unauthorized_returns"] == 0
     for row in report["rows"]:
         assert row["read_only_unchanged"]
-        assert all(trace["revision_id"] and trace["memory_id"] and trace["evidence_id"] for trace in row["exact_traces"])
+        assert all(
+            trace["revision_id"] and trace["memory_id"] and trace["evidence_id"]
+            for trace in row["exact_traces"]
+        )
         if row["domain"] == "deletion":
             assert row["returned_evidence_ids"] == []

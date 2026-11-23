@@ -1,5 +1,11 @@
 # 念晴架构与边界
 
+2026-11-23 [M4-B4资格评估](memory-v2/M4-B4-assessment.md)：在现有SQLite/AstrBot及可替换QQ架构之外增加**仅测试使用**的五组隔离工具，不被生产导入、不增加权威库/调度器/协议客户端、不改Schema9或冻结Trusted Checkpoint合同。业务继续v0.6.0a37。
+
+混合负载以原MemoryStore服务生成模板，规模扩展明确标fixture；只读资格工具验证证据引用/哈希与八领域声明，不鉴定真人/模型/物理设备，也不授迁移/生产启用。人工包分开发/验证/保留组，旧封存和producer字节保留；模型三臂共享相同权威文档，缺真实usage不估Token。来源审计覆盖源码位置，不把静态清单当全writer认证；目标/摘要/社会mutable来源的实际限制需独立修复。
+
+Windows workflow仅手动运行隔离合成测试，runner与个人电脑/物理SSD资格分别验收。长期24/72小时、真实模型、人工和设备验证仍待实际证据。M4-C保持NOT_QUALIFIED，fusion/rank/compact/正式恢复关闭；本轮不改变原QQ、D2、隐私journal/pending或跨回滚域安全门，后续计划完整保留。以下为历史架构快照。
+
 2026-11-23 [M4-B3安全及性能收尾](memory-v2/M4-B3-results.md)，运行v0.6.0a37 / Schema9。原SQLite/AstrBot/QQ/检查点协议不变，业务仅修queued_reads及history_validation：逐context保存确切读取/context_v1和独立关联控制快照，旧未知context拒绝执行；历史canonical来源顺序规范化，失败分支清除未完成缓存而不退款预算。原D2/权限/来源/版本/辅助/实时提交门继续使用，不新建发送/调度或记忆权威。
 
 测试宿主另在真实load/reload完成且active实例确认后统一收集循环垃圾；GC自动启用/阈值和业务250ms不改，不在生产路径收集。一次完整带探针运行捕获约582ms gen2暂停并触发拒绝；44项清理后对照通过，但不倒推原CI原因，也不承诺生产长期无GC尾延迟。

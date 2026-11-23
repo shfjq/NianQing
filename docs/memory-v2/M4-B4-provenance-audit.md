@@ -131,7 +131,7 @@ LD_LIBRARY_PATH=/workspace/.nianqing-python/3.12.16-actions/lib \
   /workspace/.nianqing-m4b3-31216/bin/python experiments/memory_m4b4/provenance/catalog.py
 ```
 
-[JUnit原始记录](../../experiments/memory_m4b4/provenance/safety-results.xml)记录6项、安全断言和1.372秒。先前受限sandbox的两个asyncio进程在线程阶段停滞且无结果，已终止；遵照父任务已核实的环境要求，以 `require_escalated` 只运行上述本地合成检查后正常完成，未把停滞算作通过或性能数据。三个限制脚本独立运行并输出3条 `observed_limitation`。
+[JUnit原始记录](../../experiments/memory_m4b4/provenance/safety-results.xml)记录6项、安全断言和1.372秒。先前受限sandbox的两个asyncio进程在线程阶段停滞且无结果，已终止；遵照父任务已核实的环境要求，以 `require_escalated` 只运行上述本地合成检查后正常完成，未把停滞算作通过或性能数据。一个限制脚本独立运行其中三个新库场景，输出3条 `observed_limitation`。
 
 新增3个Python文件的Ruff检查/格式检查通过；CSV/JSON行数一致、64份生产源码哈希一致、全部已有测试引用存在，AST语法检查通过。机器摘要与本轮产物哈希见 [verification.json](../../experiments/memory_m4b4/provenance/verification.json)。
 

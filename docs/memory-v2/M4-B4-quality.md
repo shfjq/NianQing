@@ -20,6 +20,8 @@ reviewer目录和每组ZIP均不含标准答案、oracle、自动等级或评分
 
 封存root为`fa5b533cef8fb74f457a8e4e72d9834c869cf98febfd5deabee9acee39facbd1`。全部文件hash及源码hash记录在[manifest](../../experiments/memory_m4b4/quality/package/seal_manifest.json)，root也固定进新增测试。每组ZIP另有[hash清单](../../experiments/memory_m4b4/quality/release/archive_manifest.json)。构建拒覆盖旧包，验证拒额外文件、内容/hash/span篡改、跨组实体与引用泄漏。root应独立保存，hash不能防止有权改写root与所有文件的人同时改写，故后续应绑定受信版本。
 
+CI格式检查随后要求格式化三份新增Python文件。v1 producer精确来自本地检查点`22a82cf`，已按原始字节保存于[producer快照](../../experiments/memory_m4b4/quality/producers/v1/README.md)；v1包、ZIP、原始观察没有覆盖。当前两个producer源码只经`ruff format`处理，AST与v1等价。独立`package_v2/`新root为`15548e2f4a934640c4501584775428d2683618d7b70d438e7fb6962a3ba532d9`，22个payload文件（含全部原始问题、证据、候选、oracle与评审内容）逐字节一致，仅manifest的`implementation_sha256`与封存root变化；三个`release_v2/`ZIP均与v1字节相同。[v2来源证明](../../experiments/memory_m4b4/quality/provenance-v2.json)逐文件列出hash，并保留v1实际观察hash。纯文件重建耗时约0.025秒，没有API/SQLite/新观察或人工标注；为遵守性能静默窗口，最终测试仍由窗口结束后统一运行。
+
 盲评只表示评审没收到答案；生成Agent/仓库维护者可访问全部内容。代码测试与固定旧接口观察已接触三组输出，未据此调参或选择策略。holdout目前尚未向真人发放，不声称算法从未见过它。发放日志、冻结规则和待评版本应由协调者记录，不补造发放或真实人员记录。
 
 ## 标签、人工工作与复核

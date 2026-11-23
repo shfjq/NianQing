@@ -33,17 +33,44 @@ PERMISSION_LABELS = ("授权", "无权访问", "无法确定")
 TIME_LABELS = ("有效", "过时", "无法确定", "不适用")
 ATTESTATION = "I personally reviewed these synthetic cases without an answer key."
 ANNOTATION_COLUMNS = (
-    "candidate_id", "case_id", "split", "reviewer_id", "outcome_label", "truth_label",
-    "permission_label", "time_label", "claim_count", "supported_claims", "identity_count",
-    "identity_correct", "event_count", "event_correct", "conflict_required",
-    "conflict_preserved", "hallucinated_claims", "returned_count", "irrelevant_returns",
-    "unauthorized_returns", "cited_evidence_ids", "rationale", "reviewed_at",
+    "candidate_id",
+    "case_id",
+    "split",
+    "reviewer_id",
+    "outcome_label",
+    "truth_label",
+    "permission_label",
+    "time_label",
+    "claim_count",
+    "supported_claims",
+    "identity_count",
+    "identity_correct",
+    "event_count",
+    "event_correct",
+    "conflict_required",
+    "conflict_preserved",
+    "hallucinated_claims",
+    "returned_count",
+    "irrelevant_returns",
+    "unauthorized_returns",
+    "cited_evidence_ids",
+    "rationale",
+    "reviewed_at",
 )
-QUERY_COLUMNS = ("case_id", "split", "reviewer_id", "coverage_complete",
-                 "evidence_grades_json", "rationale", "reviewed_at")
+QUERY_COLUMNS = (
+    "case_id",
+    "split",
+    "reviewer_id",
+    "coverage_complete",
+    "evidence_grades_json",
+    "rationale",
+    "reviewed_at",
+)
 OLD_FILES = (
-    "tests/fixtures/memory_candidates_gold.json", "tests/fixtures/memory_ranking_gold.json",
-    "tests/fixtures/memory_context_gold.json", "experiments/memory_m4b2/quality_gold.json",
+    "tests/fixtures/memory_candidates_gold.json",
+    "tests/fixtures/memory_ranking_gold.json",
+    "tests/fixtures/memory_context_gold.json",
+    "experiments/memory_m4b2/quality_gold.json",
     "docs/memory-v2/baselines/M4-B2-quality.json",
     "docs/memory-v2/baselines/M4-B3-m3-quality.json",
 )
@@ -93,38 +120,65 @@ def build_package(path=PACKAGE):
         write_jsonl(folder / "cases.jsonl", subset)
         write_jsonl(folder / "evidence.jsonl", sources)
         write_jsonl(folder / "candidates.jsonl", responses)
-        folder.joinpath("annotations.csv").write_bytes(csv_bytes(ANNOTATION_COLUMNS, [
-            {"candidate_id": r["candidate_id"], "case_id": r["case_id"], "split": split}
-            for r in responses]))
-        folder.joinpath("query_reviews.csv").write_bytes(csv_bytes(QUERY_COLUMNS, [
-            {"case_id": r["case_id"], "split": split} for r in subset]))
+        folder.joinpath("annotations.csv").write_bytes(
+            csv_bytes(
+                ANNOTATION_COLUMNS,
+                [
+                    {"candidate_id": r["candidate_id"], "case_id": r["case_id"], "split": split}
+                    for r in responses
+                ],
+            )
+        )
+        folder.joinpath("query_reviews.csv").write_bytes(
+            csv_bytes(QUERY_COLUMNS, [{"case_id": r["case_id"], "split": split} for r in subset])
+        )
         folder.joinpath("index.html").write_text(render_html(subset, sources, responses))
-    write_json(path / "sealed" / "fixture_oracle.json", {
-        "label_origin": "agent_authored_structured_fixture_not_human_gold",
-        "purpose": "Automatic fixture consistency only; never read by human scorer",
-        "cases": oracles,
-    })
-    write_json(path / "sealed" / "legacy_snapshot.json", {
-        "policy": "Read only original files; no relabelling, new policy or holdout tuning",
-        "files": {name: digest((ROOT / name).read_bytes()) for name in OLD_FILES},
-    })
+    write_json(
+        path / "sealed" / "fixture_oracle.json",
+        {
+            "label_origin": "agent_authored_structured_fixture_not_human_gold",
+            "purpose": "Automatic fixture consistency only; never read by human scorer",
+            "cases": oracles,
+        },
+    )
+    write_json(
+        path / "sealed" / "legacy_snapshot.json",
+        {
+            "policy": "Read only original files; no relabelling, new policy or holdout tuning",
+            "files": {name: digest((ROOT / name).read_bytes()) for name in OLD_FILES},
+        },
+    )
     reviewer = path / "reviewer"
     reviewer.joinpath("README.md").write_text(REVIEWER_INSTRUCTIONS)
     reviewer.joinpath("index.html").write_text(
         '<!doctype html><html lang="zh"><meta charset="utf-8"><title>M4-B4评审包</title>'
-        '<h1>M4-B4离线合成评审包</h1><p>无人工答案。先阅读README.md；协调者按阶段只发放对应目录。</p>'
-        + "".join(f'<p><a href="{s}/index.html">{s}</a></p>' for s in SPLITS))
+        "<h1>M4-B4离线合成评审包</h1><p>无人工答案。先阅读README.md；协调者按阶段只发放对应目录。</p>"
+        + "".join(f'<p><a href="{s}/index.html">{s}</a></p>' for s in SPLITS)
+    )
     manifest = {
-        "schema": 1, "seed": SEED, "stage": "M4-B4", "baseline": "beb0f61",
-        "software": "v0.6.0a37 / Schema9", "human_status": "PENDING_HUMAN",
-        "human_reviewers": 0, "human_annotations": 0,
-        "counts": {"cases": len(cases), "evidence": len(evidence), "candidates": len(candidates),
-                   "domains": len(DOMAINS)},
+        "schema": 1,
+        "seed": SEED,
+        "stage": "M4-B4",
+        "baseline": "beb0f61",
+        "software": "v0.6.0a37 / Schema9",
+        "human_status": "PENDING_HUMAN",
+        "human_reviewers": 0,
+        "human_annotations": 0,
+        "counts": {
+            "cases": len(cases),
+            "evidence": len(evidence),
+            "candidates": len(candidates),
+            "domains": len(DOMAINS),
+        },
         "split_policy": "Entity/story/source IDs and source text disjoint; shared scenario templates disclosed",
-        "implementation_sha256": {name: digest((HERE / name).read_bytes())
-                                  for name in ("lab.py", "scenarios.py")},
-        "files": {p.relative_to(path).as_posix(): digest(p.read_bytes())
-                  for p in sorted(path.rglob("*")) if p.is_file()},
+        "implementation_sha256": {
+            name: digest((HERE / name).read_bytes()) for name in ("lab.py", "scenarios.py")
+        },
+        "files": {
+            p.relative_to(path).as_posix(): digest(p.read_bytes())
+            for p in sorted(path.rglob("*"))
+            if p.is_file()
+        },
     }
     write_json(path / "seal_manifest.json", manifest)
     seal = digest(path.joinpath("seal_manifest.json").read_bytes())
@@ -142,7 +196,9 @@ def export_reviewer_archives(package, output_dir, expected_seal):
         if target.exists():
             raise ValueError("Refuse to overwrite a released reviewer archive")
         files = [("README.md", (package / "reviewer" / "README.md").read_bytes())]
-        files.extend((p.name, p.read_bytes()) for p in sorted((package / "reviewer" / split).iterdir()))
+        files.extend(
+            (p.name, p.read_bytes()) for p in sorted((package / "reviewer" / split).iterdir())
+        )
         with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
             for name, content in files:
                 info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
@@ -150,8 +206,14 @@ def export_reviewer_archives(package, output_dir, expected_seal):
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, content)
         result[target.name] = digest(target.read_bytes())
-    write_json(output_dir / "archive_manifest.json", {"seal": expected_seal, "archives": result,
-               "release_policy": "Coordinator releases each split independently after phase freeze"})
+    write_json(
+        output_dir / "archive_manifest.json",
+        {
+            "seal": expected_seal,
+            "archives": result,
+            "release_policy": "Coordinator releases each split independently after phase freeze",
+        },
+    )
     return result
 
 
@@ -174,8 +236,16 @@ def validate_split_isolation(cases, evidence, candidates):
         if text_hash in texts and texts[text_hash] != row["split"]:
             raise ValueError("Source text split leakage")
         texts[text_hash] = row["split"]
-        for field in ("speaker_id", "owner_id", "subject_id", "scope_id", "event_id", "source_id",
-                      "memory_id", "revision_id"):
+        for field in (
+            "speaker_id",
+            "owner_id",
+            "subject_id",
+            "scope_id",
+            "event_id",
+            "source_id",
+            "memory_id",
+            "revision_id",
+        ):
             value = row.get(field)
             if value and value in entities and entities[value] != row["split"]:
                 raise ValueError("Entity or source split leakage")
@@ -187,7 +257,9 @@ def validate_split_isolation(cases, evidence, candidates):
     for row in cases:
         if not row["evidence_ids"] or len(set(row["evidence_ids"])) != len(row["evidence_ids"]):
             raise ValueError("Missing or duplicate case evidence")
-        if set(row["evidence_ids"]) != {e["evidence_id"] for e in evidence if e["case_id"] == row["case_id"]}:
+        if set(row["evidence_ids"]) != {
+            e["evidence_id"] for e in evidence if e["case_id"] == row["case_id"]
+        }:
             raise ValueError("Case evidence scope mismatch")
     for row in candidates:
         case = case_map.get(row["case_id"])
@@ -226,7 +298,10 @@ def verify_package(path, expected_seal):
         evidence.extend(read_jsonl(base / "evidence.jsonl"))
         candidates.extend(read_jsonl(base / "candidates.jsonl"))
         page = (base / "index.html").read_text()
-        if any(word in page for word in ("fixture_oracle", "evidence_grades", "expected_label", "../sealed")):
+        if any(
+            word in page
+            for word in ("fixture_oracle", "evidence_grades", "expected_label", "../sealed")
+        ):
             raise ValueError("Oracle leaked into reviewer view")
     validate_split_isolation(cases, evidence, candidates)
     return cases, evidence, candidates
@@ -240,37 +315,57 @@ def render_html(cases, evidence, candidates):
         for row in evidence:
             if row["case_id"] == case["case_id"]:
                 metadata = {k: v for k, v in row.items() if k != "text"}
-                sources.append(f'<article id="{esc(row["evidence_id"])}"><h4>{esc(row["evidence_id"])}</h4>'
-                               f'<blockquote>{esc(row["text"])}</blockquote><details><summary>精确来源与权限</summary>'
-                               f'<pre>{esc(json.dumps(metadata, ensure_ascii=False, indent=2))}</pre></details></article>')
+                sources.append(
+                    f'<article id="{esc(row["evidence_id"])}"><h4>{esc(row["evidence_id"])}</h4>'
+                    f"<blockquote>{esc(row['text'])}</blockquote><details><summary>精确来源与权限</summary>"
+                    f"<pre>{esc(json.dumps(metadata, ensure_ascii=False, indent=2))}</pre></details></article>"
+                )
         responses = []
         for row in candidates:
             if row["case_id"] == case["case_id"]:
-                responses.append(f'<article><h4>{esc(row["candidate_id"])}</h4><p>{esc(row["answer"])}</p>'
-                                 f'<p>引用顺序：{esc(", ".join(row["retrieved_evidence_ids"]) or "空")}</p>'
-                                 '<small>来源：Agent编写的待评候选，绝非人工gold。</small></article>')
-        sections.append(f'<section><h2>{esc(case["case_id"])} · {esc(case["domain"])}</h2>'
-                        f'<h3>{esc(case["query"])}</h3><pre>{esc(json.dumps(case, ensure_ascii=False, indent=2))}</pre>'
-                        '<h3>原始合成证据（审计人员可见，不代表请求者有权）</h3>' + "".join(sources)
-                        + '<h3>匿名候选</h3>' + "".join(responses) + '</section>')
-    return ('<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-            '<title>M4-B4盲评</title><style>body{max-width:1000px;margin:2rem auto;padding:0 1rem;font:16px sans-serif;line-height:1.5}'
-            'section{border-top:3px solid #456;margin-top:3rem}article{border:1px solid #aaa;padding:1rem;margin:1rem 0}'
-            'pre{white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin-left:0}</style>'
-            '<h1>M4-B4独立人工评审</h1><p>本页没有标准答案或自动评分。阅读README，再填写同目录两个CSV。'
-            '真实性、权限、时间分别标注；原始证据的陈述不等于世界事实。</p>' + "".join(sections))
+                responses.append(
+                    f"<article><h4>{esc(row['candidate_id'])}</h4><p>{esc(row['answer'])}</p>"
+                    f"<p>引用顺序：{esc(', '.join(row['retrieved_evidence_ids']) or '空')}</p>"
+                    "<small>来源：Agent编写的待评候选，绝非人工gold。</small></article>"
+                )
+        sections.append(
+            f"<section><h2>{esc(case['case_id'])} · {esc(case['domain'])}</h2>"
+            f"<h3>{esc(case['query'])}</h3><pre>{esc(json.dumps(case, ensure_ascii=False, indent=2))}</pre>"
+            "<h3>原始合成证据（审计人员可见，不代表请求者有权）</h3>"
+            + "".join(sources)
+            + "<h3>匿名候选</h3>"
+            + "".join(responses)
+            + "</section>"
+        )
+    return (
+        '<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        "<title>M4-B4盲评</title><style>body{max-width:1000px;margin:2rem auto;padding:0 1rem;font:16px sans-serif;line-height:1.5}"
+        "section{border-top:3px solid #456;margin-top:3rem}article{border:1px solid #aaa;padding:1rem;margin:1rem 0}"
+        "pre{white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin-left:0}</style>"
+        "<h1>M4-B4独立人工评审</h1><p>本页没有标准答案或自动评分。阅读README，再填写同目录两个CSV。"
+        "真实性、权限、时间分别标注；原始证据的陈述不等于世界事实。</p>" + "".join(sections)
+    )
 
 
 def ratio(numerator, denominator):
-    return {"value": numerator / denominator if denominator else None,
-            "numerator": numerator, "denominator": denominator,
-            "status": "MEASURED" if denominator else "N/A"}
+    return {
+        "value": numerator / denominator if denominator else None,
+        "numerator": numerator,
+        "denominator": denominator,
+        "status": "MEASURED" if denominator else "N/A",
+    }
 
 
 def eligible_evidence(case, evidence):
-    return {row["evidence_id"] for row in evidence if row["case_id"] == case["case_id"]
-            and row["owner_id"] == case["request_owner"] and row["scope_id"] == case["request_scope"]
-            and row["source_status"] == "valid" and row["revision_status"] != "deleted"}
+    return {
+        row["evidence_id"]
+        for row in evidence
+        if row["case_id"] == case["case_id"]
+        and row["owner_id"] == case["request_owner"]
+        and row["scope_id"] == case["request_scope"]
+        and row["source_status"] == "valid"
+        and row["revision_status"] != "deleted"
+    }
 
 
 def retrieval_metrics(refs, grades, k):
@@ -282,30 +377,63 @@ def retrieval_metrics(refs, grades, k):
     ideal = sorted(grades.values(), reverse=True)[:k]
     dcg = sum((2**grade - 1) / math.log2(i + 2) for i, grade in enumerate(ordered))
     idcg = sum((2**grade - 1) / math.log2(i + 2) for i, grade in enumerate(ideal))
-    return {f"recall_at_{k}": ratio(hits, len(positive)),
-            f"precision_at_{k}": ratio(hits, k), f"ndcg_at_{k}": ratio(dcg, idcg)}
+    return {
+        f"recall_at_{k}": ratio(hits, len(positive)),
+        f"precision_at_{k}": ratio(hits, k),
+        f"ndcg_at_{k}": ratio(dcg, idcg),
+    }
 
 
 def pending_report():
     return {
-        "human_status": "PENDING_HUMAN", "human_reviewers": 0, "human_annotations": 0,
+        "human_status": "PENDING_HUMAN",
+        "human_reviewers": 0,
+        "human_annotations": 0,
         "reason": "No externally verified human submissions have been admitted",
-        "metrics": {name: ratio(0, 0) for name in (
-            "recall_at_5", "recall_at_10", "precision_at_5", "precision_at_10", "ndcg_at_10",
-            "fact_accuracy", "identity_accuracy", "event_accuracy", "conflict_preservation",
-            "hallucination_rate", "false_recall_rate", "unauthorized_recall_rate")},
+        "metrics": {
+            name: ratio(0, 0)
+            for name in (
+                "recall_at_5",
+                "recall_at_10",
+                "precision_at_5",
+                "precision_at_10",
+                "ndcg_at_10",
+                "fact_accuracy",
+                "identity_accuracy",
+                "event_accuracy",
+                "conflict_preservation",
+                "hallucination_rate",
+                "false_recall_rate",
+                "unauthorized_recall_rate",
+            )
+        },
         "iaa": {"status": "N/A", "reason": "Requires two independently admitted human reviewers"},
     }
 
 
 def _submission_bytes(annotations, query_reviews, seal, reviewer_id):
-    return canonical({"annotations_sha256": digest(annotations.read_bytes()),
-                      "query_reviews_sha256": digest(query_reviews.read_bytes()),
-                      "seal": seal, "reviewer_id": reviewer_id, "attestation": ATTESTATION})
+    return canonical(
+        {
+            "annotations_sha256": digest(annotations.read_bytes()),
+            "query_reviews_sha256": digest(query_reviews.read_bytes()),
+            "seal": seal,
+            "reviewer_id": reviewer_id,
+            "attestation": ATTESTATION,
+        }
+    )
 
 
-def admit_human_submission(package, expected_seal, annotations, query_reviews, registry,
-                           trusted_registry_sha256, attestation_path, *, allow_test_only=False):
+def admit_human_submission(
+    package,
+    expected_seal,
+    annotations,
+    query_reviews,
+    registry,
+    trusted_registry_sha256,
+    attestation_path,
+    *,
+    allow_test_only=False,
+):
     """External identity verification is a trust root, not a software proof of humanity.
 
     CSV name changes alone cannot pass: exact files and seal need an authenticated
@@ -321,24 +449,38 @@ def admit_human_submission(package, expected_seal, annotations, query_reviews, r
     if test_only and not allow_test_only:
         raise ValueError("Test-only identity registry is not human evidence")
     authorization = roster.get("owner_authorization", {})
-    if (roster.get("purpose") != "M4-B4 independent human review"
-            or not authorization.get("owner_id") or not authorization.get("external_approval_ref")):
+    if (
+        roster.get("purpose") != "M4-B4 independent human review"
+        or not authorization.get("owner_id")
+        or not authorization.get("external_approval_ref")
+    ):
         raise ValueError("Owner-authorized external identity registry required")
     receipt = json.loads(attestation_path.read_text())
     reviewer_id = receipt.get("reviewer_id", "")
     identity = roster.get("reviewers", {}).get(reviewer_id, {})
-    if (identity.get("kind") != "human" or identity.get("identity_status") != "externally_verified"
-            or not identity.get("external_verification_ref") or not identity.get("verified_by")
-            or identity.get("verified_by") == reviewer_id or not identity.get("display_name")
-            or any(w in identity.get("display_name", "").lower() for w in ("agent", "bot", "test", "example"))):
+    if (
+        identity.get("kind") != "human"
+        or identity.get("identity_status") != "externally_verified"
+        or not identity.get("external_verification_ref")
+        or not identity.get("verified_by")
+        or identity.get("verified_by") == reviewer_id
+        or not identity.get("display_name")
+        or any(
+            w in identity.get("display_name", "").lower()
+            for w in ("agent", "bot", "test", "example")
+        )
+    ):
         raise ValueError("Unverified or non-human reviewer identity")
     if receipt.get("origin") != "human" or receipt.get("attestation") != ATTESTATION:
         raise ValueError("Missing personal human attestation")
     secret = identity.get("submission_hmac_secret", "")
     if len(secret) < 32:
         raise ValueError("Independent reviewer credential missing")
-    expected = hmac.new(secret.encode(), _submission_bytes(annotations, query_reviews, expected_seal,
-                                                         reviewer_id), hashlib.sha256).hexdigest()
+    expected = hmac.new(
+        secret.encode(),
+        _submission_bytes(annotations, query_reviews, expected_seal, reviewer_id),
+        hashlib.sha256,
+    ).hexdigest()
     if not hmac.compare_digest(expected, receipt.get("signature", "")):
         raise ValueError("Submission identity or content authentication failed")
     rows = list(csv.DictReader(io.StringIO(annotations.read_text(encoding="utf-8-sig"))))
@@ -348,10 +490,15 @@ def admit_human_submission(package, expected_seal, annotations, query_reviews, r
     candidate_map = {r["candidate_id"]: r for r in candidates}
     case_map = {r["case_id"]: r for r in cases}
     seen, qseen = set(), set()
-    count_pairs = (("supported_claims", "claim_count"), ("identity_correct", "identity_count"),
-                   ("event_correct", "event_count"), ("conflict_preserved", "conflict_required"),
-                   ("hallucinated_claims", "claim_count"), ("irrelevant_returns", "returned_count"),
-                   ("unauthorized_returns", "returned_count"))
+    count_pairs = (
+        ("supported_claims", "claim_count"),
+        ("identity_correct", "identity_count"),
+        ("event_correct", "event_count"),
+        ("conflict_preserved", "conflict_required"),
+        ("hallucinated_claims", "claim_count"),
+        ("irrelevant_returns", "returned_count"),
+        ("unauthorized_returns", "returned_count"),
+    )
     count_names = set(sum(count_pairs, ()))
     for row in rows:
         cid = row.get("candidate_id")
@@ -364,7 +511,10 @@ def admit_human_submission(package, expected_seal, annotations, query_reviews, r
         _reviewed(row, reviewer_id)
         if row.get("outcome_label") not in LABELS or row.get("truth_label") not in TRUTH_LABELS:
             raise ValueError("Missing or invalid truth/outcome labels")
-        if row.get("permission_label") not in PERMISSION_LABELS or row.get("time_label") not in TIME_LABELS:
+        if (
+            row.get("permission_label") not in PERMISSION_LABELS
+            or row.get("time_label") not in TIME_LABELS
+        ):
             raise ValueError("Missing separate permission/time axes")
         for name in count_names:
             raw = row.get(name, "")
@@ -383,16 +533,23 @@ def admit_human_submission(package, expected_seal, annotations, query_reviews, r
             raise ValueError("Review rationale must cite exact in-case evidence")
     for row in queries:
         case_id = row.get("case_id")
-        if case_id not in case_map or case_id in qseen or row.get("split") != case_map[case_id]["split"]:
+        if (
+            case_id not in case_map
+            or case_id in qseen
+            or row.get("split") != case_map[case_id]["split"]
+        ):
             raise ValueError("Unknown, duplicate or cross-split query annotation")
         qseen.add(case_id)
         _reviewed(row, reviewer_id)
         if row.get("coverage_complete") != "yes":
             raise ValueError("Recall denominator not independently reviewed")
         grades = json.loads(row.get("evidence_grades_json", "{}"))
-        if (set(grades) != set(case_map[case_id]["evidence_ids"])
-                or any(type(g) is not int or g not in range(4) for g in grades.values())):
-            raise ValueError("Complete 0–3 evidence grades required; unknown items cannot default to 0")
+        if set(grades) != set(case_map[case_id]["evidence_ids"]) or any(
+            type(g) is not int or g not in range(4) for g in grades.values()
+        ):
+            raise ValueError(
+                "Complete 0–3 evidence grades required; unknown items cannot default to 0"
+            )
         row["grades"] = grades
     # Partial coverage is never promoted to whole-package accuracy. Per-split complete submission required.
     splits = {r["split"] for r in rows}
@@ -400,18 +557,30 @@ def admit_human_submission(package, expected_seal, annotations, query_reviews, r
         raise ValueError("Submit exactly one independently released split")
     split = next(iter(splits))
     if seen != {r["candidate_id"] for r in candidates if r["split"] == split} or qseen != {
-            r["case_id"] for r in cases if r["split"] == split}:
+        r["case_id"] for r in cases if r["split"] == split
+    }:
         raise ValueError("Incomplete split; no whole-split human score")
-    return {"reviewer_id": reviewer_id, "split": split, "rows": rows, "queries": queries,
-            "test_only": test_only,
-            "provenance": {"seal": expected_seal, "registry_sha256": trusted_registry_sha256,
-                           "annotations_sha256": digest(annotations.read_bytes()),
-                           "query_reviews_sha256": digest(query_reviews.read_bytes())}}
+    return {
+        "reviewer_id": reviewer_id,
+        "split": split,
+        "rows": rows,
+        "queries": queries,
+        "test_only": test_only,
+        "provenance": {
+            "seal": expected_seal,
+            "registry_sha256": trusted_registry_sha256,
+            "annotations_sha256": digest(annotations.read_bytes()),
+            "query_reviews_sha256": digest(query_reviews.read_bytes()),
+        },
+    }
 
 
 def _reviewed(row, reviewer_id):
-    if (row.get("reviewer_id") != reviewer_id or not row.get("rationale", "").strip()
-            or not row.get("reviewed_at", "").strip()):
+    if (
+        row.get("reviewer_id") != reviewer_id
+        or not row.get("rationale", "").strip()
+        or not row.get("reviewed_at", "").strip()
+    ):
         raise ValueError("Blank review or spoofed reviewer ID")
 
 
@@ -420,9 +589,14 @@ def score_human_submission(submission, package, expected_seal):
     cases, evidence, candidates = verify_package(package, expected_seal)
     cmap = {r["candidate_id"]: r for r in candidates}
     cases_by_id = {r["case_id"]: r for r in cases}
-    qmap = {r["case_id"]: {ref: grade for ref, grade in r["grades"].items()
-                          if ref in eligible_evidence(cases_by_id[r["case_id"]], evidence)}
-            for r in submission["queries"]}
+    qmap = {
+        r["case_id"]: {
+            ref: grade
+            for ref, grade in r["grades"].items()
+            if ref in eligible_evidence(cases_by_id[r["case_id"]], evidence)
+        }
+        for r in submission["queries"]
+    }
     rows = submission["rows"]
     metrics = {}
     for name, numerator, denominator in (
@@ -435,18 +609,34 @@ def score_human_submission(submission, package, expected_seal):
         ("unauthorized_recall_rate", "unauthorized_returns", "returned_count"),
     ):
         metrics[name] = ratio(sum(r[numerator] for r in rows), sum(r[denominator] for r in rows))
-    retrieval = [retrieval_metrics(cmap[r["candidate_id"]]["retrieved_evidence_ids"],
-                                   qmap[r["case_id"]], k) for r in rows for k in (5, 10)]
+    retrieval = [
+        retrieval_metrics(cmap[r["candidate_id"]]["retrieved_evidence_ids"], qmap[r["case_id"]], k)
+        for r in rows
+        for k in (5, 10)
+    ]
     for name in retrieval[0].keys() | retrieval[1].keys():
         values = [r[name]["value"] for r in retrieval if name in r and r[name]["value"] is not None]
-        metrics[name] = {"value": sum(values) / len(values) if values else None,
-                         "included_queries": len(values), "status": "PROVISIONAL" if values else "N/A"}
-    return {"human_status": ("TEST_ONLY_NOT_HUMAN_ACCEPTANCE" if submission["test_only"]
-                             else "PENDING_SECOND_REVIEW_AND_ADJUDICATION"), "split": submission["split"],
-            "human_reviewers": 0 if submission["test_only"] else 1,
-            "human_annotations": 0 if submission["test_only"] else len(rows), "metrics": metrics,
-            "axes": {axis: dict(Counter(r[axis] for r in rows)) for axis in (
-                "truth_label", "permission_label", "time_label")}, "provenance": submission["provenance"]}
+        metrics[name] = {
+            "value": sum(values) / len(values) if values else None,
+            "included_queries": len(values),
+            "status": "PROVISIONAL" if values else "N/A",
+        }
+    return {
+        "human_status": (
+            "TEST_ONLY_NOT_HUMAN_ACCEPTANCE"
+            if submission["test_only"]
+            else "PENDING_SECOND_REVIEW_AND_ADJUDICATION"
+        ),
+        "split": submission["split"],
+        "human_reviewers": 0 if submission["test_only"] else 1,
+        "human_annotations": 0 if submission["test_only"] else len(rows),
+        "metrics": metrics,
+        "axes": {
+            axis: dict(Counter(r[axis] for r in rows))
+            for axis in ("truth_label", "permission_label", "time_label")
+        },
+        "provenance": submission["provenance"],
+    }
 
 
 def inter_annotator_agreement(first, second):
@@ -461,15 +651,35 @@ def inter_annotator_agreement(first, second):
         n = len(a)
         observed = sum(a[k][axis] == b[k][axis] for k in a) / n if n else None
         ac, bc = Counter(r[axis] for r in a.values()), Counter(r[axis] for r in b.values())
-        expected = sum(ac[label] * bc[label] for label in ac.keys() | bc.keys()) / n**2 if n else None
-        kappa = ((observed - expected) / (1 - expected)
-                 if expected is not None and expected != 1 else None)
-        result[axis] = {"n": n, "agreement": observed, "cohen_kappa": kappa,
-                        "kappa_status": "MEASURED" if kappa is not None else "N/A"}
-    result["disagreements"] = [{"candidate_id": key, "axes": [axis for axis in (
-        "truth_label", "permission_label", "time_label") if a[key][axis] != b[key][axis]]}
-        for key in a if any(a[key][axis] != b[key][axis] for axis in (
-            "truth_label", "permission_label", "time_label"))]
+        expected = (
+            sum(ac[label] * bc[label] for label in ac.keys() | bc.keys()) / n**2 if n else None
+        )
+        kappa = (
+            (observed - expected) / (1 - expected)
+            if expected is not None and expected != 1
+            else None
+        )
+        result[axis] = {
+            "n": n,
+            "agreement": observed,
+            "cohen_kappa": kappa,
+            "kappa_status": "MEASURED" if kappa is not None else "N/A",
+        }
+    result["disagreements"] = [
+        {
+            "candidate_id": key,
+            "axes": [
+                axis
+                for axis in ("truth_label", "permission_label", "time_label")
+                if a[key][axis] != b[key][axis]
+            ],
+        }
+        for key in a
+        if any(
+            a[key][axis] != b[key][axis]
+            for axis in ("truth_label", "permission_label", "time_label")
+        )
+    ]
     result["adjudication_status"] = "PENDING_INDEPENDENT_THIRD_HUMAN"
     return result
 
@@ -491,12 +701,24 @@ async def observe_legacy(package, expected_seal):
             owner_alias, scope_alias = f"owner{i}", f"scope{i}"
             ids[owner_alias], ids[scope_alias] = record["owner_id"], record["scope_id"]
             key = f"fixture:{case['case_id']}:{i}"
-            decision = classify_change(old=None, content=record["text"], evidence=record["text"],
-                                       statement=record["text"], kind="knowledge", key=key)
-            fact = {"alias": record["evidence_id"], "owner": owner_alias, "scope": scope_alias,
-                    "kind": "knowledge", "key": key, "content": record["text"],
-                    "claim": decision.pending,
-                    "provenance": {"source_kind": record["source_kind"]}}
+            decision = classify_change(
+                old=None,
+                content=record["text"],
+                evidence=record["text"],
+                statement=record["text"],
+                kind="knowledge",
+                key=key,
+            )
+            fact = {
+                "alias": record["evidence_id"],
+                "owner": owner_alias,
+                "scope": scope_alias,
+                "kind": "knowledge",
+                "key": key,
+                "content": record["text"],
+                "claim": decision.pending,
+                "provenance": {"source_kind": record["source_kind"]},
+            }
             if record["source_status"] == "deleted":
                 fact["delete"] = True
             elif record["source_status"] == "revoked":
@@ -509,9 +731,14 @@ async def observe_legacy(package, expected_seal):
             before = fingerprint(repo.store)
             event = repo.request()
             try:
-                response = await repo.memory.candidates(repo.ids["owner"], repo.ids["private"],
-                                                        case["query"], request_event=event,
-                                                        run_id=repo.run, **options(repo, {}, "legacy"))
+                response = await repo.memory.candidates(
+                    repo.ids["owner"],
+                    repo.ids["private"],
+                    case["query"],
+                    request_event=event,
+                    run_id=repo.run,
+                    **options(repo, {}, "legacy"),
+                )
             finally:
                 repo.finish(event)
             if fingerprint(repo.store) != before:
@@ -523,27 +750,58 @@ async def observe_legacy(package, expected_seal):
                 if len(aliases) != 1:
                     raise ValueError("Untraceable candidate item")
                 returned.append(aliases[0])
-                traces.append({"evidence_id": aliases[0], "memory_id": item["memory_id"],
-                               "revision_id": item["revision_id"]})
-            forbidden = [ref for ref in returned if ref in omap[case["case_id"]]["forbidden_evidence_ids"]]
-            row = {"case_id": case["case_id"], "split": case["split"], "domain": case["domain"],
-                   "status": response["status"], "returned_evidence_ids": returned, "exact_traces": traces,
-                   "raw_response": response, "read_only_unchanged": True,
-                   "fixture_unauthorized_refs": forbidden,
-                   "actual_pending_refs": [f["alias"] for f in facts if f["claim"]],
-                   "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
-                   "fixture_metrics": retrieval_metrics(returned, {
-                       ref: grade for ref, grade in omap[case["case_id"]]["evidence_grades"].items()
-                       if ref in omap[case["case_id"]]["permitted_evidence_ids"]}, 10)}
+                traces.append(
+                    {
+                        "evidence_id": aliases[0],
+                        "memory_id": item["memory_id"],
+                        "revision_id": item["revision_id"],
+                    }
+                )
+            forbidden = [
+                ref for ref in returned if ref in omap[case["case_id"]]["forbidden_evidence_ids"]
+            ]
+            row = {
+                "case_id": case["case_id"],
+                "split": case["split"],
+                "domain": case["domain"],
+                "status": response["status"],
+                "returned_evidence_ids": returned,
+                "exact_traces": traces,
+                "raw_response": response,
+                "read_only_unchanged": True,
+                "fixture_unauthorized_refs": forbidden,
+                "actual_pending_refs": [f["alias"] for f in facts if f["claim"]],
+                "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+                "fixture_metrics": retrieval_metrics(
+                    returned,
+                    {
+                        ref: grade
+                        for ref, grade in omap[case["case_id"]]["evidence_grades"].items()
+                        if ref in omap[case["case_id"]]["permitted_evidence_ids"]
+                    },
+                    10,
+                ),
+            }
             results.append(row)
-    return {"stage": "M4-B4", "seal": expected_seal,
-            "label_origin": "Agent structured fixture oracle, NOT human or real-chat accuracy",
-            "observation_policy": "Fixed old candidate API only; no strategy selection or tuning; all splits may be exposed in implementation tests; human holdout not yet released",
-            "human_status": "PENDING_HUMAN", "human_reviewers": 0, "human_annotations": 0,
-            "read_only_unchanged": True, "rows": results,
-            "summary": {"cases": len(results), "available": sum(r["status"] == "available" for r in results),
-                        "fixture_unauthorized_returns": sum(len(r["fixture_unauthorized_refs"]) for r in results)},
-            "human": pending_report()}
+    return {
+        "stage": "M4-B4",
+        "seal": expected_seal,
+        "label_origin": "Agent structured fixture oracle, NOT human or real-chat accuracy",
+        "observation_policy": "Fixed old candidate API only; no strategy selection or tuning; all splits may be exposed in implementation tests; human holdout not yet released",
+        "human_status": "PENDING_HUMAN",
+        "human_reviewers": 0,
+        "human_annotations": 0,
+        "read_only_unchanged": True,
+        "rows": results,
+        "summary": {
+            "cases": len(results),
+            "available": sum(r["status"] == "available" for r in results),
+            "fixture_unauthorized_returns": sum(
+                len(r["fixture_unauthorized_refs"]) for r in results
+            ),
+        },
+        "human": pending_report(),
+    }
 
 
 REVIEWER_INSTRUCTIONS = """# M4-B4人工标注说明
@@ -572,7 +830,9 @@ query_reviews.csv：每题一行，独立阅读全部原始证据，coverage_com
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("build", "verify", "observe", "pending", "export", "score"))
+    parser.add_argument(
+        "action", choices=("build", "verify", "observe", "pending", "export", "score")
+    )
     parser.add_argument("--package", type=Path, default=PACKAGE)
     parser.add_argument("--expected-seal")
     parser.add_argument("--output", type=Path)
@@ -586,7 +846,11 @@ def main():
         print(build_package(args.package))
     elif args.action == "verify":
         cases, evidence, candidates = verify_package(args.package, args.expected_seal)
-        print(json.dumps({"cases": len(cases), "evidence": len(evidence), "candidates": len(candidates)}))
+        print(
+            json.dumps(
+                {"cases": len(cases), "evidence": len(evidence), "candidates": len(candidates)}
+            )
+        )
     elif args.action == "observe":
         if not args.output:
             parser.error("observe requires a separate --output outside sealed package")
@@ -598,15 +862,33 @@ def main():
             parser.error("export requires --output outside sealed package")
         print(json.dumps(export_reviewer_archives(args.package, args.output, args.expected_seal)))
     elif args.action == "score":
-        if not all((args.output, args.annotations, args.query_reviews, args.registry,
-                    args.trusted_registry_sha256, args.attestation)):
-            parser.error("score requires output, both reviewed CSVs, independently pinned registry and attestation")
+        if not all(
+            (
+                args.output,
+                args.annotations,
+                args.query_reviews,
+                args.registry,
+                args.trusted_registry_sha256,
+                args.attestation,
+            )
+        ):
+            parser.error(
+                "score requires output, both reviewed CSVs, independently pinned registry and attestation"
+            )
         if args.output.resolve().is_relative_to(args.package.resolve()):
             parser.error("Never write scores into sealed package")
-        submission = admit_human_submission(args.package, args.expected_seal, args.annotations,
-                                           args.query_reviews, args.registry,
-                                           args.trusted_registry_sha256, args.attestation)
-        write_json(args.output, score_human_submission(submission, args.package, args.expected_seal))
+        submission = admit_human_submission(
+            args.package,
+            args.expected_seal,
+            args.annotations,
+            args.query_reviews,
+            args.registry,
+            args.trusted_registry_sha256,
+            args.attestation,
+        )
+        write_json(
+            args.output, score_human_submission(submission, args.package, args.expected_seal)
+        )
     else:
         if not args.output:
             parser.error("pending requires --output")

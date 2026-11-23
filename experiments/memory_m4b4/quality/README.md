@@ -38,6 +38,14 @@
 
 root应从本文件/受信提交独立保存，不能只信旁边可同时改写的`seal.sha256`。任何文件改动、额外文件、跨组证据、身份交叉、正文hash或span错位均拒绝。后续修改另起新版本，保留旧包、旧结果及理由，不覆盖已经发放的包。zip哈希另见`release/archive_manifest.json`。
 
+### v2仅格式修复的来源更新
+
+v1的producer对应本地检查点`22a82cf`，原始三份源码精确留存在[`producers/v1/`](producers/v1/README.md)，以`.py.txt`保留历史字节。当前`lab.py`与`scenarios.py`只作`ruff format`修复，AST与原始producer相同；CI要求格式检查，因此没有静默改写旧manifest的实现哈希。
+
+新的独立`package_v2/`根为`15548e2f4a934640c4501584775428d2683618d7b70d438e7fb6962a3ba532d9`。v1原`package/`、`release/`与`results/legacy-observation.json`完全保留。22个payload文件（问题、证据、候选、oracle、旧快照、HTML、CSV及说明）逐文件字节相同，manifest仅`implementation_sha256`字段改变，另有新的`seal.sha256`。三个`release_v2/`ZIP与v1逐字节相同，ZIP SHA无需变化。
+
+逐文件证明和原始观察hash见[`provenance-v2.json`](provenance-v2.json)。v2打包只做纯文件操作，未重新调用API/数据库或生成新观察；原观察继续绑定v1。真人仍为0，PENDING_HUMAN不变。源码重现v1应使用`22a82cf`；当前格式化源码重建的是v2，不能拿新producer的hash替换v1记录。
+
 ## 外部人工核验与软件边界
 
 CSV里的`reviewer_id`或写一个`human`不能证明是真人。owner先通过独立渠道核实真实评审身份，记录核验人员、外部证据引用与owner授权；在包外受控位置保存registry，并在受信位置固定registry SHA-256。`examples/registry.example.json`故意是test_only、虚构姓名与无效凭证，默认拒绝。
@@ -63,10 +71,11 @@ uv run --frozen --no-sync --extra integration pytest -q tests/test_m4b4_quality.
 uv run --frozen --no-sync --extra integration ruff check experiments/memory_m4b4/quality tests/test_m4b4_quality.py
 ```
 
-重建必须指向新的空目录（拒绝覆盖原封存包），同源码和原gold的重建root一致：
+重建必须指向新的空目录（拒绝覆盖原封存包），当前格式化源码和原gold的重建root为上述v2，同版本源码的重建root一致：
 
 ```sh
 uv run --frozen --no-sync --extra integration python experiments/memory_m4b4/quality/lab.py build --package /tmp/m4b4-quality-rebuild
+uv run --frozen --no-sync --extra integration python experiments/memory_m4b4/quality/lab.py verify --package experiments/memory_m4b4/quality/package_v2 --expected-seal 15548e2f4a934640c4501584775428d2683618d7b70d438e7fb6962a3ba532d9
 uv run --frozen --no-sync --extra integration python experiments/memory_m4b4/quality/lab.py observe --expected-seal fa5b533cef8fb74f457a8e4e72d9834c869cf98febfd5deabee9acee39facbd1 --output /tmp/m4b4-legacy-observation.json
 ```
 

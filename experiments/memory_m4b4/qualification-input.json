@@ -1,0 +1,171 @@
+{
+  "format": 1,
+  "stage": "M4-B4",
+  "schema": 9,
+  "business_version": "v0.6.0a37",
+  "baseline_commit": "beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e",
+  "production_changes": false,
+  "production_flags": {
+    "fusion": false,
+    "rank": false,
+    "compact": false,
+    "formal_restore": false
+  },
+  "domains": [
+    {
+      "domain": "performance",
+      "status": "NOT_QUALIFIED",
+      "criteria": [
+        "All necessary original-path cases within unchanged 750ms; no missing results or censored groups."
+      ],
+      "observed_scopes": [
+        "synthetic_linux"
+      ],
+      "unresolved": [
+        "Mixed load exceeds budget; complete raw formal results required."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-performance.md",
+          "sha256": "d2a5d5d2f7b817ea31465f2512f73a71a846f0a8d3371fa7044a5a9b46ab038c"
+        }
+      ]
+    },
+    {
+      "domain": "memory_quality",
+      "status": "PENDING_HUMAN",
+      "criteria": [
+        "Independent double review and adjudication bound to sealed evidence and held-out split."
+      ],
+      "observed_scopes": [
+        "agent_authored_synthetic"
+      ],
+      "unresolved": [
+        "No actual human reviews."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-quality.md",
+          "sha256": "236154bd8a7ab020cabbb3d37de85067532ed5d4ce5154bee44ffb6d66524649"
+        }
+      ]
+    },
+    {
+      "domain": "model_understanding",
+      "status": "NOT_RUN",
+      "criteria": [
+        "Authorized actual model A/B/C with native usage or matching tokenizer, original responses and human review."
+      ],
+      "observed_scopes": [
+        "mock_orchestration"
+      ],
+      "unresolved": [
+        "No authorized real model or real token measurements."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-model-understanding.md",
+          "sha256": "08bdc7b48621cc6b1b40f77b84ed002e6f3be4827b043da02877cf7ef2eab9f5"
+        }
+      ]
+    },
+    {
+      "domain": "privacy",
+      "status": "PARTIAL",
+      "criteria": [
+        "Exact input versions, identity, purpose, dependencies and failure recovery across certified runtime writers."
+      ],
+      "observed_scopes": [
+        "synthetic_sqlite",
+        "static_source_audit"
+      ],
+      "unresolved": [
+        "Direct goal, summary and mutable social input gaps; third-party/media coverage unverified."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-provenance-audit.md",
+          "sha256": "cae735cfc92b44f08fa90424678123f60df2668ced7c72e538de3af573579338"
+        }
+      ]
+    },
+    {
+      "domain": "recovery",
+      "status": "PARTIAL",
+      "criteria": [
+        "Independent fresh deletion state, complete writer reconciliation and actual fault evidence."
+      ],
+      "observed_scopes": [
+        "synthetic_sqlite"
+      ],
+      "unresolved": [
+        "Same-disk rollback and physical durability not independently verified; formal activation disabled."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-long-run-protocol.md",
+          "sha256": "5578a5e5e3772ca43f4a5ba4ca25e03d26261d2bef854e0861c1e4d2fe2fad78"
+        }
+      ]
+    },
+    {
+      "domain": "windows",
+      "status": "NOT_RUN",
+      "criteria": [
+        "Real Windows runner evidence followed by target Windows 10/11 validation."
+      ],
+      "observed_scopes": [
+        "linux_synthetic",
+        "static_source_audit"
+      ],
+      "unresolved": [
+        "Manual workflow not dispatched; actual Windows unverified."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-windows-portable.md",
+          "sha256": "4445194310e124a127a15c22c8573560cf9fc21f2094f53b5117d91148379534"
+        }
+      ]
+    },
+    {
+      "domain": "portable",
+      "status": "NOT_VERIFIED",
+      "criteria": [
+        "Authorized physical SSD on target host, filesystems, removal, power-loss and migration evidence."
+      ],
+      "observed_scopes": [
+        "linux_synthetic"
+      ],
+      "unresolved": [
+        "No physical SSD tests or trusted cross-rollback-domain freshness."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-windows-portable.md",
+          "sha256": "4445194310e124a127a15c22c8573560cf9fc21f2094f53b5117d91148379534"
+        }
+      ]
+    },
+    {
+      "domain": "architecture",
+      "status": "PARTIAL",
+      "criteria": [
+        "Stable port, trusted host bridge, verified identity/routes and independently verified replacement-driver capabilities."
+      ],
+      "observed_scopes": [
+        "static_source_audit",
+        "synthetic_framework"
+      ],
+      "unresolved": [
+        "T1-C/D/E and real replacement driver not implemented or verified."
+      ],
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-transport-review.md",
+          "sha256": "1e442bfedef5b4dcfd5ad2d16d3529b3202c88e74e2d3339f255d353a6a4fa44"
+        }
+      ]
+    }
+  ]
+}

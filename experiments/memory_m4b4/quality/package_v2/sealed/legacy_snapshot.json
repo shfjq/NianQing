@@ -1,0 +1,11 @@
+{
+  "files": {
+    "docs/memory-v2/baselines/M4-B2-quality.json": "43a5a249cb37248958b73b6b1e9f219e9e4d10362898d4a34be4e1f6f17c9ea5",
+    "docs/memory-v2/baselines/M4-B3-m3-quality.json": "845b87dde7471fa410810fc0955044dd5d5b50b2be6f1cee0ee82bdec0b1bc2e",
+    "experiments/memory_m4b2/quality_gold.json": "0038c5196fa1f9b18716e45a78b066091b80fa04fab3402d0f6c6ce86dd5eaaa",
+    "tests/fixtures/memory_candidates_gold.json": "ece49f01c71e308536832e12912fd6a68797aa91338e6603b148243446959aff",
+    "tests/fixtures/memory_context_gold.json": "929d7784c7f5cd3de08dcb6b823ad120b823627f5b18361ad8cfec6c0bb63974",
+    "tests/fixtures/memory_ranking_gold.json": "04bebf1c38ac391153331a7202b4dbfc0ebf6ad879c139d5dddbe962cad24daf"
+  },
+  "policy": "Read only original files; no relabelling, new policy or holdout tuning"
+}

@@ -1,0 +1,19 @@
+{
+  "producer_ref": "22a82cf",
+  "purpose": "Original unformatted producer bytes retained as text; no reviewer payload or old observation changes",
+  "sources": {
+    "experiments/memory_m4b4/quality/lab.py": {
+      "sha256": "1d7eb60be4a2f2fea6deee846996058897e44207cde00693c9d9f554975b1b5d",
+      "snapshot": "experiments/memory_m4b4/quality/producers/v1/lab.py.txt"
+    },
+    "experiments/memory_m4b4/quality/scenarios.py": {
+      "sha256": "5a253b986c0ba619f18b48454453978d3f99700ed79c4d4d6d58101c5578f5f8",
+      "snapshot": "experiments/memory_m4b4/quality/producers/v1/scenarios.py.txt"
+    },
+    "tests/test_m4b4_quality.py": {
+      "sha256": "660a6c0aa45e8db74b14490bc6cca9c15abfc7a39a891ec41021b01896e63adc",
+      "snapshot": "experiments/memory_m4b4/quality/producers/v1/test_m4b4_quality.py.txt"
+    }
+  },
+  "v1_seal": "fa5b533cef8fb74f457a8e4e72d9834c869cf98febfd5deabee9acee39facbd1"
+}

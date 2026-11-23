@@ -1,5 +1,21 @@
 # 念晴开发进度
 
+2026-11-23（Asia/Shanghai）本轮 **M4-B4：生产环境资格评估与长期运行验证**，起始本地/远端`beb0f61`已核验且工作区干净。业务仍 **v0.6.0a37 / Schema9**。五组只新增隔离实验、合成数据、评估工具、测试、文档和手动Windows CI；不改生产代码/配置/SQL/迁移/QQ/冻结检查点协议。可恢复检查点`22a82cf`已保存；原2345本地通过及用户报告Run #52的2344通过/1跳过均为历史结果，不能冒充本轮回归或独立CI核验。
+
+## 当前交付：M4-B4资格评估，M4-C仍NOT_QUALIFIED
+
+[总体准入矩阵与十九项索引](docs/memory-v2/M4-B4-assessment.md)、[混合规模性能](docs/memory-v2/M4-B4-performance.md)、[人工质量与封存包](docs/memory-v2/M4-B4-quality.md)、[真实模型三臂准备](docs/memory-v2/M4-B4-model-understanding.md)、[来源/删除全入口审计](docs/memory-v2/M4-B4-provenance-audit.md)、[Windows/SSD风险](docs/memory-v2/M4-B4-windows-portable.md)、[接入可替换性](docs/memory-v2/M4-B4-transport-review.md)及[真实长期验证协议](docs/memory-v2/M4-B4-long-run-protocol.md)保留证据与未验证边界。
+
+- A沿原业务API生成混合模板，再显式fixture图扩展至1k/10k/100k/500k/1M；不是百万次独立真实互动。原SQL/权限/必要结果/750ms预算不变，超时、拒绝、缺失结果和未执行分别计数，删失组不输出伪p95。
+- B提供36题、75原始证据、72匿名候选的开发/验证/保留组离线HTML/CSV/ZIP。真人评审0，正式指标全部N/A；v1封存不改，格式修复另存v2并证明payload逐字节相同，不改黄金答案。
+- C复用原codec，12例A/B/C中5例实际packed、7例raw回退；替身只验证接口。真实模型NOT_RUN、实际Token与费用null，不以字符数或可解码冒充理解。
+- D逐函数枚举64源码文件/404入口行/707 SQL调用，静态归类遗漏0不等于运行期全覆盖。Goal确切版本门、旧summary写门、Social mutable来源三项限制已留实际DB复现；本轮未改生产，也不把限制仍存在当安全通过。
+- E保留Linux合成、Windows runner、Windows10/11实机和物理SSD四层区别。新增CI仅手动单runner；尚未执行（NOT_RUN），真实Windows/SSD未验。QQ稳定Port/桥接/驱动边界继续保留，没有身份迁移或新协议客户端。
+
+最终专项、完整回归、规模结果和Git核验见本轮总体报告与原始证据；在实际完成前不借历史数字填报。24/72小时真实连续运行尚未执行，不能用模拟年限或静态百万级替代。GitHub API受当前环境网络策略拒绝，外部CI若仍不可读将明确报告，不能声称已绿。
+
+**fusion/rank/compact/正式恢复全关闭；M4-C仍NOT_QUALIFIED。** 下一独立优先级为高风险来源writer补强授权、生产性能/持久合同评审、真人盲评及真实模型/Windows/SSD证据。无需本轮采购或开云服务。交付后停止全部Agent和后台测试，不自动进入M4-C；M3/M4后续、统一决策/人格/关系、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint2-B独立授权、Portable及安全恢复规划全部保留。以下记录保持各历史时点含义。
+
 2026-11-23（Asia/Shanghai）本轮 **M4-B3：安全闭环修复、历史验证可靠性与检索性能收尾**，起始本地/远端f98fe6e已核验。运行版本 **v0.6.0a37 / Schema9**；检查点09ae53d已保存。仅修复queued_reads与history_validation的已确认缺陷，不部署实验SQL/索引，不迁移Schema，不操作真实数据或外部QQ/模型。
 
 ## 当前交付：M4-B3及仍未通过的门

@@ -1,5 +1,11 @@
 # 念晴（NianQing）
 
+当前评估交付：**[M4-B4生产资格与长期验证](docs/memory-v2/M4-B4-assessment.md)，业务仍v0.6.0a37 / Schema9，M4-C仍NOT_QUALIFIED。** 本轮只增加隔离混合负载/性能工具、人工盲评包、真实模型评估接口、来源删除审计、Windows/SSD验证准备和测试文档；不改生产业务代码或数据库。
+
+[实验总入口](experiments/memory_m4b4/README.md)区分合成规模、真实框架、人工、模型与设备证据。真人评审0、真实模型NOT_RUN、Windows实机/物理SSD未验，24/72小时真实连续运行未执行。人工可先从[开发组离线评审ZIP](experiments/memory_m4b4/quality/release/reviewer-development.zip)开始；Agent标签不充当独立人工答案。
+
+融合、rank、compact、正式恢复继续关闭；没有真实QQ/付费API/云资源/硬件采购。最终测试、性能、远端及CI的实际核验范围见[进度](PROGRESS.md)和[总报告](docs/memory-v2/M4-B4-assessment.md)。本轮结束停止等待审阅，不自动进入M4-C。以下内容保留原历史交付语义。
+
 当前交付：**[M4-B3安全闭环与检索性能收尾](docs/memory-v2/M4-B3-results.md)，v0.6.0a37 / Schema9**。修复排队上下文精确依赖/关联清单缺口及两项独立历史验证可靠性缺陷，保留原隐私、来源和250ms等预算门；新增测试诊断及CI失败证据留存。[进度与实际测试](PROGRESS.md)区分完整回归、首轮偶发失败、原GitHub故障尚未定位和真实Actions访问阻断。
 
 最终本地普通完整回归 **2345通过、0失败/跳过**，包含299项真实AstrBot框架替身；测试宿主统一加载完成后清理循环垃圾，前三轮失败与GC证据均保留，不作生产长期运行或真实Actions已通过保证。

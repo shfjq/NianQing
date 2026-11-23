@@ -1,5 +1,19 @@
 # 需求追踪与阶段路线图
 
+2026-11-23当前 **M4-B4资格评估**：运行仍v0.6.0a37 / Schema9，起始main `beb0f61`，生产代码/配置/Schema和四个关闭边界不改。[八领域矩阵/交付索引](memory-v2/M4-B4-assessment.md)与[实验入口](../experiments/memory_m4b4/README.md)统一当前结果，原M3/M4与黄金历史保留。
+
+| M4-B4领域 | 当前资格与独立后续入口 |
+| --- | --- |
+| 混合负载性能 | 1k–1M固定语义fixture、原SQL/权限和750ms；超时/无结果不是通过，须独立评审生产优化和必要迁移 |
+| 独立质量 | 三组盲包已备、真实评审0；先开发组双评/第三人裁决，再冻结验证与保留组，不把Agent oracle当真人 |
+| 模型理解 | 同文档三臂/真实Token接口准备，真实模型NOT_RUN；需明确模型/目的地/合成语料/调用预算授权 |
+| 来源与删除 | 全源码静态枚举不等于全writer认证；目标/摘要/社会状态三项限制需独立生产修复授权 |
+| Windows与Portable | Linux合成检查、手动runner准备；实机/物理盘/真实断电未验，先用无私人数据的授权环境 |
+| 长期与恢复 | 24/72小时协议未执行；正式恢复关闭，跨回滚域新鲜度和Trusted Checkpoint2-B继续独立授权 |
+| QQ架构 | 稳定Port/受信桥接/OneBot驱动保留；不迁移身份，不继续T1-C/D/E开发 |
+
+**M4-C仍NOT_QUALIFIED，不自动开始。** 当前无需购买硬件或开通云服务。后续按风险先writer，再性能/持久合同评审，并行人工/模型/设备证据；全部Agent交付后停止。M3后续、M4、统一决策中枢、人格成长、关系网络、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint和SSD Portable规划完整保留。下列路线图按原时点阅读。
+
 2026-11-23当前M4-B3增量：运行 **v0.6.0a37 / Schema9**。[队列清单闭环](memory-v2/M4-B3-queued-safety.md)、[历史可靠性与CI边界](memory-v2/M4-B3-history-reliability.md)、[性能/迁移风险](memory-v2/M4-B3-performance-migration.md)、[最小生产契约](memory-v2/M4-B3-maintenance-contract.md)、[M3质量复核](memory-v2/M4-B3-quality-gates.md)和[实际测试](../PROGRESS.md)交付，原阶段与黄金答案不覆盖。
 
 | M4-B3项目 | 当前状态及后续门 |
