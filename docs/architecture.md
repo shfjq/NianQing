@@ -1,5 +1,11 @@
 # 念晴架构与边界
 
+2026-11-23 [M4-B6 来源治理](memory-v2/M4-B6-source-governance.md)，运行 **v0.6.0a39 / Schema9**，无迁移。`dialogue_origin`在原回复事务登记正文和实际读取hash；`consent_sources`以原origin、D2及准确版本证明新双方明确同意，旧unknown不补证。辅助、历史、queue和删除闭包共享原依据；同意/结束推进epoch而不全清dialogue，原同意控制历史作为不授权限的metadata保留。
+
+`planning_sources`在原任务payload绑定完整公开投影与额外目标/完成活动/触发来源；执行不重新发现新背景，原节点与人格控制/子目标域在实际写事务核验。`PersonaService.project_in_connection`只抽取原同一投影逻辑，无第二人格状态。`source_governance`只提供受信原场景诊断和unknown管理视图标记，不注册模型权限或追认过去。共用隐私apply清新证明；在线pending和隔离inspect独立拒绝残留，未知旧事件范围保持未验证。原SQLite/AstrBot/QQ可替换边界、Schema9和冻结检查点协议保留；四项生产开关仍关闭，M4-C仍NOT_QUALIFIED。以下内容保持历史语义。
+
+`activity_execution_v1`还在原生接受事务绑定内部event与原任务/payload，供D2追踪失败/取消前已发生的目标控制效果；它不证明活动完成或认知真实。目标当前读取拒绝原生缺证，不凭旧trigger/邻近事件补绑定；隐私删除及隔离对账检查该证明残留。完整M4操作CAS和整项COMMITTED事务仍未实施。
+
 2026-11-23 [M4-B5 来源 Writer 修复](memory-v2/M4-B5-writer-fixes.md)，运行 **v0.6.0a38 / Schema9**。`writer_sources` 复用原 `persona_sources/_Read/RecallView`，在既有 audit 保存与目标历史/社会贡献同事务的确切输入凭证，不是新权限引擎或第二套关系状态。目标当前行与最后实际历史共同核验；社会投影绑定原贡献版本；摘要先核完整输入，再以版本合同去重，并在提交前核验输出和来源。
 
 合法旧独立陈述仅能通过原 C2 规则保留相同认知，不用后来来源补签；隐私删除清理凭证/派生，独立真实控制效果只允许沿原凭证脱敏。未知旧目标和贡献不回填，保留原行但不参与可信当前执行/投影。重启暂停和辅助上下文遵守同一来源合同，D2 历史/queued format2 仍执行实时重核。无 Schema 迁移、新索引或 QQ/检查点协议改动；四项生产开关仍关闭，M4-C 仍 NOT_QUALIFIED。下列架构描述按历史时点保留。

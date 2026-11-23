@@ -89,6 +89,17 @@
 
 全部使用合成数据库、本地Provider/平台替身、真实固定版本AstrBot框架和隔离备份。真实用户数据、真实QQ、付费模型、云资源和硬件操作均为0。环境为Python3.12.16 / SQLite3.46.1 / AstrBot4.29.4。最终数量、命令、冻结哈希和开发阶段失败记录见本轮baselines与PROGRESS；专项不重复加到完整数量。
 
+在仓库根目录复现新增测试及完整回归：
+
+```bash
+uv run --frozen --extra integration pytest -q tests/test_m4b6_*.py tests/integration/test_m4b6_safety_astrbot.py
+uv run --frozen --extra integration pytest -q --junitxml=test-results/full.xml
+uv run --frozen --extra integration ruff check .
+uv run --frozen --extra integration ruff format --check .
+```
+
+最终安全/兼容专项 **503 passed，0 failed/0 skipped，83.46秒**；最终普通完整回归 **2576 passed，0 failed/0 skipped，596.86秒**，其中 **304项真实AstrBot框架配替身、2272项本地检查**。本轮新增 **90项**已包含，不与专项或旧完整重复累加。194份源码及874份受保护文件前后哈希一致，Ruff/241份Python格式、锁文件和链接通过；人格投影原逻辑抽取的AST相同。只有原audioop警告。机器记录见 [verification.json](baselines/M4-B6/verification.json)，当前终验使用 [full.xml](baselines/M4-B6/full.xml)，第一次2565通过记录另存为 `full-before-execution-binding`，不能代替当前结果。GitHub Actions接口仍Forbidden，实际新CI结论未能独立核验；最终Git同步以交付核验为准。
+
 旧测试fixture从手工dialogue升级为真实新回复writer和实际读取捕获；原两条“同意后清空历史”断言改为原历史保留、旧epoch和旧special仍被拒绝。原raw unknown active行不再让所有普通上下文都失败，而是明确不注入特殊关系、不生成证明、保留原行。没有修改黄金答案，没有放宽来源或时间预算。失败日志保存，不以反复重跑替代定位。
 
 新增接受来源后的兼容检查中，两条原同日测试恰逢上海午夜：23:59的旧日模型预算为2，00:01的新日模型预算为1；另一测试的两条due分别在23日和24日，原去重键依法不同。SQLite原始证据见本轮 `midnight-evidence.json`。仅这两条无情绪断言的同日场景改用次日本地中午的模拟时钟，未修改全局Runtime或生产时钟/限额/去重规则；增加两条明确午夜反例验证实际跨日行为。原预期与黄金答案保留。

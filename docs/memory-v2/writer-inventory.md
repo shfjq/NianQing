@@ -1,5 +1,11 @@
 # Memory V2 M1-A：现有记忆写入入口登记
 
+2026-11-23 [M4-B6 来源补强](M4-B6-source-governance.md)，v0.6.0a39 / Schema9。`MemoryStore._commit_turn`同事务新增`dialogue_origin_v1`原文/读取hash；同意控制writer新增`consent_sources_v1`准确D2/版本/上游依据，覆盖/结束保留`consent_state_history_v1`非授权历史。`source_review_v1`只是原场景管理标记，不是事实writer或权限。旧未知不补签，原ID/合法历史保留。
+
+活动既有payload增加`_planning_inputs_v1`，完整额外实际输入进入旧queued refs和D2闭包；执行只读原节点，实际写事务复核人格/子目标域，不重放状态。在线/隔离共用apply清origin/consent，postcondition和inspect拒绝已知残留；旧无准确event范围仍未验证。全套结果见本轮报告和PROGRESS；没有新增Schema/索引、M4维护CAS或QQ writer。未覆盖第三方、媒体/离线/物理残留和全局共享人格语义继续列为风险。以下登记按原历史阶段阅读。
+
+原生`ActivityEngine._event`同事务增加`activity_execution_v1`（任务/内部event/人物/场景/准确payload承诺）；`dependency_impact`只把它作为accepted控制效果来源，不作为`activity.complete`成功或新记忆事实writer。已失败但真实写过目标的活动也参与已知删除闭包；GoalService当前门拒绝缺证，旧数据不猜映射，恢复检查拒绝残留。专项503、最终完整2576通过，详见本轮报告，不与首次2565通过记录混用。
+
 2026-11-23 [M4-B5 高风险 Writer 修复](M4-B5-writer-fixes.md)：v0.6.0a38 / Schema9，无迁移。新增来源凭证类别 `goal_sources_v1` / `social_sources_v1` 存既有 audit，与目标实际历史/贡献同事务提交；每项冻结人物、场景、memory/revision/source/basis 和完整目标 hash，不存来源正文。`GoalService.create/revise/transition/get/list`、父链/重启/辅助和 `SocialService.apply/_events` 消费同一原证据验证；summary 在写前及提交前核验完整来源，以确切版本合同去重。隐私闭包/自然退休在删除相关行前清新凭证；原 D2/queued 安全门保留。
 
 没有证据的旧目标/贡献保持 unknown 和原历史，不按当前 head 回填。`relationship_consents`、未声明 planner/reason 输入、第三方/媒体/离线数据仍不是全覆盖；原 M4-B4 静态清单保持原基线，不能将本轮三个入口修复称所有 writer 已认证。详见新报告的覆盖矩阵与升级影响。以下登记均按原历史时点解释。

@@ -1,0 +1,291 @@
+{
+  "baseline": "7318bb34014d3aa269e3adfaf6fb6919d6b0b342",
+  "source_checkpoint": "c59f13862579468a775568a4756e8cbc7941914a",
+  "business_version": "v0.6.0a39",
+  "schema": 9,
+  "schema_migration": false,
+  "full": {
+    "tests": 2576,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 596.788,
+    "framework": 304,
+    "new": 90,
+    "stdout_seconds": 596.86,
+    "local": 2272
+  },
+  "targeted": {
+    "tests": 503,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 83.433,
+    "framework": 3,
+    "new": 90
+  },
+  "before_fix": {
+    "tests": 6,
+    "failed": 6,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2.01,
+    "framework": 0,
+    "new": 6,
+    "meaning": "six safety assertions fail on isolated unchanged baseline; not safety acceptance"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "astrbot": "4.29.4",
+    "ruff": "0.15.22"
+  },
+  "checks": {
+    "source_count": 194,
+    "protected_count": 874,
+    "all_hashes_match": true,
+    "persona_authority_ast_unchanged": true,
+    "ruff": "PASS",
+    "format": "PASS",
+    "python_files_formatted": 241,
+    "lock_version": "PASS",
+    "links_missing": [],
+    "source_changes_during_final_tests": ""
+  },
+  "production_switches": {
+    "fusion": false,
+    "rank": false,
+    "compact": false,
+    "formal_recovery": false
+  },
+  "M4-C": "NOT_QUALIFIED",
+  "external_validation": {
+    "QQ": "NOT_RUN",
+    "paid_model": "NOT_RUN",
+    "Windows_SSD": "NOT_RUN",
+    "cloud_resources_created": 0,
+    "GitHub_Actions": "NOT_VERIFIED; API Forbidden, baseline #54 only user-reported"
+  },
+  "limitations": [
+    "legacy controls are not retroactively certified",
+    "review archive is not M4 archive",
+    "all writers and global shared persona semantics not fully governed",
+    "no complete M4 operation CAS or independent freshness root",
+    "no new scale-performance or model-understanding qualification"
+  ],
+  "artifacts": {
+    "before-isolated.xml": {
+      "bytes": 7196,
+      "sha256": "94282ae0a4c864c509e5fac0493bf43f34afad7144178d5e3964fac83a1f4995"
+    },
+    "checkpoint.json": {
+      "bytes": 7213,
+      "sha256": "594217b82593767aa1f55c843789bfd53ada707b4b2c65c806bc0f612bb12c23"
+    },
+    "ci-observation.json": {
+      "bytes": 643,
+      "sha256": "2cc64a69257cdc1848c2419fe35f271c733ca378f54ab8668fa8ad2953d1973d"
+    },
+    "execution-binding-checkpoint.json": {
+      "bytes": 561,
+      "sha256": "271dcbff3d94b036416d552eaa33d5a85087c06a6071bc9615d569a341971971"
+    },
+    "failed-activity-probe.json": {
+      "bytes": 530,
+      "sha256": "8aab6f05e059abf938c046b6c212011a2dddd4efe6277d884cb1c955eb511626"
+    },
+    "failed-activity-probe.py.txt": {
+      "bytes": 3129,
+      "sha256": "db1844c2e1ac11c547102d5d7aac9dafdb776e3485d174aa3514591069389a68"
+    },
+    "full-before-execution-binding.stdout.txt": {
+      "bytes": 3391,
+      "sha256": "f1c8dace69ccbedee8b4e053b909af8de7628c7169b21520c71f8bcca68fb216"
+    },
+    "full-before-execution-binding.xml": {
+      "bytes": 371766,
+      "sha256": "2221954db0094a4c85bec30a2fd448f392e00898de5e7ab81a4e7da1ceffb258"
+    },
+    "full.stdout.txt": {
+      "bytes": 3391,
+      "sha256": "968d9c8deb349564ff10ca9a80d5ecd79582d5253634d17bae17f4b16ed8c52b"
+    },
+    "full.xml": {
+      "bytes": 373415,
+      "sha256": "ce13ceba2675edd4ee27f52d0b78e59bcd213b5f5a36b3aa61943bd92d6a1931"
+    },
+    "m4b6-accepted-integrated-first.txt": {
+      "bytes": 4686,
+      "sha256": "efa067c970008165119bb4fc9050a7527359de2ee4ac97254c7c09670e14c5cf"
+    },
+    "m4b6-accepted-integrated-second.txt": {
+      "bytes": 100,
+      "sha256": "24157d29094e4a2db0fc26b47d3219d89a8635c01029070ca701b9e32fc174b7"
+    },
+    "m4b6-accepted-integrated-third.txt": {
+      "bytes": 191,
+      "sha256": "98b82d59bd139bb8e7bc79d9110f228601f60131772adba18791ee34fdb3fec3"
+    },
+    "m4b6-before-isolated.txt": {
+      "bytes": 6185,
+      "sha256": "573751b0b781cab3c515ca482dd8b15b057daac407fd973fa8ef07ec55343a41"
+    },
+    "m4b6-consent-before.txt": {
+      "bytes": 3654,
+      "sha256": "b347925e9ad2e33f1c020e94919f5e427e3841224fc2ab1c8d62600b255d27f6"
+    },
+    "m4b6-consent-compatibility.txt": {
+      "bytes": 1283,
+      "sha256": "95ddea5cb74dc8e80d44d2daf16a90f158a19324efe0836c73dd58a131466b48"
+    },
+    "m4b6-consent-final-compatibility.txt": {
+      "bytes": 3934,
+      "sha256": "fc077563bf549031ef8c2719c5ed92d62affe71788a90331849203d4dedef579"
+    },
+    "m4b6-consent-final2-compatibility.txt": {
+      "bytes": 261,
+      "sha256": "45f1a11d4f651124bb24d18b0ce9c23b58be9acbc6a5fba2e3d7d18f1d00fe2d"
+    },
+    "m4b6-consent-first.txt": {
+      "bytes": 98,
+      "sha256": "940c117caa4b2745e6d7a01702218484b90e29256db1c43700a82bbca59ec2c8"
+    },
+    "m4b6-consent-fourth.txt": {
+      "bytes": 99,
+      "sha256": "a152c0fd08a2782db5ff96901fc9beecfb216f01e7b981f057b0c09a3f700c51"
+    },
+    "m4b6-consent-second.txt": {
+      "bytes": 3610,
+      "sha256": "1b30a0afcc3cf41cb2e3974e04a997599e0c0ec8886cebdc78d8b924a352774a"
+    },
+    "m4b6-consent-third.txt": {
+      "bytes": 99,
+      "sha256": "2aaf506e40c31846958d0e08093624e6f7642f345d7c6d6666a279f0e884fea6"
+    },
+    "m4b6-framework-first.txt": {
+      "bytes": 593,
+      "sha256": "d590ccf8b2b56029f96ce8967515a03c071405f6b69590a7cc2d85afedaa51ba"
+    },
+    "m4b6-malformed-final.txt": {
+      "bytes": 1839,
+      "sha256": "b5228644f031e9e53df508e6a90172a877c6d61706816ca5293081ea3fe7586c"
+    },
+    "m4b6-malformed-final2.txt": {
+      "bytes": 98,
+      "sha256": "e6c649e59e5603dcfdc2e052cedf668eafc0625e294a29d30d2bfdf64660ab10"
+    },
+    "m4b6-planner-accepted-effect-first.txt": {
+      "bytes": 2799,
+      "sha256": "5b062bdb025d7eb2cd26df7511d5588a9365b8b0d54897115b471637f53e9b91"
+    },
+    "m4b6-planner-accepted-effect-second.txt": {
+      "bytes": 100,
+      "sha256": "6373cadc94e06a550d028e7e9e311a621075a24f1873858908705737ea7f3804"
+    },
+    "m4b6-planner-before.txt": {
+      "bytes": 2745,
+      "sha256": "d80abc5b41ebab723424a02badace60491423924587f9887dee458c828ffe4db"
+    },
+    "m4b6-planner-eighth.txt": {
+      "bytes": 181,
+      "sha256": "edd501b3eaa0d4c354d5f0ce8ce3f09c5476d49266c72dc821f38d9a1087ff68"
+    },
+    "m4b6-planner-fifth.txt": {
+      "bytes": 82740,
+      "sha256": "cdb1883de77bef3cf620227a080ba74e92ce7bf23a23acf79809edb45277e4f1"
+    },
+    "m4b6-planner-first.txt": {
+      "bytes": 180,
+      "sha256": "bb93bbeed9c12e74327669bd6f706db6c09249372ac7d0a5a6c067d296f96fc7"
+    },
+    "m4b6-planner-fourth.txt": {
+      "bytes": 82740,
+      "sha256": "07b8245d3bdaae70ed6f3566e3e1adbb8be2f76b4b91759cfd8babb9accfe85f"
+    },
+    "m4b6-planner-second.txt": {
+      "bytes": 99,
+      "sha256": "2ad1be28cd4c7276610322b46a45861637738333847259c6cb676daa20f58095"
+    },
+    "m4b6-planner-seventh.txt": {
+      "bytes": 3063,
+      "sha256": "4a59660ca629d6122620e06471e7c476b119b25ab508948c4c11bb116dda5522"
+    },
+    "m4b6-planner-sixth.txt": {
+      "bytes": 85451,
+      "sha256": "d570b2f57e4e3cb9ee2ac4414d79248cfd90cd5f7b505d78143a5533d56d4d54"
+    },
+    "m4b6-planner-third.txt": {
+      "bytes": 180,
+      "sha256": "3bff986fd87e1adb27fa9f0fcc2d89d8f109e0a5da564a9783a3a178c1431f1a"
+    },
+    "m4b6-residuals-first.txt": {
+      "bytes": 99,
+      "sha256": "e523e9d38baadd689bc5b6667cd569d87797a995d99799294c5b9d3d857ef964"
+    },
+    "m4b6-root-compat.txt": {
+      "bytes": 1382,
+      "sha256": "337b0ce730c4b3079a988eb549c3dba9c83791c14c346745ecfe7bd550e95d80"
+    },
+    "m4b6-root-first.txt": {
+      "bytes": 179,
+      "sha256": "9ba7536449ba1039300cee4d04aa827513ca31afa5ef37c7ac2fcfe88359fa2e"
+    },
+    "m4b6-root-second.txt": {
+      "bytes": 2902,
+      "sha256": "1c03af6a2bbc85254e205cde4b42516fc6336e6456f27fd3ef82b979c80dfadd"
+    },
+    "m4b6-root-third.txt": {
+      "bytes": 99,
+      "sha256": "0154767ea051c6b77d753a6178e3801ad84c7bd0bc6cdcef05a26edddbbb60f8"
+    },
+    "midnight-evidence.json": {
+      "bytes": 7886,
+      "sha256": "9563803784e56b5fd452b5afeec11f53347ee4ca7b51d31ab208c7e66104494a"
+    },
+    "preflight-initial.json": {
+      "bytes": 144030,
+      "sha256": "43abf5be9ca893c1f445acf99f5c087bce95493aa0dbd7ae8b631dc1ea3b949b"
+    },
+    "preflight.json": {
+      "bytes": 145224,
+      "sha256": "0ed509a39af98532365c2b5938e941537aef53d20498b55790c293213dfa0f48"
+    },
+    "targeted-before-execution-binding.stdout.txt": {
+      "bytes": 1076,
+      "sha256": "5a5737500ead68d74ad25442cc7e7bec5c86ec30c7b693a0d76b2ece4618ff4b"
+    },
+    "targeted-before-execution-binding.xml": {
+      "bytes": 66548,
+      "sha256": "3523d39739e1c754170bcb8c4566f874c3047123f0953746220f98cc45519e05"
+    },
+    "targeted-final.stdout.txt": {
+      "bytes": 1086,
+      "sha256": "fff1d8dad932a7a9055783f8eff2335d2584e14a77c3d4c98a6f4e964abedbd5"
+    },
+    "targeted-final.xml": {
+      "bytes": 72322,
+      "sha256": "112f0ce756b510b8dfa22461aa2104a1cd6c57055d8b0d715f64388cda4381cf"
+    },
+    "targeted.stdout.txt": {
+      "bytes": 1076,
+      "sha256": "403b1a5c12cd40204d8b73f748510363de6bd8761b12a9736823d76771333148"
+    },
+    "targeted.xml": {
+      "bytes": 66408,
+      "sha256": "931dc8f0f7abf11b72eec2f10934327948a8c5c4e1f71de92b41a98c0140c86f"
+    }
+  },
+  "commands": {
+    "full": "uv run --frozen --no-sync --extra integration pytest -q --junitxml=docs/memory-v2/baselines/M4-B6/full.xml",
+    "ruff": "uv run --frozen --no-sync --extra integration ruff check .",
+    "format": "uv run --frozen --no-sync --extra integration ruff format --check .",
+    "before_fix": "isolated git archive 7318bb3; six explicit safety nodes; no workspace reset"
+  },
+  "initial_full_superseded": {
+    "passed": 2565,
+    "failed": 0,
+    "skipped": 0,
+    "not_final_acceptance": true,
+    "reason": "subsequent independent failed-activity probe exposed an untested accepted-control dependency gap; fixed and all tests rerun"
+  }
+}
