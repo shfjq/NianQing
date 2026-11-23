@@ -1,0 +1,21 @@
+{
+  "experiments/memory_m4b4/model_eval/__main__.py": "836096935f894389bb52a55a006c53f47e1f3473504ba30aa1e115f19558f58f",
+  "experiments/memory_m4b4/model_eval/corpus.py": "d216d34d5216b4437ec00ca76141fb4169476bddb6b98eec76904778a9eda195",
+  "experiments/memory_m4b4/model_eval/harness.py": "d7f728d31f6e34084c4df9498fa0552d97498bf9329e90151282fb3341c9fd22",
+  "experiments/memory_m4b4/performance/benchmark.py": "ba95a1a110cfb61a13f5e468ac34c28a340692449fbec696026f0b846b876b95",
+  "experiments/memory_m4b4/performance/graph.py": "ddd883dc4fae2743cb47460787c6be91465f8628541196e7f369ca8bd54c3573",
+  "experiments/memory_m4b4/performance/mixed.py": "ed0d1f103c1d08cf6760baad60528ca76a1c74958848035f821fbc44182ed25c",
+  "experiments/memory_m4b4/portable/probe.py": "b858075ebbbcd254532ed66d888c69fca5101251b312c08e79bd369cc316c561",
+  "experiments/memory_m4b4/provenance/catalog.py": "a66f53c5b1eaa4d98e30c9f2013f2d8d3dc05934f6e0b62379b3083c93ca15b4",
+  "experiments/memory_m4b4/provenance/limitations.py": "a48d2c1a84494b2d03fd533197e2682aaf00140aeb71227f284a59cf382760fa",
+  "experiments/memory_m4b4/qualification.py": "102838167bdeac370103ab5691e6df63b3ac00abe8a7ab638274e0abab6d0079",
+  "experiments/memory_m4b4/quality/lab.py": "fbd13f02a45f376590f0c7e1e0f9e2572835b333667179ef25cfe372384570ee",
+  "experiments/memory_m4b4/quality/scenarios.py": "d55db303904e6b30d5b5cd0c455ea422966a3a358eee510f48c24451962eadcb",
+  "tests/test_m4b4_model_eval.py": "1bdee9ecd023089ae7c8a7dddf23e2998d008468c23ac39b8d4e5355bf0e26bf",
+  "tests/test_m4b4_performance.py": "85732e6c2b1bf85b9b8d8f96072d42b2f530db19092498f87cbaf95209012396",
+  "tests/test_m4b4_portable.py": "4293c92ea3ce0712e3acada48ba1a435f5497f54e2d469ba930b80f46e1dbc33",
+  "tests/test_m4b4_provenance.py": "aaefca75ccfc69903a3d05ee5748fd1b8fd21c64c98ec0833a3347c49d61c0d3",
+  "tests/test_m4b4_qualification.py": "e4c2d2b2c47bd20476e47b101bbcddd99241715bf0fbd99fbf0220314f9cb883",
+  "tests/test_m4b4_quality.py": "3205c694faecc2cd022d95c88cc0b6d0c9f549ffce6b9cbfbec0f95985440986",
+  ".github/workflows/m4b4-windows.yml": "f67357065e963db92d13f1bd379a302df9c7e0d213036976e1452ff3328ec222"
+}

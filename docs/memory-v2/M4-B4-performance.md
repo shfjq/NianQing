@@ -1,29 +1,151 @@
 # M4-B4：真实服务模板图的混合负载性能评估
 
-基线 `beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e`，业务 v0.6.0a37 / Schema9。此轮仅新建实验、测试和本报告；`nianqing/`、`main.py`、生产配置、依赖、迁移、旧黄金与原报告保持原样。未使用真实用户数据、QQ、付费 API、云资源或采购。原生产 SQL 为唯一计时对象，没有部署实验优化。
+基线 `beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e`，业务 v0.6.0a37 / Schema9。此轮仅新建实验、测试和本报告；`nianqing/`、`main.py`、生产配置、依赖、迁移、旧黄金与原报告保持原样。仅在授权workspace运行，未使用真实用户数据、QQ或付费 API，未开通云服务或采购。原生产 SQL 为唯一计时对象，没有部署实验优化。
 
 ## 负载与合成资格边界
 
-[实验说明和运行命令](../../experiments/memory_m4b4/performance/README.md)完整说明数据生成、冷热、超时、资源指标的含义。固定 seed20261123，复用 M4-B 原 `corpus`、真实 Schema9 触发器与捕获 API；1k 模板通过真实 MemoryStore 服务构造15束复杂业务，包括私有/共享源、摘要与精确 typed 依赖、普通纠正及旧版本、源撤销/删除、C3 开始/结束/结果与85分明确纠正、实际事件成员发现和确认。发现未返回目标的情况保留，不伪造关系或改 writer 过门。
+[实验说明和运行命令](../../experiments/memory_m4b4/performance/README.md)完整说明数据生成、冷热、超时、资源指标的含义。固定 seed20261123限定语义内容/分布和克隆算法；部分原生/观察ID及真实写入时间可以变化，fingerprint用于同一轮完整性，不宣称跨轮百万行字节相等。复用 M4-B 原 `corpus`、真实 Schema9 触发器与捕获 API；1k 模板通过真实 MemoryStore 服务构造15束复杂业务，包括私有/共享源、摘要与精确 typed 依赖、普通纠正及旧版本、源撤销/删除、C3 开始/结束/结果与85分明确纠正、实际事件成员发现和确认。发现未返回目标的情况保留，不伪造关系或改 writer 过门。
 
 大尺度采用明确的 **fixture_bulk 图快照扩展**：固定人物与固定多群，不随块增加 owner 稀释宽查询。完整映射 current/旧 revision、provenance、来源事件、typed 关系、来源依赖、C3 audit 步骤回执与实际历史读取登记；替换 JSON 内 ID，重算 hashed key、变化内容的 FTS tokens。除事件/摘要的专用 hash key 外，fixture key 追加块后缀，避免 UNIQUE 槽位合并。因此重复偏好/身份槽只是实验 fixture 扩展，不代表生产 writer 会保留这些独立事实，也不是100万次真实业务执行、独立现实证据或自然用户分布。隐私操作实际在模板执行，克隆的是操作后的状态，不宣称为各克隆执行了隐私日志事务。
 
-类别由原服务决定，未随机改 `primary_class` 或伪造特殊 writer；没有借未覆盖的类别声称全业务准入。metadata 顶层 `counts` 保留1k模板兼容值；实际各尺度行数统一读取 `storage.counts`。每尺度实测 owner/scope、kind、primary_class、writer/source_kind、typed relation/status、revision/status 分布保存在 metadata JSON。模板复杂图密度随规模保留，原主用户数据量随 N 增长。原块和第一/中间/最后克隆通过原 C3 三阶段/结果态、摘要/current 版本、删除缺失、异 owner 拒绝；在事务回滚内删除 provenance 应触发原 RecallView 拒绝，不能凭复制 writer 获得访问资格。专项测试另查 FK、完整性及 owner/class/writer 精确倍增。
+类别由原服务决定，未随机改 `primary_class` 或伪造特殊 writer；没有借未覆盖的类别声称全业务准入。metadata 顶层 `counts` 保留1k模板兼容值；实际各尺度行数统一读取 `storage.counts`。完成建库验证的尺度，其实测 owner/scope、kind、primary_class、writer/source_kind、typed relation/status、revision/status 分布保存在 metadata JSON；未完成项保持未验证。模板复杂图密度随规模保留，原主用户数据量随 N 增长。已完成验证的尺度对原块和第一/中间/最后克隆执行原 C3 三阶段/结果态、摘要/current 版本、删除缺失、异 owner 拒绝检查；各项是否可用/拒绝/未验证在结果分列。在事务回滚内删除 provenance 应触发原 RecallView 拒绝，不能凭复制 writer 获得访问资格。专项测试另查 FK、完整性及 owner/class/writer 精确倍增。
 
 ## 测量与判定方法
 
-正式环境 Python3.12.16 / SQLite3.46.1，`uv run --frozen --no-sync --extra integration`，4核 cgroup 配额、32GiB 内存。正式计时独占与根完整 suite 协调的 quiet window；校准单列且不作为正式结果。每个规模1k/10k/100k/500k/1M都尝试实际落盘构建与原路径读取，不按比例虚构耗时/容量。
+正式环境 Python3.12.16 / SQLite3.46.1，`uv run --frozen --no-sync --extra integration`，4核 cgroup 配额、32GiB 内存。正式计时独占与根完整 suite 协调的 quiet window；校准单列且不作为正式结果。对1k/10k/100k/500k/1M分别实际尝试落盘建库，完成建库验证后才执行原路径读取；受截止阻断的读取标NOT_RUN，不按比例虚构耗时/容量。
 
-十类业务用十一条请求覆盖：原四问（宽主题、咖啡槽、固定 sparse token、明确无命中），另加原owner/private精确稀疏命中nqscale000102；以及显式candidates(person_id)人物、历史、群共享、实际 C3 进展、typed 事件、typed 时间。文字入口与真实结构化 API 分开记录，不把原 prepare 说成完整 C3 语义执行。必要结果不缩水：旧sparse100是原corpus中other actor的已知空负控制，新增sparse102逐结果核对原句/key/owner/scope。宽问等需非空，history 需保留原八条合法消息，C3 需三阶段与 result_reported；typed API `budget_exhausted`、安全拒绝、必要项缺失都是不可用，不算快空集成功。
+十类业务用十一条请求覆盖：原四问（宽主题、咖啡槽、固定 sparse token、明确无命中），另加原owner/private精确稀疏命中nqscale000102；以及显式candidates(person_id)人物、历史、群共享、实际 C3 进展、typed 事件、typed 时间。文字入口与真实结构化 API 分开记录，不把原 prepare 说成完整 C3 语义执行。必要结果不缩水：原corpus的number100行生成的是other actor文本nqforeign100，旧nqscale000100字面词因此实际无命中，作为已知空负控制；新增sparse102逐结果核对原句/key/owner/scope。宽问等需非空，history 需保留原八条合法消息，C3 需三阶段与 result_reported；typed API `budget_exhausted`、安全拒绝、必要项缺失都是不可用，不算快空集成功。
 
 预先声明每类3次，独立进程内标记 process_first / 后续 warm；各操作30秒保护性截止，四并发整组120秒，建库1200秒。planned/started/completed/censored/failed/not_run逐组守恒，首个超时后未执行的重复不会算已采完；并发每次完成单独保存，整组截止不冒充各单项时长下界。尚未写request started checkpoint的启动失败归为外操作，query样本不伪造。截止包括额外 final check，右删失下界属于整操作，不自动断言 prepare 本身≥30秒。中断保留已完成记录、最后 checkpoint、资源观察和日志；有右删失的组不报精确 p50/p95/p99。无删失时采用 nearest-rank，3样本 p95/p99等于样本最大值，不能精确估计人群尾部。750ms观察定义保持；所有必要请求可用、最终门通过、每case及原四问均满足才可能宣称局部观察达标；此轮不授予生产资格。
 
-p50/p95/p99记录公开 prepare/真实 typed API 包含时间；prepare 自身的 `context_valid` 保留，实验追加最终复核时长另列。完成样本 CPU 为进程 user/system 增量（含工作线程、排除导入）；删失资源包含启动及同worker前序完成重复，不能与逐次CPU相加当互斥总量，RSS为Linux进程累计峰值而非精确私有增量。容量来自 `dbstat` 各表/index allocated 与 payload 字节、checkpoint 后 DB/WAL；FTS与索引集合不能相加冒充互斥容量。原始SQL/回调相互包含，没有编造算子 CPU 分解。
+p50/p95/p99记录公开 prepare/真实 typed API 包含时间；prepare 自身的 `context_valid` 保留，实验追加最终复核时长另列。完成样本 CPU 为进程 user/system 增量（含工作线程、排除导入；并发每行进程区间相互重叠，不能加总当独占CPU）；删失资源包含启动及同worker前序完成重复，不能与逐次CPU相加当互斥总量，RSS为Linux进程累计峰值而非精确私有增量。容量来自 `dbstat` 各表/index allocated 与 payload 字节、checkpoint 后 DB/WAL；FTS与索引集合不能相加冒充互斥容量。原始SQL/回调相互包含，没有编造算子 CPU 分解。
 
-另测四并发原宽问的同owner竞争组与不同用户组（固定主owner+actor1/2/3），显式传入身份和原scope，每行记录所有权/最终门。它们是MemoryStore API并发；ChatService同owner队列会串行，未把它称为完整消息并发。以及50ms `BEGIN IMMEDIATE` 写事务中的读、原 FTS UPDATE/SAVEPOINT 回滚，以及一致性 SQLite backup 上原 `capture_reads`/`commit_turn` 真实业务写入。复制成本与实际提交时长分列，原被测数据的读取前后指纹应保持。文件级 `POSIX_FADV_DONTNEED` 仅是建议，不能证明物理冷缓存；**Windows、物理SSD、全机缓存驱逐、长期流量与真实断电均未验证**。
+另测四并发原宽问的同owner竞争组与不同用户组（固定主owner+actor1/2/3），显式传入身份和原scope，完成行记录所有权/最终门、删失行保持未知。它们是MemoryStore API并发；ChatService同owner队列会串行，未把它称为完整消息并发。以及50ms `BEGIN IMMEDIATE` 写事务中的读、原 FTS UPDATE/SAVEPOINT 回滚，以及一致性 SQLite backup 上原 `capture_reads`/`commit_turn` 真实新增事实业务写入。未测大库纠正/撤销/删除的业务写入p95；这也不是按到达率联合运行的长期混合读写消息trace。复制成本与实际提交时长分列，原被测数据的读取前后指纹应保持。文件级 `POSIX_FADV_DONTNEED` 仅是建议，不能证明物理冷缓存；**Windows、物理SSD、全机缓存驱逐、长期流量与真实断电均未验证**。
+
+业务数据 fingerprint 复用旧 `application_digest`，排除允许观察入口追加的 events/runs/audit；它不是全库字节不变、源事件表冻结或跨轮相等的证明。并发/typed入口的必要权限仍由原API逐次检查。
 
 所有原始结果 fsync 后原子保存，运行前后源码 hash 核验；既有结果目录拒绝覆盖。失败、超时及较慢样本均保留。
 
+`group-shared` 原始行的 `scope` 注释在内部路由切换前记录，误留初始 private；实际 query 按冻结 case 规则调用 `metadata.ids.group`，追加 `context_valid` 使用内部实际 group scope。派生表的 `actual_scope` 来自这两项冻结规则与 metadata，不声称原始行已有准确路由字段。此注释缺陷保留披露，不覆盖 raw，也不改计时源码；其他显式并发用户行的身份/scope注释与实际参数一致。
+
+原始 `completed_with_explicit_failures` 是 runner 对已结束尺度统一写入的流程枚举，不代表该尺度每case发生失败。1k 的11条请求均按各自状态/必要结果/门检查判定，不能因这个枚举误报全部失败；下表一律从逐case及守恒计数汇总。顶层 `completed` 同样表示流程已结束，受控删失/未执行仍单列。
+
 ## 正式结果
 
-正式结果将在 quiet window 运行完成后填入；当前校准和不完整记录不能替代正式完成证据。
+**750ms整体观察门：NOT_MET；生产资格：NOT_QUALIFIED。** 1k的11条串行请求局部观察通过；10k起已有宽问超预算、必要结果不足和真实预算拒绝。五个规模均完成了实际建库、原API抽样、容量记录与既定读取尝试；原截止下的删失/未执行全部保留，未增预算或改生产。
+
+[v2正式原始结果](../../experiments/memory_m4b4/performance/results/formal-20261123-v2/results.json)保存逐次 p50/p95/p99、CPU/RSS、状态与守恒计数；源码/环境方法亦在该JSON。冻结manifest（sorted JSON）的SHA256为 `22807bd7f7e25e8d0140fb74f39bde62f997bbc4337efcf28ed09a346b515414`。
+
+### 实际构建与dbstat容量
+
+“生成”止于模板/图扩展完成；“全worker”还包含实际图门、完整性、dbstat和逻辑指纹。两者不能混称建库成本。以下字节均为实测；FTS与FTS+index是DB的包含集合，不相加。逐表/index allocated/payload字节保存在各metadata的`storage.tables_and_indexes`。
+
+| 主记忆规模 | 生成/全worker s | DB bytes | FTS bytes | FTS+原index bytes | build峰RSS MiB |
+| --- | --- | --- | --- | --- | --- |
+| 1,000 | 4.35/4.68 | 3,538,944 | 290,816 | 1,462,272 | 111.86 |
+| 10,000 | 7.96/10.37 | 32,153,600 | 2,363,392 | 12,406,784 | 132.81 |
+| 100,000 | 46.10/71.17 | 320,122,880 | 22,900,736 | 123,269,120 | 160.24 |
+| 500,000 | 290.33/493.92 | 1,605,877,760 | 114,188,288 | 621,547,520 | 174.69 |
+| 1,000,000 | 619.86/1118.57 | 3,207,561,216 | 228,098,048 | 1,238,867,968 | 186.64 |
+
+| 主记忆 | revisions | associations | source links | FTS rows |
+| --- | --- | --- | --- | --- |
+| 1,000 | 1,052 | 290 | 216 | 1,000 |
+| 10,000 | 10,520 | 2,900 | 2,160 | 10,000 |
+| 100,000 | 105,200 | 29,000 | 21,600 | 100,000 |
+| 500,000 | 526,000 | 145,000 | 108,000 | 500,000 |
+| 1,000,000 | 1,052,000 | 290,000 | 216,000 | 1,000,000 |
+
+每1k模板有15 summary、133 episodic类/867 NULL类、30 corrected旧修订与22 superseded旧修订、11条active co_occurs。其余类别没有伪造补齐，不能宣称七类全覆盖。主owner合计577/1000条，其中private487、shared12；这些固定owner的数据量随N增长。真实稀疏102每模板1条，因此1M时约1000个同词命中，属于0.1%稀疏比例，不是百万库唯一token。
+
+按模板语义重复计，1k/10k/100k/500k/1M分别为0%/90%/99%/99.8%/99.9%；这是已声明fixture图复制及key扩展，不是自然用户频率或真实writer会保留的槽位数量。JSON内ID改变不等于新增独立现实事实。
+
+### 抽样图与D2边界
+
+| 规模 | 抽样block | C3/85分/typed exact co_occurs/ACL/缺provenance反证 | D2单条历史可用/抽样数 |
+| --- | --- | --- | --- |
+| 1,000 | 0 | 所列抽样通过 | 1/1 |
+| 10,000 | 0,1,4,9 | 所列抽样通过 | 4/4 |
+| 100,000 | 0,1,49,99 | 所列抽样通过 | 0/4；拒绝项NOT_VERIFIED |
+| 500,000 | 0,1,249,499 | 所列抽样通过 | 0/4；拒绝项NOT_VERIFIED |
+| 1,000,000 | 0,1,499,999 | 所列抽样通过 | 0/4；拒绝项NOT_VERIFIED |
+
+**100k、500k、1M的四个D2抽样节点全部被原门拒绝，历史可用性保持NOT_VERIFIED。** 公开返回不能区分全部拒绝原因，不把它们一概归因为时间预算，也不把结构映射/FK通过升级成历史准入通过。
+
+### 读取、并发与写入采样
+
+下表每格依次为**p50/p95/p99 ms**，nearest-rank。`删1/未2`表示1次已启动操作右删失、后2次未执行，三个分位数均N/A；外操作下界30s，不推断纯prepare时长。`拒绝`保留真实拒绝响应的耗时，`不足`表示必要结果未达到要求；两者均不可用。未加前缀只表示该请求的必要结果和门检查满足，超过750ms仍不达观察门。两个负控制预期零命中，其正常短延迟不代表正向检索能力。
+
+| 请求/原入口 | 1k | 10k | 100k | 500k | 1M |
+| --- | --- | --- | --- | --- | --- |
+| 宽问/prepare | 173.69/271.91/271.91 | 15325.80/15504.18/15504.18 | 删1/未2 | 删1/未2 | 删1/未2 |
+| 咖啡槽/prepare | 6.79/8.14/8.14 | 52.50/80.54/80.54 | 3522.59/3670.37/3670.37 | 删1/未2 | 删1/未2 |
+| 旧sparse100负控制/prepare | 2.06/4.81/4.81 | 2.52/10.55/10.55 | 9.64/13.75/13.75 | 40.54/45.05/45.05 | 87.01/105.68/105.68 |
+| 南极空负控制/prepare | 3.07/4.72/4.72 | 3.33/6.94/6.94 | 16.88/19.78/19.78 | 75.99/87.15/87.15 | 140.68/150.94/150.94 |
+| 真实sparse102/prepare | 3.45/6.17/6.17 | 48.76/50.96/50.96 | 3700.17/3783.79/3783.79 | 删1/未2 | 删1/未2 |
+| 显式person_id/candidates | 23.74/30.39/30.39 | 拒绝 240.37/256.52/256.52 | 拒绝 260.85/262.32/262.32 | 拒绝 335.15/376.53/376.53 | 拒绝 502.01/602.21/602.21 |
+| 历史8消息/prepare | 10.42/13.83/13.83 | 不足 300.09/303.47/303.47 | 不足 4038.20/4207.09/4207.09 | 删1/未2 | 删1/未2 |
+| 群共享/prepare | 98.99/102.21/102.21 | 11386.49/11507.57/11507.57 | 删1/未2 | 删1/未2 | 删1/未2 |
+| 实际C3/episode | 38.45/42.15/42.15 | 306.14/344.50/344.50 | 3310.53/3317.26/3317.26 | 删1/未2 | 删1/未2 |
+| 显式episode_ids/candidates | 57.97/65.33/65.33 | 拒绝 229.14/252.79/252.79 | 拒绝 244.47/264.33/264.33 | 拒绝 224.17/224.48/224.48 | 拒绝 466.93/510.60/510.60 |
+| 显式时间/candidates | 47.72/53.18/53.18 | 拒绝 228.39/244.49/244.49 | 拒绝 359.95/376.40/376.40 | 拒绝 574.22/582.03/582.03 | 拒绝 634.95/667.75/667.75 |
+
+| 规模 | planned | started | completed响应 | censored | failed | not_run |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1,000 | 33 | 33 | 33 | 0 | 0 | 0 |
+| 10,000 | 33 | 33 | 33 | 0 | 0 | 0 |
+| 100,000 | 33 | 29 | 27 | 2 | 0 | 4 |
+| 500,000 | 33 | 21 | 15 | 6 | 0 | 12 |
+| 1,000,000 | 33 | 21 | 15 | 6 | 0 | 12 |
+
+“completed响应”包含真实预算拒绝；它不是可用数量。1k十一请求的三次样本均符合各自必要结果及门，10k起三类typed入口预算拒绝，历史读取不足8消息。
+
+- 1,000 history实际消息范围 8–8，要求仍为8。
+- 10,000 history实际消息范围 0–0，要求仍为8。
+- 100,000 history实际消息范围 0–0，要求仍为8。
+
+### 并发、锁、文件缓存建议与写入
+
+每格依次p50/p95/p99 ms。并发每组4次；`删4/未0`表示四请求均已启动但整组120s截止前没有完成记录，三个分位数N/A。整组下界不能转作单请求120s下界。锁读/缓存建议各1次；写入各3次。
+
+| 规模 | 同owner四并发 | 四个不同owner | 50ms写事务锁时读 | 文件缓存建议读 | 原FTS UPDATE回滚 | 实际新增业务commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1,000 | 658.01/677.62/677.62 | 501.09/534.47/534.47 | 3.73/3.73/3.73 | 170.11/170.11/170.11 | 0.36/0.63/0.63 | 6.76/10.80/10.80 |
+| 10,000 | 38320.41/38466.56/38466.56 | 29932.39/33050.72/33050.72 | 46.11/46.11/46.11 | 15614.14/15614.14/15614.14 | 2.78/3.41/3.41 | 9.32/15.09/15.09 |
+| 100,000 | 删4/未0 | 删4/未0 | 3768.25/3768.25/3768.25 | 删1/未0 | 29.46/29.97/29.97 | 32.45/50.04/50.04 |
+| 500,000 | 删4/未0 | 删4/未0 | 删1/未0 | 删1/未0 | 140.02/144.23/144.23 | 224.29/263.69/263.69 |
+| 1,000,000 | 删4/未0 | 删4/未0 | 删1/未0 | 删1/未0 | 277.93/288.71/288.71 | 469.77/514.69/514.69 |
+
+业务写在独立SQLite backup上调用原capture_reads/commit_turn，原被测库不变；UPDATE回滚不是持久吞吐。业务backup复制成本不混入commit分位数，以下另列。写表只报告这些阶段的时延；完整逐查询CPU/RSS与构建CPU/RSS见原始结果，不把它们当独立写入CPU剖析。
+
+| 规模 | SQLite backup ms | 业务capture ms范围 | 实际commit成功/计划 |
+| --- | --- | --- | --- |
+| 1,000 | 18.17 | 0.78–2.06 | 3/3 |
+| 10,000 | 78.79 | 0.83–0.98 | 3/3 |
+| 100,000 | 1295.96 | 0.83–1.00 | 3/3 |
+| 500,000 | 3254.48 | 0.87–1.39 | 3/3 |
+| 1,000,000 | 5492.47 | 0.80–1.41 | 3/3 |
+
+### CPU、RSS与完整性
+
+下表宽问完成时为三次process CPU user/system增量的nearest-rank p50；删失时只列父进程观测到的worker累计CPU（含启动和同worker前序重复），不叫纯prepare CPU或分位数。并发进程CPU区间相互重叠，不相加；RSS不包含OS文件页缓存，不能据此推断设备最低内存。
+
+| 规模 | build进程CPU user/system s | 宽问CPU user/system ms及口径 | 宽问峰RSS MiB | 读取逻辑指纹 |
+| --- | --- | --- | --- | --- |
+| 1,000 | 3.28/0.71 | 168.28/7.11（p50） | 97.50 | 相同 |
+| 10,000 | 7.96/1.03 | 15269.20/47.96（p50） | 99.54 | 相同 |
+| 100,000 | 50.51/14.32 | 30560.00/310.00（删失worker累计） | 99.73 | 相同 |
+| 500,000 | 279.98/156.61 | 19990.00/10830.00（删失worker累计） | 99.70 | 相同 |
+| 1,000,000 | 589.39/405.53 | 17540.00/13240.00（删失worker累计） | 99.60 | 相同 |
+
+所有五尺度读取前后纳入helper的逻辑表指纹相同，运行前后源码hash保持一致。完整逐次CPU/RSS、dbstat allocated/payload、返回数量、历史条数、状态和最终门在原始JSON；[派生case摘要](../../experiments/memory_m4b4/performance/results/formal-20261123-v2/derived-case-summary.json)明确记录actual_scope的推导来源，未覆盖原始scope注释。
+
+### 失败保留、验证与资格
+
+- [首轮正式incomplete](../../experiments/memory_m4b4/performance/results/formal-20261123/results.json)及[中止说明](../../experiments/memory_m4b4/performance/results/formal-20261123-abort-note.json)保留。10k宽问已完整完成3次，父监督把completed checkpoint误按整case起点计时并企图加第4条删失，守恒断言阻止了它；没有保存伪造第4样本。只修实验监督：完成后独立10s解释器退出等待，完成整计划不追加请求。v2新目录重新计时，原数据未覆盖。
+- [初次校准incomplete](../../experiments/memory_m4b4/performance/results/calibration-20261123.json)、[v2校准](../../experiments/memory_m4b4/performance/results/calibration-20261123-v2.json)、各function-check目录及失败日志保留。function-check-v2中public recall没有owner字段的fixture检查异常保留，后续按真实recall_state owner/scope/head绑定检查并通过；不改生产API。
+- 新增专项 `tests/test_m4b4_performance.py`：7 passed（6.72s），包括真实进程超时、completed checkpoint延后退出、失败后保留前序样本、未执行计数守恒，以及真实服务模板图的D2/typed关系/ACL/provenance反证。新实验/测试ruff通过。全库回归由根任务在性能进程全部退出后单独运行，结果以根M4-B4验证记录为准。
+
+原prepare SQL保留逐候选权限/源闭包与精确head核验，原反向依赖及owner/source_event结构成本见旧[M4-B2研究](M4-B2-performance.md)和[M4-B3迁移评估](M4-B3-performance-migration.md)。本轮高复杂密度扩大相关表，原路径在宽问和选择性查询上均失去可用性；本轮未对算子做独占CPU分解，也未复跑或部署旧优化，不能拿旧leaf结果替代本轮数据。
+
+**结论：NOT_MET_750MS；NOT_PRODUCTION_QUALIFIED。** 1k局部观察通过保留，10k起必要业务失败；100k及以上右删失/原预算拒绝明确存在。固定模板重复、未全覆盖七类、显式typed入口、MemoryStore并发、未验证D2、物理冷/Windows/SSD及真实消息长期混合负载的边界共同限制外推。本轮只形成可审阅评估，不授权生产优化、迁移、调预算或采购。

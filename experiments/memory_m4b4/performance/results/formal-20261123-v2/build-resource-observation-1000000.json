@@ -1,0 +1,23 @@
+{
+  "worker_pid": 187551,
+  "observed_at_utc": "2026-11-23T04:20:20Z",
+  "elapsed_seconds": 674.5999999999913,
+  "process_cpu_user_seconds": 321.17,
+  "process_cpu_system_seconds": 230.33,
+  "rss_kib": 191120.0,
+  "checkpoint": {
+    "status": "building",
+    "phase": "fixture_bulk_graph",
+    "blocks_completed": 1000,
+    "memories": 1000000
+  },
+  "physical_files_bytes": {
+    "synthetic.sqlite3": 3207548928,
+    "synthetic.sqlite3-wal": 118194592,
+    "synthetic.sqlite3-shm": 262144
+  },
+  "source": "read-only /proc/stat and filesystem stat; no database query, dbstat, or page scan",
+  "build_timeout_seconds": 1200,
+  "admission_qualified": false,
+  "physical_medium_verified": false
+}

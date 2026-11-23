@@ -1,0 +1,57 @@
+{
+  "stage": "M4-B4",
+  "baseline_commit": "beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e",
+  "business_version": "v0.6.0a37",
+  "schema": 9,
+  "production_code_or_config_changed": false,
+  "m4c_qualification": "NOT_QUALIFIED",
+  "production_flags": {
+    "fusion": false,
+    "rank": false,
+    "compact": false,
+    "formal_restore": false
+  },
+  "full_regression": {
+    "tests": 2455,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 489.962,
+    "framework_substitute_tests": 299,
+    "new_m4b4_tests": 110
+  },
+  "specialized": {
+    "tests": 110,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 9.635,
+    "framework_substitute_tests": 0,
+    "new_m4b4_tests": 110
+  },
+  "specialized_already_in_full": true,
+  "full_stdout": "full.stdout.txt",
+  "specialized_stdout": "specialized.stdout.txt",
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "astrbot": "4.29.4",
+    "environment": "/workspace/.nianqing-m4b3-31216",
+    "invocation": "uv run --frozen --no-sync --extra integration pytest -q"
+  },
+  "immutability": {
+    "protected_original_files": 313,
+    "new_experiment_and_workflow_files": 19,
+    "unchanged_before_after": true
+  },
+  "lint": {
+    "ruff_check": "PASSED",
+    "ruff_format": "PASSED",
+    "formatted_python_files": 225
+  },
+  "historical_gold_answers_modified": false,
+  "new_dependencies_or_migrations": false,
+  "actual_external_acceptance": "NOT_RUN; see external-status.json",
+  "git_ci_status": "External Actions not independently verified; final Git push/HEAD equality checked after commit and reported in delivery message.",
+  "warning": "Existing audioop deprecation in AstrBot; no safety threshold or fixture changed."
+}

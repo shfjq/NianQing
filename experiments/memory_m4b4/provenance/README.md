@@ -1,6 +1,6 @@
 # M4-B4来源与删除审计复现
 
-见[完整审计与风险前提](../../../../docs/memory-v2/M4-B4-provenance-audit.md)及[逐入口CSV](../../../../docs/memory-v2/M4-B4-writer-matrix.csv)。只读生产源码，实际数据验证仅在临时合成SQLite，未修生产代码、Schema或真实数据。
+见[完整审计与风险前提](../../../docs/memory-v2/M4-B4-provenance-audit.md)及[逐入口CSV](../../../docs/memory-v2/M4-B4-writer-matrix.csv)。只读生产源码，实际数据验证仅在临时合成SQLite，未修生产代码、Schema或真实数据。
 
 `catalog.py`按64个源文件逐函数枚举SQL/I/O和语义入口，产物`source_scan.json`与CSV是静态索引，不是所有运行时writer已经认证。`verification.json`固定本组产物与源文件hash，`safety-results.xml`记录本组六项安全断言。
 

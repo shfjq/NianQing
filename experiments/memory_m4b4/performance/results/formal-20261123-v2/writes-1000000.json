@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "status": "available",
+      "ms": 277.9285590077052
+    },
+    {
+      "status": "available",
+      "ms": 288.7096150079742
+    },
+    {
+      "status": "available",
+      "ms": 274.52062199881766
+    }
+  ],
+  "operation": "original FTS UPDATE trigger with SAVEPOINT rollback; not durable write throughput"
+}

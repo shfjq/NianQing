@@ -4,6 +4,8 @@
 
 [实验总入口](experiments/memory_m4b4/README.md)区分合成规模、真实框架、人工、模型与设备证据。真人评审0、真实模型NOT_RUN、Windows实机/物理SSD未验，24/72小时真实连续运行未执行。人工可先从[开发组离线评审ZIP](experiments/memory_m4b4/quality/release/reviewer-development.zip)开始；Agent标签不充当独立人工答案。
 
+本轮新增专项110通过；完整本地回归2455通过、0失败/跳过（含299项真实AstrBot框架配替身），313份原受保护文件与19份新源码/CI哈希前后一致。五尺度压力测量保留超时/拒绝，严格750ms仍未通过；真实人工、模型和设备证据未补足。
+
 融合、rank、compact、正式恢复继续关闭；没有真实QQ/付费API/云资源/硬件采购。最终测试、性能、远端及CI的实际核验范围见[进度](PROGRESS.md)和[总报告](docs/memory-v2/M4-B4-assessment.md)。本轮结束停止等待审阅，不自动进入M4-C。以下内容保留原历史交付语义。
 
 当前交付：**[M4-B3安全闭环与检索性能收尾](docs/memory-v2/M4-B3-results.md)，v0.6.0a37 / Schema9**。修复排队上下文精确依赖/关联清单缺口及两项独立历史验证可靠性缺陷，保留原隐私、来源和250ms等预算门；新增测试诊断及CI失败证据留存。[进度与实际测试](PROGRESS.md)区分完整回归、首轮偶发失败、原GitHub故障尚未定位和真实Actions访问阻断。

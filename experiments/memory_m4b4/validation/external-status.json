@@ -1,0 +1,31 @@
+{
+  "stage": "M4-B4",
+  "historical_actions_run_52": {
+    "status": "USER_REPORTED_NOT_INDEPENDENTLY_VERIFIED",
+    "passed": 2344,
+    "failed": 0,
+    "skipped": 1
+  },
+  "github_api": {
+    "status": "BLOCKED",
+    "exit_code": 1,
+    "diagnostic": "github-api.stderr.txt",
+    "endpoint": "https://api.github.com/repos/shfjq/NianQing/actions/runs",
+    "outcome": "Forbidden; no run status obtained"
+  },
+  "unauthenticated_public_actions_page": {
+    "status": "NO_CI_EVIDENCE",
+    "http_status": 404,
+    "exit_code": 22,
+    "url": "https://github.com/shfjq/NianQing/actions",
+    "interpretation": "Does not prove absence of workflows or runs."
+  },
+  "current_delivery_ci": "UNVERIFIED",
+  "windows_workflow_dispatched": false,
+  "real_model_calls": 0,
+  "human_reviewers": 0,
+  "actual_windows_validation": "NOT_RUN",
+  "physical_ssd": "NOT_VERIFIED",
+  "continuous_24h_72h": "NOT_RUN",
+  "production_enable_authorized": false
+}

@@ -1,5 +1,5 @@
 {
-  "status": "incomplete",
+  "status": "completed",
   "source_hashes": {
     "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
     "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
@@ -3264,7 +3264,7 @@
     },
     {
       "size": 100000,
-      "status": "incomplete",
+      "status": "completed_with_explicit_failures",
       "build": {
         "status": "completed",
         "build_seconds": 46.10295637699892,
@@ -4300,7 +4300,3295 @@
             "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
           }
         }
+      },
+      "overall": {
+        "samples": 29,
+        "completed_samples": 27,
+        "right_censored": 2,
+        "statuses": {
+          "process_timeout": 2,
+          "available": 18,
+          "budget_exhausted": 9
+        },
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "completed_max_ms": 4207.092309006839,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+      },
+      "original_four": {
+        "samples": 10,
+        "completed_samples": 9,
+        "right_censored": 1,
+        "statuses": {
+          "process_timeout": 1,
+          "available": 9
+        },
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "completed_max_ms": 3670.371561005595,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+      },
+      "concurrent": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 238080.0,
+              "cpu_system_ms": 126040.0,
+              "peak_rss_kib": 119232
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 0,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 238080.0,
+              "cpu_system_ms": 126040.0,
+              "peak_rss_kib": 119232
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 1,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 238080.0,
+              "cpu_system_ms": 126040.0,
+              "peak_rss_kib": 119232
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 2,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 238080.0,
+              "cpu_system_ms": 126040.0,
+              "peak_rss_kib": 119232
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 3,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "concurrent_requests_started",
+          "started_monotonic": 67629.695143665,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "concurrent",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 120000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 238080.0,
+            "cpu_system_ms": 126040.0,
+            "peak_rss_kib": 119232
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 120.0,
+        "wall_seconds": 120.9870933630009,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/concurrent-100000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 4,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 0,
+          "right_censored": 4,
+          "statuses": {
+            "process_timeout": 4
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "concurrent-users": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 232240.0,
+              "cpu_system_ms": 129660.0,
+              "peak_rss_kib": 118836
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 0,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 232240.0,
+              "cpu_system_ms": 129660.0,
+              "peak_rss_kib": 118836
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 1,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 232240.0,
+              "cpu_system_ms": 129660.0,
+              "peak_rss_kib": 118836
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 2,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 232240.0,
+              "cpu_system_ms": 129660.0,
+              "peak_rss_kib": 118836
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 3,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "concurrent_requests_started",
+          "started_monotonic": 67750.737863164,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "concurrent-users",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 120000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 232240.0,
+            "cpu_system_ms": 129660.0,
+            "peak_rss_kib": 118836
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 120.0,
+        "wall_seconds": 121.03180598499603,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/concurrent-users-100000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 4,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 0,
+          "right_censored": 4,
+          "statuses": {
+            "process_timeout": 4
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "lock": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "25944871c9a92de48bb42df20c34827c6b28fc8465b75f258d7579216a146fac",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 3768.250345994602,
+            "cpu_user_ms": 3687.07,
+            "cpu_system_ms": 64.11999999999999,
+            "peak_rss_kib": 101432,
+            "case": "m4b-slot",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 197.78129999758676
+          }
+        ],
+        "held_write_transaction_ms": 50,
+        "exit_code": 0,
+        "wall_seconds": 4.888936213988927,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/lock-100000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 1,
+          "right_censored": 0,
+          "statuses": {
+            "available": 1
+          },
+          "p50_ms": 3768.250345994602,
+          "p95_ms": 3768.250345994602,
+          "p99_ms": 3768.250345994602,
+          "completed_max_ms": 3768.250345994602,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "writes": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 29.46201899612788
+          },
+          {
+            "status": "available",
+            "ms": 28.457168009481393
+          },
+          {
+            "status": "available",
+            "ms": 29.968940987600945
+          }
+        ],
+        "operation": "original FTS UPDATE trigger with SAVEPOINT rollback; not durable write throughput",
+        "exit_code": 0,
+        "wall_seconds": 1.10587015299825,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/writes-100000.log",
+        "sampling": {
+          "planned": 3,
+          "started": 3,
+          "attempted": 3,
+          "completed": 3,
+          "completed_reported": 3,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 3,
+          "completed_samples": 3,
+          "right_censored": 0,
+          "statuses": {
+            "available": 3
+          },
+          "p50_ms": 29.46201899612788,
+          "p95_ms": 29.968940987600945,
+          "p99_ms": 29.968940987600945,
+          "completed_max_ms": 29.968940987600945,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "file_advisory_cold": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "m4b-wide",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 29970.0,
+              "cpu_system_ms": 490.0,
+              "peak_rss_kib": 102176
+            },
+            "phase": "request_or_final_guard"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "request",
+          "started_monotonic": 67877.773076246,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "m4b-wide",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 30000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 29970.0,
+            "cpu_system_ms": 490.0,
+            "peak_rss_kib": 102176
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": true,
+        "timeout_seconds": 30.0,
+        "wall_seconds": 31.03469040300115,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/cold-100000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 1,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 0,
+          "right_censored": 1,
+          "statuses": {
+            "process_timeout": 1
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "digest_after": {
+        "status": "completed",
+        "fingerprint": "e52f5eea1da70da380bbc7b854df883850c0525e8c8585611ea73a4598f5ea2c",
+        "exit_code": 0,
+        "wall_seconds": 8.823274699010653,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/digest-100000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        }
+      },
+      "read_state_fingerprint_unchanged": true,
+      "business_write": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 50.04272500809748,
+            "capture_ms": 0.9868440101854503,
+            "required_result_present": true
+          },
+          {
+            "status": "available",
+            "ms": 32.45168300054502,
+            "capture_ms": 0.998291012365371,
+            "required_result_present": true
+          },
+          {
+            "status": "available",
+            "ms": 30.49659199314192,
+            "capture_ms": 0.8342640066985041,
+            "required_result_present": true
+          }
+        ],
+        "consistent_database_copy_ms": 1295.9555170091335,
+        "operation": "actual MemoryStore capture_reads/commit_turn on isolated SQLite backup; original measured database unchanged",
+        "exit_code": 0,
+        "wall_seconds": 2.5152706140070222,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/business-write-100000.log",
+        "sampling": {
+          "planned": 3,
+          "started": 3,
+          "attempted": 3,
+          "completed": 3,
+          "completed_reported": 3,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 3,
+          "completed_samples": 3,
+          "right_censored": 0,
+          "statuses": {
+            "available": 3
+          },
+          "p50_ms": 32.45168300054502,
+          "p95_ms": 50.04272500809748,
+          "p99_ms": 50.04272500809748,
+          "completed_max_ms": 50.04272500809748,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      }
+    },
+    {
+      "size": 500000,
+      "status": "completed_with_explicit_failures",
+      "build": {
+        "status": "completed",
+        "build_seconds": 290.33302354899934,
+        "peak_rss_kib": 178884,
+        "exit_code": 0,
+        "wall_seconds": 493.92164849399705,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/build-500000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        }
+      },
+      "metadata_file": "experiments/memory_m4b4/performance/results/formal-20261123-v2/metadata-500000.json",
+      "cases": {
+        "m4b-wide": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "m4b-wide",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 19990.0,
+                "cpu_system_ms": 10830.0,
+                "peak_rss_kib": 102092
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 68413.970782506,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "m4b-wide",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 19990.0,
+              "cpu_system_ms": 10830.0,
+              "peak_rss_kib": 102092
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.88363630200911,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-m4b-wide.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "m4b-slot": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "m4b-slot",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 20160.0,
+                "cpu_system_ms": 10660.0,
+                "peak_rss_kib": 102092
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 68444.887763033,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "m4b-slot",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 20160.0,
+              "cpu_system_ms": 10660.0,
+              "peak_rss_kib": 102092
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.905100032003247,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-m4b-slot.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "m4b-sparse": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+              "ms": 45.051555993268266,
+              "cpu_user_ms": 41.019999999999946,
+              "cpu_system_ms": 4.123000000000002,
+              "peak_rss_kib": 98844,
+              "case": "m4b-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.3188640004955232
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+              "ms": 40.487849997589365,
+              "cpu_user_ms": 40.478000000000016,
+              "cpu_system_ms": 0.0,
+              "peak_rss_kib": 99000,
+              "case": "m4b-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.2256840127520263
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+              "ms": 40.53520200250205,
+              "cpu_user_ms": 20.314999999999973,
+              "cpu_system_ms": 20.221000000000004,
+              "peak_rss_kib": 99128,
+              "case": "m4b-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.1270550021436065
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.0052899540023645,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-m4b-sparse.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 40.53520200250205,
+            "p95_ms": 45.051555993268266,
+            "p99_ms": 45.051555993268266,
+            "completed_max_ms": 45.051555993268266,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "m4b-empty": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 87.14571299788076,
+              "cpu_user_ms": 81.02299999999995,
+              "cpu_system_ms": 6.22600000000001,
+              "peak_rss_kib": 99016,
+              "case": "m4b-empty",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.3296700053615496
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 75.98797800892498,
+              "cpu_user_ms": 71.55200000000006,
+              "cpu_system_ms": 4.44899999999998,
+              "peak_rss_kib": 99016,
+              "case": "m4b-empty",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.1144259915454313
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 73.06193499243818,
+              "cpu_user_ms": 69.0369999999999,
+              "cpu_system_ms": 4.037000000000013,
+              "peak_rss_kib": 99144,
+              "case": "m4b-empty",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.2266750127309933
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.2615321850025794,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-m4b-empty.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 75.98797800892498,
+            "p95_ms": 87.14571299788076,
+            "p99_ms": 87.14571299788076,
+            "completed_max_ms": 87.14571299788076,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "useful-sparse": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "useful-sparse",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 20000.0,
+                "cpu_system_ms": 10810.0,
+                "peak_rss_kib": 102160
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 68478.040592685,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "useful-sparse",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 20000.0,
+              "cpu_system_ms": 10810.0,
+              "peak_rss_kib": 102160
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.859108353004558,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-useful-sparse.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "person": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 357.02911199769005
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit person_id",
+              "binding_hash": "89d49bab7b0e21c0b11efc0a37dceddaea984421beeadab76a6e7f7fcde5e354",
+              "ms": 376.53370400948916,
+              "cpu_user_ms": 163.81599999999997,
+              "cpu_system_ms": 209.71799999999996,
+              "peak_rss_kib": 98936,
+              "case": "person",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 323.5700049990555
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit person_id",
+              "binding_hash": "177d942c1df92e088da9d9ca59a548b850cfe81d8f9769557386d0e7dfb5486d",
+              "ms": 331.86018200649414,
+              "cpu_user_ms": 113.5440000000001,
+              "cpu_system_ms": 215.273,
+              "peak_rss_kib": 98936,
+              "case": "person",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 327.8397579997545
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit person_id",
+              "binding_hash": "c756f99e14be3d2be179400bcca708f67b68c932bcd3c4be853839bcf2e3f21b",
+              "ms": 335.15418200113345,
+              "cpu_user_ms": 125.807,
+              "cpu_system_ms": 206.414,
+              "peak_rss_kib": 98936,
+              "case": "person",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.124360928995884,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-person.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 335.15418200113345,
+            "p95_ms": 376.53370400948916,
+            "p99_ms": 376.53370400948916,
+            "completed_max_ms": 376.53370400948916,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "history": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "history",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 20210.0,
+                "cpu_system_ms": 10760.0,
+                "peak_rss_kib": 101988
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 68511.234992634,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "history",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 20210.0,
+              "cpu_system_ms": 10760.0,
+              "peak_rss_kib": 101988
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 31.043031524997787,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-history.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "group-shared": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "group-shared",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 19910.0,
+                "cpu_system_ms": 10900.0,
+                "peak_rss_kib": 101992
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 68542.126843569,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "group-shared",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 19910.0,
+              "cpu_system_ms": 10900.0,
+              "peak_rss_kib": 101992
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.863068502992974,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-group-shared.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "c3-progress": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "c3-progress",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 19920.0,
+                "cpu_system_ms": 10890.0,
+                "peak_rss_kib": 102336
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 68572.995216733,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "c3-progress",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 19920.0,
+              "cpu_system_ms": 10890.0,
+              "peak_rss_kib": 102336
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.866575631996966,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-c3-progress.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "typed-event": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 212.41184799873736
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit episode_ids",
+              "binding_hash": "1348870f749d1d40c931df2d7d08689347ab87a59708ac47ca409cb47c2e9011",
+              "ms": 224.1718550067162,
+              "cpu_user_ms": 168.9759999999999,
+              "cpu_system_ms": 52.339999999999996,
+              "peak_rss_kib": 101752,
+              "case": "typed-event",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 208.07621600397397
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit episode_ids",
+              "binding_hash": "0f182ea2156db0b937b52d076f41dee90b8ad1628f1ba3b4ad2d6b1a67c117ed",
+              "ms": 219.3117679998977,
+              "cpu_user_ms": 148.97099999999998,
+              "cpu_system_ms": 66.2,
+              "peak_rss_kib": 101880,
+              "case": "typed-event",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 214.72310498938896
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit episode_ids",
+              "binding_hash": "99fac01c9916af5b72e0e308d65c7f6b0fbe521d4a1e01ea0e64657047375931",
+              "ms": 224.47842100518756,
+              "cpu_user_ms": 155.37900000000016,
+              "cpu_system_ms": 66.493,
+              "peak_rss_kib": 101880,
+              "case": "typed-event",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.559021467997809,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-typed-event.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 224.1718550067162,
+            "p95_ms": 224.47842100518756,
+            "p99_ms": 224.47842100518756,
+            "completed_max_ms": 224.47842100518756,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "typed-time": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 558.953608997399
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit since/until",
+              "binding_hash": "cb0ca6081152bcd05895592a76ded04b1212df1352bde242e2f952597fed2940",
+              "ms": 574.2209430027287,
+              "cpu_user_ms": 266.389,
+              "cpu_system_ms": 305.445,
+              "peak_rss_kib": 98988,
+              "case": "typed-time",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 574.3936309881974
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit since/until",
+              "binding_hash": "f576f22609ba58aba29e14e8f7a38cae433692a22f69f1129ebf718efd6fad89",
+              "ms": 582.0287730020937,
+              "cpu_user_ms": 240.07999999999984,
+              "cpu_system_ms": 339.57800000000003,
+              "peak_rss_kib": 99244,
+              "case": "typed-time",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 508.95226300053764
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit since/until",
+              "binding_hash": "3ecab010cca1fc5f0f101653d3b68ebc75cdb6c89bee86647f5488521e0b923a",
+              "ms": 515.7578660000581,
+              "cpu_user_ms": 172.8329999999998,
+              "cpu_system_ms": 340.519,
+              "peak_rss_kib": 99244,
+              "case": "typed-time",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.7740101980016334,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-500000-typed-time.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 574.2209430027287,
+            "p95_ms": 582.0287730020937,
+            "p99_ms": 582.0287730020937,
+            "completed_max_ms": 582.0287730020937,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        }
+      },
+      "overall": {
+        "samples": 21,
+        "completed_samples": 15,
+        "right_censored": 6,
+        "statuses": {
+          "process_timeout": 6,
+          "available": 6,
+          "budget_exhausted": 9
+        },
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "completed_max_ms": 582.0287730020937,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+      },
+      "original_four": {
+        "samples": 8,
+        "completed_samples": 6,
+        "right_censored": 2,
+        "statuses": {
+          "process_timeout": 2,
+          "available": 6
+        },
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "completed_max_ms": 87.14571299788076,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+      },
+      "concurrent": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203570.0,
+              "cpu_system_ms": 195400.0,
+              "peak_rss_kib": 118244
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 0,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203570.0,
+              "cpu_system_ms": 195400.0,
+              "peak_rss_kib": 118244
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 1,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203570.0,
+              "cpu_system_ms": 195400.0,
+              "peak_rss_kib": 118244
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 2,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203570.0,
+              "cpu_system_ms": 195400.0,
+              "peak_rss_kib": 118244
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 3,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "concurrent_requests_started",
+          "started_monotonic": 68608.190630856,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "concurrent",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 120000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 203570.0,
+            "cpu_system_ms": 195400.0,
+            "peak_rss_kib": 118244
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 120.0,
+        "wall_seconds": 120.86007901400444,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/concurrent-500000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 4,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 0,
+          "right_censored": 4,
+          "statuses": {
+            "process_timeout": 4
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "concurrent-users": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 208650.0,
+              "cpu_system_ms": 194600.0,
+              "peak_rss_kib": 118308
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 0,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 208650.0,
+              "cpu_system_ms": 194600.0,
+              "peak_rss_kib": 118308
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 1,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 208650.0,
+              "cpu_system_ms": 194600.0,
+              "peak_rss_kib": 118308
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 2,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 208650.0,
+              "cpu_system_ms": 194600.0,
+              "peak_rss_kib": 118308
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 3,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "concurrent_requests_started",
+          "started_monotonic": 68729.045476928,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "concurrent-users",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 120000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 208650.0,
+            "cpu_system_ms": 194600.0,
+            "peak_rss_kib": 118308
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 120.0,
+        "wall_seconds": 120.86721702199429,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/concurrent-users-500000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 4,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 0,
+          "right_censored": 4,
+          "statuses": {
+            "process_timeout": 4
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "lock": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "lock",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 19980.0,
+              "cpu_system_ms": 10780.0,
+              "peak_rss_kib": 102276
+            },
+            "phase": "bootstrap_or_outer_operation"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "started_monotonic": 68849.913811886
+        },
+        "outer_timeout": {
+          "case": "lock",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 30000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 19980.0,
+            "cpu_system_ms": 10780.0,
+            "peak_rss_kib": 102276
+          },
+          "phase": "bootstrap_or_outer_operation"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 30.0,
+        "wall_seconds": 30.828541827999288,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/lock-500000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 1,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 0,
+          "right_censored": 1,
+          "statuses": {
+            "process_timeout": 1
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "writes": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 144.2343780072406
+          },
+          {
+            "status": "available",
+            "ms": 140.01645699318033
+          },
+          {
+            "status": "available",
+            "ms": 137.29569599672686
+          }
+        ],
+        "operation": "original FTS UPDATE trigger with SAVEPOINT rollback; not durable write throughput",
+        "exit_code": 0,
+        "wall_seconds": 1.46063269500155,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/writes-500000.log",
+        "sampling": {
+          "planned": 3,
+          "started": 3,
+          "attempted": 3,
+          "completed": 3,
+          "completed_reported": 3,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 3,
+          "completed_samples": 3,
+          "right_censored": 0,
+          "statuses": {
+            "available": 3
+          },
+          "p50_ms": 140.01645699318033,
+          "p95_ms": 144.2343780072406,
+          "p99_ms": 144.2343780072406,
+          "completed_max_ms": 144.2343780072406,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "file_advisory_cold": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "m4b-wide",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 19610.0,
+              "cpu_system_ms": 11030.0,
+              "peak_rss_kib": 102104
+            },
+            "phase": "request_or_final_guard"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "request",
+          "started_monotonic": 68882.570698361,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "m4b-wide",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 30000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 19610.0,
+            "cpu_system_ms": 11030.0,
+            "peak_rss_kib": 102104
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": true,
+        "timeout_seconds": 30.0,
+        "wall_seconds": 31.158082134003052,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/cold-500000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 1,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 0,
+          "right_censored": 1,
+          "statuses": {
+            "process_timeout": 1
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "digest_after": {
+        "status": "completed",
+        "fingerprint": "54a27ac409cb88f206b68078d1830285a12ded9e1905cdd30c541207e2d99f27",
+        "exit_code": 0,
+        "wall_seconds": 44.25800006400095,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/digest-500000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        }
+      },
+      "read_state_fingerprint_unchanged": true,
+      "business_write": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 263.693789995159,
+            "capture_ms": 1.3862949999747798,
+            "required_result_present": true
+          },
+          {
+            "status": "available",
+            "ms": 224.29447299509775,
+            "capture_ms": 0.9897589916363358,
+            "required_result_present": true
+          },
+          {
+            "status": "available",
+            "ms": 210.23593800782692,
+            "capture_ms": 0.874385004863143,
+            "required_result_present": true
+          }
+        ],
+        "consistent_database_copy_ms": 3254.4756149873137,
+        "operation": "actual MemoryStore capture_reads/commit_turn on isolated SQLite backup; original measured database unchanged",
+        "exit_code": 0,
+        "wall_seconds": 4.843332350006676,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/business-write-500000.log",
+        "sampling": {
+          "planned": 3,
+          "started": 3,
+          "attempted": 3,
+          "completed": 3,
+          "completed_reported": 3,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 3,
+          "completed_samples": 3,
+          "right_censored": 0,
+          "statuses": {
+            "available": 3
+          },
+          "p50_ms": 224.29447299509775,
+          "p95_ms": 263.693789995159,
+          "p99_ms": 263.693789995159,
+          "completed_max_ms": 263.693789995159,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      }
+    },
+    {
+      "size": 1000000,
+      "status": "completed_with_explicit_failures",
+      "build": {
+        "status": "completed",
+        "build_seconds": 619.8621807940071,
+        "peak_rss_kib": 191120,
+        "exit_code": 0,
+        "wall_seconds": 1118.5684309830103,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/build-1000000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        }
+      },
+      "metadata_file": "experiments/memory_m4b4/performance/results/formal-20261123-v2/metadata-1000000.json",
+      "cases": {
+        "m4b-wide": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "m4b-wide",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 17540.0,
+                "cpu_system_ms": 13240.0,
+                "peak_rss_kib": 101988
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 70081.293167965,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "m4b-wide",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17540.0,
+              "cpu_system_ms": 13240.0,
+              "peak_rss_kib": 101988
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.888667153994902,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-m4b-wide.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "m4b-slot": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "m4b-slot",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 17620.0,
+                "cpu_system_ms": 13200.0,
+                "peak_rss_kib": 101944
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 70112.211518772,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "m4b-slot",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17620.0,
+              "cpu_system_ms": 13200.0,
+              "peak_rss_kib": 101944
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.89912496499892,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-m4b-slot.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "m4b-sparse": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+              "ms": 105.67942399939056,
+              "cpu_user_ms": 75.22799999999997,
+              "cpu_system_ms": 30.571999999999996,
+              "peak_rss_kib": 98908,
+              "case": "m4b-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.6209300083573908
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+              "ms": 87.00536299147643,
+              "cpu_user_ms": 73.778,
+              "cpu_system_ms": 13.149999999999995,
+              "peak_rss_kib": 99064,
+              "case": "m4b-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.3285590102896094
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+              "ms": 80.66555800905917,
+              "cpu_user_ms": 68.37199999999999,
+              "cpu_system_ms": 12.302000000000007,
+              "peak_rss_kib": 99192,
+              "case": "m4b-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.148017996456474
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.1570052970055258,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-m4b-sparse.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 87.00536299147643,
+            "p95_ms": 105.67942399939056,
+            "p99_ms": 105.67942399939056,
+            "completed_max_ms": 105.67942399939056,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "m4b-empty": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 150.94378399953712,
+              "cpu_user_ms": 125.96399999999997,
+              "cpu_system_ms": 25.017999999999997,
+              "peak_rss_kib": 98840,
+              "case": "m4b-empty",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.5389449981739745
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 139.62688499304932,
+              "cpu_user_ms": 129.8189999999999,
+              "cpu_system_ms": 9.756,
+              "peak_rss_kib": 98996,
+              "case": "m4b-empty",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.1292290000710636
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 140.68364500417374,
+              "cpu_user_ms": 116.946,
+              "cpu_system_ms": 23.674,
+              "peak_rss_kib": 99124,
+              "case": "m4b-empty",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.2838229886256158
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.4592542559985304,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-m4b-empty.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 140.68364500417374,
+            "p95_ms": 150.94378399953712,
+            "p99_ms": 150.94378399953712,
+            "completed_max_ms": 150.94378399953712,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "useful-sparse": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "useful-sparse",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 17290.0,
+                "cpu_system_ms": 13630.0,
+                "peak_rss_kib": 101892
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 70145.85526095,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "useful-sparse",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17290.0,
+              "cpu_system_ms": 13630.0,
+              "peak_rss_kib": 101892
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 31.00242828000046,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-useful-sparse.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "person": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 582.9156859981595
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit person_id",
+              "binding_hash": "8718d7bf7d058fb392fdde90c9c2d08932aab405661af0e603eacde8a28f3edf",
+              "ms": 602.2091749910032,
+              "cpu_user_ms": 209.341,
+              "cpu_system_ms": 378.09000000000003,
+              "peak_rss_kib": 99036,
+              "case": "person",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 492.93347299681045
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit person_id",
+              "binding_hash": "aa0452ef9ad53b919f7260ee2d6e699bf5b582714d88675248e7591d6f14332a",
+              "ms": 502.01399899378885,
+              "cpu_user_ms": 199.50600000000017,
+              "cpu_system_ms": 299.40599999999995,
+              "peak_rss_kib": 99036,
+              "case": "person",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 422.04604599101003
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit person_id",
+              "binding_hash": "47b158f00ec886ed6e458e0b5f93678fade7c79334e6865002d36bfd4e8f4118",
+              "ms": 432.154743000865,
+              "cpu_user_ms": 173.83599999999987,
+              "cpu_system_ms": 255.55800000000005,
+              "peak_rss_kib": 99036,
+              "case": "person",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.543384144999436,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-person.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 502.01399899378885,
+            "p95_ms": 602.2091749910032,
+            "p99_ms": 602.2091749910032,
+            "completed_max_ms": 602.2091749910032,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "history": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "history",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 17540.0,
+                "cpu_system_ms": 13380.0,
+                "peak_rss_kib": 101728
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 70179.386981877,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "history",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17540.0,
+              "cpu_system_ms": 13380.0,
+              "peak_rss_kib": 101728
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.987229104997823,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-history.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "group-shared": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "group-shared",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 17730.0,
+                "cpu_system_ms": 13200.0,
+                "peak_rss_kib": 101808
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 70210.381046621,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "group-shared",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17730.0,
+              "cpu_system_ms": 13200.0,
+              "peak_rss_kib": 101808
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.994268847003696,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-group-shared.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "c3-progress": {
+          "status": "process_timeout",
+          "rows": [
+            {
+              "case": "c3-progress",
+              "status": "process_timeout",
+              "right_censored": true,
+              "operation_wall_lower_bound_ms": 30000.0,
+              "ms": null,
+              "observed_process_resources_including_bootstrap": {
+                "cpu_user_ms": 17870.0,
+                "cpu_system_ms": 12960.0,
+                "peak_rss_kib": 102160
+              },
+              "phase": "request_or_final_guard"
+            }
+          ],
+          "last_checkpoint": {
+            "status": "started",
+            "phase": "request",
+            "started_monotonic": 70241.27283168,
+            "rows": []
+          },
+          "outer_timeout": {
+            "case": "c3-progress",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17870.0,
+              "cpu_system_ms": 12960.0,
+              "peak_rss_kib": 102160
+            },
+            "phase": "request_or_final_guard"
+          },
+          "request_started_known": true,
+          "timeout_seconds": 30.0,
+          "wall_seconds": 30.881141536010546,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-c3-progress.log",
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "typed-event": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 489.38709500362165
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit episode_ids",
+              "binding_hash": "b58c36db1d92ed2276655ea95235e97b79bb3fbfb7f5c7747a228d37ebf46a7e",
+              "ms": 510.6041339895455,
+              "cpu_user_ms": 275.884,
+              "cpu_system_ms": 232.482,
+              "peak_rss_kib": 101916,
+              "case": "typed-event",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 438.18387799547054
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit episode_ids",
+              "binding_hash": "50907b4184414af4419a126f61f1f0a32bf132416f41f877d78878fc0c0af840",
+              "ms": 444.85436999821104,
+              "cpu_user_ms": 269.822,
+              "cpu_system_ms": 172.70599999999996,
+              "peak_rss_kib": 102044,
+              "case": "typed-event",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 1,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 460.137851012405
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit episode_ids",
+              "binding_hash": "122daa9862f132dc626d40c3d392f907779ef803615370d7350ed01dc52df184",
+              "ms": 466.92519400676247,
+              "cpu_user_ms": 272.0929999999999,
+              "cpu_system_ms": 192.52300000000005,
+              "peak_rss_kib": 102044,
+              "case": "typed-event",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.477311684007873,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-typed-event.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 466.92519400676247,
+            "p95_ms": 510.6041339895455,
+            "p99_ms": 510.6041339895455,
+            "completed_max_ms": 510.6041339895455,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        },
+        "typed-time": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 655.0984259956749
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit since/until",
+              "binding_hash": "e4e2de21fdeb22bc901b3c8773573dffc860f8d2244511b18e2547139e8c2158",
+              "ms": 667.7542090037605,
+              "cpu_user_ms": 223.13000000000005,
+              "cpu_system_ms": 441.53799999999995,
+              "peak_rss_kib": 99144,
+              "case": "typed-time",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 1,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 622.3055549926357
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit since/until",
+              "binding_hash": "6335c7434628cdd65ca4264676ee2ad1ae23606cb0b5313400cd25fb0526194a",
+              "ms": 629.7369460080517,
+              "cpu_user_ms": 205.29699999999985,
+              "cpu_system_ms": 421.7019999999999,
+              "peak_rss_kib": 99272,
+              "case": "typed-time",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            },
+            {
+              "repeat": 2,
+              "cache": "warm",
+              "status": "budget_exhausted",
+              "returned": 0,
+              "required_result_present": false,
+              "metrics": {
+                "acl_checks": 0,
+                "vm_steps_sampled": 2001000,
+                "sql_elapsed_ms": 628.0934239912312
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit since/until",
+              "binding_hash": "bcb9178f1de8616d63a3ecab127d4470c6f27128cfbbda6ece1ab27c15ea6a80",
+              "ms": 634.9495300091803,
+              "cpu_user_ms": 270.203,
+              "cpu_system_ms": 360.1780000000002,
+              "peak_rss_kib": 99272,
+              "case": "typed-time",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 2.9690756039926782,
+          "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/query-1000000-typed-time.log",
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 634.9495300091803,
+            "p95_ms": 667.7542090037605,
+            "p99_ms": 667.7542090037605,
+            "completed_max_ms": 667.7542090037605,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          }
+        }
+      },
+      "overall": {
+        "samples": 21,
+        "completed_samples": 15,
+        "right_censored": 6,
+        "statuses": {
+          "process_timeout": 6,
+          "available": 6,
+          "budget_exhausted": 9
+        },
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "completed_max_ms": 667.7542090037605,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+      },
+      "original_four": {
+        "samples": 8,
+        "completed_samples": 6,
+        "right_censored": 2,
+        "statuses": {
+          "process_timeout": 2,
+          "available": 6
+        },
+        "p50_ms": null,
+        "p95_ms": null,
+        "p99_ms": null,
+        "completed_max_ms": 150.94378399953712,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+      },
+      "concurrent": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203040.0,
+              "cpu_system_ms": 214310.0,
+              "peak_rss_kib": 118108
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 0,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203040.0,
+              "cpu_system_ms": 214310.0,
+              "peak_rss_kib": 118108
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 1,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203040.0,
+              "cpu_system_ms": 214310.0,
+              "peak_rss_kib": 118108
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 2,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 203040.0,
+              "cpu_system_ms": 214310.0,
+              "peak_rss_kib": 118108
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 3,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "concurrent_requests_started",
+          "started_monotonic": 70277.664286798,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "concurrent",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 120000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 203040.0,
+            "cpu_system_ms": 214310.0,
+            "peak_rss_kib": 118108
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 120.0,
+        "wall_seconds": 120.8947683400038,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/concurrent-1000000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 4,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 0,
+          "right_censored": 4,
+          "statuses": {
+            "process_timeout": 4
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "concurrent-users": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 207460.0,
+              "cpu_system_ms": 220590.0,
+              "peak_rss_kib": 117856
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 0,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 207460.0,
+              "cpu_system_ms": 220590.0,
+              "peak_rss_kib": 117856
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 1,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 207460.0,
+              "cpu_system_ms": 220590.0,
+              "peak_rss_kib": 117856
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 2,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          },
+          {
+            "case": "concurrent-users",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": null,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 207460.0,
+              "cpu_system_ms": 220590.0,
+              "peak_rss_kib": 117856
+            },
+            "phase": "request_or_final_guard",
+            "concurrent_index": 3,
+            "censoring_unit": "individual operation incomplete at group deadline"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "concurrent_requests_started",
+          "started_monotonic": 70398.648312175,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "concurrent-users",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 120000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 207460.0,
+            "cpu_system_ms": 220590.0,
+            "peak_rss_kib": 117856
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 120.0,
+        "wall_seconds": 120.9969052499946,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/concurrent-users-1000000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 4,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 0,
+          "right_censored": 4,
+          "statuses": {
+            "process_timeout": 4
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "lock": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "lock",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17910.0,
+              "cpu_system_ms": 13050.0,
+              "peak_rss_kib": 102076
+            },
+            "phase": "bootstrap_or_outer_operation"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "started_monotonic": 70519.724238712
+        },
+        "outer_timeout": {
+          "case": "lock",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 30000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 17910.0,
+            "cpu_system_ms": 13050.0,
+            "peak_rss_kib": 102076
+          },
+          "phase": "bootstrap_or_outer_operation"
+        },
+        "request_started_known": null,
+        "timeout_seconds": 30.0,
+        "wall_seconds": 31.050570344988955,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/lock-1000000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 1,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 0,
+          "right_censored": 1,
+          "statuses": {
+            "process_timeout": 1
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "writes": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 277.9285590077052
+          },
+          {
+            "status": "available",
+            "ms": 288.7096150079742
+          },
+          {
+            "status": "available",
+            "ms": 274.52062199881766
+          }
+        ],
+        "operation": "original FTS UPDATE trigger with SAVEPOINT rollback; not durable write throughput",
+        "exit_code": 0,
+        "wall_seconds": 2.115983662995859,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/writes-1000000.log",
+        "sampling": {
+          "planned": 3,
+          "started": 3,
+          "attempted": 3,
+          "completed": 3,
+          "completed_reported": 3,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 3,
+          "completed_samples": 3,
+          "right_censored": 0,
+          "statuses": {
+            "available": 3
+          },
+          "p50_ms": 277.9285590077052,
+          "p95_ms": 288.7096150079742,
+          "p99_ms": 288.7096150079742,
+          "completed_max_ms": 288.7096150079742,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "file_advisory_cold": {
+        "status": "process_timeout",
+        "rows": [
+          {
+            "case": "m4b-wide",
+            "status": "process_timeout",
+            "right_censored": true,
+            "operation_wall_lower_bound_ms": 30000.0,
+            "ms": null,
+            "observed_process_resources_including_bootstrap": {
+              "cpu_user_ms": 17030.0,
+              "cpu_system_ms": 13420.0,
+              "peak_rss_kib": 101872
+            },
+            "phase": "request_or_final_guard"
+          }
+        ],
+        "last_checkpoint": {
+          "status": "started",
+          "phase": "request",
+          "started_monotonic": 70553.066791693,
+          "rows": []
+        },
+        "outer_timeout": {
+          "case": "m4b-wide",
+          "status": "process_timeout",
+          "right_censored": true,
+          "operation_wall_lower_bound_ms": 30000.0,
+          "ms": null,
+          "observed_process_resources_including_bootstrap": {
+            "cpu_user_ms": 17030.0,
+            "cpu_system_ms": 13420.0,
+            "peak_rss_kib": 101872
+          },
+          "phase": "request_or_final_guard"
+        },
+        "request_started_known": true,
+        "timeout_seconds": 30.0,
+        "wall_seconds": 31.219256128999405,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/cold-1000000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 0,
+          "completed_reported": 0,
+          "censored": 1,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 0,
+          "right_censored": 1,
+          "statuses": {
+            "process_timeout": 1
+          },
+          "p50_ms": null,
+          "p95_ms": null,
+          "p99_ms": null,
+          "completed_max_ms": null,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+        }
+      },
+      "digest_after": {
+        "status": "completed",
+        "fingerprint": "c75701ff3e0ce373eb19b88e5e0e20e58c434c2ae9d341996104d89058ef27cf",
+        "exit_code": 0,
+        "wall_seconds": 87.96022358699702,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/digest-1000000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        }
+      },
+      "read_state_fingerprint_unchanged": true,
+      "business_write": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 514.6850870078197,
+            "capture_ms": 1.4087390009080991,
+            "required_result_present": true
+          },
+          {
+            "status": "available",
+            "ms": 440.1208060007775,
+            "capture_ms": 0.7993929903022945,
+            "required_result_present": true
+          },
+          {
+            "status": "available",
+            "ms": 469.7689349995926,
+            "capture_ms": 1.04475200350862,
+            "required_result_present": true
+          }
+        ],
+        "consistent_database_copy_ms": 5492.466923009488,
+        "operation": "actual MemoryStore capture_reads/commit_turn on isolated SQLite backup; original measured database unchanged",
+        "exit_code": 0,
+        "wall_seconds": 7.976668967996375,
+        "log": "experiments/memory_m4b4/performance/results/formal-20261123-v2/business-write-1000000.log",
+        "sampling": {
+          "planned": 3,
+          "started": 3,
+          "attempted": 3,
+          "completed": 3,
+          "completed_reported": 3,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 3,
+          "completed_samples": 3,
+          "right_censored": 0,
+          "statuses": {
+            "available": 3
+          },
+          "p50_ms": 469.7689349995926,
+          "p95_ms": 514.6850870078197,
+          "p99_ms": 514.6850870078197,
+          "completed_max_ms": 514.6850870078197,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
       }
     }
-  ]
+  ],
+  "source_hashes_unchanged": true
 }

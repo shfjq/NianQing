@@ -1,0 +1,1897 @@
+{
+  "kind": "DERIVED_NOT_RAW",
+  "raw_results": "experiments/memory_m4b4/performance/results/formal-20261123-v2/results.json",
+  "raw_sha256": "b11f6d4febc30bced4d8a4ba377ac48297e08a5d3d0845848d6ed3f101e7b0dc",
+  "created_utc": "2026-11-23T04:39:14Z",
+  "source_manifest_sha256": "22807bd7f7e25e8d0140fb74f39bde62f997bbc4337efcf28ed09a346b515414",
+  "scope_derivation": "For group-shared only: frozen query case branch selects metadata.ids.group and passes internal _scope to the extra final guard; the raw row scope annotation instead contains the initial private scope. This derived actual_scope is not a field accurately logged in the raw row.",
+  "scales": [
+    {
+      "size": 1000,
+      "actual_counts": {
+        "memories": 1000,
+        "memory_revisions": 1052,
+        "memory_associations": 290,
+        "memory_links": 216,
+        "memory_fts": 1000
+      },
+      "serial_sampling": {
+        "planned": 33,
+        "started": 33,
+        "completed": 33,
+        "censored": 0,
+        "failed": 0,
+        "not_run": 0
+      },
+      "cases": {
+        "m4b-wide": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 173.69389400118962,
+            "p95_ms": 271.9145870069042,
+            "p99_ms": 271.9145870069042,
+            "completed_max_ms": 271.9145870069042,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-slot": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 6.79058900277596,
+            "p95_ms": 8.142617996782064,
+            "p99_ms": 8.142617996782064,
+            "completed_max_ms": 8.142617996782064,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 2.055121003650129,
+            "p95_ms": 4.810315003851429,
+            "p99_ms": 4.810315003851429,
+            "completed_max_ms": 4.810315003851429,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-empty": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 3.069867001613602,
+            "p95_ms": 4.718706986750476,
+            "p99_ms": 4.718706986750476,
+            "completed_max_ms": 4.718706986750476,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "useful-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 3.4472350089345127,
+            "p95_ms": 6.170380002004094,
+            "p99_ms": 6.170380002004094,
+            "completed_max_ms": 6.170380002004094,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "person": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 23.73676298884675,
+            "p95_ms": 30.39278500364162,
+            "p99_ms": 30.39278500364162,
+            "completed_max_ms": 30.39278500364162,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "history": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 10.418380988994613,
+            "p95_ms": 13.829180999891832,
+            "p99_ms": 13.829180999891832,
+            "completed_max_ms": 13.829180999891832,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "group-shared": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 98.98852999322116,
+            "p95_ms": 102.20767300052103,
+            "p99_ms": 102.20767300052103,
+            "completed_max_ms": 102.20767300052103,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "group:m3b-scale-room",
+          "actual_scope_source": "DERIVED frozen case branch + metadata.ids.group; raw annotation known incorrect",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "c3-progress": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 38.45254699990619,
+            "p95_ms": 42.14773500279989,
+            "p99_ms": 42.14773500279989,
+            "completed_max_ms": 42.14773500279989,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "typed-event": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 57.96867099707015,
+            "p95_ms": 65.33233799564186,
+            "p99_ms": 65.33233799564186,
+            "completed_max_ms": 65.33233799564186,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "typed-time": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 47.71934500604402,
+            "p95_ms": 53.18062899459619,
+            "p99_ms": 53.18062899459619,
+            "completed_max_ms": 53.18062899459619,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        }
+      }
+    },
+    {
+      "size": 10000,
+      "actual_counts": {
+        "memories": 10000,
+        "memory_revisions": 10520,
+        "memory_associations": 2900,
+        "memory_links": 2160,
+        "memory_fts": 10000
+      },
+      "serial_sampling": {
+        "planned": 33,
+        "started": 33,
+        "completed": 33,
+        "censored": 0,
+        "failed": 0,
+        "not_run": 0
+      },
+      "cases": {
+        "m4b-wide": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 15325.803011990502,
+            "p95_ms": 15504.181748998235,
+            "p99_ms": 15504.181748998235,
+            "completed_max_ms": 15504.181748998235,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-slot": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 52.49760199512821,
+            "p95_ms": 80.54062600422185,
+            "p99_ms": 80.54062600422185,
+            "completed_max_ms": 80.54062600422185,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 2.5170070002786815,
+            "p95_ms": 10.549839003942907,
+            "p99_ms": 10.549839003942907,
+            "completed_max_ms": 10.549839003942907,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-empty": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 3.327705999254249,
+            "p95_ms": 6.93578299251385,
+            "p99_ms": 6.93578299251385,
+            "completed_max_ms": 6.93578299251385,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "useful-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 48.757833006675355,
+            "p95_ms": 50.961056011146866,
+            "p99_ms": 50.961056011146866,
+            "completed_max_ms": 50.961056011146866,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "person": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 240.36809100653045,
+            "p95_ms": 256.52122900646646,
+            "p99_ms": 256.52122900646646,
+            "completed_max_ms": 256.52122900646646,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "history": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 300.091994999093,
+            "p95_ms": 303.4686440078076,
+            "p99_ms": 303.4686440078076,
+            "completed_max_ms": 303.4686440078076,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "group-shared": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 11386.489909011289,
+            "p95_ms": 11507.565808002255,
+            "p99_ms": 11507.565808002255,
+            "completed_max_ms": 11507.565808002255,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "group:m3b-scale-room",
+          "actual_scope_source": "DERIVED frozen case branch + metadata.ids.group; raw annotation known incorrect",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "c3-progress": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 306.13641400123015,
+            "p95_ms": 344.5040369988419,
+            "p99_ms": 344.5040369988419,
+            "completed_max_ms": 344.5040369988419,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "typed-event": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 229.1387020086404,
+            "p95_ms": 252.78641999466345,
+            "p99_ms": 252.78641999466345,
+            "completed_max_ms": 252.78641999466345,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "typed-time": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 228.39460500108544,
+            "p95_ms": 244.48848600150086,
+            "p99_ms": 244.48848600150086,
+            "completed_max_ms": 244.48848600150086,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        }
+      }
+    },
+    {
+      "size": 100000,
+      "actual_counts": {
+        "memories": 100000,
+        "memory_revisions": 105200,
+        "memory_associations": 29000,
+        "memory_links": 21600,
+        "memory_fts": 100000
+      },
+      "serial_sampling": {
+        "planned": 33,
+        "started": 29,
+        "completed": 27,
+        "censored": 2,
+        "failed": 0,
+        "not_run": 4
+      },
+      "cases": {
+        "m4b-wide": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-slot": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 3522.589211992454,
+            "p95_ms": 3670.371561005595,
+            "p99_ms": 3670.371561005595,
+            "completed_max_ms": 3670.371561005595,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 9.643304001656361,
+            "p95_ms": 13.75050499336794,
+            "p99_ms": 13.75050499336794,
+            "completed_max_ms": 13.75050499336794,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-empty": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 16.88292001199443,
+            "p95_ms": 19.778653993853368,
+            "p99_ms": 19.778653993853368,
+            "completed_max_ms": 19.778653993853368,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "useful-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 3700.168241004576,
+            "p95_ms": 3783.7938009906793,
+            "p99_ms": 3783.7938009906793,
+            "completed_max_ms": 3783.7938009906793,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "person": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 260.85254800273106,
+            "p95_ms": 262.3221800022293,
+            "p99_ms": 262.3221800022293,
+            "completed_max_ms": 262.3221800022293,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "history": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 4038.200651993975,
+            "p95_ms": 4207.092309006839,
+            "p99_ms": 4207.092309006839,
+            "completed_max_ms": 4207.092309006839,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "group-shared": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "group:m3b-scale-room",
+          "actual_scope_source": "DERIVED frozen case branch + metadata.ids.group; raw annotation known incorrect",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "c3-progress": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 3310.5255739938,
+            "p95_ms": 3317.2611810005037,
+            "p99_ms": 3317.2611810005037,
+            "completed_max_ms": 3317.2611810005037,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "typed-event": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 244.47232300008181,
+            "p95_ms": 264.3325379904127,
+            "p99_ms": 264.3325379904127,
+            "completed_max_ms": 264.3325379904127,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "typed-time": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 359.9515009991592,
+            "p95_ms": 376.3991819869261,
+            "p99_ms": 376.3991819869261,
+            "completed_max_ms": 376.3991819869261,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        }
+      }
+    },
+    {
+      "size": 500000,
+      "actual_counts": {
+        "memories": 500000,
+        "memory_revisions": 526000,
+        "memory_associations": 145000,
+        "memory_links": 108000,
+        "memory_fts": 500000
+      },
+      "serial_sampling": {
+        "planned": 33,
+        "started": 21,
+        "completed": 15,
+        "censored": 6,
+        "failed": 0,
+        "not_run": 12
+      },
+      "cases": {
+        "m4b-wide": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-slot": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 40.53520200250205,
+            "p95_ms": 45.051555993268266,
+            "p99_ms": 45.051555993268266,
+            "completed_max_ms": 45.051555993268266,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-empty": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 75.98797800892498,
+            "p95_ms": 87.14571299788076,
+            "p99_ms": 87.14571299788076,
+            "completed_max_ms": 87.14571299788076,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "useful-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "person": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 335.15418200113345,
+            "p95_ms": 376.53370400948916,
+            "p99_ms": 376.53370400948916,
+            "completed_max_ms": 376.53370400948916,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "history": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "group-shared": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "group:m3b-scale-room",
+          "actual_scope_source": "DERIVED frozen case branch + metadata.ids.group; raw annotation known incorrect",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "c3-progress": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "typed-event": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 224.1718550067162,
+            "p95_ms": 224.47842100518756,
+            "p99_ms": 224.47842100518756,
+            "completed_max_ms": 224.47842100518756,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "typed-time": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 574.2209430027287,
+            "p95_ms": 582.0287730020937,
+            "p99_ms": 582.0287730020937,
+            "completed_max_ms": 582.0287730020937,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        }
+      }
+    },
+    {
+      "size": 1000000,
+      "actual_counts": {
+        "memories": 1000000,
+        "memory_revisions": 1052000,
+        "memory_associations": 290000,
+        "memory_links": 216000,
+        "memory_fts": 1000000
+      },
+      "serial_sampling": {
+        "planned": 33,
+        "started": 21,
+        "completed": 15,
+        "censored": 6,
+        "failed": 0,
+        "not_run": 12
+      },
+      "cases": {
+        "m4b-wide": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-slot": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 87.00536299147643,
+            "p95_ms": 105.67942399939056,
+            "p99_ms": 105.67942399939056,
+            "completed_max_ms": 105.67942399939056,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "m4b-empty": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "available": 3
+            },
+            "p50_ms": 140.68364500417374,
+            "p95_ms": 150.94378399953712,
+            "p99_ms": 150.94378399953712,
+            "completed_max_ms": 150.94378399953712,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "useful-sparse": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "person": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 502.01399899378885,
+            "p95_ms": 602.2091749910032,
+            "p99_ms": 602.2091749910032,
+            "completed_max_ms": 602.2091749910032,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "history": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "group-shared": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "group:m3b-scale-room",
+          "actual_scope_source": "DERIVED frozen case branch + metadata.ids.group; raw annotation known incorrect",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "c3-progress": {
+          "sampling": {
+            "planned": 3,
+            "started": 1,
+            "attempted": 1,
+            "completed": 0,
+            "completed_reported": 0,
+            "censored": 1,
+            "failed": 0,
+            "not_run": 2
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 0,
+            "right_censored": 1,
+            "statuses": {
+              "process_timeout": 1
+            },
+            "p50_ms": null,
+            "p95_ms": null,
+            "p99_ms": null,
+            "completed_max_ms": null,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [],
+          "required_result_missing": 0,
+          "extra_final_rejections": 0
+        },
+        "typed-event": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 466.92519400676247,
+            "p95_ms": 510.6041339895455,
+            "p99_ms": 510.6041339895455,
+            "completed_max_ms": 510.6041339895455,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        },
+        "typed-time": {
+          "sampling": {
+            "planned": 3,
+            "started": 3,
+            "attempted": 3,
+            "completed": 3,
+            "completed_reported": 3,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 3,
+            "completed_samples": 3,
+            "right_censored": 0,
+            "statuses": {
+              "budget_exhausted": 3
+            },
+            "p50_ms": 634.9495300091803,
+            "p95_ms": 667.7542090037605,
+            "p99_ms": 667.7542090037605,
+            "completed_max_ms": 667.7542090037605,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "NOT_MET_OR_UNAVAILABLE"
+          },
+          "actual_scope": "private:m3b-scale-owner",
+          "actual_scope_source": "frozen request parameters + metadata.ids.private",
+          "raw_recorded_scopes": [
+            "private:m3b-scale-owner"
+          ],
+          "required_result_missing": 3,
+          "extra_final_rejections": 0
+        }
+      }
+    }
+  ]
+}

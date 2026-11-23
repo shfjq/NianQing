@@ -85,4 +85,4 @@ uv run --frozen --no-sync --extra integration python experiments/memory_m4b4/qua
 uv run --frozen --no-sync --extra integration python experiments/memory_m4b4/quality/lab.py score --expected-seal fa5b533cef8fb74f457a8e4e72d9834c869cf98febfd5deabee9acee39facbd1 --annotations /path/outside/package/annotations.csv --query-reviews /path/outside/package/query_reviews.csv --registry /path/controlled/verified-registry.json --trusted-registry-sha256 OWNER_PINNED_SHA256 --attestation /path/controlled/personal-receipt.json --output /tmp/m4b4-provisional-human-review.json
 ```
 
-此例为操作格式，占位路径/哈希不可直接执行；目前没有真实registry/receipt或人工结果。指标定义与旧集审查见[质量报告](../../../../docs/memory-v2/M4-B4-quality.md)。
+此例为操作格式，占位路径/哈希不可直接执行；目前没有真实registry/receipt或人工结果。指标定义与旧集审查见[质量报告](../../../docs/memory-v2/M4-B4-quality.md)。

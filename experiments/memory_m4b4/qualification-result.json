@@ -1,0 +1,142 @@
+{
+  "stage": "M4-B4",
+  "evidence_integrity_checked": true,
+  "real_world_claims_independently_authenticated_by_this_tool": false,
+  "assessment": "NOT_QUALIFIED",
+  "production_enable_authorized": false,
+  "automatic_migration_authorized": false,
+  "domains": [
+    {
+      "domain": "performance",
+      "status": "NOT_QUALIFIED",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-performance.md",
+          "sha256": "923cfcc92825db82b56d759e864868658b2b60bc2f2708c259fe5c11b38a1d93"
+        },
+        {
+          "path": "experiments/memory_m4b4/performance/results/formal-20261123-v2/results.json",
+          "sha256": "b11f6d4febc30bced4d8a4ba377ac48297e08a5d3d0845848d6ed3f101e7b0dc"
+        },
+        {
+          "path": "experiments/memory_m4b4/performance/results/formal-20261123-v2/derived-case-summary.json",
+          "sha256": "afbbc679197f72978e8dfb54abab427c91da1ee764786f418c8c3d5ef9ebf685"
+        }
+      ]
+    },
+    {
+      "domain": "memory_quality",
+      "status": "PENDING_HUMAN",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-quality.md",
+          "sha256": "d5ab575588857cb6c43fe5f8e7edf2f9971d74c811d4c23f19682f8c7fd1619b"
+        },
+        {
+          "path": "experiments/memory_m4b4/quality/results/human-assessment.json",
+          "sha256": "a76729a565230511ef8441ddf360f3b258b3a577f92f61dce54569da7869b6a0"
+        },
+        {
+          "path": "experiments/memory_m4b4/quality/provenance-v2.json",
+          "sha256": "59a7d776dc821657749066ad5a02369daab568cd7fe68fb29ff17b1858ba00e1"
+        }
+      ]
+    },
+    {
+      "domain": "model_understanding",
+      "status": "NOT_RUN",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-model-understanding.md",
+          "sha256": "08bdc7b48621cc6b1b40f77b84ed002e6f3be4827b043da02877cf7ef2eab9f5"
+        },
+        {
+          "path": "experiments/memory_m4b4/model_eval/offline-results.json",
+          "sha256": "f49ca923a7e89ab63416e1c71c4dbc2baa4be1021ced50fde43ee9ec05f314d1"
+        }
+      ]
+    },
+    {
+      "domain": "privacy",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-provenance-audit.md",
+          "sha256": "cae735cfc92b44f08fa90424678123f60df2668ced7c72e538de3af573579338"
+        },
+        {
+          "path": "docs/memory-v2/M4-B4-writer-matrix.csv",
+          "sha256": "7946fa0fdf08d15c805d9d53323f9fc5f4acf7ccec51a48ec9203b396ab7f884"
+        },
+        {
+          "path": "experiments/memory_m4b4/provenance/verification.json",
+          "sha256": "cd2253f8e156d8c7f9cb9a40145d703727bcae604a61ae20a4b9fb08ba4150d5"
+        },
+        {
+          "path": "experiments/memory_m4b4/provenance/limitations-result.json",
+          "sha256": "538dca6f8a53db4b694349fee5bbe0082d1198eadbf208d74162eab4d80bb645"
+        }
+      ]
+    },
+    {
+      "domain": "recovery",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-long-run-protocol.md",
+          "sha256": "5578a5e5e3772ca43f4a5ba4ca25e03d26261d2bef854e0861c1e4d2fe2fad78"
+        },
+        {
+          "path": "docs/memory-v2/M4-B4-provenance-audit.md",
+          "sha256": "cae735cfc92b44f08fa90424678123f60df2668ced7c72e538de3af573579338"
+        }
+      ]
+    },
+    {
+      "domain": "windows",
+      "status": "NOT_RUN",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-windows-portable.md",
+          "sha256": "4445194310e124a127a15c22c8573560cf9fc21f2094f53b5117d91148379534"
+        },
+        {
+          "path": ".github/workflows/m4b4-windows.yml",
+          "sha256": "f67357065e963db92d13f1bd379a302df9c7e0d213036976e1452ff3328ec222"
+        },
+        {
+          "path": "experiments/memory_m4b4/portable/official-sources.json",
+          "sha256": "4aadf8ac54475af8e5ac156bd76549e867d78e4321a65e29f70c0c3f23926054"
+        }
+      ]
+    },
+    {
+      "domain": "portable",
+      "status": "NOT_VERIFIED",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-windows-portable.md",
+          "sha256": "4445194310e124a127a15c22c8573560cf9fc21f2094f53b5117d91148379534"
+        },
+        {
+          "path": "experiments/memory_m4b4/portable/linux-synthetic.json",
+          "sha256": "f8d502370b7b8dc1e605952bdb1bdcff7bca0d1b7c298adf1809ec0ba1870485"
+        }
+      ]
+    },
+    {
+      "domain": "architecture",
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "path": "docs/memory-v2/M4-B4-transport-review.md",
+          "sha256": "1e442bfedef5b4dcfd5ad2d16d3529b3202c88e74e2d3339f255d353a6a4fa44"
+        },
+        {
+          "path": "experiments/memory_m4b4/validation/source-before-full.json",
+          "sha256": "76313eb2f70e6b7454ae4bb7ce1deea781ac30c1513e3384751d6477bcdaf651"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/workspace/NianQing/experiments/memory_m4b4/performance/benchmark.py", line 885, in <module>
+    main()
+  File "/workspace/NianQing/experiments/memory_m4b4/performance/benchmark.py", line 877, in main
+    asyncio.run(worker(args)) if args.worker else run(args)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/NianQing/experiments/memory_m4b4/performance/benchmark.py", line 433, in worker
+    **await timed(repo, meta, args.case),
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/NianQing/experiments/memory_m4b4/performance/benchmark.py", line 233, in timed
+    row = await query(repo, meta, case)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/NianQing/experiments/memory_m4b4/performance/benchmark.py", line 207, in query
+    and m["owner"] == owner
+        ~^^^^^^^^^
+KeyError: 'owner'

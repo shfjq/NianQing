@@ -65,4 +65,4 @@ Recall/nDCG依赖每题全部证据的独立0–3标签，缺任一项拒绝评�
 
 指定Python3.12.16环境，`UV_CACHE_DIR=/tmp/nianqing-m4b4-uv-cache`、`UV_PROJECT_ENVIRONMENT=/workspace/.nianqing-m4b3-31216`、`LD_LIBRARY_PATH=/workspace/.nianqing-python/3.12.16-actions/lib`，`uv run --frozen --no-sync --extra integration`。新增测试覆盖确定性重建、旧文件hash、每组ZIP不含key/其他组/已填答案、精确证据/权限、篡改、split泄漏、空白/伪造/测试身份拒收、缺分母拒收、人工评分不读oracle、IAA退化处理、真实旧API只读与删除/权限。
 
-本轮已实际运行新增质量测试19 passed（3.44秒），ruff检查通过。随后新增的第20项固定root/旧文件/source hash回归尚待集成重跑；为避开其他实验的独占性能窗口，没有提前宣称它已运行。不编造后续完整回归或真人结果。生产质量仍未通过，后续需要真实独立双评与裁决才能补足人工验收。
+初次独立运行19项通过（3.44秒）；随后加入封存root/旧文件/source hash的第20项。正式性能静默窗口结束后，质量全部20项已纳入新增专项110 passed（0 failed/0 skipped，整体9.63秒），见[统一JUnit](../../experiments/memory_m4b4/validation/specialized.xml)。Ruff检查与格式检查通过。完整业务回归由主报告另列，不把真人结果或生产质量补写为通过；当前仍需真实独立双评和裁决。

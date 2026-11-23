@@ -4,11 +4,11 @@
 
 **当前结论：M4-C仍NOT_QUALIFIED。** 评估体系、隔离实验、生产实现、数据库迁移、功能启用是五个不同层次。某一层通过不授予后一层权限。本报告不把Agent合成标签、程序可解码、Linux文件测试或Windows runner当作独立人工、真实模型、真实SSD或真实多年运行。
 
-本报告编写时大规模正式采样仍在进行；最终性能数字、完整回归、Git及CI核验另行追加。分组报告中的“未提交/未全仓回归”描述各工作组交付时点，最终整体状态以本报告和PROGRESS为准。
+五尺度正式性能采样已结束，完整回归和Git/CI核验分别记录。分组报告中的“未提交/未全仓回归”描述各工作组交付时点，最终整体状态以本报告和PROGRESS为准。
 
 ## 已核实基线与证据规则
 
-- 当前本地和远端main均核对为beb0f61，开始时工作区干净。原本地2345通过属于M4-B3历史结果，不能当作M4-B4重跑。
+- 起始本地分支`work`的HEAD与远端main均核对为beb0f61，开始时工作区干净。原本地2345通过属于M4-B3历史结果，不能当作M4-B4重跑；最终远端同步另按交付提交核验。
 - 用户报告原GitHub Actions Run #52为2344通过、0失败、1跳过；本轮GitHub API请求被环境策略拒绝，**该外部结果目前仅标USER_REPORTED，未独立核验**。不以此推断新Linux/Windows CI已运行或通过。
 - [源冻结记录](../../experiments/memory_m4b4/baselines/source-baseline.json)逐一比较不可变Git对象与当前313份受保护原代码、配置、测试/黄金、实验/报告和检查点文件；不是仅凭Schema号证明兼容。
 - 原gold20/gold22、M3/M4-B2/B3答案与报告均保留。新材料明确是合成数据；未经外部核验的声明不能被软件变成真人/设备证明。
@@ -24,11 +24,13 @@
 | D 来源/删除 | [审计](M4-B4-provenance-audit.md)、[404行清单](M4-B4-writer-matrix.csv) | 64源码文件/707SQL位置；6安全专项、3独立限制复现，不将静态枚举或风险仍存在当安全通过 |
 | E Windows/Portable/接入 | [Windows与SSD](M4-B4-windows-portable.md)、[QQ边界](M4-B4-transport-review.md)、[Linux实验](../../experiments/memory_m4b4/portable/README.md) | Linux14案例/16专项；Windows runner未运行，真实Windows/SSD未验；原QQ代码不改 |
 
+A的原生模板提供真实版本/摘要/事件/权限图，但七类记忆没有全部覆盖；百万级语义模板重复率99.9%，属于固定owner增长的明确压力分布，不是自然业务分布、百万份独立现实证据或百万次业务writer提交。M4-C还需更有代表性的类别/事件分布和长期消息trace，不能以本轮结构压力数据替代。
+
 ## 准入矩阵
 
 | 领域 | 当前状态 | 通过条件 | 剩余问题 |
 | --- | --- | --- | --- |
-| 性能 | NOT_QUALIFIED，正式大规模结果另列 | 固定必要结果/权限完整，全部必需case稳定满足750ms；失败/删失/未执行计数守恒，资源与分布明确 | 混合10k宽问已实测约15秒，不能用leaf基准替代；更大规模、冷/并发与长尾待完整报告 |
+| 性能 | NOT_QUALIFIED | 固定必要结果/权限完整，全部必需case稳定满足750ms；失败/删失/未执行计数守恒，资源与分布明确 | 混合10k宽问p95约15.5秒；100k+宽问及并发触及截止；大库D2拒绝原因未全验证，不用leaf基准替代 |
 | 记忆质量 | PENDING_HUMAN | 独立真实双评、保留集、证据追溯、分歧裁决及可复查指标 | 真人0；旧浅层36题观察有3个人物subject误召，R10高不代表质量合格 |
 | 模型理解 | NOT_RUN | 用户明确授权模型/目的地/预算，真实usage/tokenizer，原生输出与人工复核 | codec还原不证明理解，7题A/B相同不是压缩有效对照；真实Token/费用未知 |
 | 隐私安全 | PARTIAL | 所有受控入口有真实来源/精确版本/目的地/删除和失败恢复合同；未知入口拒绝使用 | Goal直写、旧summary门、社会mutable贡献、第三方/媒体/离线副本等未全覆盖 |
@@ -38,6 +40,26 @@
 | 架构兼容 | 既有边界保留 / PARTIAL | 稳定Port/桥接/能力与结果合同，替换时独立核验身份、路由、许可与真实驱动 | T1-C/D/E仍待独立实施；本轮不把openid当UIN、不迁移身份、不开发第二QQ协议客户端 |
 
 架构基础可复用不要求本轮擅自实现另一个真实QQ驱动。接入端不支持时必须明确降级/拒绝，unknown不能换通道重发；未来driver替换不能绕过同一记忆、权限和操作账本。
+
+[八领域机器声明](../../experiments/memory_m4b4/qualification-input.json)与[实际核验结果](../../experiments/memory_m4b4/qualification-result.json)已执行证据文件完整性检查，返回NOT_QUALIFIED、`production_enable_authorized=false`。该工具不认证真人/硬件/真实模型或外部新鲜度；字段声明不能代替独立证据，也不会自动授予生产资格。
+
+## 五尺度性能结论
+
+正式运行只用原生产SQL，4核配额/32GiB的Linux隔离环境，Python3.12.16 / SQLite3.46.1。全部尺度实际完成建库与完整性/指纹验证；百万条全build1118.57秒，低于原1200秒建库截止。750ms查询观察预算不变。
+
+| 原始记忆 | 实测DB bytes | 宽问p95 ms | 串行完成响应/计划 | 删失/未运行 |
+| --- | --- | --- | --- | --- |
+| 1,000 | 3,538,944 | 271.91 | 33/33 | 0/0 |
+| 10,000 | 32,153,600 | 15,504.18 | 33/33 | 0/0 |
+| 100,000 | 320,122,880 | N/A，首操作触及30s截止 | 27/33 | 2/4 |
+| 500,000 | 1,605,877,760 | N/A，首操作触及30s截止 | 15/33 | 6/12 |
+| 1,000,000 | 3,207,561,216 | N/A，首操作触及30s截止 | 15/33 | 6/12 |
+
+165次计划=123次完成响应+14次删失+28次未运行；完成响应包含真实预算拒绝，不能全算业务可用。100k起两组四并发均未完成；500k和1M六类正向读取均触及首操作截止。整操作截止包含附加最终验证，不等于已测得prepare本身≥30秒；不能以30秒替代p95。三次完整样本的nearest-rank p95/p99等于样本最大值，不代表已准确估计生产长尾。
+
+1M的FTS UPDATE回滚试验p95=288.71ms；独立SQLite backup上的实际新增业务commit p95=514.69ms，复制约5492ms另列。两者不是纠错/删除全业务吞吐或完整QQ消息trace。D2单条历史在100k/500k/1M各四节点均被原门拒绝，仍NOT_VERIFIED，不猜测全部拒绝原因。
+
+逐case p50/p95/p99、CPU/RSS、冷热建议、锁、索引和全部失败保留见[性能报告](M4-B4-performance.md)及[正式raw](../../experiments/memory_m4b4/performance/results/formal-20261123-v2/results.json)。170个原始合成日志也保存，包括先前夹具/监督器错误；未覆盖较慢或未完成结果。没有部署旧优化、cache/mmap、新索引或迁移，也不以采购替代性能修复。
 
 ## 重要真实缺口与修复顺序建议
 
@@ -83,6 +105,16 @@
 ## 长期运行证据边界
 
 [24/72小时协议](M4-B4-long-run-protocol.md)已给出固定负载、检查点、取消/重启、删除和资源增长的记录规范。本轮百万级静态数据实验不是24/72小时真实持续运行；该项仍为**NOT_RUN**，不得将模拟时钟推进当真实活动。任何后续长时任务都应显式启动、记录真实起止并结束，不在本轮交付后留后台进程。
+
+## 最终自动化与交付核验
+
+- 新增专项 **110 passed，0 failed、0 skipped**，9.63秒（JUnit9.635秒）：A7/B20/C45/D6/E16/总门16。见[专项JUnit](../../experiments/memory_m4b4/validation/specialized.xml)。D的3项限制演示另列，不加进安全成功数。
+- 普通完整回归 **2455 passed，0 failed、0 skipped**，490.02秒（JUnit489.962秒），包含原2345项和新增110项，不重复累加。其中真实AstrBot4.29.4框架配替身299项、其余本地2156项；不是实QQ、真实模型或Windows验收。见[完整JUnit](../../experiments/memory_m4b4/validation/full.xml)、[原始stdout](../../experiments/memory_m4b4/validation/full.stdout.txt)及[机器记录](../../experiments/memory_m4b4/validation/verification.json)。仅原有audioop弃用警告；没有删除用例、修改原答案、放宽安全门或新增测试宿主豁免。
+- Ruff检查通过，225份Python格式通过。313份受保护原代码/配置/测试/黄金/历史实验与检查点文件、19份新增实验源码/手动CI在回归前后哈希一致；见[原源前](../../experiments/memory_m4b4/validation/source-before-full.json)/[后](../../experiments/memory_m4b4/validation/source-after-full.json)和[新源后](../../experiments/memory_m4b4/validation/experiment-source-after-full.json)。旧业务代码、Schema9、依赖和四项关闭边界不改。
+- 仅本地评估工具/数据/测试、文档和手动Windows CI变更。原170个合成日志按明确文件范围纳入Git，没有更改全局ignore或发布真实数据库。checkpoint `22a82cf`、`40f6fc1`保留，最终提交/推送和远端一致性以交付后的实际Git核验为准。
+- [外部状态记录](../../experiments/memory_m4b4/validation/external-status.json)及[GitHub API诊断](../../experiments/memory_m4b4/validation/github-api.stderr.txt)保留Forbidden；未认证Actions网页返回404，不能据此认定工作流或run不存在。**外部CI未独立核验**，不把用户报告Run #52或本地通过冒充新CI通过。新增Windows workflow未由本任务派发，不产生其运行费用。
+
+生产准入仍NOT_QUALIFIED。无新增依赖、模型下载、真实用户/备份操作、QQ出站、付费Provider、云服务或采购。所有性能worker已退出，其余分组Agent已完成；本轮交付后停止，不启动24/72小时后台任务或M4-C。
 
 ## 停止边界
 

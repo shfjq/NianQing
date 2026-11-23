@@ -1,0 +1,18 @@
+{
+  "worker_pid": 185222,
+  "observed_at_utc": "2026-11-23T03:59:40Z",
+  "elapsed_seconds": 477.49000000000524,
+  "process_cpu_user_seconds": 265.69,
+  "process_cpu_system_seconds": 154.54,
+  "rss_kib": 177092.0,
+  "checkpoint": {
+    "status": "building",
+    "phase": "fixture_bulk_graph",
+    "blocks_completed": 500,
+    "memories": 500000
+  },
+  "main_file_bytes_observed": 1605877760,
+  "source": "read-only /proc/stat and filesystem stat; no database query, dbstat, or page scan",
+  "build_timeout_seconds": 1200,
+  "physical_medium_verified": false
+}

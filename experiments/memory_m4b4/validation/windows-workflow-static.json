@@ -1,0 +1,10 @@
+{
+  "yaml_parsed": true,
+  "manual_only": true,
+  "single_job": true,
+  "timeout_minutes": 15,
+  "permissions": "contents:read",
+  "continue_on_error": false,
+  "windows_run_status": "NOT_RUN",
+  "source": ".github/workflows/m4b4-windows.yml"
+}

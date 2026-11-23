@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "status": "available",
+      "ms": 50.04272500809748,
+      "capture_ms": 0.9868440101854503,
+      "required_result_present": true
+    },
+    {
+      "status": "available",
+      "ms": 32.45168300054502,
+      "capture_ms": 0.998291012365371,
+      "required_result_present": true
+    },
+    {
+      "status": "available",
+      "ms": 30.49659199314192,
+      "capture_ms": 0.8342640066985041,
+      "required_result_present": true
+    }
+  ],
+  "consistent_database_copy_ms": 1295.9555170091335,
+  "operation": "actual MemoryStore capture_reads/commit_turn on isolated SQLite backup; original measured database unchanged"
+}
