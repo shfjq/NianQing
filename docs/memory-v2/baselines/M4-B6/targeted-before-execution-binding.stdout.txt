@@ -1,0 +1,14 @@
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 62%]
+........................................................................ [ 78%]
+........................................................................ [ 94%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests/integration/test_m4b6_safety_astrbot.py::test_new_proved_consent_reaches_chat_and_ending_preserves_legal_history
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+458 passed, 1 warning in 53.28s

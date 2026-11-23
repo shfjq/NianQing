@@ -1,0 +1,17 @@
+{
+  "outcome": {
+    "status": "failed",
+    "activity_id": "8d1db0b4b0a144958eb59037243e2160",
+    "reason": "activity_incomplete"
+  },
+  "A_in_memories": false,
+  "A_in_extra_goal": true,
+  "task_status_before": "failed",
+  "task_source_event_before": "real-chat-17",
+  "effect_source_event": "activity:66caf355e4a0489da39addfe7f7d385c",
+  "effect_survives_delete": true,
+  "effect_still_trusted": true,
+  "history_survives": true,
+  "task_payload_redacted": true,
+  "database": "/tmp/m4b6-failed-probe-_49h_hon/test.sqlite3"
+}

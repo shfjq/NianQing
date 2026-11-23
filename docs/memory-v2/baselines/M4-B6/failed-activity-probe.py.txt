@@ -1,0 +1,45 @@
+import asyncio,json,tempfile
+from pathlib import Path
+from test_activity import Runtime,OWNER,PRIVATE,INTEREST
+from nianqing.activity import ActivityProposal
+from nianqing.goals import GoalDraft
+
+async def main():
+    path=Path(tempfile.mkdtemp(prefix='m4b6-failed-probe-'))/'test.sqlite3'
+    rig=Runtime(path)
+    await rig.start()
+    try:
+        aevent,amem=await rig.seed('我喜欢青檀')
+        a=amem[0]['id']
+        old=await rig.chat.goals.create(OWNER,PRIVATE,GoalDraft(level='long_term',title='私人影子来源',reason='仅合成标记青檀',priority=1,criteria='复核原始依据',evidence_ids=[a]),aevent)
+        bids=[]
+        for i in range(16):
+            bevent,bmem=await rig.seed(f'我喜欢天文学合成素材{i}')
+            bids.append(next(m['id'] for m in bmem if 'preference:' in m['key']))
+        public=await rig.chat.goals.create(OWNER,PRIVATE,GoalDraft(level='long_term',title='公开资料目标',reason='合成公开basis',priority=100,criteria='检查公开资料',evidence_ids=bids),bevent)
+        eng=rig.chat.activity
+        before=await eng.context(OWNER,PRIVATE)
+        assert a not in {m['id'] for m in before['memories']}
+        assert old.id in {g['id'] for g in before['goals']}
+        b=next(m['id'] for m in before['memories'] if '天文' in m['content'])
+        task=await eng.enqueue(OWNER,PRIVATE,ActivityProposal(kind='develop_interest',reason='根据额外目标中的合成青檀标记选择活动。',topic='天文学',evidence_ids=[b]),source_event=bevent,read_context=before.recalled)
+        async def fail_complete(*args,**kwargs):
+            raise RuntimeError('synthetic interruption after perform')
+        eng._complete=fail_complete
+        outcome=await eng._execute(task)
+        effects=rig.rows('SELECT * FROM goals WHERE id NOT IN (?,?)',(old.id,public.id))
+        assert len(effects)==1,(outcome,effects)
+        effect=effects[0]
+        active_before=await rig.chat.goals.get(effect['id'],OWNER,PRIVATE)
+        assert active_before is not None
+        assert a not in json.loads(effect['evidence'])
+        activity_before=rig.rows('SELECT * FROM activities WHERE id=?',(task,))[0]
+        assert await rig.chat.memory.delete(OWNER,PRIVATE,a)
+        after=rig.rows('SELECT * FROM goals WHERE id=?',(effect['id'],))
+        active_after=await rig.chat.goals.get(effect['id'],OWNER,PRIVATE)
+        activity_after=rig.rows('SELECT * FROM activities WHERE id=?',(task,))[0]
+        print(json.dumps({'outcome':outcome,'A_in_memories':False,'A_in_extra_goal':True,'task_status_before':activity_before['status'],'task_source_event_before':activity_before['source_event'],'effect_source_event':effect['source_event'],'effect_survives_delete':bool(after),'effect_still_trusted':active_after is not None,'history_survives':bool(rig.rows('SELECT * FROM goal_history WHERE goal_id=?',(effect['id'],))),'task_payload_redacted':activity_after['payload']=='{}','database':str(path)},ensure_ascii=False,indent=2))
+    finally:
+        for chat in reversed(rig.services):
+            if chat.run_id is not None: await chat.close()
+asyncio.run(main())

@@ -106,7 +106,8 @@ def _postcondition(conn, record, proof):
             or json.loads(receipt["coverage"]) != ["long_term_and_history", "privacy_erased"]
             or conn.execute("SELECT 1 FROM dialogue WHERE event_id=?", (event,)).fetchone()
             or conn.execute(
-                "SELECT 1 FROM audit WHERE category='dialogue_origin_v1' AND event_id=?", (event,)
+                "SELECT 1 FROM audit WHERE category IN ('dialogue_origin_v1','activity_execution_v1') AND event_id=?",
+                (event,),
             ).fetchone()
             or conn.execute(
                 "SELECT 1 FROM dialogue_history_reads WHERE event_id=? OR history_event_id=?",

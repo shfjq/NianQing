@@ -87,6 +87,19 @@ def _view(conn, kind, identifier, owner, scope):
             trusted = False
     # A missing receipt cannot be explained by reading today's replacement head.
     raw_status = row["status"] if kind == "goal" else ("active" if row["active"] else "inactive")
+    if kind == "goal" and (
+        row["source_event"].startswith("activity:")
+        or conn.execute(
+            "SELECT 1 FROM audit WHERE category='autonomy' AND event_id=? "
+            "AND outcome='internal_decision_accepted' LIMIT 1",
+            (row["source_event"],),
+        ).fetchone()
+    ):
+        if not conn.execute(
+            "SELECT 1 FROM audit WHERE category='activity_execution_v1' AND event_id=? LIMIT 1",
+            (row["source_event"],),
+        ).fetchone():
+            status, trusted = "missing_execution_receipt", False
     active = raw_status in {"pending", "in_progress", "paused", "active"}
     sources = (
         [row["user_event"], row["character_event"]]

@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-11-23T23:39:27.673980+08:00",
+  "baseline_sha": "7318bb34014d3aa269e3adfaf6fb6919d6b0b342",
+  "baseline_actions": {
+    "run": "#54",
+    "passed": 2485,
+    "failed": 0,
+    "skipped": 1,
+    "evidence": "USER_REPORTED; not independently verified in this environment"
+  },
+  "actions_api_attempt": {
+    "method": "gh run list --repo shfjq/NianQing --branch main --limit 3 --json databaseId,headSha,status,conclusion,url",
+    "result": "Forbidden",
+    "actual_new_run_conclusion": null
+  },
+  "notes": "Git HTTPS works; a successful push or local regression is not proof of CI success. Recheck after final push."
+}

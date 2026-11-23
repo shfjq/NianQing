@@ -1,0 +1,89 @@
+..........................................F....F..............F......... [ 53%]
+..............................................................           [100%]
+=================================== FAILURES ===================================
+___ test_planner_errors_consume_persisted_budget_and_preserve_existing_data ____
+
+runtime = <test_activity.Runtime object at 0x7faf419c5c10>
+
+    async def test_planner_errors_consume_persisted_budget_and_preserve_existing_data(runtime):
+        _, memories = await runtime.seed()
+        before = await runtime.chat.persona.get()
+        runtime.chat.settings.llm_activity_planning = True
+        runtime.chat.settings.activity_model_daily_limit = 2
+        planner = AsyncMock(side_effect=[RuntimeError("provider-secret-do-not-store"), "not-json"])
+        runtime.chat.activity.planner = planner
+        for _ in range(2):
+            assert (await runtime.chat.activity.wake())["status"] == "deferred"
+            runtime.advance()
+        assert (await runtime.chat.activity.wake())["status"] == "deferred"
+        assert planner.await_count == 2
+        assert runtime.rows("SELECT * FROM activity_budget")[0]["model_calls"] == 2
+        assert await runtime.chat.memory.list(OWNER, PRIVATE) == memories
+        assert await runtime.chat.persona.get() == before
+        assert await runtime.chat.goals.list(OWNER, PRIVATE) == []
+        assert "provider-secret-do-not-store" not in json.dumps(runtime.rows("SELECT * FROM audit"))
+        await runtime.chat.close()
+        runtime.advance()
+        await runtime.start(llm_activity_planning=True, activity_model_daily_limit=2)
+        restarted_planner = AsyncMock(return_value='{"kind":"review","reason":"真实回顾"}')
+        runtime.chat.activity.planner = restarted_planner
+>       assert (await runtime.chat.activity.wake())["status"] == "deferred"
+E       AssertionError: assert 'completed' == 'deferred'
+E         
+E         - deferred
+E         + completed
+
+tests/test_activity.py:248: AssertionError
+____ test_enqueued_future_activity_is_deduplicated_then_runs_only_when_due _____
+
+runtime = <test_activity.Runtime object at 0x7faf419ea8a0>
+
+    async def test_enqueued_future_activity_is_deduplicated_then_runs_only_when_due(runtime):
+        engine = runtime.chat.activity
+        due = runtime.now + timedelta(minutes=10)
+        proposal = ActivityProposal(kind="review", reason="在合适时间回顾现有资料。")
+        first = await engine.enqueue(INTERNAL_OWNER, INTERNAL_SCOPE, proposal, due_at=due)
+        assert await engine.enqueue(INTERNAL_OWNER, INTERNAL_SCOPE, proposal, due_at=due) == first
+        await engine.wake()
+        assert (
+            runtime.rows("SELECT status FROM activities WHERE id=?", (first,))[0]["status"] == "pending"
+        )
+>       assert await runtime.chat.memory.list(INTERNAL_OWNER, INTERNAL_SCOPE) == []
+E       AssertionError: assert [{'id': 'eaf6...ternal', ...}] == []
+E         
+E         Left contains one more item: {'id': 'eaf6d77e65214b01873b200eb2a1a936', 'owner': '@nianqing', 'scope': '@internal', 'origin_scope': '@internal', ...}
+E         Use -v to get more diff
+
+tests/test_activity.py:348: AssertionError
+__ test_explicit_shared_source_can_drive_group_goal_and_revocation_removes_it __
+
+runtime = <test_activity.Runtime object at 0x7faf419e90a0>
+
+    async def test_explicit_shared_source_can_drive_group_goal_and_revocation_removes_it(runtime):
+        _, memories = await runtime.seed()
+        memory_id = memories[0]["id"]
+        assert await runtime.chat.memory.share(OWNER, PRIVATE, memory_id)
+        await runtime.seed("你好", scope="group:1")
+        identifier = await runtime.chat.activity.enqueue(
+            OWNER,
+            "group:1",
+            ActivityProposal(
+                kind="develop_interest",
+                reason="依据已授权共享的交流来源。",
+                topic="天文学",
+                evidence_ids=[memory_id],
+            ),
+        )
+        result = await runtime.chat.activity.wake()
+>       assert result["status"] == "completed" and result["activity_id"] == identifier
+E       AssertionError: assert ('failed' == 'completed'
+E         
+E         - completed
+E         + failed)
+
+tests/test_activity.py:657: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_activity.py::test_planner_errors_consume_persisted_budget_and_preserve_existing_data
+FAILED tests/test_activity.py::test_enqueued_future_activity_is_deduplicated_then_runs_only_when_due
+FAILED tests/test_activity.py::test_explicit_shared_source_can_drive_group_goal_and_revocation_removes_it
+3 failed, 131 passed in 35.24s

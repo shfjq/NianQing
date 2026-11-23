@@ -1,0 +1,218 @@
+[
+  {
+    "path": "/tmp/pytest-of-agent/pytest-576/test_planner_errors_consume_pecurrent/activity.sqlite3",
+    "activity_budget": [
+      {
+        "day": "2026-11-23",
+        "actions": 3,
+        "model_calls": 2,
+        "last_wake_at": "2026-11-23T15:59:26.757130+00:00",
+        "last_wake_at_Shanghai": "2026-11-23T23:59:26.757130+08:00"
+      },
+      {
+        "day": "2026-11-24",
+        "actions": 1,
+        "model_calls": 1,
+        "last_wake_at": "2026-11-23T16:01:26.757130+00:00",
+        "last_wake_at_Shanghai": "2026-11-24T00:01:26.757130+08:00"
+      }
+    ],
+    "runs": [
+      {
+        "id": "ad35690d6cd140bc902f828b2cfc1c45",
+        "started_at": "2026-11-23T15:54:26.763742+00:00",
+        "stopped_at": "2026-11-23T15:54:26.875126+00:00",
+        "started_at_Shanghai": "2026-11-23T23:54:26.763742+08:00",
+        "stopped_at_Shanghai": "2026-11-23T23:54:26.875126+08:00"
+      },
+      {
+        "id": "e48a7e23930940179327090c76190d18",
+        "started_at": "2026-11-23T15:54:26.878842+00:00",
+        "stopped_at": "2026-11-23T15:54:27.008577+00:00",
+        "started_at_Shanghai": "2026-11-23T23:54:26.878842+08:00",
+        "stopped_at_Shanghai": "2026-11-23T23:54:27.008577+08:00"
+      }
+    ],
+    "runtime_state": [
+      {
+        "id": 1,
+        "run_id": "e48a7e23930940179327090c76190d18",
+        "last_seen_at": "2026-11-23T16:01:26.757130+00:00",
+        "stopped_at": "2026-11-23T16:01:26.757130+00:00",
+        "halted": 0,
+        "last_seen_at_Shanghai": "2026-11-24T00:01:26.757130+08:00",
+        "stopped_at_Shanghai": "2026-11-24T00:01:26.757130+08:00"
+      }
+    ],
+    "recoveries": [
+      {
+        "run_id": "ad35690d6cd140bc902f828b2cfc1c45",
+        "previous_run": null,
+        "last_seen_at": null,
+        "resumed_at": "2026-11-23T15:55:26.757130+00:00",
+        "gap_seconds": 0.0,
+        "expired_count": 0,
+        "interrupted_count": 0,
+        "paused_goals": 0,
+        "resumed_at_Shanghai": "2026-11-23T23:55:26.757130+08:00"
+      },
+      {
+        "run_id": "e48a7e23930940179327090c76190d18",
+        "previous_run": "ad35690d6cd140bc902f828b2cfc1c45",
+        "last_seen_at": "2026-11-23T15:59:26.757130+00:00",
+        "resumed_at": "2026-11-23T16:01:26.757130+00:00",
+        "gap_seconds": 120.0,
+        "expired_count": 0,
+        "interrupted_count": 0,
+        "paused_goals": 0,
+        "last_seen_at_Shanghai": "2026-11-23T23:59:26.757130+08:00",
+        "resumed_at_Shanghai": "2026-11-24T00:01:26.757130+08:00"
+      }
+    ],
+    "activities": [
+      {
+        "id": "4832a01e95424c4c88e33ab429b9af93",
+        "owner": "qq:123",
+        "scope": "private:123",
+        "kind": "review",
+        "status": "completed",
+        "planned_at": "2026-11-23T16:01:26.757130+00:00",
+        "due_at": "2026-11-23T16:01:26.757130+00:00",
+        "expires_at": "2026-11-23T18:01:26.757130+00:00",
+        "started_at": "2026-11-23T16:01:26.757130+00:00",
+        "finished_at": "2026-11-23T16:01:26.757130+00:00",
+        "dedup_key": "5793d6dbe844dc534ad410c2c939fdaf42a12c8a2516b1687acb6cea64f6db02",
+        "planned_at_Shanghai": "2026-11-24T00:01:26.757130+08:00",
+        "due_at_Shanghai": "2026-11-24T00:01:26.757130+08:00",
+        "expires_at_Shanghai": "2026-11-24T02:01:26.757130+08:00",
+        "started_at_Shanghai": "2026-11-24T00:01:26.757130+08:00",
+        "finished_at_Shanghai": "2026-11-24T00:01:26.757130+08:00"
+      }
+    ],
+    "activity_decisions": [
+      {
+        "at": "2026-11-23T15:55:26.757130+00:00",
+        "kind": "rest",
+        "reason": "planner_failed_or_invalid",
+        "executed": 0,
+        "activity_id": null,
+        "at_Shanghai": "2026-11-23T23:55:26.757130+08:00"
+      },
+      {
+        "at": "2026-11-23T15:57:26.757130+00:00",
+        "kind": "rest",
+        "reason": "planner_failed_or_invalid",
+        "executed": 0,
+        "activity_id": null,
+        "at_Shanghai": "2026-11-23T23:57:26.757130+08:00"
+      },
+      {
+        "at": "2026-11-23T15:59:26.757130+00:00",
+        "kind": "rest",
+        "reason": "model_budget_or_provider_unavailable",
+        "executed": 0,
+        "activity_id": null,
+        "at_Shanghai": "2026-11-23T23:59:26.757130+08:00"
+      },
+      {
+        "at": "2026-11-23T16:01:26.757130+00:00",
+        "kind": "review",
+        "reason": "completed",
+        "executed": 1,
+        "activity_id": "4832a01e95424c4c88e33ab429b9af93",
+        "at_Shanghai": "2026-11-24T00:01:26.757130+08:00"
+      }
+    ]
+  },
+  {
+    "path": "/tmp/pytest-of-agent/pytest-576/test_enqueued_future_activity_0/activity.sqlite3",
+    "activity_budget": [
+      {
+        "day": "2026-11-23",
+        "actions": 1,
+        "model_calls": 0,
+        "last_wake_at": "2026-11-23T15:55:28.902539+00:00",
+        "last_wake_at_Shanghai": "2026-11-23T23:55:28.902539+08:00"
+      }
+    ],
+    "runs": [
+      {
+        "id": "2dd7e65cdc234a56bdcbf88554f9213c",
+        "started_at": "2026-11-23T15:54:28.910253+00:00",
+        "stopped_at": "2026-11-23T15:54:29.025582+00:00",
+        "started_at_Shanghai": "2026-11-23T23:54:28.910253+08:00",
+        "stopped_at_Shanghai": "2026-11-23T23:54:29.025582+08:00"
+      }
+    ],
+    "runtime_state": [
+      {
+        "id": 1,
+        "run_id": "2dd7e65cdc234a56bdcbf88554f9213c",
+        "last_seen_at": "2026-11-23T15:55:28.902539+00:00",
+        "stopped_at": "2026-11-23T15:55:28.902539+00:00",
+        "halted": 0,
+        "last_seen_at_Shanghai": "2026-11-23T23:55:28.902539+08:00",
+        "stopped_at_Shanghai": "2026-11-23T23:55:28.902539+08:00"
+      }
+    ],
+    "recoveries": [
+      {
+        "run_id": "2dd7e65cdc234a56bdcbf88554f9213c",
+        "previous_run": null,
+        "last_seen_at": null,
+        "resumed_at": "2026-11-23T15:55:28.902539+00:00",
+        "gap_seconds": 0.0,
+        "expired_count": 0,
+        "interrupted_count": 0,
+        "paused_goals": 0,
+        "resumed_at_Shanghai": "2026-11-23T23:55:28.902539+08:00"
+      }
+    ],
+    "activities": [
+      {
+        "id": "f9e3734ab8be427f98799e50aa615e4e",
+        "owner": "@nianqing",
+        "scope": "@internal",
+        "kind": "review",
+        "status": "pending",
+        "planned_at": "2026-11-23T15:55:28.902539+00:00",
+        "due_at": "2026-11-23T16:05:28.902539+00:00",
+        "expires_at": "2026-11-23T18:05:28.902539+00:00",
+        "started_at": null,
+        "finished_at": null,
+        "dedup_key": "98451096d0e250c8359e4f24211b43d682304cbc121cdb94bff9bbb5209d9a1f",
+        "planned_at_Shanghai": "2026-11-23T23:55:28.902539+08:00",
+        "due_at_Shanghai": "2026-11-24T00:05:28.902539+08:00",
+        "expires_at_Shanghai": "2026-11-24T02:05:28.902539+08:00"
+      },
+      {
+        "id": "974c9614f18b49f48104e9545423e321",
+        "owner": "@nianqing",
+        "scope": "@internal",
+        "kind": "review",
+        "status": "completed",
+        "planned_at": "2026-11-23T15:55:28.902539+00:00",
+        "due_at": "2026-11-23T15:55:28.902539+00:00",
+        "expires_at": "2026-11-23T17:55:28.902539+00:00",
+        "started_at": "2026-11-23T15:55:28.902539+00:00",
+        "finished_at": "2026-11-23T15:55:28.902539+00:00",
+        "dedup_key": "005fbe50026719b4fb9d55c8e0aaa587b6bc5483e452a13c8ad24817619acc82",
+        "planned_at_Shanghai": "2026-11-23T23:55:28.902539+08:00",
+        "due_at_Shanghai": "2026-11-23T23:55:28.902539+08:00",
+        "expires_at_Shanghai": "2026-11-24T01:55:28.902539+08:00",
+        "started_at_Shanghai": "2026-11-23T23:55:28.902539+08:00",
+        "finished_at_Shanghai": "2026-11-23T23:55:28.902539+08:00"
+      }
+    ],
+    "activity_decisions": [
+      {
+        "at": "2026-11-23T15:55:28.902539+00:00",
+        "kind": "review",
+        "reason": "completed",
+        "executed": 1,
+        "activity_id": "974c9614f18b49f48104e9545423e321",
+        "at_Shanghai": "2026-11-23T23:55:28.902539+08:00"
+      }
+    ]
+  }
+]

@@ -224,6 +224,11 @@ async def test_model_cannot_execute_unknown_or_unavailable_tools_and_denial_is_a
 
 
 async def test_planner_errors_consume_persisted_budget_and_preserve_existing_data(runtime):
+    # This case asserts one day's budget. Keep its neutral synthetic inputs
+    # inside one declared day; midnight reset has a separate explicit test.
+    runtime.now = (runtime.now + timedelta(days=1)).replace(
+        hour=4, minute=0, second=0, microsecond=0
+    )
     _, memories = await runtime.seed()
     before = await runtime.chat.persona.get()
     runtime.chat.settings.llm_activity_planning = True
@@ -336,6 +341,10 @@ async def test_verified_goal_completion_affects_emotion_once_without_inventing_c
 
 
 async def test_enqueued_future_activity_is_deduplicated_then_runs_only_when_due(runtime):
+    # Both intended due times belong to the same local day in this scenario.
+    runtime.now = (runtime.now + timedelta(days=1)).replace(
+        hour=4, minute=0, second=0, microsecond=0
+    )
     engine = runtime.chat.activity
     due = runtime.now + timedelta(minutes=10)
     proposal = ActivityProposal(kind="review", reason="在合适时间回顾现有资料。")

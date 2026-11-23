@@ -1057,6 +1057,8 @@ class ActivityEngine:
         now = self.now().isoformat()
 
         def insert(conn):
+            from .activity_sources import record
+
             if not self._transaction_guard()(conn):
                 raise ValueError("Activity no longer owns runtime")
             conn.execute(
@@ -1067,6 +1069,10 @@ class ActivityEngine:
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                 (now, "autonomy", event_id, "internal_decision_accepted"),
             )
+            # Accepted execution may already produce a real control effect
+            # before _complete. Freeze the exact original queue relation now;
+            # this is not a claim that the activity finished successfully.
+            record(conn, self._current_activity_id, event_id, owner, scope)
 
         await self._db(insert)
         return event_id

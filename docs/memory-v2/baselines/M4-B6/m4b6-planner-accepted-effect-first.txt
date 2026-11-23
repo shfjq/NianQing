@@ -1,0 +1,42 @@
+..............................FF..                                       [100%]
+=================================== FAILURES ===================================
+_ test_failed_activity_extra_basis_withdrawal_reaches_accepted_goal_effect[delete] _
+
+runtime = <test_activity.Runtime object at 0x7f2258188ad0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f22582b8380>
+operation = 'delete'
+
+    @pytest.mark.parametrize("operation", ["delete", "revoke_source"])
+    async def test_failed_activity_extra_basis_withdrawal_reaches_accepted_goal_effect(
+        runtime, monkeypatch, operation
+    ):
+        a, identifier, effect, independent = await failed_activity_with_extra_goal_basis(
+            runtime, monkeypatch
+        )
+        assert await getattr(runtime.chat.memory, operation)(OWNER, PRIVATE, a)
+>       assert await runtime.chat.goals.get(effect["id"], OWNER, PRIVATE) is None
+E       AssertionError: assert GoalState(level='long_term', title='持续研究天文学', reason='真实交流形成初步兴趣，后续只按已授权资料推进。', priority=50, interest='天文学', condition...6, 11, 23, 15, 51, 32, 204273, tzinfo=datetime.timezone.utc), source_event='activity:a84c3677c56f41ae8248b98634bb25d1') is None
+
+tests/test_m4b6_planning.py:753: AssertionError
+_ test_failed_activity_extra_basis_withdrawal_reaches_accepted_goal_effect[revoke_source] _
+
+runtime = <test_activity.Runtime object at 0x7f22581f46e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f22581f79b0>
+operation = 'revoke_source'
+
+    @pytest.mark.parametrize("operation", ["delete", "revoke_source"])
+    async def test_failed_activity_extra_basis_withdrawal_reaches_accepted_goal_effect(
+        runtime, monkeypatch, operation
+    ):
+        a, identifier, effect, independent = await failed_activity_with_extra_goal_basis(
+            runtime, monkeypatch
+        )
+        assert await getattr(runtime.chat.memory, operation)(OWNER, PRIVATE, a)
+>       assert await runtime.chat.goals.get(effect["id"], OWNER, PRIVATE) is None
+E       AssertionError: assert GoalState(level='long_term', title='持续研究天文学', reason='真实交流形成初步兴趣，后续只按已授权资料推进。', priority=50, interest='天文学', condition...6, 11, 23, 15, 51, 36, 418204, tzinfo=datetime.timezone.utc), source_event='activity:7f9e8fcf4d6d4d92bf60d58caf8a8794') is None
+
+tests/test_m4b6_planning.py:753: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_planning.py::test_failed_activity_extra_basis_withdrawal_reaches_accepted_goal_effect[delete]
+FAILED tests/test_m4b6_planning.py::test_failed_activity_extra_basis_withdrawal_reaches_accepted_goal_effect[revoke_source]
+2 failed, 32 passed in 13.45s

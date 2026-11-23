@@ -168,6 +168,7 @@ class GoalService:
 
     @staticmethod
     def _visible(conn: sqlite3.Connection, row: sqlite3.Row) -> bool:
+        from .activity_sources import current as activity_current
         from .writer_sources import goal_valid
 
         owner, scope = row["owner"], row["scope"]
@@ -178,6 +179,7 @@ class GoalService:
                 or row["owner"] != owner
                 or row["scope"] != scope
                 or not GoalService._source(conn, row["source_event"], owner, scope)
+                or not activity_current(conn, row["source_event"], owner, scope)
                 or not goal_valid(conn, row)
             ):
                 return False

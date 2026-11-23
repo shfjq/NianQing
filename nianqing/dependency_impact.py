@@ -294,6 +294,39 @@ def plan(
         if (refs["owner"], refs["scope"]) != (owner, row["scope"]):
             raise ImpactUnavailable("Activity receipt identity mismatch")
         queue_outputs.append((row["source_event"], row["scope"], refs, "activity.complete"))
+    from .activity_sources import CATEGORY as EXECUTION
+    from .activity_sources import matches, parse
+
+    accepted = budget.fetch(
+        conn,
+        "SELECT a.event_id,a.outcome,e.scope AS event_scope FROM audit a "
+        "JOIN events e ON e.id=a.event_id WHERE a.category=? AND e.actor=?",
+        (EXECUTION, owner),
+    )
+    if len(accepted) > MAX_QUEUE_SCAN:
+        raise ImpactUnavailable("Activity origin budget exceeded")
+    seen_accepted = set()
+    for row in accepted:
+        if allowed_scope is not None and row["event_scope"] == allowed_scope:
+            continue
+        try:
+            origin = parse(row)
+            if (
+                row["event_id"] in seen_accepted
+                or (origin["owner"], origin["scope"]) != (owner, row["event_scope"])
+                or not matches(conn, origin)
+            ):
+                raise ValueError
+            seen_accepted.add(row["event_id"])
+            source = conn.execute(
+                "SELECT payload FROM activities WHERE id=?", (origin["activity_id"],)
+            ).fetchone()
+            refs = queued_refs(source[0])
+            if not refs["known"] or (refs["owner"], refs["scope"]) != (owner, row["event_scope"]):
+                raise ValueError
+        except (ValueError, TypeError, KeyError):
+            raise ImpactUnavailable("Accepted activity origin cannot be verified") from None
+        queue_outputs.append((row["event_id"], row["event_scope"], refs, "activity.accepted"))
     qq_rows = budget.fetch(
         conn,
         "SELECT id,scope,payload FROM qq_operations "
@@ -379,10 +412,14 @@ def plan(
                 event(dependent)
                 contaminated.add(dependent)
         for eid, scope, refs, writer in queue_outputs:
-            if eid in derived_output_writers or not (
-                refs["memory_ids"] & memories
-                or refs["revision_ids"] & revisions
-                or (refs["event_ids"] | refs["history_ids"]) & events
+            if (
+                eid in derived_output_writers
+                or (writer == "activity.accepted" and eid in derived_activity_events)
+                or not (
+                    refs["memory_ids"] & memories
+                    or refs["revision_ids"] & revisions
+                    or (refs["event_ids"] | refs["history_ids"]) & events
+                )
             ):
                 continue
             identity = conn.execute(
@@ -399,6 +436,12 @@ def plan(
                 "generated",
             ):
                 raise ImpactUnavailable("Queued output event identity mismatch")
+            if writer == "activity.accepted":
+                # A real accepted execution may have committed partial control
+                # effects before failing. Do not call it a completed experience.
+                derived_activity_events.add(eid)
+                event(eid)
+                continue
             if writer == "activity.complete":
                 verified = conn.execute(
                     "SELECT 1 FROM audit WHERE event_id=? AND category='activity_result' "
@@ -510,9 +553,11 @@ def apply(conn, impact, *, private, reason):
                 if flag not in coverage:
                     coverage.append(flag)
         if private:
+            from .activity_sources import forget as forget_activity_origin
             from .dialogue_origin import forget as forget_origin
 
             forget_origin(conn, event_id)
+            forget_activity_origin(conn, event_id)
             conn.execute(
                 "DELETE FROM dialogue WHERE event_id=? AND owner=?", (event_id, impact.owner)
             )

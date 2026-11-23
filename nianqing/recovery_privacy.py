@@ -114,7 +114,9 @@ def inspect(conn, intents):
             raise RecoveryError("restore_origin_scope_unverified") from None
         if len(exact_events) > MAX_ROWS:
             raise RecoveryError("restore_privacy_audit_budget_exceeded")
-    for row in scan("SELECT event_id FROM audit WHERE category='dialogue_origin_v1'"):
+    for row in scan(
+        "SELECT event_id FROM audit WHERE category IN ('dialogue_origin_v1','activity_execution_v1')"
+    ):
         if row[0] in exact_events:
             raise RecoveryError("restore_privacy_origin_remaining")
     from .consent_sources import refs as consent_refs

@@ -1,0 +1,16 @@
+{
+  "baseline": "7318bb34014d3aa269e3adfaf6fb6919d6b0b342",
+  "previous_checkpoint": "4972026",
+  "business_version": "v0.6.0a39",
+  "schema": 9,
+  "state": "accepted-effect correction: 503 targeted passed, final complete regression pending",
+  "initial_full": {
+    "passed": 2565,
+    "failed": 0,
+    "skipped": 0,
+    "limitation": "does not include newly reproduced failed accepted-control origin gap"
+  },
+  "additional_gap_evidence": "failed-activity-probe.json",
+  "golden_answers_changed": false,
+  "clock_fixture_evidence": "midnight-evidence.json"
+}

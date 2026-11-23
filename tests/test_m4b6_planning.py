@@ -17,6 +17,45 @@ async def test_mutating_unbound_planner_field_is_not_a_valid_context(runtime):
     assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
 
 
+async def test_declared_midnight_starts_a_new_model_budget_without_raising_the_limit(runtime):
+    from datetime import timedelta
+
+    runtime.now = (runtime.now + timedelta(days=1)).replace(
+        hour=15, minute=59, second=0, microsecond=0
+    )
+    await runtime.seed()
+    runtime.chat.settings.activity_model_daily_limit = 1
+    runtime.planner(kind="rest")
+    assert (await runtime.chat.activity.wake())["status"] == "rest"
+    runtime.advance(minutes=2)
+    await runtime.seed()
+    assert (await runtime.chat.activity.wake())["status"] == "rest"
+    days = runtime.rows("SELECT * FROM activity_budget ORDER BY day")
+    assert len(days) == 2 and [row["model_calls"] for row in days] == [1, 1]
+    assert runtime.chat.settings.activity_model_daily_limit == 1
+
+
+async def test_declared_cross_day_due_times_have_distinct_dedup_keys(runtime):
+    from datetime import timedelta
+
+    from nianqing.activity import INTERNAL_OWNER, INTERNAL_SCOPE
+
+    runtime.now = (runtime.now + timedelta(days=1)).replace(
+        hour=15, minute=55, second=0, microsecond=0
+    )
+    plan = ActivityProposal(kind="review", reason="明确跨日的独立计划")
+    tomorrow = await runtime.chat.activity.enqueue(
+        INTERNAL_OWNER, INTERNAL_SCOPE, plan, due_at=runtime.now + timedelta(minutes=10)
+    )
+    today = await runtime.chat.activity.enqueue(
+        INTERNAL_OWNER, INTERNAL_SCOPE, plan, due_at=runtime.now
+    )
+    assert today != tomorrow
+    assert (await runtime.chat.activity._execute(tomorrow))["status"] == "deferred"
+    runtime.advance(minutes=10)
+    assert (await runtime.chat.activity._execute(tomorrow))["status"] == "completed"
+
+
 async def test_malformed_business_payload_is_terminal_and_cleans_execution_guard(runtime):
     _event, _memories, identifier = await queued(runtime)
     with runtime.chat.store._connect() as conn:
@@ -669,3 +708,189 @@ async def test_disabled_affect_is_not_an_unregistered_raw_planner_input(runtime)
     assert snapshot["emotion"]["event_ids"] == []
     assert snapshot["relationship"]["history"] == []
     assert await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+
+
+async def failed_activity_with_extra_goal_basis(runtime, monkeypatch):
+    """A is genuinely read as a goal input, not one of the 16 memory excerpts."""
+    from nianqing.goals import GoalDraft
+
+    source_a, memories_a = await runtime.seed("我喜欢青檀")
+    a = memories_a[0]["id"]
+    old = await runtime.chat.goals.create(
+        OWNER,
+        PRIVATE,
+        GoalDraft(
+            level="long_term",
+            title="私人额外目标来源",
+            reason="合成青檀标记",
+            priority=1,
+            criteria="核实原始依据",
+            evidence_ids=[a],
+        ),
+        source_a,
+    )
+    basis_b = []
+    for index in range(16):
+        source_b, memories_b = await runtime.seed(f"我喜欢天文学合成素材{index}")
+        basis_b.append(next(m["id"] for m in memories_b if "preference:" in m["key"]))
+    independent = await runtime.chat.goals.create(
+        OWNER,
+        PRIVATE,
+        GoalDraft(
+            level="long_term",
+            title="独立公开资料目标",
+            reason="合成独立依据",
+            priority=100,
+            criteria="核对公开资料",
+            evidence_ids=basis_b,
+        ),
+        source_b,
+    )
+    engine = runtime.chat.activity
+    snapshot = await engine.context(OWNER, PRIVATE)
+    assert a not in {m["id"] for m in snapshot["memories"]}
+    assert old.id in {g["id"] for g in snapshot["goals"]}
+    b = next(m["id"] for m in snapshot["memories"] if "天文" in m["content"])
+    identifier = await engine.enqueue(
+        OWNER,
+        PRIVATE,
+        ActivityProposal(
+            kind="develop_interest",
+            topic="天文学",
+            reason="根据额外目标来源选择内部活动",
+            evidence_ids=[b],
+        ),
+        source_event=source_b,
+        read_context=snapshot.recalled,
+    )
+
+    async def fail_complete(*args, **kwargs):
+        raise RuntimeError("synthetic interruption after the accepted control effect")
+
+    monkeypatch.setattr(engine, "_complete", fail_complete)
+    result = await engine._execute(identifier)
+    assert result["status"] == "failed"
+    effects = runtime.rows("SELECT * FROM goals WHERE id NOT IN (?,?)", (old.id, independent.id))
+    assert len(effects) == 1
+    effect = effects[0]
+    assert a not in json.loads(effect["evidence"])
+    assert await runtime.chat.goals.get(effect["id"], OWNER, PRIVATE) is not None
+    task = runtime.rows("SELECT * FROM activities WHERE id=?", (identifier,))[0]
+    assert task["status"] == "failed" and task["source_event"] == source_b
+    assert effect["source_event"] != source_b
+    return a, identifier, effect, independent
+
+
+@pytest.mark.parametrize("operation", ["delete", "revoke_source"])
+async def test_failed_activity_extra_basis_withdrawal_reaches_accepted_goal_effect(
+    runtime, monkeypatch, operation
+):
+    a, identifier, effect, independent = await failed_activity_with_extra_goal_basis(
+        runtime, monkeypatch
+    )
+
+    assert await getattr(runtime.chat.memory, operation)(OWNER, PRIVATE, a)
+    assert await runtime.chat.goals.get(effect["id"], OWNER, PRIVATE) is None
+    assert runtime.rows("SELECT * FROM goals WHERE id=?", (effect["id"],)) == []
+    assert runtime.rows("SELECT * FROM goal_history WHERE goal_id=?", (effect["id"],)) == []
+    task = runtime.rows("SELECT * FROM activities WHERE id=?", (identifier,))[0]
+    assert task["status"] == "failed" and task["payload"] == "{}"
+    assert await runtime.chat.goals.get(independent.id, OWNER, PRIVATE) == independent
+    assert (
+        runtime.rows(
+            "SELECT * FROM audit WHERE category='activity_execution_v1' AND event_id=?",
+            (effect["source_event"],),
+        )
+        == []
+    )
+
+
+@pytest.mark.parametrize(
+    "fault", ["binding_missing", "marker_missing", "both_missing", "extra_version_superseded"]
+)
+async def test_accepted_goal_never_downgrades_missing_origin_to_user_authority(
+    runtime, monkeypatch, fault
+):
+    a, _identifier, effect, independent = await failed_activity_with_extra_goal_basis(
+        runtime, monkeypatch
+    )
+    with runtime.chat.store._connect() as conn:
+        if fault in {"binding_missing", "both_missing"}:
+            conn.execute(
+                "DELETE FROM audit WHERE category='activity_execution_v1' AND event_id=?",
+                (effect["source_event"],),
+            )
+        if fault in {"marker_missing", "both_missing"}:
+            conn.execute(
+                "DELETE FROM audit WHERE category='autonomy' AND event_id=?",
+                (effect["source_event"],),
+            )
+        if fault == "extra_version_superseded":
+            conn.execute("UPDATE memory_revisions SET status='superseded' WHERE memory_id=?", (a,))
+    assert await runtime.chat.goals.get(effect["id"], OWNER, PRIVATE) is None
+    assert runtime.rows("SELECT * FROM goals WHERE id=?", (effect["id"],))
+    assert runtime.rows("SELECT * FROM goal_history WHERE goal_id=?", (effect["id"],))
+    assert await runtime.chat.goals.get(independent.id, OWNER, PRIVATE) == independent
+    if fault in {"binding_missing", "both_missing"}:
+        from nianqing.source_governance import SourceGovernance
+
+        request_event = "inspect-missing-native-origin"
+        assert runtime.chat.store._claim(request_event, PRIVATE, OWNER, runtime.chat.run_id)
+        state = await SourceGovernance(runtime.chat.store).inspect(
+            OWNER,
+            PRIVATE,
+            "goal",
+            effect["id"],
+            request_event=request_event,
+            run_id=runtime.chat.run_id,
+        )
+        assert state["provenance"] == "missing_execution_receipt"
+        assert not state["usable_current"] and state["receipt_present"]
+
+
+async def test_native_execution_binding_is_exact_body_free_and_duplicate_execution_does_not_repeat(
+    runtime,
+):
+    from nianqing.writer_sources import digest
+
+    _, _, identifier = await queued(runtime)
+    original = runtime.rows("SELECT payload FROM activities WHERE id=?", (identifier,))[0][
+        "payload"
+    ]
+    assert (await runtime.chat.activity._execute(identifier))["status"] == "completed"
+    bindings = runtime.rows("SELECT * FROM audit WHERE category='activity_execution_v1'")
+    assert len(bindings) == 1
+    proof = json.loads(bindings[0]["outcome"])
+    assert proof == {
+        "format": 1,
+        "activity_id": identifier,
+        "event_id": bindings[0]["event_id"],
+        "owner": OWNER,
+        "scope": PRIVATE,
+        "payload_hash": digest(json.loads(original)),
+    }
+    assert "我对天文学感兴趣" not in bindings[0]["outcome"]
+    assert (await runtime.chat.activity._execute(identifier))["status"] == "deferred"
+    assert runtime.rows("SELECT * FROM audit WHERE category='activity_execution_v1'") == bindings
+
+
+async def test_native_execution_binding_insert_failure_rolls_back_accepted_event_and_control(
+    runtime,
+):
+    _, _, identifier = await queued(runtime)
+    with runtime.chat.store._connect() as conn:
+        conn.execute(
+            "CREATE TRIGGER deny_native_binding BEFORE INSERT ON audit WHEN NEW.category='activity_execution_v1' BEGIN SELECT RAISE(ABORT,'native_binding_failed'); END"
+        )
+    assert (await runtime.chat.activity._execute(identifier))["status"] == "failed"
+    assert runtime.rows("SELECT * FROM events WHERE id LIKE 'activity:%'") == []
+    assert runtime.rows("SELECT * FROM audit WHERE category='activity_execution_v1'") == []
+    assert (
+        runtime.rows(
+            "SELECT * FROM audit WHERE category='autonomy' AND outcome='internal_decision_accepted'"
+        )
+        == []
+    )
+    assert not runtime.rows("SELECT * FROM goals")
+    assert not runtime.rows("SELECT * FROM memories WHERE key=?", ("activity:" + identifier,))
+    assert (await runtime.chat.activity._execute(identifier))["status"] == "deferred"
