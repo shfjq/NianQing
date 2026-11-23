@@ -1,5 +1,9 @@
 # Memory V2 M1-A：现有记忆写入入口登记
 
+2026-11-23 [M4-B5 高风险 Writer 修复](M4-B5-writer-fixes.md)：v0.6.0a38 / Schema9，无迁移。新增来源凭证类别 `goal_sources_v1` / `social_sources_v1` 存既有 audit，与目标实际历史/贡献同事务提交；每项冻结人物、场景、memory/revision/source/basis 和完整目标 hash，不存来源正文。`GoalService.create/revise/transition/get/list`、父链/重启/辅助和 `SocialService.apply/_events` 消费同一原证据验证；summary 在写前及提交前核验完整来源，以确切版本合同去重。隐私闭包/自然退休在删除相关行前清新凭证；原 D2/queued 安全门保留。
+
+没有证据的旧目标/贡献保持 unknown 和原历史，不按当前 head 回填。`relationship_consents`、未声明 planner/reason 输入、第三方/媒体/离线数据仍不是全覆盖；原 M4-B4 静态清单保持原基线，不能将本轮三个入口修复称所有 writer 已认证。详见新报告的覆盖矩阵与升级影响。以下登记均按原历史时点解释。
+
 2026-11-23 [M4-B3安全闭环修复](M4-B3-queued-safety.md)：没有新增事实/人格/社会writer。queued_reads新format2保原context_v1、准确读取/来源/历史/辅助及独立关联守卫，执行前原验证器重核；旧contextual缺证拒绝，不按当前head重签。纯关联撤销保证执行前拒绝，不保证所有任务立即主动取消；元数据仍应作为私人数据保护。已登记ID的D2/journal删除闭包继续使用，未扩大到所有writer、离线副本或媒体/Provider留存。
 
 [M4最小生产契约](M4-B3-maintenance-contract.md)要求新writer结果精确绑定COMMITTED操作、输入域/反例、来源族、版本/关联及删除屏障，所有消费者/恢复有实际适配，不能仅增registry名称。目标/社会mutable来源、旧unknown、第三方与媒体依然未全面覆盖；Schema9/迁移历史不变、Schema10仅设计。以下旧清单和缺陷复现保持历史含义，以本段和本轮报告为当前状态。

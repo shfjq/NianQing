@@ -1,0 +1,136 @@
+{
+  "baseline": "6cfb159415657eb39edbf694672989fadb534eaf",
+  "source_checkpoint": "7c9b011ee6063e93a04690dc7113b301b414d877",
+  "business_version": "v0.6.0a38",
+  "schema": 9,
+  "production_schema_migration": false,
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "astrbot": "4.29.4",
+    "ruff": "0.15.22"
+  },
+  "before_fix": {
+    "safety_assertions": 3,
+    "failed": 3,
+    "deselected": 8,
+    "interpretation": "defects reproduced on isolated unchanged 6cfb159 archive; not a safety acceptance"
+  },
+  "targeted": {
+    "tests": 525,
+    "passed": 525,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 40.855,
+    "framework_cases": 2
+  },
+  "full": {
+    "tests": 2486,
+    "passed": 2486,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit_seconds": 545.935,
+    "framework_cases": 301
+  },
+  "stdout_full_seconds": 546.01,
+  "new_tests": {
+    "local": 29,
+    "framework": 2,
+    "total": 31,
+    "included_in_full": true
+  },
+  "static_checks": {
+    "ruff": "PASS",
+    "format": "PASS",
+    "python_files_formatted": 229,
+    "git_diff_check": "PASS",
+    "lock_project_version_matches": true,
+    "checked_document_links_missing": []
+  },
+  "immutability": {
+    "sources": 182,
+    "protected": 855,
+    "all_match": true,
+    "manifest": "preflight.json",
+    "source_diff_since_checkpoint": ""
+  },
+  "production_switches": {
+    "fusion": false,
+    "rank": false,
+    "compact": false,
+    "formal_recovery": false
+  },
+  "external_validation": {
+    "qq": "NOT_RUN",
+    "paid_model": "NOT_RUN",
+    "github_actions": "NOT_VERIFIED: API Forbidden; webpage 404",
+    "windows_ssd": "NOT_RUN",
+    "new_cloud_resources": 0
+  },
+  "remaining_gates": {
+    "M4-C": "NOT_QUALIFIED",
+    "all_writers": "NOT_CERTIFIED",
+    "M3-quality": "UNCHANGED",
+    "production_scale_performance": "NOT_EVALUATED_THIS_TASK"
+  },
+  "artifacts": {
+    "before-fix.stdout.txt": {
+      "bytes": 2936,
+      "sha256": "50658c29b383580bf41bf60659d73b0a55df5376dc7da54529a9cbaf421994cf"
+    },
+    "before-fix.xml": {
+      "bytes": 3340,
+      "sha256": "525fd4191083718b2e5ff1e50ec4500842ec2d0eda6e9c5ca867b954b3ed969c"
+    },
+    "checkpoint.json": {
+      "bytes": 6847,
+      "sha256": "ced9eab20b85702c05e0c7819bfa178a66dc760505611708ae47a712c5981fed"
+    },
+    "ci-observation.json": {
+      "bytes": 788,
+      "sha256": "09bb48c575e17a6ada0a95f815e3aa78adb540f000848f9bd40452dc992942c7"
+    },
+    "development-unit-first.stdout.txt": {
+      "bytes": 38926,
+      "sha256": "03b3618ab39ccde523a1049efaf0225e8297ad6e0d9a0f950b33ebbbd3aeaba3"
+    },
+    "development-unit-second.stdout.txt": {
+      "bytes": 22637,
+      "sha256": "5ef65f7d39e756dd2c59f26b88767b52ce2ecb4a1e888df92e39993236c8b857"
+    },
+    "development-unit-third.stdout.txt": {
+      "bytes": 8419,
+      "sha256": "d908ae503199b5c3cdbe907b75cb4a12b66be4f31272b37d51e8774c84bbc029"
+    },
+    "full.stdout.txt": {
+      "bytes": 3311,
+      "sha256": "e69d4ab35ef8fe286ac2a008d4cf4e8132227aa05aba5d47468d2e9ce689e23f"
+    },
+    "full.xml": {
+      "bytes": 360447,
+      "sha256": "303092d80ea49832e6dcd05a2fdf6c3a262b149e30fbf6d384599350464f4af4"
+    },
+    "preflight.json": {
+      "bytes": 139038,
+      "sha256": "018c89e53226c0eed18f83a3d0c3e7481c15f0140d7e4170fca2805748366973"
+    },
+    "targeted-final.stdout.txt": {
+      "bytes": 1154,
+      "sha256": "9f007f2106c8fafd68bd0b4b702517702a6b100e9f9f99d031719b05563d83ed"
+    },
+    "targeted-final.xml": {
+      "bytes": 74823,
+      "sha256": "6f1b2569f31cef6b763724f419c3121c9ae193fe99991690e9344c427f7114a3"
+    },
+    "targeted.stdout.txt": {
+      "bytes": 1154,
+      "sha256": "223e6b9ac1b17e5a028a50ccde6ddf2ba861bcd5cdfc19e974c1ac04b478738b"
+    },
+    "targeted.xml": {
+      "bytes": 74676,
+      "sha256": "e3422ec12b130faa69d7567a391c7c14051784e053d9430c844d377e27399f44"
+    }
+  }
+}

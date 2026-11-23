@@ -1,0 +1,24 @@
+{
+  "baseline_main": "6cfb159415657eb39edbf694672989fadb534eaf",
+  "baseline_ci": {
+    "status": "USER_REPORTED",
+    "run": "#53",
+    "passed": 2454,
+    "skipped": 1,
+    "independently_verified": false
+  },
+  "attempts": [
+    {
+      "command": "gh run list --repo shfjq/NianQing --branch main --limit 3 --json databaseId,headSha,status,conclusion,url",
+      "result": "Forbidden",
+      "verified_ci_status": null
+    },
+    {
+      "method": "read-only HTTPS GET",
+      "url": "https://github.com/shfjq/NianQing/actions",
+      "http_status": 404,
+      "verified_ci_status": null
+    }
+  ],
+  "conclusion": "CI_NOT_VERIFIED: Git HTTPS branch verification works, Actions API Forbidden and unauthenticated page 404. Do not infer CI passed from local tests or successful push."
+}

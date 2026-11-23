@@ -1,5 +1,11 @@
 # 念晴（NianQing）
 
+当前修复交付：**[M4-B5 高风险来源 Writer 修复](docs/memory-v2/M4-B5-writer-fixes.md)，v0.6.0a38 / Schema9**。目标逐次操作和社会贡献冻结确切来源凭证；摘要在写入前、提交前验证完整来源，并按版本合同幂等。原 D2 历史/排队/隐私闭包继续生效，没有数据库迁移。
+
+缺少原始确切凭证的旧目标/贡献保留原表和历史，但保持 unknown，不能用今天的版本补签为当前可信状态。实际测试、Git/CI 核验及兼容影响见 [进度](PROGRESS.md) 和 [修复说明](docs/memory-v2/M4-B5-writer-fixes.md)。fusion/rank/compact/正式恢复全关闭，M4-C 仍 NOT_QUALIFIED；没有真实 QQ、付费服务、生产数据清理或采购。本阶段交付后停止。
+
+以下各阶段按原时点历史阅读，不用本轮修复覆盖原评估和黄金答案。
+
 当前评估交付：**[M4-B4生产资格与长期验证](docs/memory-v2/M4-B4-assessment.md)，业务仍v0.6.0a37 / Schema9，M4-C仍NOT_QUALIFIED。** 本轮只增加隔离混合负载/性能工具、人工盲评包、真实模型评估接口、来源删除审计、Windows/SSD验证准备和测试文档；不改生产业务代码或数据库。
 
 [实验总入口](experiments/memory_m4b4/README.md)区分合成规模、真实框架、人工、模型与设备证据。真人评审0、真实模型NOT_RUN、Windows实机/物理SSD未验，24/72小时真实连续运行未执行。人工可先从[开发组离线评审ZIP](experiments/memory_m4b4/quality/release/reviewer-development.zip)开始；Agent标签不充当独立人工答案。

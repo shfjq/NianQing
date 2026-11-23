@@ -1,5 +1,17 @@
 # 需求追踪与阶段路线图
 
+2026-11-23当前 **M4-B5 高风险来源 Writer 修复**：起始 main `6cfb159`，交付 **v0.6.0a38 / Schema9**，无迁移。[修复、兼容和覆盖清单](memory-v2/M4-B5-writer-fixes.md)记录三项缺陷的修复前失败证据与修复后实际数据库断言；不覆盖 M4-B4 历史评估或黄金答案。
+
+| M4-B5 入口 | 本轮范围及后续边界 |
+| --- | --- |
+| D-GOAL-REVISION | 创建/修改/转换/读取、父链、辅助与真实重启暂停绑定原输入版本；旧未知保留、不补证 |
+| D-SUMMARY-SOURCE | 完整来源写前和提交重核、版本合同幂等、派生性质及原删除闭包；不实现新总结算法 |
+| D-SOCIAL-MUTABLE | 原 canonical 贡献冻结版本，同事务回执；当前/合法历史/失效区分，重复不累计 |
+| 未全覆盖来源 | relationship_consents、额外 planner/reason 语义输入、未知第三方 writer 和媒体仍须独立治理 |
+| 性能及持久合同 | audit/来源复核规模成本与查询索引另测另审；M4 任务 CAS/屏障和 Schema10 仅设计 |
+
+**M4-C 仍 NOT_QUALIFIED，fusion/rank/compact/正式恢复均关闭。** 下一建议先审阅旧未知记录管理和剩余状态来源合同，再独立推进生产性能/索引评审、人评/模型理解和 Windows/SSD 证据；无本轮采购需求。完成即停止，不自动进入下一阶段。M3/M4后续、统一决策/人格/关系、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint2-B独立授权、Portable和安全恢复全部保留。以下路线按原历史时点阅读。
+
 2026-11-23当前 **M4-B4资格评估**：运行仍v0.6.0a37 / Schema9，起始main `beb0f61`，生产代码/配置/Schema和四个关闭边界不改。[八领域矩阵/交付索引](memory-v2/M4-B4-assessment.md)与[实验入口](../experiments/memory_m4b4/README.md)统一当前结果，原M3/M4与黄金历史保留。
 
 | M4-B4领域 | 当前资格与独立后续入口 |
