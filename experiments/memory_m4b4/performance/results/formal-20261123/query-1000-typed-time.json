@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 10,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "time": 32
+        },
+        "pool_candidates": 32,
+        "acl_checks": 148,
+        "vm_steps_sampled": 332000,
+        "sql_elapsed_ms": 45.326107006985694
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit since/until",
+      "binding_hash": "1c2c094236dd07b5365c035ee690ebf63b5ed8a95f672fb1193e31e2fdc8e88b",
+      "ms": 57.261455003754236,
+      "cpu_user_ms": 42.79299999999997,
+      "cpu_system_ms": 12.227000000000002,
+      "peak_rss_kib": 101764,
+      "case": "typed-time",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 1,
+      "cache": "warm",
+      "status": "available",
+      "returned": 10,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "time": 32
+        },
+        "pool_candidates": 32,
+        "acl_checks": 148,
+        "vm_steps_sampled": 332000,
+        "sql_elapsed_ms": 39.75735401036218
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit since/until",
+      "binding_hash": "3d66818ab6f3415ddd97e919ac30b2735fa281bedaea46b175783d34c0707ed5",
+      "ms": 47.25225300353486,
+      "cpu_user_ms": 44.94100000000001,
+      "cpu_system_ms": 0.0,
+      "peak_rss_kib": 101892,
+      "case": "typed-time",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 2,
+      "cache": "warm",
+      "status": "available",
+      "returned": 10,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "time": 32
+        },
+        "pool_candidates": 32,
+        "acl_checks": 148,
+        "vm_steps_sampled": 332000,
+        "sql_elapsed_ms": 35.629325997433625
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit since/until",
+      "binding_hash": "1be713225c0755d6d7fb7639a7833791bbcf1544d890fdb699b170b0c58467b0",
+      "ms": 42.84604800341185,
+      "cpu_user_ms": 40.591000000000044,
+      "cpu_system_ms": 0.0,
+      "peak_rss_kib": 101892,
+      "case": "typed-time",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

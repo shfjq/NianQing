@@ -1,0 +1,30 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "exact_sparse_matches": [
+        "462d2b4a35e14e93a81ab8f077e1640d"
+      ],
+      "original_sparse_id_present": true,
+      "ms": 6.3274129934143275,
+      "cpu_user_ms": 1.9900000000000473,
+      "cpu_system_ms": 4.25700000000001,
+      "peak_rss_kib": 97412,
+      "case": "useful-sparse",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 2.0831540023209527
+    }
+  ]
+}

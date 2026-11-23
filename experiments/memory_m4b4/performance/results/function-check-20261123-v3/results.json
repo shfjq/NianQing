@@ -1,0 +1,1178 @@
+{
+  "status": "completed",
+  "source_hashes": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/context_codec.py": "6ab2e284fba020cb9b9698989993602dbb3b810561a6b904b705cb887b51d913",
+    "nianqing/dependency_impact.py": "4630a48edc999e6b53466ebac76223516c2a9bc170b36c28cc888564a4282eca",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "1a32d1012a5f816645f5c161d5a4350e3e18b154887298d9705e2377d6d1d32e",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "2d655a8612872ef4d5f4cccbb11430175d10c5243d41b39f9860f39be622c2e7",
+    "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_context.py": "6227b66666852a53816ad2a01c89a1b0fcba96ec27d951ab13c0b5bd7f28b3be",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory_fusion.py": "3f10e72175d2da08eade5d1113a798cb6e30800abdea0761b3578d39d5ae38a5",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "4c2e778e1117620082a0bc7d768cae4309cf22e2d500d8b1c860e2178a4b9af9",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "experiments/memory_m4b4/performance/benchmark.py": "353f23ecc9f3ed085a0301e1a8376a2673af283f19c01c64270da64d6d3df67d",
+    "experiments/memory_m4b4/performance/graph.py": "ddd883dc4fae2743cb47460787c6be91465f8628541196e7f369ca8bd54c3573",
+    "experiments/memory_m4b4/performance/mixed.py": "ed0d1f103c1d08cf6760baad60528ca76a1c74958848035f821fbc44182ed25c",
+    "main.py": "fee505f277d77b3bc4856db487fcf141b51f47512b658657c6cfab4afb3ae98c",
+    "_conf_schema.json": "5d6ab0df4ec2274b21e977a7c37e826eadf78fc6a03c657cb676bcf5c7b55c02",
+    "pyproject.toml": "34bf41e86d050f0d9354d21b91bde020b68a0486280645f4b1826a2686f6690a",
+    "uv.lock": "5cc3c6bd2bb503c5cb11ed6c6cc55510bfa9c340046225a03e38f5a3f00de5b7",
+    "scripts/benchmark_memory_candidates.py": "5baab19e726b66445984432d956329628a3c1f9e08b67a61448515b78310e873",
+    "scripts/benchmark_memory_ranking_scale.py": "7b3040047a87c0b2fbbfe186e5445c82feae513c1a0775dfde927d2f94af63eb",
+    "experiments/memory_lifecycle_m4b/storage_probe.py": "a316876074625d2761e63fbdba755e53103c666a8383c58847e58225f50c3e51"
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+    "sqlite": "3.46.1",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 5,
+    "cpu_max": "400000 100000",
+    "memory_max": "34359738368"
+  },
+  "method": {
+    "seed": 20261123,
+    "observation_ms": 750,
+    "query_timeout_seconds": 30,
+    "build_timeout_seconds": 1200,
+    "production_sql": "unchanged original MemoryStore",
+    "no_optimized_variants": true,
+    "physical_cold_verified": false,
+    "windows_verified": false,
+    "ssd_verified": false,
+    "repeats": 1,
+    "sampling": "fixed case order; process first and subsequent warm separately labelled; no latency trimming"
+  },
+  "scales": [
+    {
+      "size": 1000,
+      "status": "completed_with_explicit_failures",
+      "build": {
+        "status": "completed",
+        "build_seconds": 4.438262426003348,
+        "peak_rss_kib": 117256,
+        "exit_code": 0,
+        "wall_seconds": 4.784471826991648,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/build-1000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        }
+      },
+      "metadata_file": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/metadata-1000.json",
+      "cases": {
+        "m4b-wide": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 6,
+              "history_messages": 0,
+              "binding_hash": "05434a5bdc98efebaf9230f61f605e0fb2aa074a1d18e53a4f83037a13a3acf9",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 127.64479700126685,
+              "cpu_user_ms": 119.649,
+              "cpu_system_ms": 8.064999999999996,
+              "peak_rss_kib": 99864,
+              "case": "m4b-wide",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 4.081616003531963
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.0546108510025078,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-m4b-wide.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 127.64479700126685,
+            "p95_ms": 127.64479700126685,
+            "p99_ms": 127.64479700126685,
+            "completed_max_ms": 127.64479700126685,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "m4b-slot": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 1,
+              "history_messages": 0,
+              "binding_hash": "874e0f5440adef49b9bac3902c60b111b52261d82a4cafc8cd78914af4e35bdb",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 6.215768997208215,
+              "cpu_user_ms": 5.875000000000075,
+              "cpu_system_ms": 0.46000000000001595,
+              "peak_rss_kib": 97408,
+              "case": "m4b-slot",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 2.205367010901682
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.05475785699673,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-m4b-slot.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 6.215768997208215,
+            "p95_ms": 6.215768997208215,
+            "p99_ms": 6.215768997208215,
+            "completed_max_ms": 6.215768997208215,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "m4b-sparse": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+              "ms": 4.473569002584554,
+              "cpu_user_ms": 0.5450000000000177,
+              "cpu_system_ms": 4.038,
+              "peak_rss_kib": 96932,
+              "case": "m4b-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.3330149959074333
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 0.9041358419926837,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-m4b-sparse.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 4.473569002584554,
+            "p95_ms": 4.473569002584554,
+            "p99_ms": 4.473569002584554,
+            "completed_max_ms": 4.473569002584554,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "m4b-empty": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 0,
+              "history_messages": 0,
+              "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 5.763078996096738,
+              "cpu_user_ms": 0.0,
+              "cpu_system_ms": 5.857999999999995,
+              "peak_rss_kib": 96732,
+              "case": "m4b-empty",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 1.5382639976451173
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 0.9050191720016301,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-m4b-empty.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 5.763078996096738,
+            "p95_ms": 5.763078996096738,
+            "p99_ms": 5.763078996096738,
+            "completed_max_ms": 5.763078996096738,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "useful-sparse": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 1,
+              "history_messages": 0,
+              "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "exact_sparse_matches": [
+                "462d2b4a35e14e93a81ab8f077e1640d"
+              ],
+              "original_sparse_id_present": true,
+              "ms": 6.3274129934143275,
+              "cpu_user_ms": 1.9900000000000473,
+              "cpu_system_ms": 4.25700000000001,
+              "peak_rss_kib": 97412,
+              "case": "useful-sparse",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 2.0831540023209527
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 0.9048611040052492,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-useful-sparse.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 6.3274129934143275,
+            "p95_ms": 6.3274129934143275,
+            "p99_ms": 6.3274129934143275,
+            "completed_max_ms": 6.3274129934143275,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "person": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 1,
+              "required_result_present": true,
+              "metrics": {
+                "route_candidates": {
+                  "person": 1
+                },
+                "pool_candidates": 1,
+                "acl_checks": 70,
+                "vm_steps_sampled": 130000,
+                "sql_elapsed_ms": 24.496048004948534
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit person_id",
+              "binding_hash": "4be7d86ed17f7ae942923dedde866014ebc09e45e22204f9ca3b298e6bfe7dc0",
+              "ms": 48.23880900221411,
+              "cpu_user_ms": 32.48800000000007,
+              "cpu_system_ms": 12.477000000000002,
+              "peak_rss_kib": 99456,
+              "case": "person",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.0064989770035027,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-person.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 48.23880900221411,
+            "p95_ms": 48.23880900221411,
+            "p99_ms": 48.23880900221411,
+            "completed_max_ms": 48.23880900221411,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "history": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 1,
+              "history_messages": 8,
+              "binding_hash": "4bee3a9ee9e0e8b504464bd0cc1b4643734a1eaddffd034386308b574bb69106",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 12.323917995672673,
+              "cpu_user_ms": 12.434999999999974,
+              "cpu_system_ms": 0.0,
+              "peak_rss_kib": 98396,
+              "case": "history",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 4.551452002488077
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.004913946002489,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-history.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 12.323917995672673,
+            "p95_ms": 12.323917995672673,
+            "p99_ms": 12.323917995672673,
+            "completed_max_ms": 12.323917995672673,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "group-shared": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 6,
+              "history_messages": 0,
+              "binding_hash": "953553f205f50dea01b402d3101574a602ab828fff9ee17f185356e2c9cba1c6",
+              "entrypoint": "MemoryStore.prepare",
+              "route": "legacy text / unchanged production SQL",
+              "required_result_present": true,
+              "ms": 135.96505401073955,
+              "cpu_user_ms": 123.587,
+              "cpu_system_ms": 11.701000000000002,
+              "peak_rss_kib": 98440,
+              "case": "group-shared",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner",
+              "valid": true,
+              "ownership_legal": true,
+              "extra_final_check_ms": 4.677642995375209
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.1134918250027113,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-group-shared.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 135.96505401073955,
+            "p95_ms": 135.96505401073955,
+            "p99_ms": 135.96505401073955,
+            "completed_max_ms": 135.96505401073955,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "c3-progress": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 3,
+              "required_result_present": true,
+              "metrics": null,
+              "entrypoint": "MemoryStore.episode",
+              "route": "explicit C3 progress",
+              "binding_hash": "87feb1554b5155f049530e3a91e2430ce966e48e0e61ac0881912075cca81227",
+              "ms": 40.73297300783452,
+              "cpu_user_ms": 33.76799999999991,
+              "cpu_system_ms": 3.7790000000000044,
+              "peak_rss_kib": 98788,
+              "case": "c3-progress",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 0.9570496550004464,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-c3-progress.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 40.73297300783452,
+            "p95_ms": 40.73297300783452,
+            "p99_ms": 40.73297300783452,
+            "completed_max_ms": 40.73297300783452,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "typed-event": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 9,
+              "required_result_present": true,
+              "metrics": {
+                "route_candidates": {
+                  "event0": 9
+                },
+                "pool_candidates": 9,
+                "acl_checks": 102,
+                "vm_steps_sampled": 470000,
+                "sql_elapsed_ms": 50.48719800834078
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit episode_ids",
+              "binding_hash": "2840a0d0eb19de1fa6bee2840773babc21825924415eca9f6c0d7f071a030841",
+              "ms": 63.11821800773032,
+              "cpu_user_ms": 56.45100000000003,
+              "cpu_system_ms": 4.180000000000003,
+              "peak_rss_kib": 100444,
+              "case": "typed-event",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 0.955170608998742,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-typed-event.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 63.11821800773032,
+            "p95_ms": 63.11821800773032,
+            "p99_ms": 63.11821800773032,
+            "completed_max_ms": 63.11821800773032,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        },
+        "typed-time": {
+          "status": "completed",
+          "rows": [
+            {
+              "repeat": 0,
+              "cache": "process_first",
+              "status": "available",
+              "returned": 10,
+              "required_result_present": true,
+              "metrics": {
+                "route_candidates": {
+                  "time": 32
+                },
+                "pool_candidates": 32,
+                "acl_checks": 148,
+                "vm_steps_sampled": 332000,
+                "sql_elapsed_ms": 42.85455199715216
+              },
+              "entrypoint": "MemoryStore.candidates",
+              "route": "explicit since/until",
+              "binding_hash": "66a14968bbdea6c0e7ca6810376ec7adca57eb3132650410e7f85aa0c33c8ac8",
+              "ms": 54.293681008857675,
+              "cpu_user_ms": 48.592999999999996,
+              "cpu_system_ms": 3.752000000000005,
+              "peak_rss_kib": 101544,
+              "case": "typed-time",
+              "owner": "qq:m3b-scale-owner",
+              "scope": "private:m3b-scale-owner"
+            }
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.0552637789951405,
+          "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/query-1000-typed-time.log",
+          "sampling": {
+            "planned": 1,
+            "started": 1,
+            "attempted": 1,
+            "completed": 1,
+            "completed_reported": 1,
+            "censored": 0,
+            "failed": 0,
+            "not_run": 0
+          },
+          "summary": {
+            "samples": 1,
+            "completed_samples": 1,
+            "right_censored": 0,
+            "statuses": {
+              "available": 1
+            },
+            "p50_ms": 54.293681008857675,
+            "p95_ms": 54.293681008857675,
+            "p99_ms": 54.293681008857675,
+            "completed_max_ms": 54.293681008857675,
+            "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+            "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+          }
+        }
+      },
+      "overall": {
+        "samples": 11,
+        "completed_samples": 11,
+        "right_censored": 0,
+        "statuses": {
+          "available": 11
+        },
+        "p50_ms": 40.73297300783452,
+        "p95_ms": 135.96505401073955,
+        "p99_ms": 135.96505401073955,
+        "completed_max_ms": 135.96505401073955,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+      },
+      "original_four": {
+        "samples": 4,
+        "completed_samples": 4,
+        "right_censored": 0,
+        "statuses": {
+          "available": 4
+        },
+        "p50_ms": 5.763078996096738,
+        "p95_ms": 127.64479700126685,
+        "p99_ms": 127.64479700126685,
+        "completed_max_ms": 127.64479700126685,
+        "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+        "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+      },
+      "concurrent": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "05434a5bdc98efebaf9230f61f605e0fb2aa074a1d18e53a4f83037a13a3acf9",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 626.7474500054959,
+            "cpu_user_ms": 840.022,
+            "cpu_system_ms": 658.995,
+            "peak_rss_kib": 108356,
+            "case": "m4b-wide",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 17.036689998349175,
+            "concurrent_index": 0
+          },
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "05434a5bdc98efebaf9230f61f605e0fb2aa074a1d18e53a4f83037a13a3acf9",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 629.7701750008855,
+            "cpu_user_ms": 841.1349999999999,
+            "cpu_system_ms": 666.461,
+            "peak_rss_kib": 108356,
+            "case": "m4b-wide",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 16.643423005007207,
+            "concurrent_index": 2
+          },
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "05434a5bdc98efebaf9230f61f605e0fb2aa074a1d18e53a4f83037a13a3acf9",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 676.0689950024243,
+            "cpu_user_ms": 915.513,
+            "cpu_system_ms": 682.9269999999999,
+            "peak_rss_kib": 108612,
+            "case": "m4b-wide",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 6.954976997803897,
+            "concurrent_index": 1
+          },
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "05434a5bdc98efebaf9230f61f605e0fb2aa074a1d18e53a4f83037a13a3acf9",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 686.6404189931927,
+            "cpu_user_ms": 923.2410000000002,
+            "cpu_system_ms": 689.4409999999999,
+            "peak_rss_kib": 108740,
+            "case": "m4b-wide",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 3.912111002136953,
+            "concurrent_index": 3
+          }
+        ],
+        "exit_code": 0,
+        "wall_seconds": 1.618617150990758,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/concurrent-1000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 4,
+          "completed_reported": 4,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 4,
+          "right_censored": 0,
+          "statuses": {
+            "available": 4
+          },
+          "p50_ms": 629.7701750008855,
+          "p95_ms": 686.6404189931927,
+          "p99_ms": 686.6404189931927,
+          "completed_max_ms": 686.6404189931927,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "concurrent-users": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "9ee37fa784db481e264254a8513c3257c7010ef3d3e6059807cbdc07f739e8ef",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 464.25068099051714,
+            "cpu_user_ms": 770.1790000000001,
+            "cpu_system_ms": 474.2699999999999,
+            "peak_rss_kib": 106184,
+            "case": "m4b-wide",
+            "owner": "qq:m4b4-actor-1",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 13.135147994034924,
+            "concurrent_index": 1
+          },
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "3d4097b7ad03a066887e027d8677bf8408828b98a2904aa024580f5234cd9c61",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 463.5609340039082,
+            "cpu_user_ms": 768.94,
+            "cpu_system_ms": 474.16999999999996,
+            "peak_rss_kib": 106184,
+            "case": "m4b-wide",
+            "owner": "qq:m4b4-actor-3",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 15.314364994992502,
+            "concurrent_index": 3
+          },
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "1f3ba4d528aa04d2396a0dbfe7ddb15f2cc048e1672bbcb92d260df84456be9b",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 483.98716500378214,
+            "cpu_user_ms": 801.5300000000001,
+            "cpu_system_ms": 490.4429999999999,
+            "peak_rss_kib": 106312,
+            "case": "m4b-wide",
+            "owner": "qq:m4b4-actor-2",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 5.297945986967534,
+            "concurrent_index": 2
+          },
+          {
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "05434a5bdc98efebaf9230f61f605e0fb2aa074a1d18e53a4f83037a13a3acf9",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 530.247197006247,
+            "cpu_user_ms": 847.1870000000001,
+            "cpu_system_ms": 492.92900000000003,
+            "peak_rss_kib": 106568,
+            "case": "m4b-wide",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 4.321828004322015,
+            "concurrent_index": 0
+          }
+        ],
+        "exit_code": 0,
+        "wall_seconds": 1.4643886529956944,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/concurrent-users-1000.log",
+        "sampling": {
+          "planned": 4,
+          "started": 4,
+          "attempted": 4,
+          "completed": 4,
+          "completed_reported": 4,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 4,
+          "completed_samples": 4,
+          "right_censored": 0,
+          "statuses": {
+            "available": 4
+          },
+          "p50_ms": 464.25068099051714,
+          "p95_ms": 530.247197006247,
+          "p99_ms": 530.247197006247,
+          "completed_max_ms": 530.247197006247,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "lock": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "returned": 1,
+            "history_messages": 0,
+            "binding_hash": "874e0f5440adef49b9bac3902c60b111b52261d82a4cafc8cd78914af4e35bdb",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 4.037470993353054,
+            "cpu_user_ms": 4.033999999999982,
+            "cpu_system_ms": 0.0,
+            "peak_rss_kib": 97616,
+            "case": "m4b-slot",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 1.9235420040786266
+          }
+        ],
+        "held_write_transaction_ms": 50,
+        "exit_code": 0,
+        "wall_seconds": 1.004638612997951,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/lock-1000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 1,
+          "right_censored": 0,
+          "statuses": {
+            "available": 1
+          },
+          "p50_ms": 4.037470993353054,
+          "p95_ms": 4.037470993353054,
+          "p99_ms": 4.037470993353054,
+          "completed_max_ms": 4.037470993353054,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "writes": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 0.6535129941767082
+          }
+        ],
+        "operation": "original FTS UPDATE trigger with SAVEPOINT rollback; not durable write throughput",
+        "exit_code": 0,
+        "wall_seconds": 1.1050531489891,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/writes-1000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 1,
+          "right_censored": 0,
+          "statuses": {
+            "available": 1
+          },
+          "p50_ms": 0.6535129941767082,
+          "p95_ms": 0.6535129941767082,
+          "p99_ms": 0.6535129941767082,
+          "completed_max_ms": 0.6535129941767082,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "file_advisory_cold": {
+        "status": "completed",
+        "rows": [
+          {
+            "repeat": 0,
+            "cache": "file_advisory_only",
+            "status": "available",
+            "returned": 6,
+            "history_messages": 0,
+            "binding_hash": "05434a5bdc98efebaf9230f61f605e0fb2aa074a1d18e53a4f83037a13a3acf9",
+            "entrypoint": "MemoryStore.prepare",
+            "route": "legacy text / unchanged production SQL",
+            "required_result_present": true,
+            "ms": 160.19319999031723,
+            "cpu_user_ms": 143.239,
+            "cpu_system_ms": 4.112999999999999,
+            "peak_rss_kib": 99644,
+            "case": "m4b-wide",
+            "owner": "qq:m3b-scale-owner",
+            "scope": "private:m3b-scale-owner",
+            "valid": true,
+            "ownership_legal": true,
+            "extra_final_check_ms": 4.846065989113413
+          }
+        ],
+        "exit_code": 0,
+        "wall_seconds": 1.0549369580112398,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/cold-1000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 1,
+          "right_censored": 0,
+          "statuses": {
+            "available": 1
+          },
+          "p50_ms": 160.19319999031723,
+          "p95_ms": 160.19319999031723,
+          "p99_ms": 160.19319999031723,
+          "completed_max_ms": 160.19319999031723,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      },
+      "digest_after": {
+        "status": "completed",
+        "fingerprint": "db77a163b3bdcc852aefd356064d3d46ad9fca8362e39905313ec747d5123e44",
+        "exit_code": 0,
+        "wall_seconds": 1.0046786519960733,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/digest-1000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        }
+      },
+      "read_state_fingerprint_unchanged": true,
+      "business_write": {
+        "status": "completed",
+        "rows": [
+          {
+            "status": "available",
+            "ms": 10.399001999758184,
+            "capture_ms": 0.9087159996852279,
+            "required_result_present": true
+          }
+        ],
+        "consistent_database_copy_ms": 12.48701399890706,
+        "operation": "actual MemoryStore capture_reads/commit_turn on isolated SQLite backup; original measured database unchanged",
+        "exit_code": 0,
+        "wall_seconds": 0.9542784939985722,
+        "log": "experiments/memory_m4b4/performance/results/function-check-20261123-v3/business-write-1000.log",
+        "sampling": {
+          "planned": 1,
+          "started": 1,
+          "attempted": 1,
+          "completed": 1,
+          "completed_reported": 1,
+          "censored": 0,
+          "failed": 0,
+          "not_run": 0
+        },
+        "summary": {
+          "samples": 1,
+          "completed_samples": 1,
+          "right_censored": 0,
+          "statuses": {
+            "available": 1
+          },
+          "p50_ms": 10.399001999758184,
+          "p95_ms": 10.399001999758184,
+          "p99_ms": 10.399001999758184,
+          "completed_max_ms": 10.399001999758184,
+          "percentile_method": "nearest rank; exact quantiles withheld when any sample is right-censored",
+          "observation_750ms": "OBSERVED_WITHIN_750MS_NOT_PRODUCTION_QUALIFIED"
+        }
+      }
+    }
+  ],
+  "source_hashes_unchanged": true
+}

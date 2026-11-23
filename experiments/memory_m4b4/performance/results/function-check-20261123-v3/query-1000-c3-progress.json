@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 3,
+      "required_result_present": true,
+      "metrics": null,
+      "entrypoint": "MemoryStore.episode",
+      "route": "explicit C3 progress",
+      "binding_hash": "87feb1554b5155f049530e3a91e2430ce966e48e0e61ac0881912075cca81227",
+      "ms": 40.73297300783452,
+      "cpu_user_ms": 33.76799999999991,
+      "cpu_system_ms": 3.7790000000000044,
+      "peak_rss_kib": 98788,
+      "case": "c3-progress",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

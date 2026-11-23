@@ -1,0 +1,125 @@
+{
+  "review": "M4-B4 Windows SQLite portable",
+  "date_utc": "2026-11-23",
+  "baseline": "beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e",
+  "canonical_websites": "NOT_FETCHED: normal sandbox curl proxy connection failed (HTTP 000); learn.microsoft.com and sqlite.org are outside enforced allowlist",
+  "retrieval_scope": "Public official GitHub sources fetched with standard inherited proxy/TLS from permitted github.com/raw.githubusercontent.com in outer executor; no network grants or proxy bypass",
+  "warning": "SQLite master source is reference evidence, not the installed Python SQLite runtime version; runtime is captured in linux-synthetic.json",
+  "sources": [
+    {
+      "id": "W1",
+      "repository": "MicrosoftDocs/sdk-api",
+      "commit": "656e9656bfaef34dd29cd7ee9e1146aec17e924c",
+      "path": "sdk-api-src/content/fileapi/nf-fileapi-createfilew.md",
+      "permalink": "https://github.com/MicrosoftDocs/sdk-api/blob/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/fileapi/nf-fileapi-createfilew.md",
+      "raw": "https://raw.githubusercontent.com/MicrosoftDocs/sdk-api/656e9656bfaef34dd29cd7ee9e1146aec17e924c/sdk-api-src/content/fileapi/nf-fileapi-createfilew.md",
+      "canonical": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+      "sha256": "f3e2604b109bc721d4bb6674ce0e10dd883c3d820c48156ca527690b5d19e437",
+      "bytes": 64528,
+      "reviewed_use": "Directories require FILE_FLAG_BACKUP_SEMANTICS; Unicode and sharing semantics",
+      "relevant_lines": [
+        478,
+        490,
+        1030,
+        1039
+      ],
+      "retrieval": "HTTP_200_OFFICIAL_GITHUB_MIRROR",
+      "physical_validation": false
+    },
+    {
+      "id": "W2",
+      "repository": "MicrosoftDocs/win32",
+      "commit": "bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583",
+      "path": "desktop-src/FileIO/maximum-file-path-limitation.md",
+      "permalink": "https://github.com/MicrosoftDocs/win32/blob/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/FileIO/maximum-file-path-limitation.md",
+      "raw": "https://raw.githubusercontent.com/MicrosoftDocs/win32/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/FileIO/maximum-file-path-limitation.md",
+      "canonical": "https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation",
+      "sha256": "553a2dbfe5fdeb2575de1a255a1ad8c959e81ecd62496bd29750bfde0ae55179",
+      "bytes": 7359,
+      "reviewed_use": "Long paths require application and system opt-in; Unicode short path success is insufficient",
+      "relevant_lines": [
+        10,
+        32,
+        34,
+        41,
+        68
+      ],
+      "retrieval": "HTTP_200_OFFICIAL_GITHUB_MIRROR",
+      "physical_validation": false
+    },
+    {
+      "id": "W3",
+      "repository": "MicrosoftDocs/win32",
+      "commit": "bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583",
+      "path": "desktop-src/FileIO/flushing-system-buffered-i-o-data-to-disk.md",
+      "permalink": "https://github.com/MicrosoftDocs/win32/blob/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/FileIO/flushing-system-buffered-i-o-data-to-disk.md",
+      "raw": "https://raw.githubusercontent.com/MicrosoftDocs/win32/bc82a65f74ef2c4f2f44a3d7db5f7cfebfdc3583/desktop-src/FileIO/flushing-system-buffered-i-o-data-to-disk.md",
+      "canonical": "https://learn.microsoft.com/en-us/windows/win32/fileio/flushing-system-buffered-i-o-data-to-disk",
+      "sha256": "c6ce27e606636f36bf1247556c8a1da9847db5a09c69fd635dd0068c27621ce9",
+      "bytes": 1708,
+      "reviewed_use": "Buffered IO and explicit flush; not physical SSD qualification",
+      "relevant_lines": [],
+      "retrieval": "HTTP_200_OFFICIAL_GITHUB_MIRROR",
+      "physical_validation": false
+    },
+    {
+      "id": "S1",
+      "repository": "sqlite/sqlite",
+      "commit": "d8371154c887fc190d0d11efc5ec221916fb8911",
+      "path": "src/backup.c",
+      "permalink": "https://github.com/sqlite/sqlite/blob/d8371154c887fc190d0d11efc5ec221916fb8911/src/backup.c",
+      "raw": "https://raw.githubusercontent.com/sqlite/sqlite/d8371154c887fc190d0d11efc5ec221916fb8911/src/backup.c",
+      "canonical": "https://www.sqlite.org/backup.html",
+      "sha256": "60b1048f4b38defc21bef4c805148133632b01c0055e5698ac06d885c7c579bf",
+      "bytes": 28243,
+      "reviewed_use": "Backup source write transaction returns SQLITE_BUSY; independent source read connection",
+      "relevant_lines": [
+        350,
+        352,
+        360
+      ],
+      "retrieval": "HTTP_200_OFFICIAL_GITHUB_MIRROR",
+      "physical_validation": false
+    },
+    {
+      "id": "S2",
+      "repository": "sqlite/sqlite",
+      "commit": "d8371154c887fc190d0d11efc5ec221916fb8911",
+      "path": "src/wal.c",
+      "permalink": "https://github.com/sqlite/sqlite/blob/d8371154c887fc190d0d11efc5ec221916fb8911/src/wal.c",
+      "raw": "https://raw.githubusercontent.com/sqlite/sqlite/d8371154c887fc190d0d11efc5ec221916fb8911/src/wal.c",
+      "canonical": "https://www.sqlite.org/wal.html",
+      "sha256": "0be881c2ab9f2ff8edc1d450b271a2680af9544f9ab7b57fda231359fa1d5683",
+      "bytes": 184531,
+      "reviewed_use": "WAL committed snapshot and same-machine shared memory requirement",
+      "relevant_lines": [
+        100,
+        110,
+        129,
+        135
+      ],
+      "retrieval": "HTTP_200_OFFICIAL_GITHUB_MIRROR",
+      "physical_validation": false
+    },
+    {
+      "id": "S3",
+      "repository": "sqlite/sqlite",
+      "commit": "d8371154c887fc190d0d11efc5ec221916fb8911",
+      "path": "src/os_win.c",
+      "permalink": "https://github.com/sqlite/sqlite/blob/d8371154c887fc190d0d11efc5ec221916fb8911/src/os_win.c",
+      "raw": "https://raw.githubusercontent.com/sqlite/sqlite/d8371154c887fc190d0d11efc5ec221916fb8911/src/os_win.c",
+      "canonical": "https://www.sqlite.org/atomiccommit.html",
+      "sha256": "e6c3639cacac92204ae53906b0881aacfaac5e80695a3b0b0f3636f2b0e13065",
+      "bytes": 176147,
+      "reviewed_use": "Windows VFS uses LockFileEx/FlushFileBuffers and reports IOERR_FSYNC; not the Python journal backend",
+      "relevant_lines": [
+        520,
+        2167,
+        2206,
+        2216
+      ],
+      "retrieval": "HTTP_200_OFFICIAL_GITHUB_MIRROR",
+      "physical_validation": false
+    }
+  ]
+}

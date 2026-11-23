@@ -1,0 +1,9 @@
+{
+  "archives": {
+    "reviewer-development.zip": "919cb9720e97e9300e7547a650549334b9e531f9bb8bb519b2a66ba36fc0c2a6",
+    "reviewer-holdout.zip": "a1666018163c80e87d99331e40826c61d88c0dc21bf075f34e09b97a05ce7005",
+    "reviewer-validation.zip": "69a6983a8ef2e1962f8bbfc199a36c1c1eeee660ad7b6066154acada468e3615"
+  },
+  "release_policy": "Coordinator releases each split independently after phase freeze",
+  "seal": "fa5b533cef8fb74f457a8e4e72d9834c869cf98febfd5deabee9acee39facbd1"
+}

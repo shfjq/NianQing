@@ -1,0 +1,10 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "status": "available",
+      "ms": 0.6400929996743798
+    }
+  ],
+  "operation": "original FTS UPDATE trigger with SAVEPOINT rollback; not durable write throughput"
+}

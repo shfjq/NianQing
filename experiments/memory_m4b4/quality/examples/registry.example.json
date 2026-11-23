@@ -1,0 +1,18 @@
+{
+  "environment": "test_only",
+  "owner_authorization": {
+    "external_approval_ref": "EXAMPLE_ONLY_NOT_AUTHORIZED",
+    "owner_id": "EXAMPLE_ONLY"
+  },
+  "purpose": "M4-B4 independent human review",
+  "reviewers": {
+    "EXAMPLE_ONLY_NOT_A_PERSON": {
+      "display_name": "EXAMPLE_ONLY_NOT_A_PERSON",
+      "external_verification_ref": "EXAMPLE_ONLY_NOT_VERIFIED",
+      "identity_status": "externally_verified",
+      "kind": "human",
+      "submission_hmac_secret": "NOT_A_CREDENTIAL",
+      "verified_by": "EXAMPLE_ONLY_NOT_A_PERSON_2"
+    }
+  }
+}

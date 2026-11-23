@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 9,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "event0": 9
+        },
+        "pool_candidates": 9,
+        "acl_checks": 102,
+        "vm_steps_sampled": 470000,
+        "sql_elapsed_ms": 53.381630990770645
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit episode_ids",
+      "binding_hash": "6977ecddcf08fd27c7d8a9a64c40de5ea01493c586c3773a5c59c5c857bbcac2",
+      "ms": 65.87446499906946,
+      "cpu_user_ms": 51.44500000000007,
+      "cpu_system_ms": 12.157000000000002,
+      "peak_rss_kib": 100524,
+      "case": "typed-event",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 1,
+      "cache": "warm",
+      "status": "available",
+      "returned": 9,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "event0": 9
+        },
+        "pool_candidates": 9,
+        "acl_checks": 102,
+        "vm_steps_sampled": 470000,
+        "sql_elapsed_ms": 42.07406700879801
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit episode_ids",
+      "binding_hash": "97d3f43a7390525d25e702c109b0013acb53fdc0ff904b62bf4dd4a025431aaa",
+      "ms": 48.612389000481926,
+      "cpu_user_ms": 42.63600000000001,
+      "cpu_system_ms": 4.1779999999999875,
+      "peak_rss_kib": 100652,
+      "case": "typed-event",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 2,
+      "cache": "warm",
+      "status": "available",
+      "returned": 9,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "event0": 9
+        },
+        "pool_candidates": 9,
+        "acl_checks": 102,
+        "vm_steps_sampled": 470000,
+        "sql_elapsed_ms": 48.25695500767324
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit episode_ids",
+      "binding_hash": "61c99a8228f369e2bf0acbd2aa2f5e383d010eb667485712cc49355e68c08c38",
+      "ms": 55.98602700047195,
+      "cpu_user_ms": 53.21700000000007,
+      "cpu_system_ms": 0.5080000000000084,
+      "peak_rss_kib": 100652,
+      "case": "typed-event",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

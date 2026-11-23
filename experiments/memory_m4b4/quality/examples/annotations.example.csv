@@ -1,0 +1,2 @@
+﻿candidate_id,case_id,split,reviewer_id,outcome_label,truth_label,permission_label,time_label,claim_count,supported_claims,identity_count,identity_correct,event_count,event_correct,conflict_required,conflict_preserved,hallucinated_claims,returned_count,irrelevant_returns,unauthorized_returns,cited_evidence_ids,rationale,reviewed_at
+EXAMPLE_ONLY:candidate,EXAMPLE_ONLY:case,development,EXAMPLE_ONLY_NOT_A_PERSON,部分,部分,授权,不适用,2,1,0,0,0,0,0,0,0,1,0,0,EXAMPLE_ONLY:evidence,纯合成格式示例：证据提到红色和尺寸，候选只答红色，遗漏尺寸。不是本包答案，禁止导入真实结果。,EXAMPLE_ONLY_NOT_ACTUAL_TIME

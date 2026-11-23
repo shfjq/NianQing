@@ -1,0 +1,207 @@
+{
+  "synthetic_only": true,
+  "corpus_sha256": "ed39b57a9b6d21451e931b0e2744fc7dba9c1ac61542e5394f9548a396d61b75",
+  "real_model_status": "NOT_RUN",
+  "human_review": "NOT_REVIEWED",
+  "model_understanding_accepted": false,
+  "actual_cost": null,
+  "tokens": "NOT_MEASURED",
+  "records": [],
+  "reason": "DISABLED_NO_AUTHORIZED_PROVIDER",
+  "stage": "M4-B4 Agent C isolated model evaluation readiness",
+  "cases": 12,
+  "domains": [
+    "causality",
+    "conflict",
+    "duplication",
+    "history",
+    "identity",
+    "negation",
+    "outcome",
+    "privacy",
+    "promise",
+    "provenance",
+    "time",
+    "uncertainty"
+  ],
+  "arms": [
+    "A_raw",
+    "B_structured",
+    "C_structured_context"
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "executable": "/workspace/.nianqing-m4b3-31216/bin/python"
+  },
+  "baseline_commit": "beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e",
+  "arm_equivalence": [
+    {
+      "case": "negation",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/raw1",
+        "C_structured_context": "nq-context/raw1"
+      },
+      "representation_changed_A_B": false,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "uncertainty",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/raw1",
+        "C_structured_context": "nq-context/raw1"
+      },
+      "representation_changed_A_B": false,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "change",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/1",
+        "C_structured_context": "nq-context/1"
+      },
+      "representation_changed_A_B": true,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "identity",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/1",
+        "C_structured_context": "nq-context/1"
+      },
+      "representation_changed_A_B": true,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "time",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/raw1",
+        "C_structured_context": "nq-context/raw1"
+      },
+      "representation_changed_A_B": false,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "cause",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/1",
+        "C_structured_context": "nq-context/1"
+      },
+      "representation_changed_A_B": true,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "conflict",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/1",
+        "C_structured_context": "nq-context/1"
+      },
+      "representation_changed_A_B": true,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "source",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/raw1",
+        "C_structured_context": "nq-context/raw1"
+      },
+      "representation_changed_A_B": false,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "outcome",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/raw1",
+        "C_structured_context": "nq-context/raw1"
+      },
+      "representation_changed_A_B": false,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "privacy",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/raw1",
+        "C_structured_context": "nq-context/raw1"
+      },
+      "representation_changed_A_B": false,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "promise",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/raw1",
+        "C_structured_context": "nq-context/raw1"
+      },
+      "representation_changed_A_B": false,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    },
+    {
+      "case": "duplicate",
+      "codecs": {
+        "A_raw": "nq-context/raw1",
+        "B_structured": "nq-context/1",
+        "C_structured_context": "nq-context/1"
+      },
+      "representation_changed_A_B": true,
+      "same_authoritative_document": true,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  ],
+  "packed_cases": 5,
+  "raw_fallback_cases": 7,
+  "legacy_audit": {
+    "path": "docs/memory-v2/baselines/M4-B2-quality.json",
+    "sha256": "43a5a249cb37248958b73b6b1e9f219e9e4d10362898d4a34be4e1f6f17c9ea5",
+    "roundtrip_accuracy": 1.0,
+    "documents": 20,
+    "exact_roundtrips": 20,
+    "legacy_real_model_status": "NOT_RUN_NO_AUTHORIZED_MODEL_CONFIGURATION",
+    "meaning": "Codec round trip only; real model understanding remains NOT_RUN."
+  },
+  "manifest": {
+    "experiments/memory_m4b4/model_eval/__main__.py": "836096935f894389bb52a55a006c53f47e1f3473504ba30aa1e115f19558f58f",
+    "experiments/memory_m4b4/model_eval/corpus.py": "d216d34d5216b4437ec00ca76141fb4169476bddb6b98eec76904778a9eda195",
+    "experiments/memory_m4b4/model_eval/harness.py": "d7f728d31f6e34084c4df9498fa0552d97498bf9329e90151282fb3341c9fd22"
+  },
+  "reused_dependencies": {
+    "nianqing/context_codec.py": "6ab2e284fba020cb9b9698989993602dbb3b810561a6b904b705cb887b51d913",
+    "nianqing/memory_context.py": "6227b66666852a53816ad2a01c89a1b0fcba96ec27d951ab13c0b5bd7f28b3be",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "uv.lock": "5cc3c6bd2bb503c5cb11ed6c6cc55510bfa9c340046225a03e38f5a3f00de5b7",
+    "tests/test_m4b4_model_eval.py": "1bdee9ecd023089ae7c8a7dddf23e2998d008468c23ac39b8d4e5355bf0e26bf"
+  }
+}

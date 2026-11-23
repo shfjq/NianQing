@@ -1,0 +1,80 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "exact_sparse_matches": [
+        "462d2b4a35e14e93a81ab8f077e1640d"
+      ],
+      "original_sparse_id_present": true,
+      "ms": 6.856423002318479,
+      "cpu_user_ms": 6.793999999999967,
+      "cpu_system_ms": 0.1409999999999953,
+      "peak_rss_kib": 97504,
+      "case": "useful-sparse",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 2.0441349915927276
+    },
+    {
+      "repeat": 1,
+      "cache": "warm",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "exact_sparse_matches": [
+        "462d2b4a35e14e93a81ab8f077e1640d"
+      ],
+      "original_sparse_id_present": true,
+      "ms": 3.4600350045366213,
+      "cpu_user_ms": 3.4239999999999826,
+      "cpu_system_ms": 0.0,
+      "peak_rss_kib": 97504,
+      "case": "useful-sparse",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 1.763312000548467
+    },
+    {
+      "repeat": 2,
+      "cache": "warm",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "exact_sparse_matches": [
+        "462d2b4a35e14e93a81ab8f077e1640d"
+      ],
+      "original_sparse_id_present": true,
+      "ms": 3.488315996946767,
+      "cpu_user_ms": 3.333999999999948,
+      "cpu_system_ms": 0.15899999999999942,
+      "peak_rss_kib": 97632,
+      "case": "useful-sparse",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 2.018555998802185
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 3,
+      "required_result_present": true,
+      "metrics": null,
+      "entrypoint": "MemoryStore.episode",
+      "route": "explicit C3 progress",
+      "binding_hash": "c9b776cd40d7bd06470630c550ed4ed441e36ee7602bb361939c0183eb9d3f9b",
+      "ms": 41.585923987440765,
+      "cpu_user_ms": 25.948999999999998,
+      "cpu_system_ms": 12.091999999999999,
+      "peak_rss_kib": 98928,
+      "case": "c3-progress",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 1,
+      "cache": "warm",
+      "status": "available",
+      "returned": 3,
+      "required_result_present": true,
+      "metrics": null,
+      "entrypoint": "MemoryStore.episode",
+      "route": "explicit C3 progress",
+      "binding_hash": "c9b776cd40d7bd06470630c550ed4ed441e36ee7602bb361939c0183eb9d3f9b",
+      "ms": 34.4178439991083,
+      "cpu_user_ms": 31.05800000000003,
+      "cpu_system_ms": 0.0,
+      "peak_rss_kib": 98928,
+      "case": "c3-progress",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 2,
+      "cache": "warm",
+      "status": "available",
+      "returned": 3,
+      "required_result_present": true,
+      "metrics": null,
+      "entrypoint": "MemoryStore.episode",
+      "route": "explicit C3 progress",
+      "binding_hash": "c9b776cd40d7bd06470630c550ed4ed441e36ee7602bb361939c0183eb9d3f9b",
+      "ms": 33.08397901128046,
+      "cpu_user_ms": 30.113999999999976,
+      "cpu_system_ms": 0.0,
+      "peak_rss_kib": 98928,
+      "case": "c3-progress",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

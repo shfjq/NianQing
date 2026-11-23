@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "a5f0f784f0a655c7fb62c4e999ef5b57cf2f72db356fae38e4ac764e21ac944b",
+      "required_result_present": true,
+      "ms": 4.194660010398366,
+      "cpu_user_ms": 0.062000000000006494,
+      "cpu_system_ms": 4.1330000000000044,
+      "peak_rss_kib": 96968,
+      "case": "m4b-slot",
+      "valid": true,
+      "extra_final_check_ms": 1.2103310000384226
+    }
+  ],
+  "held_write_transaction_ms": 50
+}

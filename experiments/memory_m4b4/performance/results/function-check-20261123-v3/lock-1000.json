@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "874e0f5440adef49b9bac3902c60b111b52261d82a4cafc8cd78914af4e35bdb",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "ms": 4.037470993353054,
+      "cpu_user_ms": 4.033999999999982,
+      "cpu_system_ms": 0.0,
+      "peak_rss_kib": 97616,
+      "case": "m4b-slot",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 1.9235420040786266
+    }
+  ],
+  "held_write_transaction_ms": 50
+}

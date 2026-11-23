@@ -1,0 +1,84 @@
+{
+  "human_annotations": 0,
+  "human_reviewers": 0,
+  "human_status": "PENDING_HUMAN",
+  "iaa": {
+    "reason": "Requires two independently admitted human reviewers",
+    "status": "N/A"
+  },
+  "metrics": {
+    "conflict_preservation": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "event_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "fact_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "false_recall_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "hallucination_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "identity_accuracy": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "ndcg_at_10": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "precision_at_10": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "precision_at_5": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "recall_at_10": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "recall_at_5": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    },
+    "unauthorized_recall_rate": {
+      "denominator": 0,
+      "numerator": 0,
+      "status": "N/A",
+      "value": null
+    }
+  },
+  "reason": "No externally verified human submissions have been admitted"
+}

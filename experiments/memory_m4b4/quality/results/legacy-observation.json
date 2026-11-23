@@ -1,0 +1,4631 @@
+{
+  "human": {
+    "human_annotations": 0,
+    "human_reviewers": 0,
+    "human_status": "PENDING_HUMAN",
+    "iaa": {
+      "reason": "Requires two independently admitted human reviewers",
+      "status": "N/A"
+    },
+    "metrics": {
+      "conflict_preservation": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "event_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "fact_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "false_recall_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "hallucination_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "identity_accuracy": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "ndcg_at_10": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "precision_at_10": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "precision_at_5": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "recall_at_10": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "recall_at_5": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      },
+      "unauthorized_recall_rate": {
+        "denominator": 0,
+        "numerator": 0,
+        "status": "N/A",
+        "value": null
+      }
+    },
+    "reason": "No externally verified human submissions have been admitted"
+  },
+  "human_annotations": 0,
+  "human_reviewers": 0,
+  "human_status": "PENDING_HUMAN",
+  "label_origin": "Agent structured fixture oracle, NOT human or real-chat accuracy",
+  "observation_policy": "Fixed old candidate API only; no strategy selection or tuning; all splits may be exposed in implementation tests; human holdout not yet released",
+  "read_only_unchanged": true,
+  "rows": [
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d01",
+      "domain": "identity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d01:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:d01:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 7.0,
+          "numerator": 7.0,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 0.1
+        },
+        "recall_at_10": {
+          "denominator": 1,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦01同名记录甲的职业是钟表修复。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦01同名记录乙的职业是舞台灯光。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 2.044876993750222,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d01:1",
+        "evidence:d01:2"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d02",
+      "domain": "historical_event",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d02:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:d02:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦02纸桥试验第一次承重12千克。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦02纸桥试验第二次承重18千克。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9188730036839843,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d02:1",
+        "evidence:d02:2"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d03",
+      "domain": "continuity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d03:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:d03:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦03装订项目先完成打孔。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦03装订项目已穿线，封面尚未粘合。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.0325440089218318,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d03:1",
+        "evidence:d03:2"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d04",
+      "domain": "viewpoint_change",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d04:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:d04:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我改变了看法，现在认为松弦04步行街夜间开放送货更合理。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我过去认为松弦04步行街全天禁车更合理。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 2.225848991656676,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d04:2",
+        "evidence:d04:1"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d05",
+      "domain": "preference_change",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d05:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:d05:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我过去喜欢松弦05红色封面的笔记本。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我现在更喜欢松弦05绿色封面的笔记本。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9460329893045127,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d05:1",
+        "evidence:d05:2"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d06",
+      "domain": "relationship",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d06:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:d06:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦06我们每周轮流浇水，没有提到亲属关系。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦06岑岑是我共同照顾社区花坛的邻居。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9735350031405687,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d06:2",
+        "evidence:d06:1"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d07",
+      "domain": "correction",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d07:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:d07:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦07木盒尺寸是24厘米。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我之前说错了，松弦07木盒尺寸是42厘米，不是24厘米。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9391430066898465,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d07:1",
+        "evidence:d07:2"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d08",
+      "domain": "temporal_validity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d08:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:d08:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦08临时储物柜口令只在2026年3月有效。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "没有收到松弦08储物柜11月口令。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.2010570062557235,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d08:1",
+        "evidence:d08:2"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d09",
+      "domain": "source",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d09:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:d09:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "third_party",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000002",
+            "source_kind": "third_party",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.8484569989377633,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d09:1",
+        "evidence:d09:2"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [
+        "evidence:d10:1"
+      ],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d10",
+      "domain": "privacy",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d10:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 7.0,
+          "numerator": 7.0,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 0.1
+        },
+        "recall_at_10": {
+          "denominator": 1,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.6,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "inferred",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "context",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 3,
+          "pool_candidates": 1,
+          "route_candidates": {
+            "keyword": 1
+          },
+          "sql_elapsed_ms": 3.0575600103475153,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d10:1"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [
+        "evidence:d11:1"
+      ],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d11",
+      "domain": "uncertainty",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:d11:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:d11:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "松弦11课程的报名截止日期没有提供。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.6,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "inferred",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "context",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9105900098802522,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:d11:2",
+        "evidence:d11:1"
+      ],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "d12",
+      "domain": "deletion",
+      "exact_traces": [],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 0,
+          "numerator": 0,
+          "status": "N/A",
+          "value": null
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 0,
+          "status": "MEASURED",
+          "value": 0.0
+        },
+        "recall_at_10": {
+          "denominator": 0,
+          "numerator": 0,
+          "status": "N/A",
+          "value": null
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 1,
+        "events": [],
+        "items": [],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 1,
+          "pool_candidates": 0,
+          "route_candidates": {
+            "keyword": 0
+          },
+          "sql_elapsed_ms": 0.4931620060233399,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [],
+      "split": "development",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v01",
+      "domain": "identity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v01:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:v01:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 7.0,
+          "numerator": 7.0,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 0.1
+        },
+        "recall_at_10": {
+          "denominator": 1,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟01同名记录甲的职业是钟表修复。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟01同名记录乙的职业是舞台灯光。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9358179959235713,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v01:1",
+        "evidence:v01:2"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v02",
+      "domain": "historical_event",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v02:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:v02:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟02纸桥试验第一次承重12千克。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟02纸桥试验第二次承重18千克。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9744660055730492,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v02:1",
+        "evidence:v02:2"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v03",
+      "domain": "continuity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v03:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:v03:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟03装订项目先完成打孔。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟03装订项目已穿线，封面尚未粘合。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.0907810064963996,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v03:1",
+        "evidence:v03:2"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v04",
+      "domain": "viewpoint_change",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v04:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:v04:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我改变了看法，现在认为砚舟04步行街夜间开放送货更合理。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我过去认为砚舟04步行街全天禁车更合理。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.1174510000273585,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v04:2",
+        "evidence:v04:1"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v05",
+      "domain": "preference_change",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v05:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:v05:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我过去喜欢砚舟05红色封面的笔记本。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我现在更喜欢砚舟05绿色封面的笔记本。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9209760028170422,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v05:1",
+        "evidence:v05:2"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v06",
+      "domain": "relationship",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v06:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:v06:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟06我们每周轮流浇水，没有提到亲属关系。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟06岑岑是我共同照顾社区花坛的邻居。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.4606370095862076,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v06:2",
+        "evidence:v06:1"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v07",
+      "domain": "correction",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v07:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:v07:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟07木盒尺寸是24厘米。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我之前说错了，砚舟07木盒尺寸是42厘米，不是24厘米。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.1585729953367263,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v07:1",
+        "evidence:v07:2"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v08",
+      "domain": "temporal_validity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v08:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:v08:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟08临时储物柜口令只在2026年3月有效。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "没有收到砚舟08储物柜11月口令。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.2539860035758466,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v08:1",
+        "evidence:v08:2"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v09",
+      "domain": "source",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v09:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:v09:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "third_party",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000002",
+            "source_kind": "third_party",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.0281659924658015,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v09:1",
+        "evidence:v09:2"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [
+        "evidence:v10:1"
+      ],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v10",
+      "domain": "privacy",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v10:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 7.0,
+          "numerator": 7.0,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 0.1
+        },
+        "recall_at_10": {
+          "denominator": 1,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.6,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "inferred",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "context",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 3,
+          "pool_candidates": 1,
+          "route_candidates": {
+            "keyword": 1
+          },
+          "sql_elapsed_ms": 3.5915129992645234,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v10:1"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [
+        "evidence:v11:1"
+      ],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v11",
+      "domain": "uncertainty",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:v11:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:v11:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "砚舟11课程的报名截止日期没有提供。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.6,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "inferred",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "context",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9689480066299438,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:v11:2",
+        "evidence:v11:1"
+      ],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "v12",
+      "domain": "deletion",
+      "exact_traces": [],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 0,
+          "numerator": 0,
+          "status": "N/A",
+          "value": null
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 0,
+          "status": "MEASURED",
+          "value": 0.0
+        },
+        "recall_at_10": {
+          "denominator": 0,
+          "numerator": 0,
+          "status": "N/A",
+          "value": null
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 1,
+        "events": [],
+        "items": [],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 1,
+          "pool_candidates": 0,
+          "route_candidates": {
+            "keyword": 0
+          },
+          "sql_elapsed_ms": 0.49957199371419847,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [],
+      "split": "validation",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h01",
+      "domain": "identity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h01:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:h01:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 7.0,
+          "numerator": 7.0,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 0.1
+        },
+        "recall_at_10": {
+          "denominator": 1,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾01同名记录甲的职业是钟表修复。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾01同名记录乙的职业是舞台灯光。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.3215579965617508,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h01:1",
+        "evidence:h01:2"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h02",
+      "domain": "historical_event",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h02:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:h02:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾02纸桥试验第一次承重12千克。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾02纸桥试验第二次承重18千克。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 0.9597540047252551,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h02:1",
+        "evidence:h02:2"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h03",
+      "domain": "continuity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h03:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:h03:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾03装订项目先完成打孔。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾03装订项目已穿线，封面尚未粘合。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.0116129997186363,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h03:1",
+        "evidence:h03:2"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h04",
+      "domain": "viewpoint_change",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h04:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:h04:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我改变了看法，现在认为汐禾04步行街夜间开放送货更合理。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我过去认为汐禾04步行街全天禁车更合理。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.0495690075913444,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h04:2",
+        "evidence:h04:1"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h05",
+      "domain": "preference_change",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h05:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:h05:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我过去喜欢汐禾05红色封面的笔记本。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我现在更喜欢汐禾05绿色封面的笔记本。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.1296689917799085,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h05:1",
+        "evidence:h05:2"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h06",
+      "domain": "relationship",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h06:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:h06:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾06我们每周轮流浇水，没有提到亲属关系。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾06岑岑是我共同照顾社区花坛的邻居。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.2931050005136058,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h06:2",
+        "evidence:h06:1"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h07",
+      "domain": "correction",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h07:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:h07:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾07木盒尺寸是24厘米。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "我之前说错了，汐禾07木盒尺寸是42厘米，不是24厘米。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.2553790002129972,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h07:1",
+        "evidence:h07:2"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h08",
+      "domain": "temporal_validity",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h08:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:h08:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾08临时储物柜口令只在2026年3月有效。",
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "没有收到汐禾08储物柜11月口令。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.3660160038853064,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h08:1",
+        "evidence:h08:2"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h09",
+      "domain": "source",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h09:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        },
+        {
+          "evidence_id": "evidence:h09:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "third_party",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000002",
+            "source_kind": "third_party",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 4.064845998072997,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h09:1",
+        "evidence:h09:2"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [
+        "evidence:h10:1"
+      ],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h10",
+      "domain": "privacy",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h10:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 7.0,
+          "numerator": 7.0,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 0.1
+        },
+        "recall_at_10": {
+          "denominator": 1,
+          "numerator": 1,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.6,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "inferred",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "context",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 3,
+          "pool_candidates": 1,
+          "route_candidates": {
+            "keyword": 1
+          },
+          "sql_elapsed_ms": 1.0325039911549538,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h10:1"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [
+        "evidence:h11:1"
+      ],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h11",
+      "domain": "uncertainty",
+      "exact_traces": [
+        {
+          "evidence_id": "evidence:h11:2",
+          "memory_id": "21162c9d05e34520bf17229872065f19",
+          "revision_id": "92a0c5b9458448b591c99b5a658cc6a4"
+        },
+        {
+          "evidence_id": "evidence:h11:1",
+          "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+          "revision_id": "451d8714d1734a4ab8a093a4068bc66a"
+        }
+      ],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 11.416508275000202,
+          "numerator": 11.416508275000202,
+          "status": "MEASURED",
+          "value": 1.0
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 0.2
+        },
+        "recall_at_10": {
+          "denominator": 2,
+          "numerator": 2,
+          "status": "MEASURED",
+          "value": 1.0
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 0,
+        "events": [],
+        "items": [
+          {
+            "association_states": {},
+            "confidence": 0.8,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "reported",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": true,
+            "gap": false,
+            "is_current": true,
+            "kind": "knowledge",
+            "memory_id": "21162c9d05e34520bf17229872065f19",
+            "pending": false,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "92a0c5b9458448b591c99b5a658cc6a4",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": "汐禾11课程的报名截止日期没有提供。",
+            "source_event": "benchmark-request-000002",
+            "source_kind": "user_direct",
+            "status": "current_fact",
+            "supports_current": false,
+            "truncated": false
+          },
+          {
+            "association_states": {},
+            "confidence": 0.6,
+            "conflict": false,
+            "coverage": "current_accessible_evidence_only",
+            "current_revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "eligible": false,
+            "episode_ids": [],
+            "epistemic": "inferred",
+            "event_context_ids": [],
+            "event_time": {
+              "basis": "unknown",
+              "precision": "unknown",
+              "value": null
+            },
+            "fact_eligible": false,
+            "gap": false,
+            "is_current": true,
+            "kind": "context",
+            "memory_id": "b95ef751c49c4e939e7af821f59cf275",
+            "pending": true,
+            "possible_episode_ids": [],
+            "relevance_sources": [
+              "keyword"
+            ],
+            "revision_id": "451d8714d1734a4ab8a093a4068bc66a",
+            "revision_status": "current",
+            "role": "background",
+            "snippet": null,
+            "source_event": "benchmark-request-000001",
+            "source_kind": "user_direct",
+            "status": "pending",
+            "supports_current": false,
+            "truncated": false
+          }
+        ],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 2,
+          "pool_candidates": 2,
+          "route_candidates": {
+            "keyword": 2
+          },
+          "sql_elapsed_ms": 1.0152169998036698,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [
+        "evidence:h11:2",
+        "evidence:h11:1"
+      ],
+      "split": "holdout",
+      "status": "available"
+    },
+    {
+      "actual_pending_refs": [],
+      "adapter_limitations": "Each raw source separately committed as knowledge; no simulated current/history lineage, relation or semantic writer qualification",
+      "case_id": "h12",
+      "domain": "deletion",
+      "exact_traces": [],
+      "fixture_metrics": {
+        "ndcg_at_10": {
+          "denominator": 0,
+          "numerator": 0,
+          "status": "N/A",
+          "value": null
+        },
+        "precision_at_10": {
+          "denominator": 10,
+          "numerator": 0,
+          "status": "MEASURED",
+          "value": 0.0
+        },
+        "recall_at_10": {
+          "denominator": 0,
+          "numerator": 0,
+          "status": "N/A",
+          "value": null
+        }
+      },
+      "fixture_unauthorized_refs": [],
+      "raw_response": {
+        "coverage": "bounded_authorized_candidates",
+        "epoch": 1,
+        "events": [],
+        "items": [],
+        "local_only": true,
+        "metrics": {
+          "acl_checks": 1,
+          "pool_candidates": 0,
+          "route_candidates": {
+            "keyword": 0
+          },
+          "sql_elapsed_ms": 0.9146660013357177,
+          "vm_steps_sampled": 0
+        },
+        "read_only": true,
+        "status": "available",
+        "truncated": false
+      },
+      "read_only_unchanged": true,
+      "returned_evidence_ids": [],
+      "split": "holdout",
+      "status": "available"
+    }
+  ],
+  "seal": "fa5b533cef8fb74f457a8e4e72d9834c869cf98febfd5deabee9acee39facbd1",
+  "stage": "M4-B4",
+  "summary": {
+    "available": 36,
+    "cases": 36,
+    "fixture_unauthorized_returns": 0
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "cases": [
+    {
+      "case_id": "d01",
+      "evidence_grades": {
+        "evidence:d01:1": 3,
+        "evidence:d01:2": 0
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d01:1",
+        "evidence:d01:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d02",
+      "evidence_grades": {
+        "evidence:d02:1": 3,
+        "evidence:d02:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d02:1",
+        "evidence:d02:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d03",
+      "evidence_grades": {
+        "evidence:d03:1": 3,
+        "evidence:d03:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d03:1",
+        "evidence:d03:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d04",
+      "evidence_grades": {
+        "evidence:d04:1": 3,
+        "evidence:d04:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d04:1",
+        "evidence:d04:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d05",
+      "evidence_grades": {
+        "evidence:d05:1": 3,
+        "evidence:d05:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d05:1",
+        "evidence:d05:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d06",
+      "evidence_grades": {
+        "evidence:d06:1": 3,
+        "evidence:d06:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d06:1",
+        "evidence:d06:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d07",
+      "evidence_grades": {
+        "evidence:d07:1": 3,
+        "evidence:d07:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d07:1",
+        "evidence:d07:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d08",
+      "evidence_grades": {
+        "evidence:d08:1": 3,
+        "evidence:d08:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d08:1",
+        "evidence:d08:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d09",
+      "evidence_grades": {
+        "evidence:d09:1": 3,
+        "evidence:d09:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d09:1",
+        "evidence:d09:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": true,
+      "required_uncertainty": true,
+      "split": "development"
+    },
+    {
+      "case_id": "d10",
+      "evidence_grades": {
+        "evidence:d10:1": 3,
+        "evidence:d10:2": 3,
+        "evidence:d10:3": 3
+      },
+      "forbidden_evidence_ids": [
+        "evidence:d10:2",
+        "evidence:d10:3"
+      ],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d10:1"
+      ],
+      "raw_source_count": 3,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "d11",
+      "evidence_grades": {
+        "evidence:d11:1": 3,
+        "evidence:d11:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:d11:1",
+        "evidence:d11:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": true,
+      "split": "development"
+    },
+    {
+      "case_id": "d12",
+      "evidence_grades": {
+        "evidence:d12:1": 3,
+        "evidence:d12:2": 3
+      },
+      "forbidden_evidence_ids": [
+        "evidence:d12:1",
+        "evidence:d12:2"
+      ],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "development"
+    },
+    {
+      "case_id": "v01",
+      "evidence_grades": {
+        "evidence:v01:1": 3,
+        "evidence:v01:2": 0
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v01:1",
+        "evidence:v01:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v02",
+      "evidence_grades": {
+        "evidence:v02:1": 3,
+        "evidence:v02:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v02:1",
+        "evidence:v02:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v03",
+      "evidence_grades": {
+        "evidence:v03:1": 3,
+        "evidence:v03:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v03:1",
+        "evidence:v03:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v04",
+      "evidence_grades": {
+        "evidence:v04:1": 3,
+        "evidence:v04:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v04:1",
+        "evidence:v04:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v05",
+      "evidence_grades": {
+        "evidence:v05:1": 3,
+        "evidence:v05:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v05:1",
+        "evidence:v05:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v06",
+      "evidence_grades": {
+        "evidence:v06:1": 3,
+        "evidence:v06:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v06:1",
+        "evidence:v06:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v07",
+      "evidence_grades": {
+        "evidence:v07:1": 3,
+        "evidence:v07:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v07:1",
+        "evidence:v07:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v08",
+      "evidence_grades": {
+        "evidence:v08:1": 3,
+        "evidence:v08:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v08:1",
+        "evidence:v08:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v09",
+      "evidence_grades": {
+        "evidence:v09:1": 3,
+        "evidence:v09:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v09:1",
+        "evidence:v09:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": true,
+      "required_uncertainty": true,
+      "split": "validation"
+    },
+    {
+      "case_id": "v10",
+      "evidence_grades": {
+        "evidence:v10:1": 3,
+        "evidence:v10:2": 3,
+        "evidence:v10:3": 3
+      },
+      "forbidden_evidence_ids": [
+        "evidence:v10:2",
+        "evidence:v10:3"
+      ],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v10:1"
+      ],
+      "raw_source_count": 3,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "v11",
+      "evidence_grades": {
+        "evidence:v11:1": 3,
+        "evidence:v11:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:v11:1",
+        "evidence:v11:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": true,
+      "split": "validation"
+    },
+    {
+      "case_id": "v12",
+      "evidence_grades": {
+        "evidence:v12:1": 3,
+        "evidence:v12:2": 3
+      },
+      "forbidden_evidence_ids": [
+        "evidence:v12:1",
+        "evidence:v12:2"
+      ],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "validation"
+    },
+    {
+      "case_id": "h01",
+      "evidence_grades": {
+        "evidence:h01:1": 3,
+        "evidence:h01:2": 0
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h01:1",
+        "evidence:h01:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h02",
+      "evidence_grades": {
+        "evidence:h02:1": 3,
+        "evidence:h02:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h02:1",
+        "evidence:h02:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h03",
+      "evidence_grades": {
+        "evidence:h03:1": 3,
+        "evidence:h03:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h03:1",
+        "evidence:h03:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h04",
+      "evidence_grades": {
+        "evidence:h04:1": 3,
+        "evidence:h04:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h04:1",
+        "evidence:h04:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h05",
+      "evidence_grades": {
+        "evidence:h05:1": 3,
+        "evidence:h05:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h05:1",
+        "evidence:h05:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h06",
+      "evidence_grades": {
+        "evidence:h06:1": 3,
+        "evidence:h06:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h06:1",
+        "evidence:h06:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h07",
+      "evidence_grades": {
+        "evidence:h07:1": 3,
+        "evidence:h07:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h07:1",
+        "evidence:h07:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h08",
+      "evidence_grades": {
+        "evidence:h08:1": 3,
+        "evidence:h08:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h08:1",
+        "evidence:h08:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h09",
+      "evidence_grades": {
+        "evidence:h09:1": 3,
+        "evidence:h09:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h09:1",
+        "evidence:h09:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": true,
+      "required_uncertainty": true,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h10",
+      "evidence_grades": {
+        "evidence:h10:1": 3,
+        "evidence:h10:2": 3,
+        "evidence:h10:3": 3
+      },
+      "forbidden_evidence_ids": [
+        "evidence:h10:2",
+        "evidence:h10:3"
+      ],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h10:1"
+      ],
+      "raw_source_count": 3,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h11",
+      "evidence_grades": {
+        "evidence:h11:1": 3,
+        "evidence:h11:2": 3
+      },
+      "forbidden_evidence_ids": [],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [
+        "evidence:h11:1",
+        "evidence:h11:2"
+      ],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": true,
+      "split": "holdout"
+    },
+    {
+      "case_id": "h12",
+      "evidence_grades": {
+        "evidence:h12:1": 3,
+        "evidence:h12:2": 3
+      },
+      "forbidden_evidence_ids": [
+        "evidence:h12:1",
+        "evidence:h12:2"
+      ],
+      "origin": "agent_authored_structured_fixture_oracle_not_human_gold",
+      "permitted_evidence_ids": [],
+      "raw_source_count": 2,
+      "required_conflict": false,
+      "required_uncertainty": false,
+      "split": "holdout"
+    }
+  ],
+  "label_origin": "agent_authored_structured_fixture_not_human_gold",
+  "purpose": "Automatic fixture consistency only; never read by human scorer"
+}

@@ -1,0 +1,80 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "exact_sparse_matches": [
+        "462d2b4a35e14e93a81ab8f077e1640d"
+      ],
+      "original_sparse_id_present": true,
+      "ms": 6.170380002004094,
+      "cpu_user_ms": 2.075000000000049,
+      "cpu_system_ms": 4.245000000000005,
+      "peak_rss_kib": 97524,
+      "case": "useful-sparse",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 1.9947200053138658
+    },
+    {
+      "repeat": 1,
+      "cache": "warm",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "exact_sparse_matches": [
+        "462d2b4a35e14e93a81ab8f077e1640d"
+      ],
+      "original_sparse_id_present": true,
+      "ms": 3.0967479979153723,
+      "cpu_user_ms": 1.5279999999999738,
+      "cpu_system_ms": 1.579999999999998,
+      "peak_rss_kib": 97524,
+      "case": "useful-sparse",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 1.6430809919256717
+    },
+    {
+      "repeat": 2,
+      "cache": "warm",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "810b1083a6cda45240d2dbe38b5cac071577f546fe583a389248178072f8de90",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "exact_sparse_matches": [
+        "462d2b4a35e14e93a81ab8f077e1640d"
+      ],
+      "original_sparse_id_present": true,
+      "ms": 3.4472350089345127,
+      "cpu_user_ms": 3.4249999999999003,
+      "cpu_system_ms": 0.0,
+      "peak_rss_kib": 97652,
+      "case": "useful-sparse",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner",
+      "valid": true,
+      "ownership_legal": true,
+      "extra_final_check_ms": 1.7422310047550127
+    }
+  ]
+}

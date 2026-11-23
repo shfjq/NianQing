@@ -1,0 +1,57 @@
+{
+  "base_commit": "beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e",
+  "business_version": "0.6.0a37",
+  "schema": 9,
+  "environment": "/workspace/.nianqing-m4b3-31216",
+  "ld_library_path": "/workspace/.nianqing-python/3.12.16-actions/lib",
+  "safety_tests": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "pytest_seconds": 1.37,
+    "junit_seconds": 1.372,
+    "junit": "experiments/memory_m4b4/provenance/safety-results.xml"
+  },
+  "limitation_demonstrations": {
+    "observed": 3,
+    "safety_acceptance": false,
+    "report": "experiments/memory_m4b4/provenance/limitations-result.json"
+  },
+  "source_map": {
+    "files": 64,
+    "entries": 404,
+    "sql_sites": 707,
+    "sql_literal_templates": 660,
+    "sql_wrapper_sites": 16,
+    "omitted_execute_sites": 0,
+    "non_sql_execute_sites": 9,
+    "statuses": {
+      "implemented": 24,
+      "partial": 379,
+      "unverifiable": 1
+    },
+    "runtime_all_writers_verified": false
+  },
+  "checks": {
+    "ruff": "passed",
+    "format": "passed",
+    "ast": "passed",
+    "production_source_hashes_verified": 64,
+    "csv_json_rows_match": true,
+    "existing_test_references_exist": true
+  },
+  "initial_sandbox_async_attempts": "terminated_without_result; approved local unsandboxed synthetic execution completed",
+  "production_changed": false,
+  "full_suite_rerun": false,
+  "network_or_real_data_used": false,
+  "files": {
+    "docs/memory-v2/M4-B4-provenance-audit.md": "41ca7287e4d7db1d5d280331fd91b003dc921c2a188edf89d8c0535fceafb36f",
+    "docs/memory-v2/M4-B4-writer-matrix.csv": "7946fa0fdf08d15c805d9d53323f9fc5f4acf7ccec51a48ec9203b396ab7f884",
+    "tests/test_m4b4_provenance.py": "aaefca75ccfc69903a3d05ee5748fd1b8fd21c64c98ec0833a3347c49d61c0d3",
+    "experiments/memory_m4b4/provenance/catalog.py": "a66f53c5b1eaa4d98e30c9f2013f2d8d3dc05934f6e0b62379b3083c93ca15b4",
+    "experiments/memory_m4b4/provenance/limitations.py": "a48d2c1a84494b2d03fd533197e2682aaf00140aeb71227f284a59cf382760fa",
+    "experiments/memory_m4b4/provenance/source_scan.json": "ac781b33741b0e9107d53dea94d0039e6b4389f74b9d6b434deee5ccc85d88ef",
+    "experiments/memory_m4b4/provenance/limitations-result.json": "538dca6f8a53db4b694349fee5bbe0082d1198eadbf208d74162eab4d80bb645",
+    "experiments/memory_m4b4/provenance/safety-results.xml": "99bc9e0881dde1ce2f47c0a2408d8ec9f0f99fbb533b6a0154fd6882b1e14ad5"
+  }
+}

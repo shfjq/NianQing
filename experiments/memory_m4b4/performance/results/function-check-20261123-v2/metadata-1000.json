@@ -1,0 +1,945 @@
+{
+  "size": 1000,
+  "seed": 20261123,
+  "run": "f6fadfa7e5c14b629362da5cc13da58a",
+  "ids": {
+    "owner": "qq:m3b-scale-owner",
+    "other": "qq:m3b-scale-other",
+    "private": "private:m3b-scale-owner",
+    "group": "group:m3b-scale-room",
+    "other_group": "group:m3b-scale-other-room"
+  },
+  "aliases": {
+    "person": "2c63888f28f04481be6ddce7a7ace732",
+    "sparse": "bc67ba94637d4efaa09e467ada679f81",
+    "acl_good": "a712755f6cac44d599d5269512e74f7b",
+    "drink": "5796a670482c490e8d9782bfcdc83011",
+    "exam": "dd2ee150d2844277b89c1af40ce8fcc9",
+    "exam_start": "b9c8b9ffe46e46279419c7723226db94",
+    "exam_end": "ff53a46f5ead403a84c4b877678537a3",
+    "exam_result": "a398d022d4354df48322905089933837",
+    "mixed-0-a": "1c21bab6a3864d7e96b5835a89cbec60",
+    "mixed-0-b": "fd60a80e26814b97bb4a65d24d5417f2",
+    "mixed-0-c": "4add4b398efa4e66a9011f8088076c51",
+    "mixed-0-d": "c8fd56bba4e8413389a1398076d8672b",
+    "mixed-0-delete": "c1fca126297c41efaf1e5d79081c206c",
+    "mixed-0-link": "f32804ddbd7345e9ad4e9dd7d51d31bd",
+    "mixed-1-a": "6ce85da1bc1e49ad874eca7a8a2e11a3",
+    "mixed-1-b": "9764b243b22246b786440011cecfc47f",
+    "mixed-1-c": "985ba66e97c94851931f885d64205af2",
+    "mixed-1-d": "90c592b683514df7a49b92596b1c2735",
+    "mixed-1-delete": "88b48e6a2bfd46228898937c590fb168",
+    "mixed-1-link": "0e7397e7a2cc45cf8ea15554fc18c029",
+    "mixed-2-a": "f1e8a49e140146f99699f1f578d35ea8",
+    "mixed-2-b": "8eac37a5cf6c46298b7a0f64a3b2bacf",
+    "mixed-2-c": "265410723b8f46c3b4ee90bdd78042f8",
+    "mixed-2-d": "7fab0edc113943fda6007fd0e13b9db7",
+    "mixed-2-delete": "7f95b3ceb4ee48b0bcef08ab03cc5b99",
+    "mixed-2-link": "4bdeef184e4a46bbad508e2c5eafa020",
+    "mixed-3-a": "74c81d1e73604f9ab8c730cfb58daa0f",
+    "mixed-3-b": "86aaa68c14d34cd4a491a35691f7f6bd",
+    "mixed-3-c": "8437b3a8aac946b3a8f3c530e97b5f29",
+    "mixed-3-d": "40674ffbda4d434fb454f611d45195dd",
+    "mixed-3-delete": "fbe78d0588e94939baa0e624f4b86a79",
+    "mixed-3-link": "cf9a519b97134ab1b9b2465a9ccfa847",
+    "mixed-4-a": "add26002fff342a4946b8a0fdc00539c",
+    "mixed-4-b": "b376088ecdca4f8abe11be6ce2a58c73",
+    "mixed-4-c": "d6fe26ecd1124080bb4d4fd6658e3691",
+    "mixed-4-d": "2d2408a8aea04390871de8bb03b0fe47",
+    "mixed-4-delete": "d8ac36f067c54444887eb1b1e712fff4",
+    "mixed-4-link": "9f3403dfb1c74495b8d275967303faeb",
+    "mixed-5-a": "130083cd01844b11b2233378cb461334",
+    "mixed-5-b": "a1282a76e9a440939d8b92edce9bac39",
+    "mixed-5-c": "77e0ddc96ef649d0a883af4562238468",
+    "mixed-5-d": "e0a70bb0ad124b1695c534d48c6eae57",
+    "mixed-5-delete": "1d78cc86d80e427d8b8b044e41a531cc",
+    "mixed-5-link": "6353b569670d45428c15b1e7fadd3821",
+    "mixed-6-a": "79b6c4aed717420cbcbc487e81b4cd55",
+    "mixed-6-b": "0535812b37f944d38f1e8d6688b3bda3",
+    "mixed-6-c": "0ac9168bc8c84752ad8c97da4da75ce3",
+    "mixed-6-d": "c1eb304c8522442bb130ff49bdda5cad",
+    "mixed-6-delete": "d513ffffa402480c8e599a34acbed1f1",
+    "mixed-6-link": "89abc23fc1d24ec1a94d1159ab399041",
+    "mixed-7-a": "73712d6afb654aa99c76a56a811d8095",
+    "mixed-7-b": "fcb65873f6c647f38f471c419a885a9b",
+    "mixed-7-c": "0f12dd94f824406b9ec7e3933966fdd0",
+    "mixed-7-d": "1b13cdec87704edd8e7e2eb035834f3b",
+    "mixed-7-delete": "85e3e78e8397415a91e7c1cb7c755a71",
+    "mixed-7-link": "9238fd7c97144e118303c5c3a9bfdd7a",
+    "mixed-8-a": "a7d20cc7da0c4f20b8970e4208deee04",
+    "mixed-8-b": "ff68ff2ab77740bba2bde899a1a15b9b",
+    "mixed-8-c": "25fc503e23f8480bb52077a9a5c6c98b",
+    "mixed-8-d": "b4ea6987342b41769258f4f80d10f695",
+    "mixed-8-delete": "c52163fd4b86471fa84fef8d9c3b8238",
+    "mixed-8-link": "53d6ffff79e24276b62ec1c8d86a5d20",
+    "mixed-9-a": "9c66bc31a6864dd69ddb1827d969e4ee",
+    "mixed-9-b": "2428f2b90c7c4b9ab0464691a5607fd9",
+    "mixed-9-c": "62b4789d1a014f86bde97f9abe62441d",
+    "mixed-9-d": "8447555df5f5482591e083a88a716128",
+    "mixed-9-delete": "5ebe0a561b6742a5874a6497229bdfae",
+    "mixed-9-link": "76d2583d5d4349a9b96cef0933bb6ff1",
+    "mixed-10-a": "2bdef6463eb04ab484c45976547d255e",
+    "mixed-10-b": "1fda6973d3534272b88cf5bedf94942e",
+    "mixed-10-c": "1a60179052f34472be51dc15cafe7677",
+    "mixed-10-d": "fe60dfd358404c75bd734d966d1deea4",
+    "mixed-10-delete": "086dedba4637494fbe950ba4e0feaabf",
+    "mixed-10-link": "8fedda91ff1741e698dfc4a1ec1d6b0c",
+    "mixed-11-a": "afff1e22142240e6af7b3b53297bc660",
+    "mixed-11-b": "fc4c6b1b62934e9390f6b58355cb8fa0",
+    "mixed-11-c": "90971bf50e404ba192246e3dc4e2847b",
+    "mixed-11-d": "dc3d66f7ed764fd0a1483273de07736e",
+    "mixed-11-delete": "94fba462c57d4e94a2a5c9c5262fb85c",
+    "mixed-11-link": "b142d6244b7c47269b89d784d31d6565",
+    "mixed-12-a": "2b8e81f64597402c9a38073091cdd19f",
+    "mixed-12-b": "99eeb54454eb44ac9c813400ae40ed52",
+    "mixed-12-c": "ee3e804d8f7e49399f1f9f347fd96592",
+    "mixed-12-d": "05ac4e5170544aa4bc61fcd94d14409b",
+    "mixed-12-delete": "32a4e5b8307a4f75b2e4af16721cece8",
+    "mixed-12-link": "dbadf1ce4bf64d8f8106f042f3f196b0",
+    "mixed-13-a": "a9c8c3c4800541f396f88ff116089c91",
+    "mixed-13-b": "b9b38e3020504b08913594bb081517f1",
+    "mixed-13-c": "dc35b136a33f4d67b84bdf1527f37519",
+    "mixed-13-d": "e427ae98b6464e73903dd06b21675faf",
+    "mixed-13-delete": "c0cffc6bae8c42fe873bf941b4418dad",
+    "mixed-13-link": "f49bcd10b8c54c66b2b15a8253784595",
+    "mixed-14-a": "a696f53beaa64082b0a002417190775e",
+    "mixed-14-b": "72e48a118e4646918a96f24c609c1035",
+    "mixed-14-c": "e3b628cc57f2485382a734a25282b134",
+    "mixed-14-d": "f0b80539cd2e4e989abe74f7eabfb38d",
+    "mixed-14-delete": "c0bb136e5bd34469a29e45b5e5cd6a12",
+    "mixed-14-link": "45bad09c944640f98773aa3c07d9d56d",
+    "group-0": "628470fde9284cecbef9dd50ded1cb66",
+    "group-1": "82b253dd9ac54638861610d9da122b88",
+    "group-2": "994972aac9654da9b7114e0db5f9e39d"
+  },
+  "structured": [
+    {
+      "episode": "3bffc9a170df44d387fbdd3df411a9ee",
+      "source": "f32804ddbd7345e9ad4e9dd7d51d31bd",
+      "shared": "1c21bab6a3864d7e96b5835a89cbec60",
+      "summary": "417b5af0114d4be8a08cf711cae8ed0f",
+      "corrected": "4add4b398efa4e66a9011f8088076c51",
+      "link_status": "confirmed",
+      "candidate": "f04e6791f99c4b5986d0596070cc80da",
+      "deleted": "c1fca126297c41efaf1e5d79081c206c",
+      "revoked": "c8fd56bba4e8413389a1398076d8672b",
+      "dialogue_event": "benchmark-request-000206"
+    },
+    {
+      "episode": "9fc4d2c7b2b24dee80064dbf4f7c537c",
+      "source": "0e7397e7a2cc45cf8ea15554fc18c029",
+      "shared": "6ce85da1bc1e49ad874eca7a8a2e11a3",
+      "summary": "ef09376d3f8649778d2b44610be494a4",
+      "corrected": "985ba66e97c94851931f885d64205af2",
+      "link_status": "confirmed",
+      "candidate": "5802cd5641474b9a8693c5d7ec7d3b4f",
+      "deleted": "88b48e6a2bfd46228898937c590fb168",
+      "revoked": "90c592b683514df7a49b92596b1c2735"
+    },
+    {
+      "episode": "280c8d267af7483ba83842d5fd8507f2",
+      "source": "4bdeef184e4a46bbad508e2c5eafa020",
+      "shared": "f1e8a49e140146f99699f1f578d35ea8",
+      "summary": "23da2249c48e4d25bf914b096075bd57",
+      "corrected": "265410723b8f46c3b4ee90bdd78042f8",
+      "link_status": "confirmed",
+      "candidate": "2f8ab1defd544f8aaff864a5921e6eac",
+      "deleted": "7f95b3ceb4ee48b0bcef08ab03cc5b99",
+      "revoked": "7fab0edc113943fda6007fd0e13b9db7"
+    },
+    {
+      "episode": "5fcd8898f8ea46de8d6b71f013d40e8f",
+      "source": "cf9a519b97134ab1b9b2465a9ccfa847",
+      "shared": "74c81d1e73604f9ab8c730cfb58daa0f",
+      "summary": "91cfd9575fcb464781cb71ec60ab8eba",
+      "corrected": "8437b3a8aac946b3a8f3c530e97b5f29",
+      "link_status": "confirmed",
+      "candidate": "77091ea1f6094994af95138c2172eb9f",
+      "deleted": "fbe78d0588e94939baa0e624f4b86a79",
+      "revoked": "40674ffbda4d434fb454f611d45195dd"
+    },
+    {
+      "episode": "cd3592a6b26d4416a34b68ef2ea2e73f",
+      "source": "9f3403dfb1c74495b8d275967303faeb",
+      "shared": "add26002fff342a4946b8a0fdc00539c",
+      "summary": "139b0f8dac894a9bb8e046bf36f40601",
+      "corrected": "d6fe26ecd1124080bb4d4fd6658e3691",
+      "link_status": "confirmed",
+      "candidate": "db1834e341f2410a8f60b9140283b2a6",
+      "deleted": "d8ac36f067c54444887eb1b1e712fff4",
+      "revoked": "2d2408a8aea04390871de8bb03b0fe47"
+    },
+    {
+      "episode": "31dca8b961f64dfcafc84c5a99466072",
+      "source": "6353b569670d45428c15b1e7fadd3821",
+      "shared": "130083cd01844b11b2233378cb461334",
+      "summary": "0e7df2ddaeb84c93b809dfa82893f9c3",
+      "corrected": "77e0ddc96ef649d0a883af4562238468",
+      "link_status": "confirmed",
+      "candidate": "3b21a630e90b4072b917887296bd0c9a",
+      "deleted": "1d78cc86d80e427d8b8b044e41a531cc",
+      "revoked": "e0a70bb0ad124b1695c534d48c6eae57"
+    },
+    {
+      "episode": "ddaa565806e44ef39142877b0abc9ec9",
+      "source": "89abc23fc1d24ec1a94d1159ab399041",
+      "shared": "79b6c4aed717420cbcbc487e81b4cd55",
+      "summary": "89dfb7f9f3e84e63bdf378f025e2b7d8",
+      "corrected": "0ac9168bc8c84752ad8c97da4da75ce3",
+      "link_status": "available",
+      "candidate": null,
+      "deleted": "d513ffffa402480c8e599a34acbed1f1",
+      "revoked": "c1eb304c8522442bb130ff49bdda5cad"
+    },
+    {
+      "episode": "de36986e017048c0a40b7f48048fc5f2",
+      "source": "9238fd7c97144e118303c5c3a9bfdd7a",
+      "shared": "73712d6afb654aa99c76a56a811d8095",
+      "summary": "7555253932944ffbacd144d4abd72c54",
+      "corrected": "0f12dd94f824406b9ec7e3933966fdd0",
+      "link_status": "available",
+      "candidate": null,
+      "deleted": "85e3e78e8397415a91e7c1cb7c755a71",
+      "revoked": "1b13cdec87704edd8e7e2eb035834f3b"
+    },
+    {
+      "episode": "ba309c11d8c54b599e84dd573c22de02",
+      "source": "53d6ffff79e24276b62ec1c8d86a5d20",
+      "shared": "a7d20cc7da0c4f20b8970e4208deee04",
+      "summary": "237022cb943743f0bfb50d9c22ab47a9",
+      "corrected": "25fc503e23f8480bb52077a9a5c6c98b",
+      "link_status": "available",
+      "candidate": null,
+      "deleted": "c52163fd4b86471fa84fef8d9c3b8238",
+      "revoked": "b4ea6987342b41769258f4f80d10f695"
+    },
+    {
+      "episode": "7ca9047277f34a23954a1e5f9be3ecd6",
+      "source": "76d2583d5d4349a9b96cef0933bb6ff1",
+      "shared": "9c66bc31a6864dd69ddb1827d969e4ee",
+      "summary": "e455f0b981704452af55881535a0c4bf",
+      "corrected": "62b4789d1a014f86bde97f9abe62441d",
+      "link_status": "confirmed",
+      "candidate": "49b3a466456b45538cb6cfc0272194ab",
+      "deleted": "5ebe0a561b6742a5874a6497229bdfae",
+      "revoked": "8447555df5f5482591e083a88a716128"
+    },
+    {
+      "episode": "6f14306a1a4d408195f8ac06b437e80c",
+      "source": "8fedda91ff1741e698dfc4a1ec1d6b0c",
+      "shared": "2bdef6463eb04ab484c45976547d255e",
+      "summary": "b1b9b1c36bf446ef8364b3500463df3b",
+      "corrected": "1a60179052f34472be51dc15cafe7677",
+      "link_status": "confirmed",
+      "candidate": "79bd1bb877524cf0b6ffb37d8b707a20",
+      "deleted": "086dedba4637494fbe950ba4e0feaabf",
+      "revoked": "fe60dfd358404c75bd734d966d1deea4"
+    },
+    {
+      "episode": "16bbf77e11b14cd9b24e0414da3cd61d",
+      "source": "b142d6244b7c47269b89d784d31d6565",
+      "shared": "afff1e22142240e6af7b3b53297bc660",
+      "summary": "abc37192002447d1be54f4723bd3e4fa",
+      "corrected": "90971bf50e404ba192246e3dc4e2847b",
+      "link_status": "confirmed",
+      "candidate": "f9b81145dd9f45efb275d14eccd00802",
+      "deleted": "94fba462c57d4e94a2a5c9c5262fb85c",
+      "revoked": "dc3d66f7ed764fd0a1483273de07736e"
+    },
+    {
+      "episode": "d10a819f766e4861ab15db9348d97d4d",
+      "source": "dbadf1ce4bf64d8f8106f042f3f196b0",
+      "shared": "2b8e81f64597402c9a38073091cdd19f",
+      "summary": "b31c3392e5fd472cb336194eb25f1d2d",
+      "corrected": "ee3e804d8f7e49399f1f9f347fd96592",
+      "link_status": "available",
+      "candidate": null,
+      "deleted": "32a4e5b8307a4f75b2e4af16721cece8",
+      "revoked": "05ac4e5170544aa4bc61fcd94d14409b"
+    },
+    {
+      "episode": "002453cc49624db6b09465bfb3608b4b",
+      "source": "f49bcd10b8c54c66b2b15a8253784595",
+      "shared": "a9c8c3c4800541f396f88ff116089c91",
+      "summary": "0437a477d4fc4360af7768325745c8ef",
+      "corrected": "dc35b136a33f4d67b84bdf1527f37519",
+      "link_status": "confirmed",
+      "candidate": "f2cc86d2d3d445f9b472e9ffaad444e3",
+      "deleted": "c0cffc6bae8c42fe873bf941b4418dad",
+      "revoked": "e427ae98b6464e73903dd06b21675faf"
+    },
+    {
+      "episode": "2f18a97ce2a843ef95178ba5ba8102f9",
+      "source": "45bad09c944640f98773aa3c07d9d56d",
+      "shared": "a696f53beaa64082b0a002417190775e",
+      "summary": "ac3084bfc7ca4395ab6af221f151283c",
+      "corrected": "e3b628cc57f2485382a734a25282b134",
+      "link_status": "confirmed",
+      "candidate": "af479aa269c440048913f94b376707db",
+      "deleted": "c0bb136e5bd34469a29e45b5e5cd6a12",
+      "revoked": "f0b80539cd2e4e989abe74f7eabfb38d"
+    }
+  ],
+  "bundle_count": 15,
+  "ordinary_historical_rows": 10,
+  "counts": {
+    "memories": 1000,
+    "memory_revisions": 1052,
+    "memory_associations": 290,
+    "memory_links": 216,
+    "memory_fts": 1000
+  },
+  "distribution": {
+    "owner_scope": [
+      [
+        "qq:m3b-scale-other",
+        "private:m3b-scale-owner",
+        21
+      ],
+      [
+        "qq:m3b-scale-owner",
+        "@shared",
+        12
+      ],
+      [
+        "qq:m3b-scale-owner",
+        "group:m3b-scale-other-room",
+        23
+      ],
+      [
+        "qq:m3b-scale-owner",
+        "group:m3b-scale-room",
+        1
+      ],
+      [
+        "qq:m3b-scale-owner",
+        "group:m4b4-room-0",
+        18
+      ],
+      [
+        "qq:m3b-scale-owner",
+        "group:m4b4-room-1",
+        18
+      ],
+      [
+        "qq:m3b-scale-owner",
+        "group:m4b4-room-2",
+        18
+      ],
+      [
+        "qq:m3b-scale-owner",
+        "private:m3b-scale-owner",
+        487
+      ],
+      [
+        "qq:m4b4-actor-1",
+        "group:m4b4-room-0",
+        18
+      ],
+      [
+        "qq:m4b4-actor-1",
+        "group:m4b4-room-1",
+        18
+      ],
+      [
+        "qq:m4b4-actor-1",
+        "group:m4b4-room-2",
+        18
+      ],
+      [
+        "qq:m4b4-actor-1",
+        "private:m3b-scale-owner",
+        80
+      ],
+      [
+        "qq:m4b4-actor-2",
+        "group:m4b4-room-0",
+        18
+      ],
+      [
+        "qq:m4b4-actor-2",
+        "group:m4b4-room-1",
+        17
+      ],
+      [
+        "qq:m4b4-actor-2",
+        "group:m4b4-room-2",
+        18
+      ],
+      [
+        "qq:m4b4-actor-2",
+        "private:m3b-scale-owner",
+        81
+      ],
+      [
+        "qq:m4b4-actor-3",
+        "group:m4b4-room-0",
+        18
+      ],
+      [
+        "qq:m4b4-actor-3",
+        "group:m4b4-room-1",
+        18
+      ],
+      [
+        "qq:m4b4-actor-3",
+        "group:m4b4-room-2",
+        17
+      ],
+      [
+        "qq:m4b4-actor-3",
+        "private:m3b-scale-owner",
+        81
+      ]
+    ],
+    "primary_class": [
+      [
+        null,
+        867
+      ],
+      [
+        "episodic",
+        133
+      ]
+    ],
+    "kind": [
+      [
+        "context",
+        85
+      ],
+      [
+        "fact",
+        6
+      ],
+      [
+        "knowledge",
+        830
+      ],
+      [
+        "person",
+        1
+      ],
+      [
+        "recent_event",
+        63
+      ],
+      [
+        "summary",
+        15
+      ]
+    ],
+    "writers": [
+      [
+        "memory.commit_turn",
+        863
+      ],
+      [
+        "memory.correct",
+        15
+      ],
+      [
+        "memory.episode_identity",
+        16
+      ],
+      [
+        "memory.episode_link",
+        80
+      ],
+      [
+        "memory.episode_step",
+        63
+      ],
+      [
+        "memory.summarize",
+        15
+      ]
+    ],
+    "source_kind": [
+      [
+        "unconfirmed",
+        111
+      ],
+      [
+        "user_direct",
+        941
+      ]
+    ],
+    "relations": [
+      [
+        "co_occurs",
+        "active",
+        11
+      ],
+      [
+        "derived_from",
+        "active",
+        213
+      ],
+      [
+        "derived_from",
+        "withdrawn",
+        40
+      ],
+      [
+        "revises",
+        "active",
+        26
+      ]
+    ],
+    "revision_status": [
+      [
+        "corrected",
+        30
+      ],
+      [
+        "current",
+        1000
+      ],
+      [
+        "superseded",
+        22
+      ]
+    ]
+  },
+  "build_seconds": 4.362459461000981,
+  "fixture_bulk": {
+    "template_memories": 1000,
+    "graph_copies": 0,
+    "service_generated_template_only": true,
+    "sample_graphs": [],
+    "meaning": "Graph snapshots copied from actual service outputs, not repeated production business writes or independent user evidence"
+  },
+  "sparse_fixture": {
+    "id": "462d2b4a35e14e93a81ab8f077e1640d",
+    "key": "noise:102",
+    "content": "我记录一次天文观测编号 nqscale000102 44e3be16286e"
+  },
+  "graph_validation": [
+    {
+      "block": 0,
+      "episode_status": "available",
+      "stages": 3,
+      "state": "result_reported",
+      "summary_live": true,
+      "corrected_live": true,
+      "deleted_absent": true,
+      "other_owner_denied": true,
+      "wrong_scope_denied": true,
+      "cloned_D2_history_admitted": true,
+      "cloned_D2_history_status": "available",
+      "confirmed_membership_exact_active": true,
+      "corrected_85_visible": true,
+      "missing_provenance_denied": true
+    }
+  ],
+  "storage": {
+    "counts": {
+      "memories": 1000,
+      "memory_revisions": 1052,
+      "memory_associations": 290,
+      "memory_links": 216,
+      "memory_fts": 1000
+    },
+    "tables_and_indexes": {
+      "activities": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "activities_due": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "activity_budget": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "activity_decisions": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "activity_triggers": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "audit": {
+        "allocated_bytes": 139264,
+        "payload_bytes": 124484
+      },
+      "audit_time": {
+        "allocated_bytes": 45056,
+        "payload_bytes": 32950
+      },
+      "dialogue": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 504
+      },
+      "dialogue_history_reads": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 300
+      },
+      "dialogue_memory_reads": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 1260
+      },
+      "dialogue_owner_scope": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 315
+      },
+      "dialogue_read_receipts": {
+        "allocated_bytes": 24576,
+        "payload_bytes": 18981
+      },
+      "dialogue_reads_history": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 139
+      },
+      "dialogue_reads_memory": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 620
+      },
+      "dialogue_reads_source": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 251
+      },
+      "events": {
+        "allocated_bytes": 176128,
+        "payload_bytes": 162172
+      },
+      "events_scope_time": {
+        "allocated_bytes": 73728,
+        "payload_bytes": 54248
+      },
+      "goal_history": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "goals": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "goals_owner_scope": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "memories": {
+        "allocated_bytes": 536576,
+        "payload_bytes": 486826
+      },
+      "memories_owner_scope": {
+        "allocated_bytes": 94208,
+        "payload_bytes": 71761
+      },
+      "memory_association_source": {
+        "allocated_bytes": 20480,
+        "payload_bytes": 14209
+      },
+      "memory_association_target": {
+        "allocated_bytes": 16384,
+        "payload_bytes": 10602
+      },
+      "memory_associations": {
+        "allocated_bytes": 61440,
+        "payload_bytes": 45197
+      },
+      "memory_epochs": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 22
+      },
+      "memory_fts_config": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 11
+      },
+      "memory_fts_content": {
+        "allocated_bytes": 167936,
+        "payload_bytes": 142310
+      },
+      "memory_fts_data": {
+        "allocated_bytes": 98304,
+        "payload_bytes": 77846
+      },
+      "memory_fts_docsize": {
+        "allocated_bytes": 16384,
+        "payload_bytes": 5000
+      },
+      "memory_fts_idx": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 268
+      },
+      "memory_links": {
+        "allocated_bytes": 24576,
+        "payload_bytes": 14472
+      },
+      "memory_revision_current": {
+        "allocated_bytes": 49152,
+        "payload_bytes": 36873
+      },
+      "memory_revision_provenance": {
+        "allocated_bytes": 94208,
+        "payload_bytes": 76997
+      },
+      "memory_revision_source": {
+        "allocated_bytes": 81920,
+        "payload_bytes": 62183
+      },
+      "memory_revisions": {
+        "allocated_bytes": 712704,
+        "payload_bytes": 640791
+      },
+      "memory_turn_receipts": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 2652
+      },
+      "memory_v2_meta": {
+        "allocated_bytes": 98304,
+        "payload_bytes": 80064
+      },
+      "memory_write_receipt_event": {
+        "allocated_bytes": 36864,
+        "payload_bytes": 27467
+      },
+      "memory_write_receipts": {
+        "allocated_bytes": 77824,
+        "payload_bytes": 59155
+      },
+      "persona": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "persona_history": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "persons": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 271
+      },
+      "qq_contacts": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "qq_inbound": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "qq_operations": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "qq_operations_due": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "qq_operations_target": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "qq_requests": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "recoveries": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "relationship_consents": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "runs": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 68
+      },
+      "runtime_state": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "settings": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 5
+      },
+      "social_actor_time": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "social_events": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "social_memory": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_activities_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_activities_2": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_activity_budget_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_activity_decisions_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_activity_triggers_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_dialogue_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 111
+      },
+      "sqlite_autoindex_dialogue_history_reads_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 264
+      },
+      "sqlite_autoindex_dialogue_memory_reads_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 1052
+      },
+      "sqlite_autoindex_dialogue_read_receipts_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 3275
+      },
+      "sqlite_autoindex_events_1": {
+        "allocated_bytes": 36864,
+        "payload_bytes": 26088
+      },
+      "sqlite_autoindex_goal_history_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_goals_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_memories_1": {
+        "allocated_bytes": 49152,
+        "payload_bytes": 36872
+      },
+      "sqlite_autoindex_memories_2": {
+        "allocated_bytes": 98304,
+        "payload_bytes": 74796
+      },
+      "sqlite_autoindex_memory_associations_1": {
+        "allocated_bytes": 16384,
+        "payload_bytes": 10602
+      },
+      "sqlite_autoindex_memory_epochs_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 21
+      },
+      "sqlite_autoindex_memory_links_1": {
+        "allocated_bytes": 24576,
+        "payload_bytes": 14992
+      },
+      "sqlite_autoindex_memory_revision_provenance_1": {
+        "allocated_bytes": 53248,
+        "payload_bytes": 38796
+      },
+      "sqlite_autoindex_memory_revisions_1": {
+        "allocated_bytes": 53248,
+        "payload_bytes": 38796
+      },
+      "sqlite_autoindex_memory_revisions_2": {
+        "allocated_bytes": 53248,
+        "payload_bytes": 39900
+      },
+      "sqlite_autoindex_memory_revisions_3": {
+        "allocated_bytes": 90112,
+        "payload_bytes": 73512
+      },
+      "sqlite_autoindex_memory_turn_receipts_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 2855
+      },
+      "sqlite_autoindex_memory_v2_meta_1": {
+        "allocated_bytes": 49152,
+        "payload_bytes": 36872
+      },
+      "sqlite_autoindex_memory_write_receipts_1": {
+        "allocated_bytes": 77824,
+        "payload_bytes": 62183
+      },
+      "sqlite_autoindex_persona_history_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_persons_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 119
+      },
+      "sqlite_autoindex_qq_contacts_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_qq_inbound_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_qq_operations_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_qq_operations_2": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_qq_requests_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_recoveries_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_relationship_consents_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_runs_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 35
+      },
+      "sqlite_autoindex_social_events_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_social_events_2": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_autoindex_tool_calls_1": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "sqlite_schema": {
+        "allocated_bytes": 28672,
+        "payload_bytes": 20085
+      },
+      "tool_calls": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      },
+      "tool_calls_time": {
+        "allocated_bytes": 4096,
+        "payload_bytes": 0
+      }
+    },
+    "page_size": 4096,
+    "page_count": 864,
+    "freelist_count": 0,
+    "main_file_bytes": 3538944,
+    "fts_allocated_bytes": 290816,
+    "index_allocated_bytes": 1462272,
+    "wal_bytes_after_checkpoint": 0
+  },
+  "fingerprint_before_reads": "72c981cdd17a12dcf9d23c289e462e7a290fbd78fdabb9e7f42190b731f19941",
+  "build_process_cpu_user_seconds": 3.342844,
+  "build_process_cpu_system_seconds": 0.6455759999999999,
+  "peak_rss_kib": 114528
+}

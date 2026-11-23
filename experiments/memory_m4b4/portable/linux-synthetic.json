@@ -1,0 +1,224 @@
+{
+  "report_format": 1,
+  "captured_at_utc": "2026-11-23T03:20:54.299723+00:00",
+  "baseline": "beb0f61bfa0255d69e31f9e9d9d2f59e5a352f8e",
+  "schema": 9,
+  "python": "3.12.16",
+  "sqlite_runtime": "3.46.1",
+  "sqlite_compile_options": [
+    "ALLOW_ROWID_IN_VIEW",
+    "ATOMIC_INTRINSICS=1",
+    "COMPILER=gcc-14.2.0",
+    "DEFAULT_AUTOVACUUM",
+    "DEFAULT_CACHE_SIZE=-2000",
+    "DEFAULT_FILE_FORMAT=4",
+    "DEFAULT_JOURNAL_SIZE_LIMIT=-1",
+    "DEFAULT_MMAP_SIZE=0",
+    "DEFAULT_PAGE_SIZE=4096",
+    "DEFAULT_PCACHE_INITSZ=20",
+    "DEFAULT_RECURSIVE_TRIGGERS",
+    "DEFAULT_SECTOR_SIZE=4096",
+    "DEFAULT_SYNCHRONOUS=2",
+    "DEFAULT_WAL_AUTOCHECKPOINT=1000",
+    "DEFAULT_WAL_SYNCHRONOUS=2",
+    "DEFAULT_WORKER_THREADS=0",
+    "DIRECT_OVERFLOW_READ",
+    "ENABLE_COLUMN_METADATA",
+    "ENABLE_DBPAGE_VTAB",
+    "ENABLE_DBSTAT_VTAB",
+    "ENABLE_FTS3",
+    "ENABLE_FTS3_PARENTHESIS",
+    "ENABLE_FTS3_TOKENIZER",
+    "ENABLE_FTS4",
+    "ENABLE_FTS5",
+    "ENABLE_LOAD_EXTENSION",
+    "ENABLE_MATH_FUNCTIONS",
+    "ENABLE_PREUPDATE_HOOK",
+    "ENABLE_RTREE",
+    "ENABLE_SESSION",
+    "ENABLE_STMTVTAB",
+    "ENABLE_UNLOCK_NOTIFY",
+    "ENABLE_UPDATE_DELETE_LIMIT",
+    "HAVE_ISNAN",
+    "LIKE_DOESNT_MATCH_BLOBS",
+    "MALLOC_SOFT_LIMIT=1024",
+    "MAX_ATTACHED=10",
+    "MAX_COLUMN=2000",
+    "MAX_COMPOUND_SELECT=500",
+    "MAX_DEFAULT_PAGE_SIZE=32768",
+    "MAX_EXPR_DEPTH=1000",
+    "MAX_FUNCTION_ARG=127",
+    "MAX_LENGTH=1000000000",
+    "MAX_LIKE_PATTERN_LENGTH=50000",
+    "MAX_MMAP_SIZE=0x7fff0000",
+    "MAX_PAGE_COUNT=0xfffffffe",
+    "MAX_PAGE_SIZE=65536",
+    "MAX_SCHEMA_RETRY=25",
+    "MAX_SQL_LENGTH=1000000000",
+    "MAX_TRIGGER_DEPTH=1000",
+    "MAX_VARIABLE_NUMBER=250000",
+    "MAX_VDBE_OP=250000000",
+    "MAX_WORKER_THREADS=8",
+    "MUTEX_PTHREADS",
+    "SECURE_DELETE",
+    "SOUNDEX",
+    "SYSTEM_MALLOC",
+    "TEMP_STORE=1",
+    "THREADSAFE=1",
+    "USE_URI"
+  ],
+  "os": {
+    "system": "Linux",
+    "release": "6.18.57"
+  },
+  "evidence": {
+    "executed_scope": "LINUX",
+    "windows_ci": "NOT_RUN",
+    "physical_windows_10": "NOT_VERIFIED",
+    "physical_windows_11": "NOT_VERIFIED",
+    "physical_portable_ssd": "NOT_VERIFIED",
+    "physical_power_loss": "NOT_VERIFIED",
+    "cross_device_freshness": "NOT_VERIFIED",
+    "production_ready": false
+  },
+  "synthetic_cases_passed": true,
+  "cases": [
+    {
+      "name": "directory_fsync",
+      "status": "PASS",
+      "details": {
+        "file_fsync": true,
+        "directory_fsync": true,
+        "power_loss_verified": false
+      },
+      "elapsed_seconds": 0.0013
+    },
+    {
+      "name": "sqlite_platform_basics",
+      "status": "PASS",
+      "details": {
+        "sqlite_unicode_path": true,
+        "fts5": true,
+        "schema9_or_journal_proven": false
+      },
+      "elapsed_seconds": 0.0053
+    },
+    {
+      "name": "unicode_schema9",
+      "status": "PASS",
+      "details": {
+        "schema": 9,
+        "unicode_and_spaces": true,
+        "acl": true,
+        "observed_mode": "wal"
+      },
+      "elapsed_seconds": 0.7756
+    },
+    {
+      "name": "concurrent_schema9",
+      "status": "PASS",
+      "details": {
+        "writers": 8,
+        "readers": 8,
+        "cross_process_journal_writers_verified": false
+      },
+      "elapsed_seconds": 0.0609
+    },
+    {
+      "name": "delete_lock",
+      "status": "PASS",
+      "details": {
+        "mode": "DELETE",
+        "busy_timeout_ms": 50,
+        "committed_read_only": true
+      },
+      "elapsed_seconds": 0.0645
+    },
+    {
+      "name": "wal_lock",
+      "status": "PASS",
+      "details": {
+        "mode": "WAL",
+        "busy_timeout_ms": 50,
+        "committed_read_only": true
+      },
+      "elapsed_seconds": 0.0635
+    },
+    {
+      "name": "uncommitted_process_exit",
+      "status": "PASS",
+      "details": {
+        "commit_before_exit": false,
+        "process_exit": 83,
+        "physical_power_loss": false
+      },
+      "elapsed_seconds": 0.0408
+    },
+    {
+      "name": "committed_process_exit",
+      "status": "PASS",
+      "details": {
+        "commit_before_exit": true,
+        "process_exit": 83,
+        "physical_power_loss": false
+      },
+      "elapsed_seconds": 0.0386
+    },
+    {
+      "name": "wal_backup",
+      "status": "PASS",
+      "details": {
+        "sqlite_backup_api": true,
+        "committed_wal_included": true
+      },
+      "elapsed_seconds": 0.0298
+    },
+    {
+      "name": "managed_quarantine",
+      "status": "PASS",
+      "details": {
+        "stale_checkpoint_rejected": true,
+        "deletion_replayed": true,
+        "activation_enabled": false,
+        "external_freshness_service_verified": false
+      },
+      "elapsed_seconds": 0.075
+    },
+    {
+      "name": "readonly_uri",
+      "status": "PASS",
+      "details": {
+        "sqlite_uri_readonly": true,
+        "windows_acl_verified": false
+      },
+      "elapsed_seconds": 0.0112
+    },
+    {
+      "name": "corrupt_copy",
+      "status": "PASS",
+      "details": {
+        "injection": "temporary_backup_header",
+        "physical_media_fault_verified": false
+      },
+      "elapsed_seconds": 0.0147
+    },
+    {
+      "name": "sqlite_full",
+      "status": "PASS",
+      "details": {
+        "injection": "sqlite_max_page_count",
+        "volume_filled": false
+      },
+      "elapsed_seconds": 0.0136
+    },
+    {
+      "name": "journal_enospc",
+      "status": "PASS",
+      "details": {
+        "injection": "mock_temporary_journal_open_enospc",
+        "volume_filled": false
+      },
+      "elapsed_seconds": 0.0121
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "status": "available",
+      "returned": 6,
+      "history_messages": 0,
+      "binding_hash": "9a2555c097204d0fde247bae1754790ddb3ec1b6eed87c8ab9e7f9ae6eec36c2",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "ms": 665.8208400040166,
+      "cpu_user_ms": 969.7509999999999,
+      "cpu_system_ms": 677.183,
+      "peak_rss_kib": 108516,
+      "case": "m4b-wide",
+      "valid": true,
+      "extra_final_check_ms": 22.524322994286194,
+      "concurrent_index": 1
+    },
+    {
+      "status": "available",
+      "returned": 6,
+      "history_messages": 0,
+      "binding_hash": "9a2555c097204d0fde247bae1754790ddb3ec1b6eed87c8ab9e7f9ae6eec36c2",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "ms": 685.0444540032186,
+      "cpu_user_ms": 996.393,
+      "cpu_system_ms": 697.581,
+      "peak_rss_kib": 108516,
+      "case": "m4b-wide",
+      "valid": true,
+      "extra_final_check_ms": 13.105336009175517,
+      "concurrent_index": 2
+    },
+    {
+      "status": "available",
+      "returned": 6,
+      "history_messages": 0,
+      "binding_hash": "9a2555c097204d0fde247bae1754790ddb3ec1b6eed87c8ab9e7f9ae6eec36c2",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "ms": 705.4148419992998,
+      "cpu_user_ms": 1021.8989999999999,
+      "cpu_system_ms": 716.076,
+      "peak_rss_kib": 108644,
+      "case": "m4b-wide",
+      "valid": true,
+      "extra_final_check_ms": 7.970753009431064,
+      "concurrent_index": 3
+    },
+    {
+      "status": "available",
+      "returned": 6,
+      "history_messages": 0,
+      "binding_hash": "9a2555c097204d0fde247bae1754790ddb3ec1b6eed87c8ab9e7f9ae6eec36c2",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "ms": 718.2746479957132,
+      "cpu_user_ms": 1034.1509999999998,
+      "cpu_system_ms": 722.7239999999999,
+      "peak_rss_kib": 108644,
+      "case": "m4b-wide",
+      "valid": true,
+      "extra_final_check_ms": 4.75573301082477,
+      "concurrent_index": 0
+    }
+  ]
+}

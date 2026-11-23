@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "status": "available",
+      "ms": 10.694579003029503,
+      "capture_ms": 0.8599230059189722,
+      "required_result_present": true
+    }
+  ],
+  "consistent_database_copy_ms": 10.060902000986971,
+  "operation": "actual MemoryStore capture_reads/commit_turn on isolated SQLite backup; original measured database unchanged"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "61123918b50cf2484a4feb1c0c1a57790a2f2f2248650f244849fc45ad3a04bb",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "ms": 6.589928001631051,
+      "cpu_user_ms": 2.8730000000000144,
+      "cpu_system_ms": 3.821999999999992,
+      "peak_rss_kib": 97344,
+      "case": "m4b-slot",
+      "valid": true,
+      "extra_final_check_ms": 1.430798991350457
+    }
+  ]
+}

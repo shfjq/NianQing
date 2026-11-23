@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 9,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "event0": 9
+        },
+        "pool_candidates": 9,
+        "acl_checks": 102,
+        "vm_steps_sampled": 470000,
+        "sql_elapsed_ms": 50.48719800834078
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit episode_ids",
+      "binding_hash": "2840a0d0eb19de1fa6bee2840773babc21825924415eca9f6c0d7f071a030841",
+      "ms": 63.11821800773032,
+      "cpu_user_ms": 56.45100000000003,
+      "cpu_system_ms": 4.180000000000003,
+      "peak_rss_kib": 100444,
+      "case": "typed-event",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

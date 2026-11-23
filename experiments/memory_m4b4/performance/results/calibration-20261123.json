@@ -1,0 +1,522 @@
+{
+  "status": "incomplete",
+  "source_hashes": {
+    "nianqing/__init__.py": "9d841cb2a6c280d2405af39a1d64c4642b0300cad95f635bfb2bd3ef8e35542d",
+    "nianqing/activity.py": "cf43ee8938d00a0425eb68b2ac106c57e7f4d6ef54c21046092ba354dbd97651",
+    "nianqing/appraisal.py": "4f1462ee9cde9c3eb1d1cd027c202fef88b97852689153c04a2156eadad3eb07",
+    "nianqing/audio.py": "f254caf05f1ae23df3225ac2abcc3853611991966a4c4c8a4086be9448b0a7c5",
+    "nianqing/communication.py": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+    "nianqing/config.py": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+    "nianqing/context_codec.py": "6ab2e284fba020cb9b9698989993602dbb3b810561a6b904b705cb887b51d913",
+    "nianqing/dependency_impact.py": "4630a48edc999e6b53466ebac76223516c2a9bc170b36c28cc888564a4282eca",
+    "nianqing/dialogue_auxiliary.py": "05b2e02d76aea20e518faa4fc5d99c5bd5066da01026a278d467f07d0d82f7b7",
+    "nianqing/dialogue_reads.py": "74b15b71a427984f17a20d0c5f1b966c8f552e83dcd5e091118347a114d7632a",
+    "nianqing/emote_send.py": "7fe32b776b1c77c3563af28ca9e3368eedfacf35c2ad5e65b1f82ca6edd4b447",
+    "nianqing/emotes.py": "66cbb96009030c5c5cec9bce8d5bb603f45f3f55df223e6c4ec72929166ed370",
+    "nianqing/goals.py": "e0d219c93ce1b1a2a5918fc71362abe4c2a3be26ee8222c0da1235a06abb5635",
+    "nianqing/history_validation.py": "1a32d1012a5f816645f5c161d5a4350e3e18b154887298d9705e2377d6d1d32e",
+    "nianqing/host_bridge.py": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+    "nianqing/images.py": "92419229b3481734238edbd5493ccb5fa303f8ad7e073a287b66933cf67e617a",
+    "nianqing/media_provenance.py": "e9cc955a9adcee214a32926a69887c85152ce7cad48b059717accb22fc8736bc",
+    "nianqing/memory.py": "2d655a8612872ef4d5f4cccbb11430175d10c5243d41b39f9860f39be622c2e7",
+    "nianqing/memory_candidates.py": "71e4709ea96f69b3f44052df91aed50e6c9d84f0ff3694478690e17cd260fa8d",
+    "nianqing/memory_changes.py": "2c5db30698d270f7eb96b65a5ca1d74ec4fbabbab5ee44ed2c1dea63c158185b",
+    "nianqing/memory_claims.py": "4891b70d76270d30eace4faaf3834c8729ee2537c88703fd3a920123b5348182",
+    "nianqing/memory_context.py": "6227b66666852a53816ad2a01c89a1b0fcba96ec27d951ab13c0b5bd7f28b3be",
+    "nianqing/memory_episode_links.py": "a3e6c895262e41cd27959242fca6f4d7ca042a9440f705120ca742da0241ab0f",
+    "nianqing/memory_episodes.py": "7c18768e618ab2dd911f98ec49cc2552634a9ad7aeb6fdc883c520337359105e",
+    "nianqing/memory_event_progress.py": "3c89e38a43225e99da831bb3d0b10bb87ce59a72dc78b22ad3e8695c1a6d98d9",
+    "nianqing/memory_evidence.py": "25bf5b4bebd7f1754c67567067953efd0c26dc41e90f72c1cde71f6c6040aa8b",
+    "nianqing/memory_fusion.py": "3f10e72175d2da08eade5d1113a798cb6e30800abdea0761b3578d39d5ae38a5",
+    "nianqing/memory_history.py": "f009757b3ef07856022b62d6bd043434bf8c820c159a7715ce16875332630836",
+    "nianqing/memory_invalidation.py": "196c705981cb5a11d08b1c1f60877d5ede8cb8b320e8791fd3c45bd9db425e78",
+    "nianqing/memory_query.py": "7ad00f411be1a2a933532a429d8aaf904facb0869f6c37a654efdc4b77efc766",
+    "nianqing/memory_ranking.py": "5a3a91b6b560d29a4eedeb56883094194124f78c68c2f8ee32ff2758cb1fa2a3",
+    "nianqing/memory_recall.py": "1eb7b3fd8d5f00f296dd9ad9f769c9c0a8fe7afc4fd8f6861229901f182310bf",
+    "nianqing/memory_relevance.py": "badf685ea470c07379e426fc16f11804681e8057336991879d3a838d31a79be9",
+    "nianqing/memory_support.py": "a1e5d5455e8a13eb60e6b306441fad3fe07b55158d91ac40fd38672cc5183b0d",
+    "nianqing/memory_v2.py": "98b1346ab8a8e5086350f46a0be01937f6ce68bb63d639ffe4bed07b20177818",
+    "nianqing/memory_versions.py": "629548c1f5fd74e2fe32533d846416bc4d244539481cddc56cf0f92c4e9478cc",
+    "nianqing/onebot_record.py": "ebd5213aea735255f0cfea507b36e5d44e7cd9b0cdf56168eda6955452114a05",
+    "nianqing/persona.py": "c1aa6fe86d1047985763c5e7124a4d14d5252c2284f285b5a1c546b7d349e937",
+    "nianqing/persona_sources.py": "6e6d7ebd9cd79dc3a39941764ddfbf4bf19f25fab1c1a1762f6432c285d6ab77",
+    "nianqing/privacy_journal.py": "4d65c368c2e4bff57099a54163516d98e611c78d5dfed678ddf3ac8c6a287c70",
+    "nianqing/privacy_proof.py": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+    "nianqing/privacy_reconciliation.py": "7ac385bc69abba70b74debfdbfe8c7f546e8ed15d57d95f2d793893937ac41b1",
+    "nianqing/privacy_registry.py": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5",
+    "nianqing/qq.py": "2a67c6fa9a04722ab4d6a672441c06970263e12090de2170a6671e1e0bad8639",
+    "nianqing/qq_adapter.py": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+    "nianqing/qq_ledger.py": "84916ea8c2db8639dfffba95fffd44f64e4ae9a46cf4f77b5c6807f164a245d7",
+    "nianqing/qq_policy.py": "9a565b96de72b05cb67a732bbebc6b6459a30ad744e3638da4ef8c5b4b30aceb",
+    "nianqing/qq_port.py": "36f91e863d96d8a66fe2c0af7ef2fd0a8b2e40062c67e2506f5d18ce28b3573d",
+    "nianqing/queued_reads.py": "4c2e778e1117620082a0bc7d768cae4309cf22e2d500d8b1c860e2178a4b9af9",
+    "nianqing/recovery.py": "529f0a7bc23550f3d447ccc2b7bac6d43a70f45103aa61f0b84ae9a373c77ec6",
+    "nianqing/recovery_preflight.py": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5",
+    "nianqing/recovery_privacy.py": "34399e8580fdd58fa5d7c2cf42713535a09b8463a941877cf17661408bc134fd",
+    "nianqing/service.py": "9c45915477c8c027d71bf784c616c7f597ea594bd28ce1ae98872378d6b223d4",
+    "nianqing/social.py": "115126a9f2814725e01624e4f22ddbb2ef080cb29db159feb47ec2a4bd8a32b0",
+    "nianqing/speech.py": "9e7f8fcbf0f57afd1e85ed5fe4635f942b6edc42a65304347f01eb974b3ebc4b",
+    "nianqing/storage.py": "f151b5ce3d08cfeda12b287f2232b46d7f00926e4990d566b5f8ee02212328a9",
+    "nianqing/timeline.py": "a928af32c6572967c0b4e3579dceea29eb75e1a0699fcf9b0fdcb960d4422a8b",
+    "nianqing/tools.py": "7d303e4a5012497626a622b771a9439ee6da6b176890c6e61fece95774cce6ba",
+    "nianqing/tts.py": "82c040cede2b68970b43bfc65085da9b544fb61370a9447f12bc6b45713aacd3",
+    "nianqing/vision.py": "7585284b06a10139c41c8c0c30005dbf4d6fd4acf0beb4d349e5ff6b0bdee42b",
+    "nianqing/voice_choice.py": "1ed0338cc4b1f76b157102a42f43743f272b97fb5676e99586a38468cf88d8c7",
+    "nianqing/voice_send.py": "70cebc8a39d9c761f6b03166b476a6963331d404184858a5e649047b5bb32f87",
+    "experiments/memory_m4b4/performance/benchmark.py": "502bb94f9b51c8cfbe3e17caa5da38a655f84ba8c32d05fdb8287ebb2c2515eb",
+    "experiments/memory_m4b4/performance/graph.py": "44334a8785e0f22e681e692726c06834eaa48f07123a421d8809c4f1803da6fb",
+    "experiments/memory_m4b4/performance/mixed.py": "d827f35e60537516a3ddf76a4df67c176beaffa02fc3aa61db56c8de84e553ca",
+    "main.py": "fee505f277d77b3bc4856db487fcf141b51f47512b658657c6cfab4afb3ae98c",
+    "_conf_schema.json": "5d6ab0df4ec2274b21e977a7c37e826eadf78fc6a03c657cb676bcf5c7b55c02",
+    "pyproject.toml": "34bf41e86d050f0d9354d21b91bde020b68a0486280645f4b1826a2686f6690a",
+    "uv.lock": "5cc3c6bd2bb503c5cb11ed6c6cc55510bfa9c340046225a03e38f5a3f00de5b7",
+    "scripts/benchmark_memory_candidates.py": "5baab19e726b66445984432d956329628a3c1f9e08b67a61448515b78310e873",
+    "scripts/benchmark_memory_ranking_scale.py": "7b3040047a87c0b2fbbfe186e5445c82feae513c1a0775dfde927d2f94af63eb",
+    "experiments/memory_lifecycle_m4b/storage_probe.py": "a316876074625d2761e63fbdba755e53103c666a8383c58847e58225f50c3e51"
+  },
+  "python": "3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]",
+  "sqlite": "3.46.1",
+  "formal": false,
+  "reason": "calibration; other agents may run small tests",
+  "scales": [
+    {
+      "size": 1000,
+      "incremental_expand_seconds": 5.509937182068825e-07,
+      "original_template_build_seconds": 4.248624565996579,
+      "checks": [
+        {
+          "block": 0,
+          "episode_status": "available",
+          "stages": 3,
+          "state": "result_reported",
+          "summary_live": true,
+          "corrected_live": true,
+          "deleted_absent": true,
+          "other_owner_denied": true,
+          "missing_provenance_denied": true
+        }
+      ],
+      "storage": {
+        "counts": {
+          "memories": 1000,
+          "memory_revisions": 1052,
+          "memory_associations": 290,
+          "memory_links": 216,
+          "memory_fts": 1000
+        },
+        "tables_and_indexes": {
+          "activities": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activities_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_budget": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_decisions": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "activity_triggers": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "audit": {
+            "allocated_bytes": 139264,
+            "payload_bytes": 124164
+          },
+          "audit_time": {
+            "allocated_bytes": 45056,
+            "payload_bytes": 32839
+          },
+          "dialogue": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 504
+          },
+          "dialogue_history_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 300
+          },
+          "dialogue_memory_reads": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1260
+          },
+          "dialogue_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 315
+          },
+          "dialogue_read_receipts": {
+            "allocated_bytes": 24576,
+            "payload_bytes": 18981
+          },
+          "dialogue_reads_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 139
+          },
+          "dialogue_reads_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 620
+          },
+          "dialogue_reads_source": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 251
+          },
+          "events": {
+            "allocated_bytes": 176128,
+            "payload_bytes": 161973
+          },
+          "events_scope_time": {
+            "allocated_bytes": 73728,
+            "payload_bytes": 54187
+          },
+          "goal_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "goals_owner_scope": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "memories": {
+            "allocated_bytes": 536576,
+            "payload_bytes": 486826
+          },
+          "memories_owner_scope": {
+            "allocated_bytes": 94208,
+            "payload_bytes": 71761
+          },
+          "memory_association_source": {
+            "allocated_bytes": 20480,
+            "payload_bytes": 14209
+          },
+          "memory_association_target": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 10602
+          },
+          "memory_associations": {
+            "allocated_bytes": 61440,
+            "payload_bytes": 45197
+          },
+          "memory_epochs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 22
+          },
+          "memory_fts_config": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 11
+          },
+          "memory_fts_content": {
+            "allocated_bytes": 167936,
+            "payload_bytes": 142310
+          },
+          "memory_fts_data": {
+            "allocated_bytes": 98304,
+            "payload_bytes": 77846
+          },
+          "memory_fts_docsize": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 5000
+          },
+          "memory_fts_idx": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 268
+          },
+          "memory_links": {
+            "allocated_bytes": 24576,
+            "payload_bytes": 14472
+          },
+          "memory_revision_current": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36873
+          },
+          "memory_revision_provenance": {
+            "allocated_bytes": 94208,
+            "payload_bytes": 76997
+          },
+          "memory_revision_source": {
+            "allocated_bytes": 81920,
+            "payload_bytes": 62183
+          },
+          "memory_revisions": {
+            "allocated_bytes": 712704,
+            "payload_bytes": 640791
+          },
+          "memory_turn_receipts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2652
+          },
+          "memory_v2_meta": {
+            "allocated_bytes": 98304,
+            "payload_bytes": 80064
+          },
+          "memory_write_receipt_event": {
+            "allocated_bytes": 36864,
+            "payload_bytes": 27467
+          },
+          "memory_write_receipts": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 59155
+          },
+          "persona": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persona_history": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "persons": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 271
+          },
+          "qq_contacts": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_inbound": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_due": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_operations_target": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "qq_requests": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "recoveries": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "relationship_consents": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "runs": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 68
+          },
+          "runtime_state": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "settings": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 5
+          },
+          "social_actor_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_events": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "social_memory": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activities_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_budget_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_decisions_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_activity_triggers_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_dialogue_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 111
+          },
+          "sqlite_autoindex_dialogue_history_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 264
+          },
+          "sqlite_autoindex_dialogue_memory_reads_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 1052
+          },
+          "sqlite_autoindex_dialogue_read_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 3275
+          },
+          "sqlite_autoindex_events_1": {
+            "allocated_bytes": 36864,
+            "payload_bytes": 26038
+          },
+          "sqlite_autoindex_goal_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_goals_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_memories_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36872
+          },
+          "sqlite_autoindex_memories_2": {
+            "allocated_bytes": 98304,
+            "payload_bytes": 74796
+          },
+          "sqlite_autoindex_memory_associations_1": {
+            "allocated_bytes": 16384,
+            "payload_bytes": 10602
+          },
+          "sqlite_autoindex_memory_epochs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 21
+          },
+          "sqlite_autoindex_memory_links_1": {
+            "allocated_bytes": 24576,
+            "payload_bytes": 14992
+          },
+          "sqlite_autoindex_memory_revision_provenance_1": {
+            "allocated_bytes": 53248,
+            "payload_bytes": 38796
+          },
+          "sqlite_autoindex_memory_revisions_1": {
+            "allocated_bytes": 53248,
+            "payload_bytes": 38796
+          },
+          "sqlite_autoindex_memory_revisions_2": {
+            "allocated_bytes": 53248,
+            "payload_bytes": 39900
+          },
+          "sqlite_autoindex_memory_revisions_3": {
+            "allocated_bytes": 90112,
+            "payload_bytes": 73512
+          },
+          "sqlite_autoindex_memory_turn_receipts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 2855
+          },
+          "sqlite_autoindex_memory_v2_meta_1": {
+            "allocated_bytes": 49152,
+            "payload_bytes": 36872
+          },
+          "sqlite_autoindex_memory_write_receipts_1": {
+            "allocated_bytes": 77824,
+            "payload_bytes": 62183
+          },
+          "sqlite_autoindex_persona_history_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_persons_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 119
+          },
+          "sqlite_autoindex_qq_contacts_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_inbound_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_operations_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_qq_requests_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_recoveries_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_relationship_consents_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_runs_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 35
+          },
+          "sqlite_autoindex_social_events_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_social_events_2": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_autoindex_tool_calls_1": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "sqlite_schema": {
+            "allocated_bytes": 28672,
+            "payload_bytes": 20085
+          },
+          "tool_calls": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          },
+          "tool_calls_time": {
+            "allocated_bytes": 4096,
+            "payload_bytes": 0
+          }
+        },
+        "page_size": 4096,
+        "page_count": 864,
+        "freelist_count": 0,
+        "main_file_bytes": 3538944,
+        "fts_allocated_bytes": 290816,
+        "index_allocated_bytes": 1462272,
+        "wal_bytes_after_checkpoint": 0
+      },
+      "wide": {
+        "status": "available",
+        "returned": 6,
+        "history_messages": 0,
+        "binding_hash": "01ed3a4d0168153dcd6ce9070b2bb75d0a1ca5a1d80e5758e022596fd569cf98",
+        "required_result_present": true,
+        "ms": 139.3714129953878,
+        "cpu_user_ms": 139.41099999999994,
+        "cpu_system_ms": 0.0,
+        "peak_rss_kib": 106300,
+        "case": "m4b-wide",
+        "valid": true,
+        "extra_final_check_ms": 3.350911007146351
+      },
+      "peak_rss_kib": 106300
+    }
+  ]
+}

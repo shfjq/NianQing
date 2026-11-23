@@ -1,0 +1,36 @@
+{
+  "kind": "bounded_synthetic_limitation_demonstrations",
+  "schema": 9,
+  "production_changed": false,
+  "real_data_used": false,
+  "reports": [
+    {
+      "id": "D-GOAL-REVISION",
+      "classification": "observed_limitation",
+      "injected_fault": "current_revision_status_retracted",
+      "recall_admits": false,
+      "direct_goal_persisted": true,
+      "goal_get_still_visible": true,
+      "exact_input_revision_stored": false,
+      "safety_acceptance": false
+    },
+    {
+      "id": "D-SUMMARY-SOURCE",
+      "classification": "observed_limitation",
+      "injected_fault": "one_input_provenance_row_missing",
+      "recall_admits": false,
+      "summary_and_revision_persisted": true,
+      "recall_filters_new_summary": true,
+      "safety_acceptance": false
+    },
+    {
+      "id": "D-SOCIAL-MUTABLE",
+      "classification": "observed_limitation",
+      "injected_fault": "raw_memory_update_invalidates_version",
+      "recall_admits": false,
+      "social_contribution_remains_visible": true,
+      "social_rows": 1,
+      "safety_acceptance": false
+    }
+  ]
+}

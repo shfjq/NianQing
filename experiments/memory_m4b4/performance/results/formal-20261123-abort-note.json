@@ -1,0 +1,16 @@
+{
+  "run": "formal-20261123",
+  "status": "ABORTED_INCOMPLETE",
+  "coordinator_error": "AssertionError in accounting after completed-checkpoint deadline race",
+  "worker_status": "completed",
+  "actual_completed_rows": 3,
+  "actual_completed_ms": [
+    15373.375226001372,
+    15143.260090000695,
+    15432.405447994824
+  ],
+  "request_timeout_observed": false,
+  "cause": "Final completed checkpoint omitted started_monotonic; while worker was exiting the parent substituted whole-case start, exceeded the per-operation deadline, and attempted to append a fourth censored row. Conservation assertion stopped the run before that row was saved.",
+  "retention": "Original incomplete results/checkpoints/logs unchanged. New formal run uses a new directory.",
+  "fix": "Bounded 10s post-completion interpreter shutdown phase; never append a request after the planned sample count completed. Actual timeout and delayed-exit tests cover both paths."
+}

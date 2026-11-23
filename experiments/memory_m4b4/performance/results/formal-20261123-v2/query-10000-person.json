@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "budget_exhausted",
+      "returned": 0,
+      "required_result_present": false,
+      "metrics": {
+        "acl_checks": 140,
+        "vm_steps_sampled": 2001000,
+        "sql_elapsed_ms": 243.40543999278452
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "91ef6e00f98c0f676ba51a7334faa11657be31dd20e33969c19fd45d9a5771ee",
+      "ms": 256.52122900646646,
+      "cpu_user_ms": 241.75000000000003,
+      "cpu_system_ms": 12.315,
+      "peak_rss_kib": 101400,
+      "case": "person",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 1,
+      "cache": "warm",
+      "status": "budget_exhausted",
+      "returned": 0,
+      "required_result_present": false,
+      "metrics": {
+        "acl_checks": 140,
+        "vm_steps_sampled": 2001000,
+        "sql_elapsed_ms": 229.1611889959313
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "3cbeca5f302e2693a2197adb4b84737d50a33904f9f84602c61192073f62c6e7",
+      "ms": 237.0848769933218,
+      "cpu_user_ms": 234.55500000000006,
+      "cpu_system_ms": 0.22799999999999904,
+      "peak_rss_kib": 101528,
+      "case": "person",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 2,
+      "cache": "warm",
+      "status": "budget_exhausted",
+      "returned": 0,
+      "required_result_present": false,
+      "metrics": {
+        "acl_checks": 140,
+        "vm_steps_sampled": 2001000,
+        "sql_elapsed_ms": 232.64099299558438
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "d709ed362353d7a78923c1886ffd24b0538437eab34d07da89e3d9cf79353d7b",
+      "ms": 240.36809100653045,
+      "cpu_user_ms": 233.52799999999996,
+      "cpu_system_ms": 4.400000000000001,
+      "peak_rss_kib": 101528,
+      "case": "person",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

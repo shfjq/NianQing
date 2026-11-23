@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 10,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "time": 32
+        },
+        "pool_candidates": 32,
+        "acl_checks": 148,
+        "vm_steps_sampled": 332000,
+        "sql_elapsed_ms": 42.85455199715216
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit since/until",
+      "binding_hash": "66a14968bbdea6c0e7ca6810376ec7adca57eb3132650410e7f85aa0c33c8ac8",
+      "ms": 54.293681008857675,
+      "cpu_user_ms": 48.592999999999996,
+      "cpu_system_ms": 3.752000000000005,
+      "peak_rss_kib": 101544,
+      "case": "typed-time",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

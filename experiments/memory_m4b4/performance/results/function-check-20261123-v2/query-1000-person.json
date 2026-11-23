@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "person": 1
+        },
+        "pool_candidates": 1,
+        "acl_checks": 70,
+        "vm_steps_sampled": 130000,
+        "sql_elapsed_ms": 15.813898004125804
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "36efe2441bec9a4d47127573bb3e42afa6e6c7717ca4d33b8fccd03fb423c59c",
+      "ms": 27.496240989421494,
+      "cpu_user_ms": 20.42299999999997,
+      "cpu_system_ms": 4.482,
+      "peak_rss_kib": 99376,
+      "case": "person"
+    }
+  ]
+}

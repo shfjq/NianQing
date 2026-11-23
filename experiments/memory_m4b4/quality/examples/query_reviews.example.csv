@@ -1,0 +1,2 @@
+﻿case_id,split,reviewer_id,coverage_complete,evidence_grades_json,rationale,reviewed_at
+EXAMPLE_ONLY:case,development,EXAMPLE_ONLY_NOT_A_PERSON,yes,"{""EXAMPLE_ONLY:evidence"":3}",纯合成格式示例，不得导入真实结果。,EXAMPLE_ONLY_NOT_ACTUAL_TIME

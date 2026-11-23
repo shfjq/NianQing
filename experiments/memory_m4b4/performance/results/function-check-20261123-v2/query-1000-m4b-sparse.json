@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 0,
+      "history_messages": 0,
+      "binding_hash": "f16b5dcabc3ad2fa9d323c33cd45ba0f6d9acc0424da4a86accbb2ba723db424",
+      "entrypoint": "MemoryStore.prepare",
+      "route": "legacy text / unchanged production SQL",
+      "required_result_present": true,
+      "negative_control": "legacy token100 belongs to foreign actor in original corpus; expected empty",
+      "ms": 5.986531003145501,
+      "cpu_user_ms": 2.014999999999989,
+      "cpu_system_ms": 4.065999999999998,
+      "peak_rss_kib": 96696,
+      "case": "m4b-sparse",
+      "valid": true,
+      "extra_final_check_ms": 0.8084540022537112
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 3,
+      "required_result_present": true,
+      "metrics": null,
+      "binding_hash": "5b125bb2d05356e503a2bbc4b0328a8b8edb66995e438a96443a2eef32688c80",
+      "ms": 39.094270003261045,
+      "cpu_user_ms": 36.145000000000095,
+      "cpu_system_ms": 0.10900000000000493,
+      "peak_rss_kib": 98456,
+      "case": "c3-progress"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "person": 1
+        },
+        "pool_candidates": 1,
+        "acl_checks": 70,
+        "vm_steps_sampled": 130000,
+        "sql_elapsed_ms": 19.14180199673865
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "d1d5e86fbf345011039f76ea3260bcb62d5e2797a3c8ca0c142be0fbadc468d6",
+      "ms": 30.39278500364162,
+      "cpu_user_ms": 20.492999999999984,
+      "cpu_system_ms": 8.091000000000001,
+      "peak_rss_kib": 99352,
+      "case": "person",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 1,
+      "cache": "warm",
+      "status": "available",
+      "returned": 1,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "person": 1
+        },
+        "pool_candidates": 1,
+        "acl_checks": 70,
+        "vm_steps_sampled": 130000,
+        "sql_elapsed_ms": 13.663441000971943
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "fe54bd4ffdd238116defabe008f7862186d51f2396103ebe145094eac4c5f681",
+      "ms": 19.574342004489154,
+      "cpu_user_ms": 17.477999999999994,
+      "cpu_system_ms": 0.11499999999999705,
+      "peak_rss_kib": 99480,
+      "case": "person",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    },
+    {
+      "repeat": 2,
+      "cache": "warm",
+      "status": "available",
+      "returned": 1,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "person": 1
+        },
+        "pool_candidates": 1,
+        "acl_checks": 70,
+        "vm_steps_sampled": 130000,
+        "sql_elapsed_ms": 13.513996003894135
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "ed35a40a7b13a0e08c6b07e2dd842036e770c31d96c6c6311f96fd77df7b2c62",
+      "ms": 23.73676298884675,
+      "cpu_user_ms": 18.400000000000084,
+      "cpu_system_ms": 0.15199999999999936,
+      "peak_rss_kib": 99480,
+      "case": "person",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 9,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "event0": 9
+        },
+        "pool_candidates": 9,
+        "acl_checks": 102,
+        "vm_steps_sampled": 470000,
+        "sql_elapsed_ms": 50.88586099736858
+      },
+      "binding_hash": "ae1e828fbfbe1b702537f34ce489ff3ae19e3a2b737ebb11d3a8307dcdedae4b",
+      "ms": 62.877885007765144,
+      "cpu_user_ms": 48.029000000000096,
+      "cpu_system_ms": 12.676999999999994,
+      "peak_rss_kib": 100020,
+      "case": "typed-event"
+    }
+  ]
+}

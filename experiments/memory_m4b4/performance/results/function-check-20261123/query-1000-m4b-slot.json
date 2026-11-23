@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 0,
+      "binding_hash": "a5f0f784f0a655c7fb62c4e999ef5b57cf2f72db356fae38e4ac764e21ac944b",
+      "required_result_present": true,
+      "ms": 6.093156000133604,
+      "cpu_user_ms": 2.2010000000000085,
+      "cpu_system_ms": 3.9819999999999993,
+      "peak_rss_kib": 97028,
+      "case": "m4b-slot",
+      "valid": true,
+      "extra_final_check_ms": 1.3184839917812496
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "required_result_present": true,
+      "metrics": {
+        "route_candidates": {
+          "person": 1
+        },
+        "pool_candidates": 1,
+        "acl_checks": 70,
+        "vm_steps_sampled": 130000,
+        "sql_elapsed_ms": 24.496048004948534
+      },
+      "entrypoint": "MemoryStore.candidates",
+      "route": "explicit person_id",
+      "binding_hash": "4be7d86ed17f7ae942923dedde866014ebc09e45e22204f9ca3b298e6bfe7dc0",
+      "ms": 48.23880900221411,
+      "cpu_user_ms": 32.48800000000007,
+      "cpu_system_ms": 12.477000000000002,
+      "peak_rss_kib": 99456,
+      "case": "person",
+      "owner": "qq:m3b-scale-owner",
+      "scope": "private:m3b-scale-owner"
+    }
+  ]
+}

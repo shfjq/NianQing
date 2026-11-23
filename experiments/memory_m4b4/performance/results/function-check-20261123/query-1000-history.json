@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "repeat": 0,
+      "cache": "process_first",
+      "status": "available",
+      "returned": 1,
+      "history_messages": 8,
+      "binding_hash": "cfc214175a1d649837560c7a40cb08c6c6b2d24570c79c5e7ac2167995cd2dbd",
+      "required_result_present": true,
+      "ms": 12.504604004789144,
+      "cpu_user_ms": 8.558999999999983,
+      "cpu_system_ms": 4.055,
+      "peak_rss_kib": 97796,
+      "case": "history",
+      "valid": true,
+      "extra_final_check_ms": 3.9285879902308807
+    }
+  ]
+}

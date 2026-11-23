@@ -1,0 +1,5 @@
+# TEST_ONLY格式示例
+
+本目录所有行、姓名、时间和证据ID均为虚构，不对应本包任何候选；不是人工评审，也不是gold。它们只示范CSV/registry的格式，不能复制进真实results。
+
+annotations示例描述一个不在本包中的“回答颜色但遗漏尺寸”的部分回答；query_reviews示例展示JSON单元格如何填写。例子里的所有ID故意带EXAMPLE_ONLY，registry标为test_only且凭证无效，因此默认导入必被拒绝。真实评审应从自己获发的空白CSV开始。
