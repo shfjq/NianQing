@@ -88,6 +88,13 @@ class Ledger:
                         "source",
                     ),
                 )
+            if memory_id is not None:
+                from nianqing.memory_versions import capture
+
+                if not conn.execute(
+                    "SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?", (memory_id,)
+                ).fetchone()[0]:
+                    capture(conn, memory_id, writer="memory.commit_turn", source_kind="user_direct")
             applied = self.social.apply(conn, event_id, actor, scope, value, memory_id)
         return event_id, memory_id, applied
 
@@ -179,12 +186,12 @@ async def test_private_experience_cannot_change_unauthorized_reply_projection(le
 async def test_explicit_share_is_checked_at_read_time_and_can_be_revoked(ledger):
     event, memory, _ = ledger.record()
     assert await ledger.social.history(ACTOR, "group:a") == []
-    with ledger.store._connect() as conn:
-        conn.execute("UPDATE memories SET scope='@shared' WHERE id=?", (memory,))
+    assert await MemoryStore(ledger.store).share(ACTOR, "private:1001", memory) == memory
     assert [row.event_id for row in await ledger.social.history(ACTOR, "group:a")] == [event]
     assert "温暖" in await ledger.social.render(ACTOR, "group:a")
-    with ledger.store._connect() as conn:
-        conn.execute("UPDATE memories SET scope=origin_scope WHERE id=?", (memory,))
+    assert (
+        await MemoryStore(ledger.store).share(ACTOR, "private:1001", memory, revoke=True) == memory
+    )
     assert await ledger.social.history(ACTOR, "group:a") == []
 
 

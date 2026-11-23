@@ -296,6 +296,10 @@ class SocialService:
         memory_id: str | None = None,
     ) -> bool:
         """Append inside the caller's successful memory/reply transaction, once."""
+        from .writer_sources import SOCIAL, inputs, record, social_basis
+
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
         assessment = _assessment(appraisal)
         source = self._source(conn, event_id, actor, scope)
         if assessment.kind != "neutral" and memory_id is None:
@@ -313,25 +317,40 @@ class SocialService:
                 or (assessment.kind == "activity_success" and memory["epistemic"] != "observed")
             ):
                 raise ValueError("Social evidence must match its canonical real source")
-        result = conn.execute(
-            "INSERT OR IGNORE INTO social_events "
-            "(id,event_id,actor,scope,kind,emotion,intensity,importance,confidence,occurred_at,memory_id) "
-            "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-            (
-                uuid4().hex,
-                event_id,
-                actor,
-                scope,
-                assessment.kind,
-                assessment.emotion,
-                assessment.intensity,
-                assessment.importance,
-                assessment.confidence,
-                source["created_at"],
-                memory_id,
-            ),
-        )
-        return result.rowcount == 1
+        ids = [memory_id] if memory_id else []
+        if inputs(conn, ids, actor, scope) is None:
+            raise ValueError("Social evidence has no trusted exact version")
+        conn.execute("SAVEPOINT social_source_write")
+        try:
+            result = conn.execute(
+                "INSERT OR IGNORE INTO social_events "
+                "(id,event_id,actor,scope,kind,emotion,intensity,importance,confidence,occurred_at,memory_id) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    uuid4().hex,
+                    event_id,
+                    actor,
+                    scope,
+                    assessment.kind,
+                    assessment.emotion,
+                    assessment.intensity,
+                    assessment.importance,
+                    assessment.confidence,
+                    source["created_at"],
+                    memory_id,
+                ),
+            )
+            if result.rowcount == 1:
+                row = conn.execute(
+                    "SELECT * FROM social_events WHERE event_id=?", (event_id,)
+                ).fetchone()
+                record(conn, SOCIAL, row["id"], social_basis(row), ids, actor, scope, event_id)
+            return result.rowcount == 1
+        except BaseException:
+            conn.execute("ROLLBACK TO social_source_write")
+            raise
+        finally:
+            conn.execute("RELEASE social_source_write")
 
     @staticmethod
     def _events(conn, actor: str | None = None, scope: str | None = None) -> list[SocialEvent]:
@@ -356,7 +375,9 @@ class SocialService:
             + " ORDER BY s.occurred_at,s.rowid",
             parameters,
         ).fetchall()
-        return [_event(row) for row in rows]
+        from .writer_sources import social_valid
+
+        return [_event(row) for row in rows if social_valid(conn, row, scope or row["scope"])]
 
     @staticmethod
     def _special(conn, actor: str, scope: str | None) -> bool:

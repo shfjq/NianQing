@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="1.834" timestamp="2026-11-23T13:32:10.781455+00:00" hostname="6f3f0d2644cd"><testcase classname="tests.test_m4b5_writer_sources" name="test_goal_retracted_revision_is_rejected_before_write" time="1.041"><failure message="Failed: DID NOT RAISE ValueError">repo = &lt;tests.test_memory_versions.Repository object at 0x7fb119a2ae10&gt;
+
+    async def test_goal_retracted_revision_is_rejected_before_write(repo):
+        mid = await basis(repo)
+        with repo.store._connect() as conn:
+            conn.execute("UPDATE memory_revisions SET status='retracted' WHERE memory_id=?", (mid,))
+        repo.source("plan")
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_m4b5_writer_sources.py:54: Failed</failure></testcase><testcase classname="tests.test_m4b5_writer_sources" name="test_summary_missing_provenance_rejected_before_write" time="0.088"><failure message="Failed: DID NOT RAISE ValueError">repo = &lt;tests.test_memory_versions.Repository object at 0x7fb119a66120&gt;
+
+    async def test_summary_missing_provenance_rejected_before_write(repo):
+        a = await basis(repo)
+        b = await repo.put("second", "我喜欢蓝色", key="preference:颜色")
+        with repo.store._connect() as conn:
+            conn.execute(
+                "DELETE FROM memory_revision_provenance WHERE revision_id IN ("
+                "SELECT id FROM memory_revisions WHERE memory_id=?)",
+                (a,),
+            )
+        before = repo.rows("memories")
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_m4b5_writer_sources.py:69: Failed</failure></testcase><testcase classname="tests.test_m4b5_writer_sources" name="test_social_mutable_memory_no_longer_contributes" time="0.068"><failure message="AssertionError: assert [SocialEvent(...9f461c747e6')] == []&#10;  &#10;  Left contains one more item: SocialEvent(event_id='social', actor='qq:versions', scope='private:versions', kind='friendly', emotion='warmth', inten...datetime(2026, 11, 23, 13, 32, 12, 557790, tzinfo=datetime.timezone.utc), memory_id='d8842f6399a044d5b4fc79f461c747e6')&#10;  Use -v to get more diff">repo = &lt;tests.test_memory_versions.Repository object at 0x7fb119a16030&gt;
+
+    async def test_social_mutable_memory_no_longer_contributes(repo):
+        mid, service, _ = await social(repo)
+        assert len(await service.history(OWNER, PRIVATE)) == 1
+        with repo.store._connect() as conn:
+            conn.execute("UPDATE memories SET content='未追踪改写' WHERE id=?", (mid,))
+&gt;       assert await service.history(OWNER, PRIVATE) == []
+E       AssertionError: assert [SocialEvent(...9f461c747e6')] == []
+E         
+E         Left contains one more item: SocialEvent(event_id='social', actor='qq:versions', scope='private:versions', kind='friendly', emotion='warmth', inten...datetime(2026, 11, 23, 13, 32, 12, 557790, tzinfo=datetime.timezone.utc), memory_id='d8842f6399a044d5b4fc79f461c747e6')
+E         Use -v to get more diff
+
+tests/test_m4b5_writer_sources.py:80: AssertionError</failure></testcase></testsuite></testsuites>

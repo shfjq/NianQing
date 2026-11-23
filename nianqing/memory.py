@@ -285,6 +285,9 @@ class MemoryStore:
     @staticmethod
     def _purge(conn, ids: list[str]) -> None:
         if ids:
+            from .writer_sources import forget_social
+
+            forget_social(conn, ids)
             MemoryStore._purge_growth(conn, ids)
             MemoryStore._withdraw_social(conn, ids)
             PersonaService.purge_evidence(conn, ids)
@@ -325,6 +328,9 @@ class MemoryStore:
                 allowed_scope is None or row["scope"] != allowed_scope
             ):
                 conn.execute("DELETE FROM activity_decisions WHERE id=?", (row["id"],))
+        from .writer_sources import forget_goals
+
+        forget_goals(conn, affected)
         # Remove descendants first; deferred parent links cannot outlive their sources.
         while affected:
             leaves = [
@@ -358,17 +364,13 @@ class MemoryStore:
         if len(history) > 1024 or any(row["owner"] != impact.owner for row in history):
             raise RuntimeError("Activity goal history cannot be verified")
         if private:
-            # Updating an independent goal does not make its original body or
-            # real numeric progress a derivative. Remove only the affected
-            # history explanation; do not replay or reverse completed actions.
-            conn.executemany(
-                "UPDATE goal_history SET change=? WHERE id=?",
-                [
-                    ('{"action":"source_removed"}', row["id"])
-                    for row in history
-                    if row["scope"] != impact.allowed_scope
-                ],
-            )
+            from .writer_sources import redact_goal_history
+
+            # A proven independent goal's real body/progress is not the
+            # withdrawn planner rationale. Redact, never backfill old inputs.
+            for row in history:
+                if row["scope"] != impact.allowed_scope:
+                    redact_goal_history(conn, row["id"])
         rows = conn.execute(
             f"WITH RECURSIVE affected(id) AS (SELECT id FROM goals WHERE source_event IN ({marks}) "
             "UNION SELECT g.id FROM goals g JOIN affected a ON g.parent_id=a.id LIMIT 1025) "
@@ -1508,9 +1510,11 @@ class MemoryStore:
         return await asyncio.to_thread(self._share, owner, scope, memory_id, revoke)
 
     def _summarize(self, owner, scope, ids, guard=None):
-        from .memory_evidence import accessible
+        from .config import Settings
+        from .memory_recall import RecallView
+        from .writer_sources import inputs
 
-        ids = list(dict.fromkeys(ids))
+        ids = sorted(set(ids))
         if not 2 <= len(ids) <= 8:
             raise ValueError("Choose 2 to 8 distinct memory IDs")
         conn = self.store._connect()
@@ -1518,26 +1522,37 @@ class MemoryStore:
             conn.execute("BEGIN IMMEDIATE")
             if guard is not None and not guard(conn):
                 raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+                raise ValueError("Summary sources must have trusted complete exact versions")
             sources = [self._visible(conn, owner, scope, i) for i in ids]
-            if any(
-                row is None
-                or row["epistemic"] not in {"reported", "observed"}
-                or not accessible(conn, owner, scope, row["id"])
-                for row in sources
-            ):
-                raise ValueError("Summary sources must be visible factual reports")
-            target = SHARED if all(row["scope"] == SHARED for row in sources) else scope
-            key = "summary:" + hashlib.sha256(json.dumps(sorted(ids)).encode()).hexdigest()
+            target = (
+                SHARED
+                if all(part[2] == SHARED for binding in bindings for part in binding["snapshot"])
+                else scope
+            )
+            # Full exact input contract, not mutable IDs or today's old summary.
+            operation = {"format": 2, "owner": owner, "scope": scope, "inputs": bindings}
+            key = (
+                "summary:"
+                + hashlib.sha256(
+                    json.dumps(operation, sort_keys=True, ensure_ascii=False).encode()
+                ).hexdigest()
+            )
             existing = conn.execute(
                 "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?", (owner, target, key)
             ).fetchone()
             if existing:
+                if not RecallView(conn, owner, scope, Settings()).visible(existing[0]):
+                    raise ValueError("Existing summary evidence is invalid")
                 conn.rollback()
                 return existing[0]
-            # Freeze exact source heads in this same write transaction. A legacy
-            # untracked source can capture only its present snapshot, never lost past.
-            source_revisions = [before_update(conn, row["id"]) for row in sources]
+            source_revisions = [binding["revision_id"] for binding in bindings]
             text = "；".join(row["content"] for row in sources)[:1500]
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            if inputs(conn, ids, owner, scope) != bindings:
+                raise ValueError("Summary sources changed before write")
             memory_id, now = uuid4().hex, utc_now()
             first = sources[0]
             conn.execute(
@@ -1546,7 +1561,7 @@ class MemoryStore:
                     memory_id,
                     owner,
                     target,
-                    scope,
+                    first["origin_scope"],
                     "summary",
                     key,
                     text,
@@ -1570,10 +1585,16 @@ class MemoryStore:
                     if source_revision is None:
                         raise ValueError("A summary source has no current version")
                     _link(conn, revision, "derived_from", source_revision, evidence=source_revision)
+            if not RecallView(conn, owner, scope, Settings()).visible(memory_id):
+                raise ValueError("New summary failed its complete output evidence check")
             conn.execute(
                 "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                 (now, "memory", memory_id, "summary_created"),
             )
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            if inputs(conn, ids, owner, scope) != bindings:
+                raise ValueError("Summary sources changed before commit")
             conn.commit()
             return memory_id
         except BaseException:

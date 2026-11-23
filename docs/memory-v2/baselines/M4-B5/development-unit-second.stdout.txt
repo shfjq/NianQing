@@ -1,0 +1,450 @@
+...............................................FFF...................... [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+....................................................................FF.. [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+.................F...................................................... [ 79%]
+..........................................F.F
+=================================== FAILURES ===================================
+_ test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[replan_goal] _
+
+fence_runtime = <test_activity_fences.FenceRuntime object at 0x7fe184ea4440>
+kind = 'replan_goal'
+
+    @pytest.mark.parametrize("kind", ["replan_goal", "pause_goal", "cancel_goal"])
+    async def test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion(fence_runtime, kind):
+        runtime = fence_runtime
+        service = await runtime.start()
+        source = await runtime.chat(service)
+        assert (await service.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await service.goals.list(OWNER, PRIVATE))[0]
+        secret_event = await runtime.chat(service, f"我喜欢咖啡，{SECRET}")
+        secret_memory = next(
+            m
+            for m in await service.memory.list(OWNER, PRIVATE)
+            if m["source_event"] == secret_event and m["kind"] == "fact"
+        )
+        assert secret_memory["id"] not in goal.evidence_ids
+        service.settings.llm_activity_planning = True
+        service.activity.planner = AsyncMock(
+            return_value=ActivityProposal(
+                kind=kind,
+                goal_id=goal.id,
+                reason=f"因为{SECRET}，需要调整已有目标。",
+            ).model_dump_json()
+        )
+        runtime.now += timedelta(minutes=2)
+        assert (await service.activity.wake())["status"] == "completed"
+        # Retain the real planner proposal until its own input source is withdrawn.
+        assert SECRET in json.dumps(runtime.rows("SELECT * FROM activities"), ensure_ascii=False)
+        assert await service.memory.delete(OWNER, PRIVATE, secret_memory["id"])
+        remaining = await service.goals.get(goal.id, OWNER, PRIVATE)
+>       assert remaining is not None
+E       assert None is not None
+
+tests/test_activity_fences.py:199: AssertionError
+_ test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[pause_goal] _
+
+fence_runtime = <test_activity_fences.FenceRuntime object at 0x7fe184e0ddc0>
+kind = 'pause_goal'
+
+    @pytest.mark.parametrize("kind", ["replan_goal", "pause_goal", "cancel_goal"])
+    async def test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion(fence_runtime, kind):
+        runtime = fence_runtime
+        service = await runtime.start()
+        source = await runtime.chat(service)
+        assert (await service.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await service.goals.list(OWNER, PRIVATE))[0]
+        secret_event = await runtime.chat(service, f"我喜欢咖啡，{SECRET}")
+        secret_memory = next(
+            m
+            for m in await service.memory.list(OWNER, PRIVATE)
+            if m["source_event"] == secret_event and m["kind"] == "fact"
+        )
+        assert secret_memory["id"] not in goal.evidence_ids
+        service.settings.llm_activity_planning = True
+        service.activity.planner = AsyncMock(
+            return_value=ActivityProposal(
+                kind=kind,
+                goal_id=goal.id,
+                reason=f"因为{SECRET}，需要调整已有目标。",
+            ).model_dump_json()
+        )
+        runtime.now += timedelta(minutes=2)
+        assert (await service.activity.wake())["status"] == "completed"
+        # Retain the real planner proposal until its own input source is withdrawn.
+        assert SECRET in json.dumps(runtime.rows("SELECT * FROM activities"), ensure_ascii=False)
+        assert await service.memory.delete(OWNER, PRIVATE, secret_memory["id"])
+        remaining = await service.goals.get(goal.id, OWNER, PRIVATE)
+>       assert remaining is not None
+E       assert None is not None
+
+tests/test_activity_fences.py:199: AssertionError
+_ test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[cancel_goal] _
+
+fence_runtime = <test_activity_fences.FenceRuntime object at 0x7fe184e0c680>
+kind = 'cancel_goal'
+
+    @pytest.mark.parametrize("kind", ["replan_goal", "pause_goal", "cancel_goal"])
+    async def test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion(fence_runtime, kind):
+        runtime = fence_runtime
+        service = await runtime.start()
+        source = await runtime.chat(service)
+        assert (await service.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await service.goals.list(OWNER, PRIVATE))[0]
+        secret_event = await runtime.chat(service, f"我喜欢咖啡，{SECRET}")
+        secret_memory = next(
+            m
+            for m in await service.memory.list(OWNER, PRIVATE)
+            if m["source_event"] == secret_event and m["kind"] == "fact"
+        )
+        assert secret_memory["id"] not in goal.evidence_ids
+        service.settings.llm_activity_planning = True
+        service.activity.planner = AsyncMock(
+            return_value=ActivityProposal(
+                kind=kind,
+                goal_id=goal.id,
+                reason=f"因为{SECRET}，需要调整已有目标。",
+            ).model_dump_json()
+        )
+        runtime.now += timedelta(minutes=2)
+        assert (await service.activity.wake())["status"] == "completed"
+        # Retain the real planner proposal until its own input source is withdrawn.
+        assert SECRET in json.dumps(runtime.rows("SELECT * FROM activities"), ensure_ascii=False)
+        assert await service.memory.delete(OWNER, PRIVATE, secret_memory["id"])
+        remaining = await service.goals.get(goal.id, OWNER, PRIVATE)
+>       assert remaining is not None
+E       assert None is not None
+
+tests/test_activity_fences.py:199: AssertionError
+____ test_actual_process_exit_and_retry_keep_receipt_atomic[before_commit] _____
+
+repo = <tests.test_memory_versions.Repository object at 0x7fe184499dc0>
+phase = 'before_commit'
+
+    @pytest.mark.parametrize("phase", ["before_commit", "after_commit"])
+    async def test_actual_process_exit_and_retry_keep_receipt_atomic(repo, phase):
+        import subprocess
+        import sys
+    
+        mid = await basis(repo)
+        repo.source("plan")
+        source = """
+    import asyncio,os,sys
+    from nianqing.goals import GoalService,GoalDraft
+    from nianqing.storage import Storage
+    from nianqing import writer_sources
+    path,phase,owner,scope,encoded=sys.argv[1:]
+    original=writer_sources.record
+    def record(*args,**kwargs):
+        original(*args,**kwargs)
+        if phase=='before_commit': os._exit(71)
+    writer_sources.record=record
+    asyncio.run(GoalService(Storage(path)).create(owner,scope,GoalDraft.model_validate_json(encoded),'plan'))
+    os._exit(72)
+    """
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                source,
+                str(repo.store.path),
+                phase,
+                OWNER,
+                PRIVATE,
+                draft([mid]).model_dump_json(),
+            ],
+            timeout=20,
+            check=False,
+            capture_output=True,
+        )
+>       assert result.returncode == (71 if phase == "before_commit" else 72), result.stderr
+E       AssertionError: b'Traceback (most recent call last):
+E           File "<string>", line 12, in <module>
+E           File "/workspace/NianQing/nianqing/st...                                       ^^^^^^^^^^^^^^
+E         AttributeError: \'str\' object has no attribute \'with_name\'
+E         '
+E       assert 1 == 71
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio,os,sys\nfrom nianqing.goa...                                      ^^^^^^^^^^^^^^\nAttributeError: \'str\' object has no attribute \'with_name\'\n').returncode
+
+tests/test_m4b5_writer_sources.py:446: AssertionError
+_____ test_actual_process_exit_and_retry_keep_receipt_atomic[after_commit] _____
+
+repo = <tests.test_memory_versions.Repository object at 0x7fe18471c980>
+phase = 'after_commit'
+
+    @pytest.mark.parametrize("phase", ["before_commit", "after_commit"])
+    async def test_actual_process_exit_and_retry_keep_receipt_atomic(repo, phase):
+        import subprocess
+        import sys
+    
+        mid = await basis(repo)
+        repo.source("plan")
+        source = """
+    import asyncio,os,sys
+    from nianqing.goals import GoalService,GoalDraft
+    from nianqing.storage import Storage
+    from nianqing import writer_sources
+    path,phase,owner,scope,encoded=sys.argv[1:]
+    original=writer_sources.record
+    def record(*args,**kwargs):
+        original(*args,**kwargs)
+        if phase=='before_commit': os._exit(71)
+    writer_sources.record=record
+    asyncio.run(GoalService(Storage(path)).create(owner,scope,GoalDraft.model_validate_json(encoded),'plan'))
+    os._exit(72)
+    """
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                source,
+                str(repo.store.path),
+                phase,
+                OWNER,
+                PRIVATE,
+                draft([mid]).model_dump_json(),
+            ],
+            timeout=20,
+            check=False,
+            capture_output=True,
+        )
+>       assert result.returncode == (71 if phase == "before_commit" else 72), result.stderr
+E       AssertionError: b'Traceback (most recent call last):
+E           File "<string>", line 12, in <module>
+E           File "/workspace/NianQing/nianqing/st...                                       ^^^^^^^^^^^^^^
+E         AttributeError: \'str\' object has no attribute \'with_name\'
+E         '
+E       assert 1 == 72
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio,os,sys\nfrom nianqing.goa...                                      ^^^^^^^^^^^^^^\nAttributeError: \'str\' object has no attribute \'with_name\'\n').returncode
+
+tests/test_m4b5_writer_sources.py:446: AssertionError
+_ test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pending_routes _
+
+runtime = <test_qq_social.Runtime object at 0x7fe17e5e81d0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-537/test_schema4_upgrade_and_backu0')
+
+    async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pending_routes(
+        runtime, tmp_path
+    ):
+        route, evidence = await runtime.seed("谢谢你，我对天文学感兴趣")
+        goal = await runtime.chat.goals.create(
+            route["actor"],
+            route["scope"],
+            GoalDraft(
+                level="long_term",
+                title="继续研究天文学",
+                reason="真实交流形成研究兴趣",
+                criteria="积累可核查资料",
+                evidence_ids=evidence,
+            ),
+            route["event_id"],
+        )
+        persona = await runtime.chat.persona.get()
+        memories = await runtime.chat.memory.list(route["actor"], route["scope"])
+        relation = await runtime.chat.social.relationship(route["actor"], route["scope"])
+        emotion = await runtime.chat.social.emotion(owner=route["actor"], scope=route["scope"])
+        await runtime.chat.close()
+        with sqlite3.connect(runtime.path) as conn:
+            remove_v2_extensions_for_legacy_fixture(conn)
+            for table in ("tool_calls", "qq_operations", "qq_requests", "qq_contacts", "qq_inbound"):
+                conn.execute(f"DROP TABLE {table}")
+            conn.execute("PRAGMA user_version=4")
+        await runtime.start()
+        assert await runtime.chat.persona.get() == persona
+        assert await runtime.chat.memory.list(route["actor"], route["scope"]) == memories
+>       assert await runtime.chat.social.relationship(route["actor"], route["scope"]) == relation
+E       assert RelationshipS...ifficulty=1.0) == RelationshipS...ifficulty=1.0)
+E         
+E         Use -v to get more diff
+
+tests/test_qq_contact_boundaries.py:194: AssertionError
+_ test_private_and_addressed_group_replies_are_selected_but_unaddressed_group_can_be_silent _
+
+runtime = <test_qq_social.Runtime object at 0x7fe17e552060>
+
+    async def test_private_and_addressed_group_replies_are_selected_but_unaddressed_group_can_be_silent(
+        runtime,
+    ):
+        assert (await runtime.chat.qq.observe(runtime.event()))["reply"] is True
+        addressed = runtime.event(group="77777", at_self=True)
+        assert (await runtime.chat.qq.observe(addressed))["reply"] is True
+        silent = runtime.event("谢谢你", group="77777")
+>       assert (await runtime.chat.qq.observe(silent))["reply"] is False
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_qq_social.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/qq.py:272: in observe
+    await self._observe_experience(event)
+nianqing/qq.py:330: in _observe_experience
+    await self.ledger.db(record)
+nianqing/qq_ledger.py:79: in db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/qq_ledger.py:70: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/qq.py:318: in record
+    self.social.apply(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.social.SocialService object at 0x7fe17e5439e0>
+conn = <sqlite3.Connection object at 0x7fe1843a76a0>
+event_id = 'qq-observe:qq-test:3', actor = '["aiocqhttp", "99999", "12345"]'
+scope = '["onebot-test", "99999", "group:77777"]'
+appraisal = Appraisal(kind='friendly', emotion='warmth', intensity=0.25, importance=0.25, confidence=0.8, evidence='谢谢你')
+memory_id = '45dfb4e8ab904cec8ed7946a95750d99'
+
+    def apply(
+        self,
+        conn: sqlite3.Connection,
+        event_id: str,
+        actor: str,
+        scope: str,
+        appraisal,
+        memory_id: str | None = None,
+    ) -> bool:
+        """Append inside the caller's successful memory/reply transaction, once."""
+        from .writer_sources import SOCIAL, inputs, record, social_basis
+    
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        assessment = _assessment(appraisal)
+        source = self._source(conn, event_id, actor, scope)
+        if assessment.kind != "neutral" and memory_id is None:
+            raise ValueError("A non-neutral event requires its canonical source memory")
+        if memory_id is not None:
+            memory = conn.execute("SELECT * FROM memories WHERE id=?", (memory_id,)).fetchone()
+            if (
+                memory is None
+                or memory["owner"] != actor
+                or memory["scope"] not in (scope, "@shared")
+                or memory["origin_scope"] != scope
+                or memory["source_event"] != event_id
+                or memory["epistemic"] not in ("observed", "reported")
+                or memory["evidence"] != assessment.evidence
+                or (assessment.kind == "activity_success" and memory["epistemic"] != "observed")
+            ):
+                raise ValueError("Social evidence must match its canonical real source")
+        ids = [memory_id] if memory_id else []
+        if inputs(conn, ids, actor, scope, processing=True) is None:
+>           raise ValueError("Social evidence has no trusted exact version")
+E           ValueError: Social evidence has no trusted exact version
+
+nianqing/social.py:322: ValueError
+_ test_duplicate_inbound_event_does_not_repeat_relationship_or_event_receipts __
+
+runtime = <test_qq_social.Runtime object at 0x7fe17e541460>
+
+    async def test_duplicate_inbound_event_does_not_repeat_relationship_or_event_receipts(runtime):
+        event = runtime.event("谢谢你", group="77777")
+>       await runtime.chat.qq.observe(event)
+
+tests/test_qq_social.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/qq.py:272: in observe
+    await self._observe_experience(event)
+nianqing/qq.py:330: in _observe_experience
+    await self.ledger.db(record)
+nianqing/qq_ledger.py:79: in db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/qq_ledger.py:70: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/qq.py:318: in record
+    self.social.apply(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.social.SocialService object at 0x7fe17e7639e0>
+conn = <sqlite3.Connection object at 0x7fe17e639a80>
+event_id = 'qq-observe:qq-test:1', actor = '["aiocqhttp", "99999", "12345"]'
+scope = '["onebot-test", "99999", "group:77777"]'
+appraisal = Appraisal(kind='friendly', emotion='warmth', intensity=0.25, importance=0.25, confidence=0.8, evidence='谢谢你')
+memory_id = '39ad7dc68d82460ab68d5df8f386177e'
+
+    def apply(
+        self,
+        conn: sqlite3.Connection,
+        event_id: str,
+        actor: str,
+        scope: str,
+        appraisal,
+        memory_id: str | None = None,
+    ) -> bool:
+        """Append inside the caller's successful memory/reply transaction, once."""
+        from .writer_sources import SOCIAL, inputs, record, social_basis
+    
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+        assessment = _assessment(appraisal)
+        source = self._source(conn, event_id, actor, scope)
+        if assessment.kind != "neutral" and memory_id is None:
+            raise ValueError("A non-neutral event requires its canonical source memory")
+        if memory_id is not None:
+            memory = conn.execute("SELECT * FROM memories WHERE id=?", (memory_id,)).fetchone()
+            if (
+                memory is None
+                or memory["owner"] != actor
+                or memory["scope"] not in (scope, "@shared")
+                or memory["origin_scope"] != scope
+                or memory["source_event"] != event_id
+                or memory["epistemic"] not in ("observed", "reported")
+                or memory["evidence"] != assessment.evidence
+                or (assessment.kind == "activity_success" and memory["epistemic"] != "observed")
+            ):
+                raise ValueError("Social evidence must match its canonical real source")
+        ids = [memory_id] if memory_id else []
+        if inputs(conn, ids, actor, scope, processing=True) is None:
+>           raise ValueError("Social evidence has no trusted exact version")
+E           ValueError: Social evidence has no trusted exact version
+
+nianqing/social.py:322: ValueError
+=============================== warnings summary ===============================
+tests/test_audio.py::test_real_wav_is_checked_and_normalized_without_source_leak[16000-1-2]
+  /workspace/NianQing/nianqing/audio.py:164: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_activity_fences.py::test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[replan_goal]
+FAILED tests/test_activity_fences.py::test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[pause_goal]
+FAILED tests/test_activity_fences.py::test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[cancel_goal]
+FAILED tests/test_m4b5_writer_sources.py::test_actual_process_exit_and_retry_keep_receipt_atomic[before_commit]
+FAILED tests/test_m4b5_writer_sources.py::test_actual_process_exit_and_retry_keep_receipt_atomic[after_commit]
+FAILED tests/test_qq_contact_boundaries.py::test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pending_routes
+FAILED tests/test_qq_social.py::test_private_and_addressed_group_replies_are_selected_but_unaddressed_group_can_be_silent
+FAILED tests/test_qq_social.py::test_duplicate_inbound_event_does_not_repeat_relationship_or_event_receipts
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 8 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+8 failed, 1765 passed, 1 warning in 108.87s (0:01:48)

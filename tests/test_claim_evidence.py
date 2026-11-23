@@ -404,8 +404,6 @@ async def test_withdrawal_invalidates_derived_states_without_replaying_social_ev
     finish(repository, "confirm")
     person = await repository.put("person", "我叫小林", key="name", kind="person")
     summary = await repository.memory.summarize(OWNER, PRIVATE, [fact, person])
-    with repository.store._connect() as conn:
-        conn.execute("INSERT INTO memory_links VALUES(?,?)", (claim, summary))
     persona = PersonaService(repository.store)
     await persona.ensure(Settings())
     assert await persona.change(
@@ -459,6 +457,10 @@ async def test_withdrawal_invalidates_derived_states_without_replaying_social_ev
             ),
         )
     assert len(await social.history(OWNER, PRIVATE)) == 1
+    # Simulate an additional legacy dependency after valid source registration.
+    # The new writer must not consume an already inconsistent summary.
+    with repository.store._connect() as conn:
+        conn.execute("INSERT INTO memory_links VALUES(?,?)", (claim, summary))
     assert (await withdraw(repository, claim))["status"] == "withdrawn"
     assert repository.revisions(summary) == []
     assert (await persona.get()).short_term.focus == []

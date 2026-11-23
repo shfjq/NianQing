@@ -1,0 +1,154 @@
+........................................................................ [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+.......F................................................................ [ 52%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+.................F...................................................... [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+__ test_natural_change_keeps_legal_consent_when_stale_summary_uses_same_event __
+
+repository = <test_memory_versions.Repository object at 0x7ff819245ee0>
+
+    async def test_natural_change_keeps_legal_consent_when_stale_summary_uses_same_event(repository):
+        other_id = uuid4().hex
+        source = "consent-and-living"
+        text = "我住在北京，我叫小林"
+    
+        def second_fact(conn):
+            stamp = conn.execute("SELECT created_at FROM events WHERE id=?", (source,)).fetchone()[0]
+            conn.execute(
+                "INSERT INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    other_id,
+                    OWNER,
+                    PRIVATE,
+                    PRIVATE,
+                    "person",
+                    "name",
+                    "我叫小林",
+                    "我叫小林",
+                    source,
+                    0.8,
+                    "reported",
+                    stamp,
+                    stamp,
+                    tokenize("我叫小林"),
+                ),
+            )
+            capture(conn, other_id, writer="test.same_event_person", source_kind="user_direct")
+    
+        memory_id = await repository.put(source, text, key="residence", on_commit=second_fact)
+>       summary = await repository.memory.summarize(OWNER, PRIVATE, [memory_id, other_id])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_cognition.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1606: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7ff81926bd40>
+owner = 'qq:versions', scope = 'private:versions'
+ids = ['4b9aee4f31c243d5919f42b9749aeb6e', '7be2c71149de4a2b8555527056ebb3d0']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .config import Settings
+        from .memory_recall import RecallView
+        from .writer_sources import inputs
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1527: ValueError
+_ test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pending_routes _
+
+runtime = <test_qq_social.Runtime object at 0x7ff8190c9220>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-539/test_schema4_upgrade_and_backu0')
+
+    async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pending_routes(
+        runtime, tmp_path
+    ):
+        route, evidence = await runtime.seed("谢谢你，我对天文学感兴趣")
+        goal = await runtime.chat.goals.create(
+            route["actor"],
+            route["scope"],
+            GoalDraft(
+                level="long_term",
+                title="继续研究天文学",
+                reason="真实交流形成研究兴趣",
+                criteria="积累可核查资料",
+                evidence_ids=evidence,
+            ),
+            route["event_id"],
+        )
+        persona = await runtime.chat.persona.get()
+        memories = await runtime.chat.memory.list(route["actor"], route["scope"])
+        relation = await runtime.chat.social.relationship(route["actor"], route["scope"])
+        emotion = await runtime.chat.social.emotion(owner=route["actor"], scope=route["scope"])
+>       old_social = await runtime.rows("social_events")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_qq_contact_boundaries.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_qq_social.Runtime object at 0x7ff8190c9220>
+table = 'social_events'
+
+    async def rows(self, table):
+>       assert table in {"qq_operations", "qq_inbound", "audit", "qq_requests", "activities"}
+E       AssertionError: assert 'social_events' in {'activities', 'audit', 'qq_inbound', 'qq_operations', 'qq_requests'}
+
+tests/test_qq_social.py:131: AssertionError
+=============================== warnings summary ===============================
+tests/test_audio.py::test_real_wav_is_checked_and_normalized_without_source_leak[16000-1-2]
+  /workspace/NianQing/nianqing/audio.py:164: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_memory_cognition.py::test_natural_change_keeps_legal_consent_when_stale_summary_uses_same_event
+FAILED tests/test_qq_contact_boundaries.py::test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pending_routes
+2 failed, 2182 passed, 1 warning in 134.85s (0:02:14)

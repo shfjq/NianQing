@@ -113,21 +113,25 @@ class GoalService:
 
     @staticmethod
     def _evidence(conn: sqlite3.Connection, ids: list[str], owner: str, scope: str) -> bool:
-        if not ids:
-            return True
-        placeholders = ",".join("?" for _ in ids)
-        rows = conn.execute(
-            f"SELECT m.id,m.owner,m.scope,m.epistemic,e.status FROM memories m "
-            f"JOIN events e ON e.id=m.source_event WHERE m.id IN ({placeholders})",
-            ids,
-        ).fetchall()
-        return len(rows) == len(ids) and all(
-            row["owner"] == owner
-            and row["scope"] in (scope, "@shared")
-            and row["epistemic"] in ("reported", "observed")
-            and row["status"] == "generated"
-            for row in rows
-        )
+        from .writer_sources import inputs
+
+        own = not conn.in_transaction
+        if own:
+            conn.execute("BEGIN")
+        try:
+            if inputs(conn, ids, owner, scope) is None:
+                return False
+            return all(
+                conn.execute(
+                    "SELECT e.status FROM memories m JOIN events e ON e.id=m.source_event WHERE m.id=?",
+                    (mid,),
+                ).fetchone()[0]
+                == "generated"
+                for mid in ids
+            )
+        finally:
+            if own:
+                conn.rollback()
 
     @staticmethod
     def _state(row: sqlite3.Row) -> GoalState:
@@ -140,15 +144,50 @@ class GoalService:
 
     @staticmethod
     def _history(
-        conn: sqlite3.Connection, goal_id: str, event_id: str, at: str, change: dict
+        conn: sqlite3.Connection,
+        goal_id: str,
+        event_id: str,
+        at: str,
+        change: dict,
+        *,
+        require_sources=True,
     ) -> None:
+        from .writer_sources import record_goal
+
+        history_id = uuid4().hex
         conn.execute(
             "INSERT INTO goal_history(id,goal_id,event_id,at,change) VALUES(?,?,?,?,?)",
-            (uuid4().hex, goal_id, event_id, at, json.dumps(change, ensure_ascii=False)),
+            (history_id, goal_id, event_id, at, json.dumps(change, ensure_ascii=False)),
         )
+        row = conn.execute("SELECT * FROM goals WHERE id=?", (goal_id,)).fetchone()
+        if require_sources or (
+            GoalService._source(conn, row["source_event"], row["owner"], row["scope"])
+            and GoalService._evidence(conn, json.loads(row["evidence"]), row["owner"], row["scope"])
+        ):
+            record_goal(conn, goal_id, history_id)
 
-    def _visible(self, conn: sqlite3.Connection, row: sqlite3.Row) -> bool:
-        return self._evidence(conn, json.loads(row["evidence"]), row["owner"], row["scope"])
+    @staticmethod
+    def _visible(conn: sqlite3.Connection, row: sqlite3.Row) -> bool:
+        from .writer_sources import goal_valid
+
+        owner, scope = row["owner"], row["scope"]
+        seen = set()
+        for _ in LEVELS:
+            if (
+                row["id"] in seen
+                or row["owner"] != owner
+                or row["scope"] != scope
+                or not GoalService._source(conn, row["source_event"], owner, scope)
+                or not goal_valid(conn, row)
+            ):
+                return False
+            seen.add(row["id"])
+            if row["parent_id"] is None:
+                return True
+            row = conn.execute("SELECT * FROM goals WHERE id=?", (row["parent_id"],)).fetchone()
+            if row is None:
+                return False
+        return False
 
     def _create(
         self, owner: str, scope: str, draft: GoalDraft, source_event: str, guard=None
@@ -225,6 +264,8 @@ class GoalService:
                 conn, identifier, source_event, now, {"action": "created", "status": "pending"}
             )
             row = conn.execute("SELECT * FROM goals WHERE id=?", (identifier,)).fetchone()
+            if (guard is not None and not guard(conn)) or not self._visible(conn, row):
+                raise ValueError("Goal source or permission changed before commit")
             conn.commit()
             return self._state(row)
         except BaseException:
@@ -242,6 +283,7 @@ class GoalService:
         self._context(owner, scope)
         conn = self.store._connect()
         try:
+            conn.execute("BEGIN")
             row = conn.execute(
                 "SELECT * FROM goals WHERE id=? AND owner=? AND scope=?", (goal_id, owner, scope)
             ).fetchone()
@@ -256,6 +298,7 @@ class GoalService:
         self._context(owner, scope)
         conn = self.store._connect()
         try:
+            conn.execute("BEGIN")
             rows = conn.execute(
                 "SELECT * FROM goals WHERE owner=? AND scope=? ORDER BY priority DESC,created_at,id",
                 (owner, scope),
@@ -384,7 +427,12 @@ class GoalService:
                             "from": child["status"],
                             "to": status,
                         },
+                        require_sources=False,
                     )
+            current = conn.execute("SELECT * FROM goals WHERE id=?", (goal_id,)).fetchone()
+            if (guard is not None and not guard(conn)) or not self._visible(conn, current):
+                conn.rollback()
+                return False
             conn.commit()
             return True
         except BaseException:
@@ -486,6 +534,10 @@ class GoalService:
             self._history(
                 conn, goal_id, source_event, now, {"action": "revised", "fields": sorted(changed)}
             )
+            current = conn.execute("SELECT * FROM goals WHERE id=?", (goal_id,)).fetchone()
+            if (guard is not None and not guard(conn)) or not self._visible(conn, current):
+                conn.rollback()
+                return False
             conn.commit()
             return True
         except ValueError:

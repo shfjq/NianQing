@@ -1,0 +1,795 @@
+......................................................F................. [  3%]
+........................................................................ [  6%]
+.F.F.................................................................... [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+................F....................................................... [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................EEEEEEEE
+==================================== ERRORS ====================================
+_ ERROR at setup of test_schema6_upgrade_keeps_ids_dependencies_fts_and_core_state _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_schema6_upgrade_keeps_ids0')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa81497c0>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['5a39f58bd6554a60b6735046db96911f', 'a67b8cb63aff490c97698fbc332c5525']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_ ERROR at setup of test_legacy_snapshot_preserves_unknown_time_scope_and_inference _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_legacy_snapshot_preserves0')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa2492de0>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['4ebc404a0aa9420a9ccbf28ae718e76d', 'e517446b545944cfabf50d952bb0720d']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_ ERROR at setup of test_backup_is_real_pre_upgrade_schema_and_old_program_can_restore_it _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_backup_is_real_pre_upgrad0')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa24922d0>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['a5acc3fd6ee344ff8a6329a771036755', 'b432cede274c4e329fbfba6bcaefed59']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_ ERROR at setup of test_upgrade_is_idempotent_and_does_not_seed_fake_old_versions _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_upgrade_is_idempotent_and0')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa81652e0>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['30998a6cdb6848068cb225ba2b747654', 'd6d7978272284f18adfd152654bb46b4']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_______ ERROR at setup of test_backup_failure_aborts_before_any_upgrade ________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_backup_failure_aborts_bef0')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa816f620>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['582028b4163a4bc19f9ed816dc640b38', '67326f0da8524cf7b36d338a9f56feaa']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_ ERROR at setup of test_migration_failure_rolls_back_and_keeps_valid_old_backup[install] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_migration_failure_rolls_b0')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa8877bc0>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['1f5a9e13bebd46368df9c40833df3330', '2b4a851d6a0e43b9b7dd8ec0a545ca4b']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_ ERROR at setup of test_migration_failure_rolls_back_and_keeps_valid_old_backup[postcheck] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_migration_failure_rolls_b1')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa2493d10>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['5ebc60ed7d294199a722616c76d55d08', '663880e231a34a0ca85a540b9a7865b7']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_ ERROR at setup of test_correction_versions_migrated_head_without_recalling_old_value _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-533/test_correction_versions_migra0')
+
+    @pytest.fixture
+    async def old_database(tmp_path):
+        path = tmp_path / "legacy.sqlite3"
+        old = LegacyStorage(path)
+        chat = ChatService(Settings(), old)
+        await chat.start()
+    
+        async def turn(identifier, text, scope=PRIVATE):
+            return await chat.respond(
+                event_id=identifier,
+                actor=OWNER,
+                scope=scope,
+                prompt=text,
+                generate=AsyncMock(return_value="收到"),
+            )
+    
+        await turn("old-fact", "我喜欢喝茶")
+        await turn("old-name", "我叫小林")
+        await turn("old-friendly", "谢谢你")
+        await turn("old-group", "我喜欢蓝色", GROUP)
+        available = await chat.memory.list(OWNER, PRIVATE)
+        fact = next(row for row in available if row["key"] == "preference:饮品")
+        person = next(row for row in available if row["kind"] == "person")
+        assert await chat.memory.share(OWNER, PRIVATE, person["id"])
+>       summary = await chat.memory.summarize(OWNER, PRIVATE, [fact["id"], person["id"]])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_memory_v2_migration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fa88446b0>
+owner = 'qq:legacy-person', scope = 'private:legacy'
+ids = ['b05fc417a6d04da0915f1d593e53d183', 'e1b90c604eca4b7198bfe74c1b4ab8dd']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+=================================== FAILURES ===================================
+____ test_invalid_goal_source_cannot_reenter_model_through_auxiliary_state _____
+
+runtime = <test_activity.Runtime object at 0x7f1fa8d1b1d0>
+
+    async def test_invalid_goal_source_cannot_reenter_model_through_auxiliary_state(runtime):
+        trigger, _ = await runtime.seed()
+        repo = repository(runtime)
+        repo.source("goal-only-source", owner=OWNER, scope=PRIVATE)
+        await runtime.chat.goals.create(
+            OWNER,
+            PRIVATE,
+            GoalDraft(
+                level="short_term",
+                title="不能重新注入的私人计划",
+                reason="合成来源",
+                criteria="本测试只验证读取安全",
+                evidence_ids=[],
+            ),
+            "goal-only-source",
+        )
+        runtime.chat.settings.context_turns = 0
+        fail(runtime, "goal-only-source")
+        seen = []
+        runtime.chat.settings.llm_activity_planning = True
+    
+        async def planner(payload):
+            seen.append(payload)
+            return ActivityProposal(kind="rest", reason="不应执行").model_dump_json()
+    
+        runtime.chat.activity.planner = planner
+        before = repo.rows("goals"), repo.rows("activities")
+        result = await runtime.chat.activity.wake(event_id=trigger)
+>       assert result == {"status": "deferred", "reason": "source_revision_changed"}
+E       AssertionError: assert {'status': 'r...'chosen_rest'} == {'status': 'd...sion_changed'}
+E         
+E         Differing items:
+E         {'reason': 'chosen_rest'} != {'reason': 'source_revision_changed'}
+E         {'status': 'rest'} != {'status': 'deferred'}
+E         Use -v to get more diff
+
+tests/test_activity_history_validation.py:113: AssertionError
+__ test_withdrawal_invalidates_derived_states_without_replaying_social_events __
+
+repository = <test_memory_versions.Repository object at 0x7f1fb06a6b40>
+
+    async def test_withdrawal_invalidates_derived_states_without_replaying_social_events(repository):
+        claim = await candidate(repository)
+        fact = (await confirm(repository, claim))["memory_id"]
+        finish(repository, "confirm")
+        person = await repository.put("person", "我叫小林", key="name", kind="person")
+        summary = await repository.memory.summarize(OWNER, PRIVATE, [fact, person])
+        with repository.store._connect() as conn:
+            conn.execute("INSERT INTO memory_links VALUES(?,?)", (claim, summary))
+        persona = PersonaService(repository.store)
+        await persona.ensure(Settings())
+        assert await persona.change(
+            "short_term", "focus", ["上海话题"], [fact], owner=OWNER, scope=PRIVATE
+        )
+        goals = GoalService(repository.store)
+>       goal = await goals.create(
+            OWNER,
+            PRIVATE,
+            GoalDraft(
+                level="short_term",
+                title="上海资料回顾",
+                reason="来自陈述",
+                criteria="核对资料",
+                evidence_ids=[summary],
+            ),
+            repository.source("goal-source"),
+        )
+
+tests/test_claim_evidence.py:415: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/goals.py:265: in create
+    return await asyncio.to_thread(self._create, owner, scope, draft, source_event, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.goals.GoalService object at 0x7f1fb06a6ed0>
+owner = 'qq:versions', scope = 'private:versions'
+draft = GoalDraft(level='short_term', title='上海资料回顾', reason='来自陈述', priority=50, interest='', conditions=['internal_only'], criteria='核对资料', parent_id=None, due_at=None, evidence_ids=['84f07a2c89ad49239e186d966ba9dffb'])
+source_event = 'goal-source', guard = None
+
+    def _create(
+        self, owner: str, scope: str, draft: GoalDraft, source_event: str, guard=None
+    ) -> GoalState:
+        self._context(owner, scope)
+        # Revalidate even a caller-mutated model before entering the transaction.
+        draft = GoalDraft.model_validate(draft.model_dump())
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            if not self._source(conn, source_event, owner, scope):
+                raise ValueError("A goal requires a completed event in its owner and scope")
+            if not self._evidence(conn, draft.evidence_ids, owner, scope):
+>               raise ValueError(
+                    "Goal evidence is missing, fictional, or outside its privacy scope"
+                )
+E               ValueError: Goal evidence is missing, fictional, or outside its privacy scope
+
+nianqing/goals.py:191: ValueError
+___ test_privacy_delete_of_claim_cleans_fact_history_fts_and_derived_summary ___
+
+repository = <test_memory_versions.Repository object at 0x7f1fb0a4d9d0>
+
+    async def test_privacy_delete_of_claim_cleans_fact_history_fts_and_derived_summary(repository):
+        claim = await candidate(repository)
+        fact = (await confirm(repository, claim))["memory_id"]
+        person = await repository.put("person", "我叫小林", key="name", kind="person")
+>       summary = await repository.memory.summarize(OWNER, PRIVATE, [fact, person])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_claim_evidence.py:502: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1610: in summarize
+    return await asyncio.to_thread(self._summarize, owner, scope, ids, guard)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f1fb0a4c1d0>
+owner = 'qq:versions', scope = 'private:versions'
+ids = ['93775ca9e5774e4fb81acd9a58d5b34f', 'dad6a2b3d6ac4ae9ba6c41f9b0f4e023']
+guard = None
+
+    def _summarize(self, owner, scope, ids, guard=None):
+        from .writer_sources import inputs
+        from .memory_recall import RecallView
+        from .config import Settings
+    
+        ids = sorted(set(ids))
+        if not 2 <= len(ids) <= 8:
+            raise ValueError("Choose 2 to 8 distinct memory IDs")
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            if guard is not None and not guard(conn):
+                raise ValueError("Activity write permission was withdrawn")
+            bindings = inputs(conn, ids, owner, scope)
+            if bindings is None:
+>               raise ValueError("Summary sources must have trusted complete exact versions")
+E               ValueError: Summary sources must have trusted complete exact versions
+
+nianqing/memory.py:1531: ValueError
+_ test_retained_cognition_does_not_replay_growth_goals_or_social_contributions _
+
+repository = <test_memory_versions.Repository object at 0x7f1fa897a5a0>
+
+    async def test_retained_cognition_does_not_replay_growth_goals_or_social_contributions(repository):
+        first, _, fact = await evidence_pair(repository)
+        persona = PersonaService(repository.store)
+        await persona.ensure(Settings())
+        assert await persona.change(
+            "short_term", "focus", ["上海资料"], [fact], owner=OWNER, scope=PRIVATE
+        )
+        goals = GoalService(repository.store)
+        goal = await goals.create(
+            OWNER,
+            PRIVATE,
+            GoalDraft(
+                level="short_term",
+                title="核对资料",
+                reason="独立有效依据",
+                criteria="资料回顾",
+                evidence_ids=[fact],
+            ),
+            repository.source("goal-source"),
+        )
+        social = SocialService(repository.store)
+        with repository.store._connect() as conn:
+            social.apply(
+                conn,
+                "proof-a",
+                OWNER,
+                PRIVATE,
+                {
+                    "kind": "friendly",
+                    "emotion": "warmth",
+                    "intensity": 0.5,
+                    "importance": 0.5,
+                    "confidence": 1.0,
+                    "evidence": "我现在住在上海",
+                },
+                fact,
+            )
+        before_goals = repository.rows("goals")
+        before_persona = repository.rows("persona")
+        count = len(repository.rows("social_events"))
+        await withdraw(repository, first)
+        finish(repository, "withdraw")
+>       assert (await goals.get(goal.id, OWNER, PRIVATE)).progress == goal.progress
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'progress'
+
+tests/test_evidence_reassessment.py:389: AttributeError
+=============================== warnings summary ===============================
+tests/test_audio.py::test_real_wav_is_checked_and_normalized_without_source_leak[16000-1-2]
+  /workspace/NianQing/nianqing/audio.py:164: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_activity_history_validation.py::test_invalid_goal_source_cannot_reenter_model_through_auxiliary_state
+FAILED tests/test_claim_evidence.py::test_withdrawal_invalidates_derived_states_without_replaying_social_events
+FAILED tests/test_claim_evidence.py::test_privacy_delete_of_claim_cleans_fact_history_fts_and_derived_summary
+FAILED tests/test_evidence_reassessment.py::test_retained_cognition_does_not_replay_growth_goals_or_social_contributions
+ERROR tests/test_memory_v2_migration.py::test_schema6_upgrade_keeps_ids_dependencies_fts_and_core_state
+ERROR tests/test_memory_v2_migration.py::test_legacy_snapshot_preserves_unknown_time_scope_and_inference
+ERROR tests/test_memory_v2_migration.py::test_backup_is_real_pre_upgrade_schema_and_old_program_can_restore_it
+ERROR tests/test_memory_v2_migration.py::test_upgrade_is_idempotent_and_does_not_seed_fake_old_versions
+ERROR tests/test_memory_v2_migration.py::test_backup_failure_aborts_before_any_upgrade
+ERROR tests/test_memory_v2_migration.py::test_migration_failure_rolls_back_and_keeps_valid_old_backup[install]
+ERROR tests/test_memory_v2_migration.py::test_migration_failure_rolls_back_and_keeps_valid_old_backup[postcheck]
+ERROR tests/test_memory_v2_migration.py::test_correction_versions_migrated_head_without_recalling_old_value
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 12 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+4 failed, 1348 passed, 1 warning, 8 errors in 100.43s (0:01:40)

@@ -499,34 +499,27 @@ async def test_natural_change_retains_deletion_closure_for_completed_summary_dep
 
 
 async def test_natural_change_keeps_legal_consent_when_stale_summary_uses_same_event(repository):
-    other_id = uuid4().hex
+    from nianqing.memory import MemoryDraft
+
     source = "consent-and-living"
     text = "我住在北京，我叫小林"
-
-    def second_fact(conn):
-        stamp = conn.execute("SELECT created_at FROM events WHERE id=?", (source,)).fetchone()[0]
-        conn.execute(
-            "INSERT INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (
-                other_id,
-                OWNER,
-                PRIVATE,
-                PRIVATE,
-                "person",
-                "name",
-                "我叫小林",
-                "我叫小林",
-                source,
-                0.8,
-                "reported",
-                stamp,
-                stamp,
-                tokenize("我叫小林"),
-            ),
-        )
-        capture(conn, other_id, writer="test.same_event_person", source_kind="user_direct")
-
-    memory_id = await repository.put(source, text, key="residence", on_commit=second_fact)
+    repository.source(source)
+    epoch = (await repository.memory.prepare(OWNER, PRIVATE, text)).epoch
+    assert await repository.memory.commit_turn(
+        OWNER,
+        PRIVATE,
+        source,
+        text,
+        "收到",
+        [
+            MemoryDraft(key="residence", content=text, evidence=text),
+            MemoryDraft(kind="person", key="name", content="我叫小林", evidence="我叫小林"),
+        ],
+        epoch,
+        turns=0,
+    )
+    memory_id = next(r["id"] for r in repository.rows("memories") if r["key"] == "residence")
+    other_id = next(r["id"] for r in repository.rows("memories") if r["key"] == "name")
     summary = await repository.memory.summarize(OWNER, PRIVATE, [memory_id, other_id])
     assert (
         next(row for row in repository.rows("memories") if row["id"] == summary)["source_event"]

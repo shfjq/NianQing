@@ -204,4 +204,7 @@ def retire_current(conn, memory_id, event_id):
     # Deleting a stale summary cascades its own social references. Its first
     # source event may also be a still-valid root consent: do not revoke that
     # independent consent merely because a current summary was retired.
+    from .writer_sources import forget_social
+
+    forget_social(conn, list(stale_set))
     conn.executemany("DELETE FROM memories WHERE id=?", [(identifier,) for identifier in stale_set])

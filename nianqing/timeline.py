@@ -156,9 +156,18 @@ class Timeline:
                     ).rowcount
             paused = 0
             for goal in conn.execute(
-                "SELECT id,status,due_at FROM goals WHERE status IN ('pending','in_progress') AND due_at IS NOT NULL"
+                "SELECT * FROM goals WHERE status IN ('pending','in_progress') AND due_at IS NOT NULL"
             ).fetchall():
                 if _instant(goal["due_at"]) <= now:
+                    from .goals import GoalService
+                    from .writer_sources import record_goal
+
+                    # Only preserve a proof already validated before this real
+                    # restart policy operation. Legacy rows remain unknown.
+                    proven = conn.execute("PRAGMA user_version").fetchone()[
+                        0
+                    ] >= 9 and GoalService._visible(conn, goal)
+                    history_id = uuid4().hex
                     paused += conn.execute(
                         "UPDATE goals SET status='paused',updated_at=? WHERE id=?",
                         (stamp, goal["id"]),
@@ -166,7 +175,7 @@ class Timeline:
                     conn.execute(
                         "INSERT INTO goal_history(id,goal_id,event_id,at,change) VALUES(?,?,NULL,?,?)",
                         (
-                            uuid4().hex,
+                            history_id,
                             goal["id"],
                             stamp,
                             json.dumps(
@@ -180,6 +189,8 @@ class Timeline:
                             ),
                         ),
                     )
+                    if proven:
+                        record_goal(conn, goal["id"], history_id)
             conn.execute(
                 "INSERT INTO runtime_state(id,run_id,last_seen_at,stopped_at,halted) VALUES(1,?,?,NULL,0) "
                 "ON CONFLICT(id) DO UPDATE SET run_id=excluded.run_id,last_seen_at=excluded.last_seen_at,stopped_at=NULL",

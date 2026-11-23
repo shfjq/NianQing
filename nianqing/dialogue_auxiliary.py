@@ -206,6 +206,10 @@ class _Read:
                 raise InvalidAuxiliary("auxiliary_social_permission_invalid")
         self.event(row["event_id"], row["scope"])
         _event(row)  # The original social projection's structured validation.
+        from .writer_sources import social_valid
+
+        if not social_valid(self.conn, row, self.scope):
+            raise InvalidAuxiliary("auxiliary_social_write_source_unverified")
         if row["memory_id"]:
             self.memory(row["memory_id"])
             memory = self.view.memory(row["memory_id"])
@@ -239,6 +243,8 @@ class _Read:
         ):
             raise InvalidAuxiliary("auxiliary_goal_invalid")
         self.event(row["source_event"], self.scope)
+        if not GoalService._visible(self.conn, row):
+            raise InvalidAuxiliary("auxiliary_goal_write_source_unverified")
         state = GoalService._state(row)
         for identifier in state.evidence_ids:
             self.memory(identifier)
@@ -285,7 +291,9 @@ def _snapshot(conn, owner, scope, settings, *, static_only=False):
         ).fetchall()
         if len(rows) > MAX_ROWS:
             raise UnavailableAuxiliary("auxiliary_budget_exhausted")
-        social = [reader.social_row(row) for row in rows]
+        from .writer_sources import social_registered
+
+        social = [reader.social_row(row) for row in rows if social_registered(conn, row["id"])]
         consent = reader.consent()
     rows = (
         []
@@ -298,7 +306,13 @@ def _snapshot(conn, owner, scope, settings, *, static_only=False):
     if len(rows) > MAX_ROWS:
         raise UnavailableAuxiliary("auxiliary_budget_exhausted")
     goals = []
+    from .writer_sources import goal_registered
+
     for row in rows:
+        # Unknown old state is omitted, not re-certified. A known but invalid
+        # proof still reaches the strict reader and fails the current snapshot.
+        if not goal_registered(conn, row["id"]):
+            continue
         if row["status"] in CLOSED or not GoalService._evidence(
             conn, json.loads(row["evidence"]), owner, scope
         ):

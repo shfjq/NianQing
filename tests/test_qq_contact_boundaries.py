@@ -182,6 +182,10 @@ async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pendin
     memories = await runtime.chat.memory.list(route["actor"], route["scope"])
     relation = await runtime.chat.social.relationship(route["actor"], route["scope"])
     emotion = await runtime.chat.social.emotion(owner=route["actor"], scope=route["scope"])
+    with runtime.chat.store._connect() as conn:
+        old_social = [dict(row) for row in conn.execute("SELECT * FROM social_events")]
+        old_goal = dict(conn.execute("SELECT * FROM goals WHERE id=?", (goal.id,)).fetchone())
+    assert relation.history and emotion.event_ids
     await runtime.chat.close()
     with sqlite3.connect(runtime.path) as conn:
         remove_v2_extensions_for_legacy_fixture(conn)
@@ -191,9 +195,18 @@ async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pendin
     await runtime.start()
     assert await runtime.chat.persona.get() == persona
     assert await runtime.chat.memory.list(route["actor"], route["scope"]) == memories
-    assert await runtime.chat.social.relationship(route["actor"], route["scope"]) == relation
-    assert await runtime.chat.social.emotion(owner=route["actor"], scope=route["scope"]) == emotion
-    assert await runtime.chat.goals.get(goal.id, route["actor"], route["scope"]) == goal
+    # Exact V2 inputs were deliberately removed. Preserve the complete raw
+    # history, but never call newly captured heads the old writer's evidence.
+    with runtime.chat.store._connect() as conn:
+        assert [dict(row) for row in conn.execute("SELECT * FROM social_events")] == old_social
+        assert (
+            dict(conn.execute("SELECT * FROM goals WHERE id=?", (goal.id,)).fetchone()) == old_goal
+        )
+    assert (await runtime.chat.social.relationship(route["actor"], route["scope"])).history == []
+    assert (
+        await runtime.chat.social.emotion(owner=route["actor"], scope=route["scope"])
+    ).event_ids == []
+    assert await runtime.chat.goals.get(goal.id, route["actor"], route["scope"]) is None
     provider = AsyncMock(return_value="duplicate must not call provider")
     assert (
         await runtime.chat.respond(
@@ -226,7 +239,11 @@ async def test_schema4_upgrade_and_backup_restore_keep_all_core_state_and_pendin
     # Preserve all migration/backup data assertions without activating a raw
     # database copy or replaying its pending platform operations.
     assert await restored.persona.get() == persona
-    assert await restored.goals.get(goal.id, route["actor"], route["scope"]) == goal
+    assert await restored.goals.get(goal.id, route["actor"], route["scope"]) is None
+    with restored.store._connect() as conn:
+        assert (
+            dict(conn.execute("SELECT * FROM goals WHERE id=?", (goal.id,)).fetchone()) == old_goal
+        )
     assert (await restored.qq.ledger.operation(operation))["status"] == "pending"
     assert await restored.qq.ledger.contact(PLATFORM, SELF, USER) is not None
     assert await restored.memory.list(route["actor"], route["scope"]) == memories

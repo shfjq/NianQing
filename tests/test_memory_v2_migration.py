@@ -19,7 +19,7 @@ from pydantic import ValidationError
 from nianqing import memory_v2
 from nianqing.config import Settings
 from nianqing.goals import GoalDraft
-from nianqing.memory import MemoryStore, tokenize
+from nianqing.memory import MemoryDraft, MemoryStore, rule_extract, tokenize
 from nianqing.service import ChatService
 from nianqing.storage import Storage
 
@@ -71,16 +71,50 @@ def snapshot(path):
 async def old_database(tmp_path):
     path = tmp_path / "legacy.sqlite3"
     old = LegacyStorage(path)
+    from tests.fixtures.writers_before_m4b5 import (
+        LegacyGoalService,
+        LegacyMemoryStore,
+        LegacySocialService,
+    )
+
     chat = ChatService(Settings(), old)
+    chat.memory = LegacyMemoryStore(old, chat.settings)
+    chat.goals = LegacyGoalService(old)
+    chat.social = LegacySocialService(old)
     await chat.start()
 
     async def turn(identifier, text, scope=PRIVATE):
-        return await chat.respond(
-            event_id=identifier,
-            actor=OWNER,
-            scope=scope,
-            prompt=text,
-            generate=AsyncMock(return_value="收到"),
+        from nianqing.appraisal import rule_appraise
+
+        # Build genuine unversioned legacy writes, not new source certificates
+        # on a schema that cannot represent them. Chat input safety is tested
+        # separately against the current schema/runtime.
+        await old.claim(identifier, scope, OWNER, chat.run_id)
+        await old.finish(identifier, "generated", "synthetic_fixture")
+        appraisal = rule_appraise(text)
+        drafts = rule_extract(text)
+        if appraisal.kind != "neutral":
+            drafts.append(
+                MemoryDraft(
+                    kind="recent_event",
+                    key="social:" + identifier,
+                    content=appraisal.evidence,
+                    evidence=appraisal.evidence,
+                )
+            )
+        with old._connect() as conn:
+            epoch = chat.memory._epoch(conn, OWNER)
+
+        def social(conn):
+            source = conn.execute(
+                "SELECT id FROM memories WHERE key=?", ("social:" + identifier,)
+            ).fetchone()
+            chat.social.apply(
+                conn, identifier, OWNER, scope, appraisal, source[0] if source else None
+            )
+
+        assert await chat.memory.commit_turn(
+            OWNER, scope, identifier, text, "收到", drafts, epoch, on_commit=social
         )
 
     await turn("old-fact", "我喜欢喝茶")

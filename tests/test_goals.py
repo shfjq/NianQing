@@ -17,29 +17,18 @@ NOW = datetime(2026, 11, 5, 8, tzinfo=UTC)
 @pytest.fixture
 def goals(tmp_path):
     store = Storage(tmp_path / "goals.sqlite3")
-    # Migration and framework integration are checked separately; use the same SQL contract.
-    conn = store._connect()
-    try:
-        conn.executescript(
-            "CREATE TABLE events(id TEXT PRIMARY KEY,actor TEXT NOT NULL,scope TEXT NOT NULL,status TEXT NOT NULL);"
-            "CREATE TABLE memories(id TEXT PRIMARY KEY,owner TEXT NOT NULL,scope TEXT NOT NULL,epistemic TEXT NOT NULL,source_event TEXT NOT NULL REFERENCES events(id));"
-            "CREATE TABLE goals(id TEXT PRIMARY KEY,owner TEXT NOT NULL,scope TEXT NOT NULL,level TEXT NOT NULL,parent_id TEXT REFERENCES goals(id),title TEXT NOT NULL,reason TEXT NOT NULL,priority INTEGER NOT NULL,interest TEXT NOT NULL,conditions TEXT NOT NULL,criteria TEXT NOT NULL,status TEXT NOT NULL,progress REAL NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,due_at TEXT,source_event TEXT NOT NULL REFERENCES events(id),evidence TEXT NOT NULL);"
-            "CREATE TABLE goal_history(id TEXT PRIMARY KEY,goal_id TEXT NOT NULL REFERENCES goals(id) ON DELETE CASCADE,event_id TEXT NOT NULL REFERENCES events(id),at TEXT NOT NULL,change TEXT NOT NULL);"
-        )
-        conn.execute("INSERT INTO events VALUES(?,?,?,'generated')", ("source", OWNER, SCOPE))
-        conn.commit()
-    finally:
-        conn.close()
+    run = store._initialize({})
+    store._claim("source", SCOPE, OWNER, run)
+    store._finish("source", "generated", "synthetic_fixture")
+
     return GoalService(store, clock=lambda: NOW)
 
 
 def event(goals, identifier, *, owner=OWNER, scope=SCOPE, status="generated"):
-    conn = goals.store._connect()
-    try:
-        with conn:
-            conn.execute("INSERT INTO events VALUES(?,?,?,?)", (identifier, owner, scope, status))
-    finally:
-        conn.close()
+    with goals.store._connect() as conn:
+        run = conn.execute("SELECT id FROM runs ORDER BY rowid DESC LIMIT 1").fetchone()[0]
+    goals.store._claim(identifier, scope, owner, run)
+    goals.store._finish(identifier, status, "synthetic_fixture")
 
 
 def memory(
@@ -52,16 +41,33 @@ def memory(
     status="generated",
 ):
     source = f"event-{identifier}"
-    event(goals, source, owner=owner, scope=scope, status=status)
-    conn = goals.store._connect()
-    try:
-        with conn:
-            conn.execute(
-                "INSERT INTO memories VALUES(?,?,?,?,?)",
-                (identifier, owner, scope, epistemic, source),
-            )
-    finally:
-        conn.close()
+    origin = SCOPE if scope == "@shared" else scope
+    event(goals, source, owner=owner, scope=origin, status=status)
+    from nianqing.memory_versions import capture
+
+    with goals.store._connect() as conn:
+        conn.execute("INSERT OR IGNORE INTO persons VALUES(?,?)", (owner, NOW.isoformat()))
+        conn.execute(
+            "INSERT INTO memories VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                identifier,
+                owner,
+                scope,
+                origin,
+                "fact",
+                identifier,
+                "合成依据",
+                "合成依据",
+                source,
+                0.7,
+                epistemic,
+                NOW.isoformat(),
+                NOW.isoformat(),
+                "合成 依据",
+            ),
+        )
+        if epistemic != "fictional":
+            capture(conn, identifier, writer="memory.commit_turn", source_kind="user_direct")
 
 
 def draft(**changes):
