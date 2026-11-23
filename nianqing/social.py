@@ -381,10 +381,12 @@ class SocialService:
 
     @staticmethod
     def _special(conn, actor: str, scope: str | None) -> bool:
+        from .consent_sources import valid
+
         consent = conn.execute(
             "SELECT * FROM relationship_consents WHERE actor=? AND active=1", (actor,)
         ).fetchone()
-        return consent is not None and (scope is None or consent["scope"] == scope)
+        return valid(conn, consent, scope)
 
     def _read(self, actor: str | None, scope: str | None):
         conn = self.store._connect()
@@ -572,7 +574,9 @@ class SocialService:
                     and previous["character_event"] == character_event
                 )
                 if previous["active"] and same:
-                    return bool(previous["exclusive"]) == exclusive
+                    from .consent_sources import valid
+
+                    return bool(previous["exclusive"]) == exclusive and valid(conn, previous, scope)
                 boundary = conn.execute(
                     "SELECT MAX(rowid) FROM events WHERE id IN (?,?,?)",
                     (previous["user_event"], previous["character_event"], previous["ended_event"]),
@@ -586,6 +590,10 @@ class SocialService:
                 ):
                     if exclusive or other["exclusive"]:
                         return False
+            if previous is not None:
+                from .consent_sources import preserve
+
+                preserve(conn, previous, user_event)
             conn.execute(
                 "INSERT INTO relationship_consents "
                 "(actor,scope,user_event,character_event,exclusive,active,ended_event) "
@@ -617,6 +625,14 @@ class SocialService:
                     ),
                 ),
             )
+            from .consent_sources import record, valid
+
+            current = conn.execute(
+                "SELECT * FROM relationship_consents WHERE actor=?", (actor,)
+            ).fetchone()
+            record(conn, current)
+            if not valid(conn, current, scope):
+                raise ValueError("Consent evidence changed before commit")
             self._revise_context(conn, actor, (user_event, character_event))
             conn.commit()
             return True
@@ -652,14 +668,9 @@ class SocialService:
 
     @staticmethod
     def _revise_context(conn, actor: str, retained: tuple[str, ...] = ()) -> None:
-        if retained:
-            marks = ",".join("?" for _ in retained)
-            conn.execute(
-                f"DELETE FROM dialogue WHERE owner=? AND event_id NOT IN ({marks})",
-                (actor, *retained),
-            )
-        else:
-            conn.execute("DELETE FROM dialogue WHERE owner=?", (actor,))
+        # A changed permission invalidates pending generations. It does not
+        # authorize deleting unrelated lawful conversations; D2 revalidates
+        # previously bound consent evidence when that history is read again.
         conn.execute(
             "INSERT INTO memory_epochs VALUES(?,1) ON CONFLICT(owner) DO UPDATE SET revision=revision+1",
             (actor,),
@@ -676,9 +687,13 @@ class SocialService:
                 "SELECT * FROM dialogue WHERE event_id=? AND owner=? AND scope=?",
                 (event_id, actor, scope),
             ).fetchone()
+            from .dialogue_origin import read as original
+
+            origin = original(conn, event_id, actor, scope)
             if (
                 source["status"] != "generated"
                 or row is None
+                or origin is None
                 or not self._explicit(evidence, row["prompt"], ending=True)
             ):
                 return False
@@ -694,12 +709,40 @@ class SocialService:
             ).fetchone()[0]
             if boundary is not None and source["source_order"] <= boundary:
                 return False
+            from .consent_sources import preserve
+
+            preserve(conn, previous, event_id)
             result = conn.execute(
                 "UPDATE relationship_consents SET active=0,ended_event=? "
                 "WHERE actor=? AND scope=? AND active=1",
                 (event_id, actor, scope),
             )
             if result.rowcount:
+                from .consent_sources import END_CATEGORY, identifier
+
+                # Ending is the user's current restrictive instruction, not a
+                # claim that an old unverifiable grant was historically valid.
+                conn.execute(
+                    "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
+                    (
+                        _utc(self.clock()).isoformat(),
+                        END_CATEGORY,
+                        event_id,
+                        json.dumps(
+                            {
+                                "format": 1,
+                                "actor": actor,
+                                "scope": scope,
+                                "operation": "explicit_user_end",
+                                "prior_grant": identifier(previous),
+                                "event_id": event_id,
+                                "origin_hash": hashlib.sha256(
+                                    json.dumps(origin, sort_keys=True).encode()
+                                ).hexdigest(),
+                            }
+                        ),
+                    ),
+                )
                 conn.execute(
                     "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                     (

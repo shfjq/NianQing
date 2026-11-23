@@ -1,0 +1,78 @@
+......................F................................................. [ 73%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+_____ test_new_child_after_queue_does_not_silently_change_parent_progress ______
+
+self = <test_memory_versions.Repository object at 0x7f64b59c5400>
+identifier = 'new-child-input', text = '我想学习绘画', key = 'preference:饮品'
+owner = 'qq:123', scope = 'private:123', confidence = 0.7, kind = 'fact'
+on_commit = None
+
+    async def put(
+        self,
+        identifier,
+        text,
+        *,
+        key="preference:饮品",
+        owner=OWNER,
+        scope=PRIVATE,
+        confidence=0.7,
+        kind="fact",
+        on_commit=None,
+    ):
+        self.source(identifier, owner=owner, scope=scope)
+        epoch = (await self.memory.prepare(owner, scope, text)).epoch
+        result = await self.memory.commit_turn(
+            owner,
+            scope,
+            identifier,
+            text,
+            "收到",
+            [MemoryDraft(kind=kind, key=key, content=text, evidence=text, confidence=confidence)],
+            epoch,
+            turns=0,
+            on_commit=on_commit,
+        )
+        assert result
+>       return next(row for row in await self.memory.list(owner, scope) if row["key"] == key)["id"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_memory_versions.py:51: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+runtime = <test_activity.Runtime object at 0x7f64ad86ecc0>
+
+    async def test_new_child_after_queue_does_not_silently_change_parent_progress(runtime):
+        from test_activity_history_validation import repository
+    
+        from nianqing.goals import GoalDraft
+    
+        event, memories = await runtime.seed()
+        parent = await runtime.chat.goals.create(
+            OWNER,
+            PRIVATE,
+            GoalDraft(
+                level="long_term",
+                title="原父目标",
+                reason="原有来源",
+                criteria="完成子目标并复核结果",
+                evidence_ids=[memories[0]["id"]],
+            ),
+            event,
+        )
+        identifier = await runtime.chat.activity.enqueue(
+            OWNER,
+            PRIVATE,
+            ActivityProposal(kind="advance_goal", goal_id=parent.id, reason="只使用原规划输入"),
+        )
+        repo = repository(runtime)
+>       fresh = await repo.put("new-child-input", "我想学习绘画", owner=OWNER, scope=PRIVATE)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: coroutine raised StopIteration
+
+tests/test_m4b6_planning.py:410: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_planning.py::test_new_child_after_queue_does_not_silently_change_parent_progress
+1 failed, 97 passed in 22.46s

@@ -1,0 +1,1681 @@
+.F.........F......F.F.F...FF........F..F..F......F....FFF...F........... [ 73%]
+FFF.......................                                               [100%]
+=================================== FAILURES ===================================
+_______ test_completed_activity_metadata_is_an_exact_planning_dependency _______
+
+runtime = <test_activity.Runtime object at 0x7f16f8a7c4a0>
+
+    async def test_completed_activity_metadata_is_an_exact_planning_dependency(runtime):
+        event, _ = await runtime.seed()
+        identifier = await runtime.chat.activity.enqueue(
+            OWNER,
+            PRIVATE,
+            ActivityProposal(kind="review", reason="真实完成回顾。"),
+            source_event=event,
+        )
+        assert (await runtime.chat.activity._execute(identifier))["status"] == "completed"
+>       snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m4b6_planning.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5df30>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['real-chat-1']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_____ test_completed_history_source_deletion_clears_derived_queue_payload ______
+
+runtime = <test_activity.Runtime object at 0x7f16f4933140>
+
+    async def test_completed_history_source_deletion_clears_derived_queue_payload(runtime):
+        from nianqing import planning_sources
+    
+        event, memories, first = await queued(runtime)
+        assert (await runtime.chat.activity._execute(first))["status"] == "completed"
+        runtime.advance()
+>       snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m4b6_planning.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5f010>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['real-chat-1']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_legacy_completed_control_metadata_is_not_a_new_proof_of_old_planner_inputs _
+
+runtime = <test_activity.Runtime object at 0x7f16f497bef0>
+
+    async def test_legacy_completed_control_metadata_is_not_a_new_proof_of_old_planner_inputs(runtime):
+        from nianqing import planning_sources
+    
+        _, _, identifier = await queued(runtime)
+        assert (await runtime.chat.activity._execute(identifier))["status"] == "completed"
+        with runtime.chat.store._connect() as conn:
+            row = conn.execute("SELECT payload FROM activities WHERE id=?", (identifier,)).fetchone()
+            old_payload = json.loads(row["payload"])
+            old_payload.pop(planning_sources.KEY)
+            conn.execute(
+                "UPDATE activities SET payload=? WHERE id=?", (json.dumps(old_payload), identifier)
+            )
+        unchanged = runtime.rows("SELECT * FROM activities WHERE id=?", (identifier,))[0]
+>       snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m4b6_planning.py:330: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5db70>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['real-chat-1']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_______ test_changed_completion_audit_cannot_support_already_frozen_plan _______
+
+runtime = <test_activity.Runtime object at 0x7f16f4985ee0>
+
+    async def test_changed_completion_audit_cannot_support_already_frozen_plan(runtime):
+        _, _, identifier = await queued(runtime)
+        assert (await runtime.chat.activity._execute(identifier))["status"] == "completed"
+>       snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m4b6_planning.py:357: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5ce50>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['real-chat-1']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_____ test_new_child_after_queue_does_not_silently_change_parent_progress ______
+
+self = <test_memory_versions.Repository object at 0x7f16f8c9bfb0>
+identifier = 'new-child-input', text = '我想学习绘画', key = 'preference:饮品'
+owner = 'qq:123', scope = 'private:123', confidence = 0.7, kind = 'fact'
+on_commit = None
+
+    async def put(
+        self,
+        identifier,
+        text,
+        *,
+        key="preference:饮品",
+        owner=OWNER,
+        scope=PRIVATE,
+        confidence=0.7,
+        kind="fact",
+        on_commit=None,
+    ):
+        self.source(identifier, owner=owner, scope=scope)
+        epoch = (await self.memory.prepare(owner, scope, text)).epoch
+        result = await self.memory.commit_turn(
+            owner,
+            scope,
+            identifier,
+            text,
+            "收到",
+            [MemoryDraft(kind=kind, key=key, content=text, evidence=text, confidence=confidence)],
+            epoch,
+            turns=0,
+            on_commit=on_commit,
+        )
+        assert result
+>       return next(row for row in await self.memory.list(owner, scope) if row["key"] == key)["id"]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_memory_versions.py:51: StopIteration
+
+The above exception was the direct cause of the following exception:
+
+runtime = <test_activity.Runtime object at 0x7f16f4984920>
+
+    async def test_new_child_after_queue_does_not_silently_change_parent_progress(runtime):
+        from test_activity_history_validation import repository
+    
+        from nianqing.goals import GoalDraft
+    
+        event, memories = await runtime.seed()
+        parent = await runtime.chat.goals.create(
+            OWNER,
+            PRIVATE,
+            GoalDraft(
+                level="long_term",
+                title="原父目标",
+                reason="原有来源",
+                criteria="完成子目标并复核结果",
+                evidence_ids=[memories[0]["id"]],
+            ),
+            event,
+        )
+        identifier = await runtime.chat.activity.enqueue(
+            OWNER,
+            PRIVATE,
+            ActivityProposal(kind="advance_goal", goal_id=parent.id, reason="只使用原规划输入"),
+        )
+        repo = repository(runtime)
+>       fresh = await repo.put("new-child-input", "我想学习绘画", owner=OWNER, scope=PRIVATE)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: coroutine raised StopIteration
+
+tests/test_m4b6_planning.py:410: RuntimeError
+_ test_real_interest_autonomously_forms_four_level_goals_and_survives_restart __
+
+runtime = <test_activity.Runtime object at 0x7f16f49c9f40>
+
+    async def test_real_interest_autonomously_forms_four_level_goals_and_survives_restart(runtime):
+        source, evidence = await runtime.seed()
+        assert evidence
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+        persona = await runtime.chat.persona.project(OWNER, PRIVATE)
+        assert "天文学" in persona["short_term"]["temporary_interests"]
+        # A single exchange forms curiosity; stable personality still needs repeated evidence.
+        assert "天文学" not in persona["evolving"].get("interests", [])
+        assert (await runtime.chat.goals.list(OWNER, PRIVATE))[0].level == "long_term"
+        for _ in range(3):
+            runtime.advance()
+>           assert (await runtime.chat.activity.wake())["status"] == "completed"
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f49d23e0>, owner = 'qq:123'
+scope = 'private:123', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_model_planner_receives_actual_persona_memory_emotion_relationship_history_and_time _
+
+runtime = <test_activity.Runtime object at 0x7f16f49caa80>
+
+    async def test_model_planner_receives_actual_persona_memory_emotion_relationship_history_and_time(
+        runtime,
+    ):
+        source, evidence = await runtime.seed("谢谢你，我对天文学感兴趣")
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+        planner = runtime.planner()
+        runtime.advance()
+>       assert (await runtime.chat.activity.wake())["status"] == "rest"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f49d2c50>, owner = 'qq:123'
+scope = 'private:123', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+__ test_repeated_distinct_real_experiences_can_slowly_form_a_stable_interest ___
+
+runtime = <test_activity.Runtime object at 0x7f16f4040b00>
+
+    async def test_repeated_distinct_real_experiences_can_slowly_form_a_stable_interest(runtime):
+        source, _ = await runtime.seed()
+        core = (await runtime.chat.persona.get()).core
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+        await runtime.seed("我想学习天文学中的恒星知识")
+        await runtime.seed("我喜欢宇宙和星系，想研究它们")
+        runtime.advance(days=1)
+>       assert (await runtime.chat.activity.wake())["status"] == "completed"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:293: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f49d33d0>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['real-chat-3', 'real-chat-2']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+____ test_days_offline_preserve_goals_and_expire_old_tasks_without_catchup _____
+
+runtime = <test_activity.Runtime object at 0x7f16f4985be0>
+
+    async def test_days_offline_preserve_goals_and_expire_old_tasks_without_catchup(runtime):
+        source, _ = await runtime.seed()
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await runtime.chat.goals.list(OWNER, PRIVATE))[0]
+        for kind in ("review", "reflect", "plan_research"):
+>           await runtime.chat.activity.enqueue(
+                OWNER,
+                PRIVATE,
+                ActivityProposal(kind=kind, reason="授权的未来内部活动。"),
+                due_at=runtime.now + timedelta(minutes=3),
+                expires_at=runtime.now + timedelta(minutes=5),
+            )
+
+tests/test_activity.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:766: in enqueue
+    snapshot = await self.context(owner, scope)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f49d1c60>, owner = 'qq:123'
+scope = 'private:123', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_idle_days_do_not_recursively_summarize_activity_receipts_as_new_learning _
+
+runtime = <test_activity.Runtime object at 0x7f16f40569c0>
+
+    async def test_idle_days_do_not_recursively_summarize_activity_receipts_as_new_learning(runtime):
+        assert (await runtime.chat.activity.wake())["status"] == "completed"
+        for _ in range(3):
+            runtime.advance(days=1)
+>           assert (await runtime.chat.activity.wake())["status"] == "rest"
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:433: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5f3d0>, owner = '@nianqing'
+scope = '@internal', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_deleting_real_source_removes_goals_activity_summaries_and_decision_shadows _
+
+runtime = <test_activity.Runtime object at 0x7f16f4a1dfa0>
+
+    async def test_deleting_real_source_removes_goals_activity_summaries_and_decision_shadows(runtime):
+        source, memories = await runtime.seed()
+        memory_id = memories[0]["id"]
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+        runtime.advance()
+>       assert (await runtime.chat.activity.wake())["status"] == "completed"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:550: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5c310>, owner = 'qq:123'
+scope = 'private:123', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+___ test_private_state_cannot_enter_another_person_or_group_activity_context ___
+
+runtime = <test_activity.Runtime object at 0x7f16f4986090>
+
+    async def test_private_state_cannot_enter_another_person_or_group_activity_context(runtime):
+        source, _ = await runtime.seed("谢谢你，我对天文学感兴趣")
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+>       private = await runtime.chat.activity.context(OWNER, PRIVATE)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:671: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5dd50>, owner = 'qq:123'
+scope = 'private:123', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+__ test_serious_relationship_experience_changes_autonomous_activity_selection __
+
+runtime = <test_activity.Runtime object at 0x7f16f497a930>
+
+    async def test_serious_relationship_experience_changes_autonomous_activity_selection(runtime):
+        source, _ = await runtime.seed()
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+        await runtime.seed("我之前故意欺骗了你，这是严重的信任问题")
+>       snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:685: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5d5d0>, owner = 'qq:123'
+scope = 'private:123', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_overdue_goal_can_be_explicitly_replanned_after_restart_without_faking_progress _
+
+runtime = <test_activity.Runtime object at 0x7f16f4056540>
+
+    async def test_overdue_goal_can_be_explicitly_replanned_after_restart_without_faking_progress(
+        runtime,
+    ):
+        source, _ = await runtime.seed()
+        assert (await runtime.chat.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await runtime.chat.goals.list(OWNER, PRIVATE))[0]
+        assert await runtime.chat.goals.revise(
+            goal.id,
+            OWNER,
+            PRIVATE,
+            source,
+            {"due_at": runtime.now + timedelta(hours=1)},
+        )
+        await runtime.chat.close()
+        runtime.advance(days=3)
+        await runtime.start()
+        paused = await runtime.chat.goals.get(goal.id, OWNER, PRIVATE)
+        assert paused.status == "paused" and paused.progress == goal.progress
+>       assert (await runtime.chat.activity.wake())["status"] == "completed"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:718: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5f790>, owner = 'qq:123'
+scope = 'private:123', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_no_message_loop_eventually_rests_instead_of_repeating_meaningless_work __
+
+runtime = <test_activity.Runtime object at 0x7f16f4042750>
+
+    async def test_no_message_loop_eventually_rests_instead_of_repeating_meaningless_work(runtime):
+        assert (await runtime.chat.activity.wake())["status"] == "completed"
+        for _ in range(4):
+            runtime.advance()
+>           assert (await runtime.chat.activity.wake())["status"] == "rest"
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity.py:786: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f8a5f880>, owner = '@nianqing'
+scope = '@internal', event_ids = []
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[replan_goal] _
+
+fence_runtime = <test_activity_fences.FenceRuntime object at 0x7f16f4037ef0>
+kind = 'replan_goal'
+
+    @pytest.mark.parametrize("kind", ["replan_goal", "pause_goal", "cancel_goal"])
+    async def test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion(fence_runtime, kind):
+        runtime = fence_runtime
+        service = await runtime.start()
+        source = await runtime.chat(service)
+        assert (await service.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await service.goals.list(OWNER, PRIVATE))[0]
+        secret_event = await runtime.chat(service, f"我喜欢咖啡，{SECRET}")
+        secret_memory = next(
+            m
+            for m in await service.memory.list(OWNER, PRIVATE)
+            if m["source_event"] == secret_event and m["kind"] == "fact"
+        )
+        assert secret_memory["id"] not in goal.evidence_ids
+        service.settings.llm_activity_planning = True
+        service.activity.planner = AsyncMock(
+            return_value=ActivityProposal(
+                kind=kind,
+                goal_id=goal.id,
+                reason=f"因为{SECRET}，需要调整已有目标。",
+            ).model_dump_json()
+        )
+        runtime.now += timedelta(minutes=2)
+>       assert (await service.activity.wake())["status"] == "completed"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity_fences.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f49d1f30>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['fence-real-chat-2']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[pause_goal] _
+
+fence_runtime = <test_activity_fences.FenceRuntime object at 0x7f16f40364e0>
+kind = 'pause_goal'
+
+    @pytest.mark.parametrize("kind", ["replan_goal", "pause_goal", "cancel_goal"])
+    async def test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion(fence_runtime, kind):
+        runtime = fence_runtime
+        service = await runtime.start()
+        source = await runtime.chat(service)
+        assert (await service.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await service.goals.list(OWNER, PRIVATE))[0]
+        secret_event = await runtime.chat(service, f"我喜欢咖啡，{SECRET}")
+        secret_memory = next(
+            m
+            for m in await service.memory.list(OWNER, PRIVATE)
+            if m["source_event"] == secret_event and m["kind"] == "fact"
+        )
+        assert secret_memory["id"] not in goal.evidence_ids
+        service.settings.llm_activity_planning = True
+        service.activity.planner = AsyncMock(
+            return_value=ActivityProposal(
+                kind=kind,
+                goal_id=goal.id,
+                reason=f"因为{SECRET}，需要调整已有目标。",
+            ).model_dump_json()
+        )
+        runtime.now += timedelta(minutes=2)
+>       assert (await service.activity.wake())["status"] == "completed"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity_fences.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f49d1d50>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['fence-real-chat-2']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+_ test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[cancel_goal] _
+
+fence_runtime = <test_activity_fences.FenceRuntime object at 0x7f16f40eb560>
+kind = 'cancel_goal'
+
+    @pytest.mark.parametrize("kind", ["replan_goal", "pause_goal", "cancel_goal"])
+    async def test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion(fence_runtime, kind):
+        runtime = fence_runtime
+        service = await runtime.start()
+        source = await runtime.chat(service)
+        assert (await service.activity.wake(event_id=source))["status"] == "completed"
+        goal = (await service.goals.list(OWNER, PRIVATE))[0]
+        secret_event = await runtime.chat(service, f"我喜欢咖啡，{SECRET}")
+        secret_memory = next(
+            m
+            for m in await service.memory.list(OWNER, PRIVATE)
+            if m["source_event"] == secret_event and m["kind"] == "fact"
+        )
+        assert secret_memory["id"] not in goal.evidence_ids
+        service.settings.llm_activity_planning = True
+        service.activity.planner = AsyncMock(
+            return_value=ActivityProposal(
+                kind=kind,
+                goal_id=goal.id,
+                reason=f"因为{SECRET}，需要调整已有目标。",
+            ).model_dump_json()
+        )
+        runtime.now += timedelta(minutes=2)
+>       assert (await service.activity.wake())["status"] == "completed"
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_activity_fences.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/activity.py:876: in wake
+    snapshot = await self.context(owner, scope, trigger)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:441: in context
+    completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+nianqing/activity.py:105: in _db
+    return await asyncio.to_thread(run)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/activity.py:96: in run
+    result = operation(conn)
+             ^^^^^^^^^^^^^^^
+nianqing/activity.py:442: in <lambda>
+    lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f16f49d2980>, owner = 'qq:123'
+scope = 'private:123', event_ids = ['fence-real-chat-2']
+settings = Settings(enabled=True, character_name='念晴', character_background='一个诚实、友善的 AI 角色。', character_traits='有自己的判断，尊重事实与他人的边...cal_hosts=['localhost', '127.0.0.1', '::1'], allowed_roots=[], max_text_chars=2000, max_bytes=5242880, max_seconds=60))
+
+    def extras(conn, owner, scope, event_ids, settings):
+        """Read bounded, verified extra metadata and its exact source IDs together."""
+        from .memory_recall import RecallView
+    
+        view = RecallView(conn, owner, scope, settings)
+        completed, completed_refs, triggers, trigger_ids = [], [], [], []
+        for row in conn.execute(
+            "SELECT * FROM activities WHERE owner=? AND scope=? AND status='completed' "
+            "ORDER BY finished_at DESC,rowid DESC LIMIT 20",
+            (owner, scope),
+        ):
+            memory = conn.execute(
+                "SELECT id FROM memories WHERE owner=? AND scope=? AND key=?",
+                (owner, scope, "activity:" + row["id"]),
+            ).fetchone()
+            observation = _completion_observation(conn, row, owner, scope)
+            if memory is None or observation is None:
+                continue
+            try:
+                proof = _memory(view, memory["id"])
+                head = view.head(memory["id"])
+                if head["writer"] != "activity.complete" or head["source_event"] != row["source_event"]:
+                    continue
+            except (ValueError, TypeError):
+                continue
+            completed.append(
+                {
+                    "kind": row["kind"],
+                    "finished_at": row["finished_at"],
+                    "basis_scope": "execution_metadata_only",
+                }
+            )
+            completed_refs.append(
+>               Completed(
+                    id=row["id"], hash=digest(dict(row)), source_event=row["source_event"], memory=proof
+                )
+            )
+E           pydantic_core._pydantic_core.ValidationError: 3 validation errors for Completed
+E           audit_id
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           audit_hash
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+E           basis_scope
+E             Field required [type=missing]
+E               For further information visit https://errors.pydantic.dev/2.14/v/missing
+
+nianqing/planning_sources.py:211: ValidationError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_planning.py::test_completed_activity_metadata_is_an_exact_planning_dependency
+FAILED tests/test_m4b6_planning.py::test_completed_history_source_deletion_clears_derived_queue_payload
+FAILED tests/test_m4b6_planning.py::test_legacy_completed_control_metadata_is_not_a_new_proof_of_old_planner_inputs
+FAILED tests/test_m4b6_planning.py::test_changed_completion_audit_cannot_support_already_frozen_plan
+FAILED tests/test_m4b6_planning.py::test_new_child_after_queue_does_not_silently_change_parent_progress
+FAILED tests/test_activity.py::test_real_interest_autonomously_forms_four_level_goals_and_survives_restart
+FAILED tests/test_activity.py::test_model_planner_receives_actual_persona_memory_emotion_relationship_history_and_time
+FAILED tests/test_activity.py::test_repeated_distinct_real_experiences_can_slowly_form_a_stable_interest
+FAILED tests/test_activity.py::test_days_offline_preserve_goals_and_expire_old_tasks_without_catchup
+FAILED tests/test_activity.py::test_idle_days_do_not_recursively_summarize_activity_receipts_as_new_learning
+FAILED tests/test_activity.py::test_deleting_real_source_removes_goals_activity_summaries_and_decision_shadows
+FAILED tests/test_activity.py::test_private_state_cannot_enter_another_person_or_group_activity_context
+FAILED tests/test_activity.py::test_serious_relationship_experience_changes_autonomous_activity_selection
+FAILED tests/test_activity.py::test_overdue_goal_can_be_explicitly_replanned_after_restart_without_faking_progress
+FAILED tests/test_activity.py::test_no_message_loop_eventually_rests_instead_of_repeating_meaningless_work
+FAILED tests/test_activity_fences.py::test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[replan_goal]
+FAILED tests/test_activity_fences.py::test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[pause_goal]
+FAILED tests/test_activity_fences.py::test_model_reason_cannot_leave_a_goal_shadow_after_source_deletion[cancel_goal]
+18 failed, 80 passed in 23.25s

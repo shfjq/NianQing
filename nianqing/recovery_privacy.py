@@ -100,6 +100,35 @@ def inspect(conn, intents):
         "media_files_scanned": False,
         "activation_enabled": False,
     }
+    exact_events = set()
+    report["origin_event_coverage"] = True
+    for record in intents:
+        if not record.get("details", {}).get("online_v1"):
+            report["origin_event_coverage"] = False
+            continue
+        from .privacy_proof import parse
+
+        try:
+            exact_events.update(parse(record).event_ids)
+        except (ValueError, TypeError, KeyError):
+            raise RecoveryError("restore_origin_scope_unverified") from None
+        if len(exact_events) > MAX_ROWS:
+            raise RecoveryError("restore_privacy_audit_budget_exceeded")
+    for row in scan("SELECT event_id FROM audit WHERE category='dialogue_origin_v1'"):
+        if row[0] in exact_events:
+            raise RecoveryError("restore_privacy_origin_remaining")
+    from .consent_sources import refs as consent_refs
+
+    for row in scan("SELECT outcome FROM audit WHERE category='consent_sources_v1'"):
+        try:
+            mids, _rids, events, complete = consent_refs(json.loads(row[0]))
+        except (ValueError, TypeError):
+            raise RecoveryError("restore_consent_proof_unverified") from None
+        if not complete:
+            raise RecoveryError("restore_consent_proof_unverified")
+        if mids & targets or events & exact_events:
+            raise RecoveryError("restore_privacy_consent_remaining")
+    report["registered_origin_consent_checked"] = True
     if report["read_ledger_available"]:
         if any(row[0] in targets for row in scan("SELECT memory_id FROM dialogue_memory_reads")):
             raise RecoveryError("restore_privacy_read_remaining")

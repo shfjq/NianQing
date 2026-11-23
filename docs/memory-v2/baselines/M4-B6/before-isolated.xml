@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="6" time="2.010" timestamp="2026-11-23T15:29:59.363827+00:00" hostname="6f3f0d2644cd"><testcase classname="tests.test_m4b6_consents" name="test_legacy_active_consent_is_not_trusted_current_relationship" time="0.831"><failure message="AssertionError: assert 'special' != 'special'&#10; +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type">repo = &lt;tests.test_memory_versions.Repository object at 0x7f88446c7560&gt;
+
+    async def test_legacy_active_consent_is_not_trusted_current_relationship(repo):
+        args, _ = await handshake(repo)
+        with repo.store._connect() as conn:
+            conn.execute(
+                "INSERT INTO relationship_consents VALUES(?,?,?,?,0,1,NULL)",
+                (OWNER, PRIVATE, args["user_event"], args["character_event"]),
+            )
+&gt;       assert (
+            await SocialService(repo.store).relationship(OWNER, PRIVATE)
+        ).relationship_type != "special"
+E       AssertionError: assert 'special' != 'special'
+E        +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type
+
+tests/test_m4b6_consents.py:67: AssertionError</failure></testcase><testcase classname="tests.test_m4b6_consents" name="test_changed_dialogue_no_longer_supports_special_relationship" time="0.041"><failure message="AssertionError: assert 'special' != 'special'&#10; +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type">repo = &lt;tests.test_memory_versions.Repository object at 0x7f8844c69520&gt;
+
+    async def test_changed_dialogue_no_longer_supports_special_relationship(repo):
+        args, _ = await handshake(repo)
+        social = SocialService(repo.store)
+        assert await social.consent(**args)
+        with repo.store._connect() as conn:
+            conn.execute(
+                "UPDATE dialogue SET response='我并没有同意。' WHERE event_id=?",
+                (args["character_event"],),
+            )
+&gt;       assert (await social.relationship(OWNER, PRIVATE)).relationship_type != "special"
+E       AssertionError: assert 'special' != 'special'
+E        +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type
+
+tests/test_m4b6_consents.py:82: AssertionError</failure></testcase><testcase classname="tests.test_m4b6_consents" name="test_revoked_exact_source_no_longer_supports_special_relationship" time="0.044"><failure message="AssertionError: assert 'special' != 'special'&#10; +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type">repo = &lt;tests.test_memory_versions.Repository object at 0x7f88446b3aa0&gt;
+
+    async def test_revoked_exact_source_no_longer_supports_special_relationship(repo):
+        args, mid = await handshake(repo, remember=True)
+        social = SocialService(repo.store)
+        assert await social.consent(**args)
+        with repo.store._connect() as conn:
+            conn.execute("UPDATE memory_revisions SET status='retracted' WHERE memory_id=?", (mid,))
+&gt;       assert (await social.relationship(OWNER, PRIVATE)).relationship_type != "special"
+E       AssertionError: assert 'special' != 'special'
+E        +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type
+
+tests/test_m4b6_consents.py:92: AssertionError</failure></testcase><testcase classname="tests.test_m4b6_planning" name="test_mutating_unbound_planner_field_is_not_a_valid_context" time="0.076"><failure message="assert not True">runtime = &lt;test_activity.Runtime object at 0x7f884467f0e0&gt;
+
+    async def test_mutating_unbound_planner_field_is_not_a_valid_context(runtime):
+        await runtime.seed()
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        assert await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+        snapshot["event_ids"].append("an-unread-event")
+&gt;       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:17: AssertionError</failure></testcase><testcase classname="tests.test_m4b6_planning" name="test_completed_activity_metadata_is_an_exact_planning_dependency" time="0.120"><failure message="assert not True">runtime = &lt;test_activity.Runtime object at 0x7f884467db80&gt;
+
+    async def test_completed_activity_metadata_is_an_exact_planning_dependency(runtime):
+        event, _ = await runtime.seed()
+        identifier = await runtime.chat.activity.enqueue(
+            OWNER,
+            PRIVATE,
+            ActivityProposal(kind="review", reason="真实完成回顾。"),
+            source_event=event,
+        )
+        assert (await runtime.chat.activity._execute(identifier))["status"] == "completed"
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        assert snapshot["activity_history"]
+        with runtime.chat.store._connect() as conn:
+            conn.execute("UPDATE activities SET kind='reflect' WHERE id=?", (identifier,))
+&gt;       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:33: AssertionError</failure></testcase><testcase classname="tests.test_m4b6_planning" name="test_planner_public_persona_cannot_diverge_from_the_bound_rendering" time="0.067"><failure message="assert not True">runtime = &lt;test_activity.Runtime object at 0x7f88446674d0&gt;
+
+    async def test_planner_public_persona_cannot_diverge_from_the_bound_rendering(runtime):
+        await runtime.seed()
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        snapshot["persona"]["short_term"]["focus"] = ["未被读取的额外输入"]
+&gt;       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:40: AssertionError</failure></testcase></testsuite></testsuites>

@@ -224,15 +224,10 @@ class _Read:
         }
 
     def consent(self):
-        row = self.conn.execute(
-            "SELECT * FROM relationship_consents WHERE actor=? AND scope=? AND active=1",
-            (self.owner, self.scope),
-        ).fetchone()
-        if row is not None:
-            # Exact consent authority also depends on prior assistant messages.
-            # Keep it partial until the history gate can prove those chains.
-            raise UnavailableAuxiliary("auxiliary_consent_chain_unavailable")
-        return None
+        from .consent_sources import snapshot
+
+        self.check()
+        return snapshot(self.conn, self.owner, self.scope, self.settings)
 
     def goal(self, row):
         if (
@@ -391,8 +386,11 @@ def validate(conn, owner, scope, settings, manifest):
             row = conn.execute("SELECT * FROM social_events WHERE id=?", (entry["id"],)).fetchone()
             if reader.social_row(row) != entry:
                 return False
-        if settings.affect_enabled and reader.consent() != manifest["consent"]:
-            return False
+        if settings.affect_enabled and manifest["consent"] is not None:
+            from .consent_sources import validate as valid_consent
+
+            if not valid_consent(conn, owner, scope, manifest["consent"], settings):
+                return False
         for entry in manifest["goals"]:
             row = conn.execute("SELECT * FROM goals WHERE id=?", (entry["id"],)).fetchone()
             if reader.goal(row) != entry:

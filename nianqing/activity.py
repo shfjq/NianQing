@@ -9,13 +9,14 @@ import hashlib
 import json
 import re
 from collections.abc import Awaitable, Callable
+from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import queued_reads
-from .goals import LEVELS, GoalDraft, GoalService
+from . import planning_sources, queued_reads
+from .goals import CLOSED, LEVELS, GoalDraft, GoalService, GoalState
 from .memory import MemoryContextChanged, MemoryStore, ambiguous_statement, tokenize
 from .memory_versions import capture, classify_statement
 from .timeline import Timeline, to_utc
@@ -81,9 +82,12 @@ class ActivityEngine:
         self.planner: Callable[[str], Awaitable[str]] | None = None
         self.run_id: str | None = None
         self._lock = asyncio.Lock()
+        self._execution_lock = asyncio.Lock()
         self._closing = False
         self._current_activity_id = None
         self._current_activity_event_id = None
+        self._execution_persona = None
+        self._execution_child_domains = {}
 
     def now(self):
         return to_utc(self.clock())
@@ -136,7 +140,7 @@ class ActivityEngine:
             and not conn.execute("SELECT halted FROM runtime_state WHERE id=1").fetchone()[0]
         )
 
-    def _transaction_guard(self):
+    def _transaction_guard(self, *, child_domains=None):
         activity_id, run_id = self._current_activity_id, self.run_id
         event_id = self._current_activity_event_id
 
@@ -146,12 +150,12 @@ class ActivityEngine:
                 self._run_guard(conn, run_id)
                 and row is not None
                 and row["status"] == "running"
-                and queued_reads.validate(
+                and self._execution_controls_valid(conn, row, child_domains)
+                and self._queued_valid(
                     conn,
                     row["owner"],
                     row["scope"],
                     row["payload"],
-                    self.settings,
                     goal_updates={row["goal_id"]: event_id}
                     if row["goal_id"] and event_id
                     else None,
@@ -160,8 +164,103 @@ class ActivityEngine:
 
         return guard
 
+    def _execution_controls_valid(self, conn, row, child_domains=None):
+        # This runs inside the actual writer's BEGIN IMMEDIATE transaction,
+        # closing the read/check/write window without re-signing old sources.
+        if self._execution_persona is not None:
+            from .persona import PersonaService
+
+            current = PersonaService.project_in_connection(conn, row["owner"], row["scope"])
+            if planning_sources.digest(current) != planning_sources.digest(self._execution_persona):
+                return False
+        for parent, expected in (
+            child_domains if child_domains is not None else self._execution_child_domains
+        ).items():
+            current = {
+                item["id"]
+                for item in conn.execute(
+                    "SELECT id FROM goals WHERE parent_id=? AND owner=? AND scope=? LIMIT 129",
+                    (parent, row["owner"], row["scope"]),
+                )
+            }
+            if len(current) > 128 or current != expected:
+                return False
+        return True
+
+    def _queued_valid(self, conn, owner, scope, payload, *, goal_updates=None):
+        # Only new internal activities carry the complete planning input proof.
+        # Literal P5 message receipts keep their separate, unchanged semantics.
+        try:
+            value = json.loads(payload) if isinstance(payload, str) else payload
+            if not isinstance(value, dict) or planning_sources.KEY not in value:
+                return False
+        except (ValueError, TypeError):
+            return False
+        return queued_reads.validate(
+            conn, owner, scope, value, self.settings, goal_updates=goal_updates
+        )
+
     async def _guarded(self, operation, *args, **kwargs):
-        return await operation(*args, **kwargs, guard=self._transaction_guard())
+        guard = self._transaction_guard()
+        target = getattr(operation, "__self__", None)
+        name = getattr(operation, "__name__", None)
+        child_parent = None
+        if (
+            target is self.goals
+            and name == "create"
+            and args[2].parent_id in self._execution_child_domains
+        ):
+            owner, scope, draft, event_id = args
+            child_parent = draft.parent_id
+            expected = set(self._execution_child_domains[child_parent])
+            first = True
+            strict = guard
+
+            def guard(conn):
+                nonlocal first
+                if first:
+                    first = False
+                    return strict(conn)
+                rows = conn.execute(
+                    "SELECT * FROM goals WHERE parent_id=? AND owner=? AND scope=? LIMIT 129",
+                    (child_parent, owner, scope),
+                ).fetchall()
+                actual = {row["id"] for row in rows}
+                new_ids = actual - expected
+                if not expected <= actual or len(new_ids) != 1:
+                    return False
+                row = next(row for row in rows if row["id"] in new_ids)
+                state = GoalService._state(row)
+                if (
+                    state.source_event != event_id
+                    or state.status != "pending"
+                    or state.progress != 0
+                    or any(
+                        getattr(state, field) != getattr(draft, field)
+                        for field in GoalDraft.model_fields
+                    )
+                    or not GoalService._visible(conn, row)
+                ):
+                    return False
+                domains = {**self._execution_child_domains, child_parent: actual}
+                return self._transaction_guard(child_domains=domains)(conn)
+
+        result = await operation(*args, **kwargs, guard=guard)
+        if (
+            result
+            and target is self.persona
+            and name == "change"
+            and self._execution_persona is not None
+        ):
+            from .persona import EvolvingPersona, ShortTermPersona
+
+            layer, field, values = args[:3]
+            model = {"evolving": EvolvingPersona, "short_term": ShortTermPersona}[layer]
+            normalized = getattr(model.model_validate({field: values}), field)
+            self._execution_persona[layer][field] = list(normalized)
+        if child_parent and result:
+            self._execution_child_domains[child_parent].add(result.id)
+        return result
 
     async def _permitted(self):
         if (
@@ -334,10 +433,16 @@ class ActivityEngine:
             chars=self.settings.context_max_chars,
         )
         persona = await self.persona.project(owner, scope)
-        emotion = await self.social.emotion(now=self.now(), owner=owner, scope=scope)
-        relation = await self.social.relationship(owner, scope)
+        if self.settings.affect_enabled:
+            emotion = await self.social.emotion(now=self.now(), owner=owner, scope=scope)
+            relation = await self.social.relationship(owner, scope)
+        else:
+            from .social import _affect, _relationship
+
+            emotion, relation = _affect([], self.now()), _relationship(owner, [], False)
         goals = sorted(
-            await self.goals.list(owner, scope), key=lambda g: (-g.priority, -LEVELS.index(g.level))
+            await self.goals.list(owner, scope, include_closed=True),
+            key=lambda g: (g.status in CLOSED, -g.priority, -LEVELS.index(g.level)),
         )[:12]
         seeds = await self._db(
             lambda conn: [
@@ -425,14 +530,8 @@ class ActivityEngine:
             for mid, binding in recalled.recall_state["memories"].items()
             if mid in {row["id"] for row in recalled.memories}
         }
-        completed = await self._db(
-            lambda conn: [
-                dict(r)
-                for r in conn.execute(
-                    "SELECT kind,finished_at FROM activities WHERE owner=? AND scope=? AND status='completed' ORDER BY finished_at DESC LIMIT 20",
-                    (owner, scope),
-                )
-            ]
+        completed, seen_events, completed_proofs, trigger_proofs = await self._db(
+            lambda conn: planning_sources.extras(conn, owner, scope, seen_events, self.settings)
         )
         now = self.now()
         emotion_data = emotion.model_dump(mode="json")
@@ -448,11 +547,7 @@ class ActivityEngine:
             [g.model_dump(mode="json") for g in goals], ensure_ascii=False
         )
         try:
-            if (
-                auxiliary is None
-                or auxiliary["mode"] != "normal"
-                or ({g.id for g in goals} != {g["id"] for g in auxiliary["goals"]})
-            ):
+            if auxiliary is None or auxiliary["mode"] != "normal":
                 raise MemoryContextChanged
             await self.memory.bind_auxiliary(owner, scope, recalled, auxiliary)
         except MemoryContextChanged:
@@ -464,7 +559,7 @@ class ActivityEngine:
                 "manifest": None,
                 "projection": auxiliary_projection(recalled),
             }
-        return ActivityContext(
+        snapshot = ActivityContext(
             {
                 "persona": persona,
                 "memories": recalled.memories,
@@ -486,10 +581,32 @@ class ActivityEngine:
             },
             recalled,
         )
+        try:
+            recalled.planning_inputs = await self._db(
+                lambda conn: planning_sources.freeze(
+                    conn,
+                    owner,
+                    scope,
+                    snapshot,
+                    recalled,
+                    (completed_proofs, trigger_proofs),
+                    self.settings,
+                )
+            )
+        except ValueError:
+            # Public state may still be inspected, but cannot become model or
+            # queued input without a complete, newly observed source receipt.
+            recalled.planning_inputs = None
+        return snapshot
 
     async def _context_current(self, owner, scope, snapshot):
         recalled = getattr(snapshot, "recalled", None)
-        return recalled is not None and await self.memory.context_valid(owner, scope, recalled)
+        return recalled is not None and await self._db(
+            lambda conn: (
+                self.memory._context_valid(conn, owner, scope, recalled)
+                and planning_sources.context_valid(conn, owner, scope, snapshot, self.settings)
+            )
+        )
 
     async def render(self, owner, scope):
         goals = await self.goals.list(owner, scope)
@@ -657,7 +774,7 @@ class ActivityEngine:
             topic
             and ids
             and (
-                not goals
+                not any(g["status"] not in CLOSED for g in goals)
                 or (
                     len({m["source_event"] for m in snapshot["memories"] if m["id"] in ids}) >= 3
                     and topic not in snapshot["persona"]["evolving"].get("interests", [])
@@ -741,8 +858,8 @@ class ActivityEngine:
         snapshot = await self.context(owner, scope)
         if not set(proposal.evidence_ids) <= set(m["id"] for m in snapshot["memories"]):
             raise ValueError("Activity evidence is not visible")
-        if proposal.goal_id and not await self.goals.get(proposal.goal_id, owner, scope):
-            raise ValueError("Goal outside this activity scope")
+        if proposal.goal_id and proposal.goal_id not in {goal["id"] for goal in snapshot["goals"]}:
+            raise ValueError("Goal was not part of this activity's verified inputs")
         # All materials read by a planner/executor become deletion dependencies,
         # even when a model omitted them from its own citations.
         proposal = ActivityProposal.model_validate(
@@ -789,7 +906,10 @@ class ActivityEngine:
                 evidence=proposal.evidence_ids,
                 settings=self.settings,
             )
-            if not queued_reads.validate(conn, owner, scope, payload, self.settings):
+            payload[planning_sources.KEY] = planning_sources.bind(
+                conn, owner, scope, (snapshot.recalled, read_context), self.settings
+            )
+            if not self._queued_valid(conn, owner, scope, payload):
                 raise MemoryContextChanged
             if (
                 conn.execute("SELECT count(*) FROM activities WHERE status='pending'").fetchone()[0]
@@ -952,6 +1072,12 @@ class ActivityEngine:
         return event_id
 
     async def _execute(self, activity_id):
+        # One engine cannot share RAM execution guards between simultaneous
+        # direct consumers. SQLite still owns the cross-process claim/queue.
+        async with self._execution_lock:
+            return await self._execute_once(activity_id)
+
+    async def _execute_once(self, activity_id):
         now = self.now()
 
         def claim(conn):
@@ -960,9 +1086,7 @@ class ActivityEngine:
             row = conn.execute("SELECT * FROM activities WHERE id=?", (activity_id,)).fetchone()
             if row is None or row["status"] != "pending":
                 return None
-            if not queued_reads.validate(
-                conn, row["owner"], row["scope"], row["payload"], self.settings
-            ):
+            if not self._queued_valid(conn, row["owner"], row["scope"], row["payload"]):
                 conn.execute(
                     "UPDATE activities SET status='cancelled',finished_at=?,result=? WHERE id=?",
                     (
@@ -1000,14 +1124,16 @@ class ActivityEngine:
         owner, scope = row["owner"], row["scope"]
         self._current_activity_id = activity_id
         self._current_activity_event_id = None
-        proposal = ActivityProposal.model_validate(queued_reads.body(row["payload"]))
+        self._execution_persona = None
+        self._execution_child_domains = {}
         try:
+            proposal = ActivityProposal.model_validate(queued_reads.body(row["payload"]))
             event_id = await self._event(owner, scope)
             self._current_activity_event_id = event_id
             async with asyncio.timeout(self.settings.activity_max_runtime_seconds):
                 if not await self._permitted():
                     raise RuntimeError("Stopped")
-                snapshot = await self.context(owner, scope)
+                snapshot = await self._execution_context(row, proposal)
                 if not set(proposal.evidence_ids) <= set(m["id"] for m in snapshot["memories"]):
                     raise ValueError("Source withdrawn")
                 outcome = await self._perform(owner, scope, proposal, event_id, snapshot)
@@ -1020,6 +1146,96 @@ class ActivityEngine:
         except Exception:
             await self._fail(activity_id, "failed")
             return {"status": "failed", "activity_id": activity_id, "reason": "activity_incomplete"}
+        finally:
+            self._current_activity_id = None
+            self._current_activity_event_id = None
+            self._execution_persona = None
+            self._execution_child_domains = {}
+
+    async def _execution_context(self, row, plan):
+        """Consume only original, still-valid inputs, never discover new ones.
+
+        Current time changes naturally. A new unrelated conversation/goal does
+        not replace this task's frozen basis; changed persona values or a new
+        child needed for progress require a newly planned operation instead.
+        """
+        await self._guard_activity()
+        owner, scope = row["owner"], row["scope"]
+        _payload, proof = planning_sources._parse(row["payload"])
+        persona = await self.persona.project(owner, scope)
+        if planning_sources.digest(persona) not in {
+            item.persona_control for item in proof.snapshots
+        }:
+            raise ValueError("Persona control inputs changed after planning")
+        self._execution_persona = deepcopy(persona)
+        goal_ids = list(dict.fromkeys(goal.id for item in proof.snapshots for goal in item.goals))
+        goals = []
+        for identifier in goal_ids:
+            goal = await self.goals.get(identifier, owner, scope)
+            if goal is None:
+                raise ValueError("An original planning goal became unavailable")
+            goals.append(goal.model_dump(mode="json"))
+        if plan.goal_id and plan.goal_id not in goal_ids:
+            raise ValueError("Task target was never part of the original goal inputs")
+
+        def originals(conn):
+            from .memory_recall import RecallView
+
+            view = RecallView(conn, owner, scope, self.settings)
+            values = []
+            for identifier in plan.evidence_ids:
+                if not view.visible(identifier):
+                    raise ValueError("Original activity evidence is unavailable")
+                memory = view.memory(identifier)
+                values.append(
+                    {
+                        key: memory[key]
+                        for key in (
+                            "id",
+                            "kind",
+                            "key",
+                            "content",
+                            "source_event",
+                            "confidence",
+                            "epistemic",
+                            "occurred_at",
+                        )
+                    }
+                )
+            return values
+
+        memories = await self._db(originals)
+        now = self.now()
+        if self.settings.affect_enabled:
+            emotion = (await self.social.emotion(now=now, owner=owner, scope=scope)).model_dump(
+                mode="json"
+            )
+            relationship = (await self.social.relationship(owner, scope)).model_dump(mode="json")
+        else:
+            from .social import _affect, _relationship
+
+            emotion = _affect([], now).model_dump(mode="json")
+            relationship = _relationship(owner, [], False).model_dump(mode="json")
+        await self._guard_activity()
+        return {
+            "persona": persona,
+            "memories": memories,
+            "history": [],
+            "goals": goals,
+            "emotion": emotion,
+            "relationship": relationship,
+            "event_ids": list(
+                dict.fromkeys(
+                    trigger.event_id for item in proof.snapshots for trigger in item.triggers
+                )
+            ),
+            "time": {
+                "utc": now.isoformat(),
+                "local": self.timeline.local_time(now).isoformat(),
+                "timezone": self.settings.timezone,
+            },
+            "activity_history": [],
+        }
 
     async def _fail(self, activity_id, status):
         now = self.now().isoformat()
@@ -1057,7 +1273,7 @@ class ActivityEngine:
             ]
             if not plan.topic or not ids:
                 raise ValueError("An interest needs real topic evidence")
-            visible = await self.persona.project(owner, scope)
+            visible = snapshot["persona"]
             existing = visible["short_term"].get("temporary_interests", [])
             await self._guarded(
                 self.persona.change,
@@ -1112,7 +1328,8 @@ class ActivityEngine:
             await self._db(acknowledge_interest)
             return {"summary": "已依据真实交流形成初步兴趣和长期研究目标。", "goal_id": goal.id}
         if plan.kind in {"advance_goal", "pause_goal", "cancel_goal", "replan_goal"}:
-            goal = await self.goals.get(plan.goal_id, owner, scope) if plan.goal_id else None
+            goal_data = next((g for g in snapshot["goals"] if g["id"] == plan.goal_id), None)
+            goal = GoalState.model_validate_json(json.dumps(goal_data)) if goal_data else None
             if (
                 goal is None
                 or goal.status in ("completed", "failed", "cancelled")
@@ -1170,10 +1387,26 @@ class ActivityEngine:
             index = LEVELS.index(goal.level)
             if index < 3:
                 children = [
-                    g
-                    for g in await self.goals.list(owner, scope, include_closed=True)
-                    if g.parent_id == goal.id
+                    GoalState.model_validate_json(json.dumps(g))
+                    for g in snapshot["goals"]
+                    if g["parent_id"] == goal.id
                 ]
+                # No newly discovered child may influence progress without a
+                # corresponding source receipt. Unknown/over-budget children
+                # are not silently mistaken for an empty domain.
+                expected = {child.id for child in children}
+                self._execution_child_domains[goal.id] = set(expected)
+                actual = await self._db(
+                    lambda conn: {
+                        row["id"]
+                        for row in conn.execute(
+                            "SELECT id FROM goals WHERE parent_id=? AND owner=? AND scope=? LIMIT 129",
+                            (goal.id, owner, scope),
+                        )
+                    }
+                )
+                if len(actual) > 128 or actual != expected:
+                    raise ValueError("Goal child domain changed after planning")
                 if children:
                     progress = sum(g.progress for g in children) / len(children)
                     verified = (
@@ -1325,15 +1558,28 @@ class ActivityEngine:
                 not self._run_guard(conn)
                 or current is None
                 or current["status"] != "running"
-                or not queued_reads.validate(
+                or not self._execution_controls_valid(conn, current)
+                or not self._queued_valid(
                     conn,
                     owner,
                     scope,
                     current["payload"],
-                    self.settings,
                     goal_updates={current["goal_id"]: event_id} if current["goal_id"] else None,
                 )
             ):
+                if (
+                    current is not None
+                    and current["status"] == "running"
+                    and self._owns_runtime(conn)
+                ):
+                    conn.execute(
+                        "UPDATE activities SET status='cancelled',finished_at=?,result=? WHERE id=? AND status='running'",
+                        (
+                            now,
+                            '{"status":"cancelled","reason":"execution_inputs_changed"}',
+                            row["id"],
+                        ),
+                    )
                 return {"status": "cancelled", "activity_id": row["id"]}
             evidence = json.loads(row["evidence"])
             if not GoalService._evidence(conn, evidence, owner, scope):

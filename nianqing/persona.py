@@ -214,47 +214,54 @@ class PersonaService:
             self._change, layer, field, values, evidence_ids, owner, scope, guard
         )
 
+    @staticmethod
+    def project_in_connection(conn, owner: str | None, scope: str | None) -> dict:
+        """Use the same authority inside a caller's atomic read/write guard."""
+        if not conn.in_transaction:
+            raise RuntimeError("Persona projection requires a caller transaction")
+        row = conn.execute("SELECT value FROM persona WHERE id=1").fetchone()
+        if row is None:
+            raise RuntimeError("Persona has not been initialized")
+        state = PersonaState.model_validate_json(row["value"])
+        visible = {"core": state.core.model_dump(), "evolving": {}, "short_term": {}}
+        if owner and scope:
+            changes = conn.execute(
+                "SELECT id,layer,field,evidence FROM persona_history "
+                "WHERE layer IN ('evolving','short_term') ORDER BY rowid DESC"
+            ).fetchall()
+            seen = set()
+            for change in changes:
+                key = (change["layer"], change["field"])
+                if key in seen:
+                    continue
+                seen.add(key)
+                ids = json.loads(change["evidence"])
+                if not isinstance(ids, list) or not ids:
+                    continue
+                placeholders = ",".join("?" for _ in ids)
+                evidence = conn.execute(
+                    f"SELECT owner,scope,epistemic FROM memories WHERE id IN ({placeholders})",
+                    ids,
+                ).fetchall()
+                if len(evidence) == len(ids) and all(
+                    item["owner"] == owner
+                    and item["scope"] in (scope, "@shared")
+                    and item["epistemic"] in ("reported", "observed")
+                    for item in evidence
+                ):
+                    from . import persona_sources
+
+                    if not persona_sources.valid(conn, change, ids, owner, scope):
+                        continue
+                    value = getattr(getattr(state, change["layer"]), change["field"])
+                    visible[change["layer"]][change["field"]] = value
+        return visible
+
     def _project(self, owner: str | None, scope: str | None) -> dict:
         conn = self.store._connect()
         try:
             conn.execute("BEGIN")
-            row = conn.execute("SELECT value FROM persona WHERE id=1").fetchone()
-            if row is None:
-                raise RuntimeError("Persona has not been initialized")
-            state = PersonaState.model_validate_json(row["value"])
-            visible = {"core": state.core.model_dump(), "evolving": {}, "short_term": {}}
-            if owner and scope:
-                changes = conn.execute(
-                    "SELECT id,layer,field,evidence FROM persona_history "
-                    "WHERE layer IN ('evolving','short_term') ORDER BY rowid DESC"
-                ).fetchall()
-                seen = set()
-                for change in changes:
-                    key = (change["layer"], change["field"])
-                    if key in seen:
-                        continue
-                    seen.add(key)
-                    ids = json.loads(change["evidence"])
-                    if not isinstance(ids, list) or not ids:
-                        continue
-                    placeholders = ",".join("?" for _ in ids)
-                    evidence = conn.execute(
-                        f"SELECT owner,scope,epistemic FROM memories WHERE id IN ({placeholders})",
-                        ids,
-                    ).fetchall()
-                    if len(evidence) == len(ids) and all(
-                        item["owner"] == owner
-                        and item["scope"] in (scope, "@shared")
-                        and item["epistemic"] in ("reported", "observed")
-                        for item in evidence
-                    ):
-                        from . import persona_sources
-
-                        if not persona_sources.valid(conn, change, ids, owner, scope):
-                            continue
-                        value = getattr(getattr(state, change["layer"]), change["field"])
-                        visible[change["layer"]][change["field"]] = value
-            return visible
+            return self.project_in_connection(conn, owner, scope)
         finally:
             conn.close()
 

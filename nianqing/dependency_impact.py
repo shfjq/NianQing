@@ -135,7 +135,17 @@ def _capsule(value, owner, scope):
             identifier(entry["source_event"], events)
             for mid in entry["refs"]:
                 identifier(mid, memories)
-        return memories, revisions, events, value.get("consent") is None
+        consent = value.get("consent")
+        if consent is not None:
+            from .consent_sources import refs
+
+            mids, rids, eids, complete = refs(consent)
+            memories.update(mids)
+            revisions.update(rids)
+            events.update(eids)
+            if not complete:
+                return memories, revisions, events, False
+        return memories, revisions, events, True
     except (KeyError, TypeError, ValueError):
         # Retain any accurately parsed refs but never declare full coverage.
         return memories, revisions, events, False
@@ -472,6 +482,12 @@ def apply(conn, impact, *, private, reason):
     """
     if not conn.in_transaction or id(conn) != impact._connection:
         raise ImpactUnavailable("Dependency cleanup requires the planning transaction")
+    if private:
+        from .consent_sources import forget
+
+        # Shared by live deletion and quarantined replay; includes replies
+        # without new memory rows, not just direct source memory IDs.
+        forget(conn, impact.owner, ids=impact.memory_ids, events=impact.event_ids)
     flag = ERASED if private else INVALIDATED
     for event_id in impact.event_ids:
         identity = conn.execute(
@@ -494,6 +510,9 @@ def apply(conn, impact, *, private, reason):
                 if flag not in coverage:
                     coverage.append(flag)
         if private:
+            from .dialogue_origin import forget as forget_origin
+
+            forget_origin(conn, event_id)
             conn.execute(
                 "DELETE FROM dialogue WHERE event_id=? AND owner=?", (event_id, impact.owner)
             )

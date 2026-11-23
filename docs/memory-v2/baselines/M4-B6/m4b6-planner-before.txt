@@ -1,0 +1,51 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+__________ test_mutating_unbound_planner_field_is_not_a_valid_context __________
+
+runtime = <test_activity.Runtime object at 0x7f8e2c937320>
+
+    async def test_mutating_unbound_planner_field_is_not_a_valid_context(runtime):
+        await runtime.seed()
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        assert await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+        snapshot['event_ids'].append('an-unread-event')
+>       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:18: AssertionError
+_______ test_completed_activity_metadata_is_an_exact_planning_dependency _______
+
+runtime = <test_activity.Runtime object at 0x7f8e2c6ed0d0>
+
+    async def test_completed_activity_metadata_is_an_exact_planning_dependency(runtime):
+        event, _ = await runtime.seed()
+        identifier = await runtime.chat.activity.enqueue(
+            OWNER, PRIVATE, ActivityProposal(kind='review', reason='真实完成回顾。'),
+            source_event=event,
+        )
+        assert (await runtime.chat.activity._execute(identifier))['status'] == 'completed'
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        assert snapshot['activity_history']
+        with runtime.chat.store._connect() as conn:
+            conn.execute("UPDATE activities SET kind='reflect' WHERE id=?", (identifier,))
+>       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:32: AssertionError
+_____ test_planner_public_persona_cannot_diverge_from_the_bound_rendering ______
+
+runtime = <test_activity.Runtime object at 0x7f8e2c6ef860>
+
+    async def test_planner_public_persona_cannot_diverge_from_the_bound_rendering(runtime):
+        await runtime.seed()
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        snapshot['persona']['short_term']['focus'] = ['未被读取的额外输入']
+>       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_planning.py::test_mutating_unbound_planner_field_is_not_a_valid_context
+FAILED tests/test_m4b6_planning.py::test_completed_activity_metadata_is_an_exact_planning_dependency
+FAILED tests/test_m4b6_planning.py::test_planner_public_persona_cannot_diverge_from_the_bound_rendering
+3 failed in 1.42s

@@ -1,0 +1,33 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____ test_malformed_business_payload_is_terminal_and_cleans_execution_guard ____
+
+runtime = <test_activity.Runtime object at 0x7f496e254bf0>
+
+    async def test_malformed_business_payload_is_terminal_and_cleans_execution_guard(runtime):
+        _event, _memories, identifier = await queued(runtime)
+        with runtime.chat.store._connect() as conn:
+            row = conn.execute("SELECT payload FROM activities WHERE id=?", (identifier,)).fetchone()
+            payload = json.loads(row["payload"])
+            payload["untrusted_extra"] = True
+            conn.execute(
+                "UPDATE activities SET payload=? WHERE id=?", (json.dumps(payload), identifier)
+            )
+        engine = runtime.chat.activity
+        assert (await engine._execute(identifier))["status"] == "failed"
+        row = runtime.rows("SELECT * FROM activities WHERE id=?", (identifier,))[0]
+        assert row["status"] == "failed" and row["finished_at"]
+        assert engine._current_activity_id is engine._current_activity_event_id is None
+        assert engine._execution_persona is None and engine._execution_child_domains == {}
+        assert (await engine._execute(identifier))["status"] == "deferred"
+        _, _, fresh = await queued(runtime)
+>       assert (await engine._execute(fresh))["status"] == "completed"
+E       AssertionError: assert 'deferred' == 'completed'
+E         
+E         - completed
+E         + deferred
+
+tests/test_m4b6_planning.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_planning.py::test_malformed_business_payload_is_terminal_and_cleans_execution_guard
+1 failed in 1.36s

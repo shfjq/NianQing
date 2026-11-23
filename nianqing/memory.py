@@ -1224,6 +1224,9 @@ class MemoryStore:
                     conn.execute("DELETE FROM dialogue WHERE event_id=?", (row["event_id"],))
             if on_commit is not None:
                 on_commit(conn)
+            from .dialogue_origin import record as record_origin
+
+            record_origin(conn, event_id, owner, scope, prompt, response)
             remember_turn(conn, event_id)
             conn.commit()
             self._privacy_complete(privacy_intents)

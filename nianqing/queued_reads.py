@@ -84,6 +84,9 @@ def body(payload):
     """Strip the server-only envelope before strict business-model parsing."""
     value = json.loads(payload) if isinstance(payload, str) else dict(payload)
     value.pop(KEY, None)
+    from .planning_sources import KEY as PLANNING_KEY
+
+    value.pop(PLANNING_KEY, None)
     return value
 
 
@@ -363,8 +366,11 @@ def _goal_sources(conn, owner, scope, settings, manifest, goal_updates, goal_his
         row = conn.execute("SELECT * FROM social_events WHERE id=?", (entry["id"],)).fetchone()
         if reader.social_row(row) != entry:
             return False
-    if reader.consent() != manifest["consent"]:
-        return False
+    if manifest["consent"] is not None:
+        from .consent_sources import validate as valid_consent
+
+        if not valid_consent(conn, owner, scope, manifest["consent"], settings):
+            return False
     for entry in manifest["goals"]:
         row = conn.execute("SELECT * FROM goals WHERE id=?", (entry["id"],)).fetchone()
         if entry["id"] not in goal_updates:
@@ -414,6 +420,10 @@ def validate(conn, owner, scope, payload, settings=None, *, goal_updates=None):
             or not flags <= RESOLVABLE
             or (flags - {COVERAGE} and not capsule["history"])
         ):
+            return False
+        from .planning_sources import validate as valid_planning
+
+        if not valid_planning(conn, owner, scope, payload, settings, goal_updates=goal_updates):
             return False
         view = RecallView(conn, owner, scope, settings)
         validator = HistoryValidator(view)
@@ -518,6 +528,14 @@ def refs(payload):
                 result["association_ids"].update(a[0] for a in manifest["associations"])
 
         for manifest in capsule["auxiliary"]:
+            if manifest.get("consent") is not None:
+                from .consent_sources import refs as consent_refs
+
+                mids, rids, eids, complete = consent_refs(manifest["consent"])
+                result["memory_ids"].update(mids)
+                result["revision_ids"].update(rids)
+                result["event_ids"].update(eids)
+                result["known"] = result["known"] and complete
             for entry in manifest.get("memories", []):
                 result["memory_ids"].add(entry["memory_id"])
                 result["revision_ids"].add(entry["revision_id"])
@@ -537,6 +555,26 @@ def refs(payload):
             for entry in manifest.get("persona", {}).get("changes", []):
                 result["auxiliary_ids"].add(entry["id"])
                 result["memory_ids"].update(entry.get("refs", []))
+        from .planning_sources import KEY as PLANNING_KEY
+        from .planning_sources import refs as planning_refs
+
+        raw = json.loads(payload) if isinstance(payload, str) else payload
+        if PLANNING_KEY in raw:
+            extra = planning_refs(raw)
+            result["known"] = bool(
+                result["known"]
+                and extra["known"]
+                and (extra["owner"], extra["scope"]) == (result["owner"], result["scope"])
+            )
+            for section in (
+                "memory_ids",
+                "revision_ids",
+                "event_ids",
+                "history_ids",
+                "auxiliary_ids",
+                "association_ids",
+            ):
+                result[section].update(extra[section])
         return result
     except (ValueError, TypeError, KeyError, AttributeError):
         result["known"] = False

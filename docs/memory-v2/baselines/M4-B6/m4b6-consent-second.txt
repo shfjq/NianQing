@@ -1,0 +1,68 @@
+...............F                                                         [100%]
+=================================== FAILURES ===================================
+__ test_private_source_delete_cleans_registered_consent_not_unrelated_history __
+
+repo = <tests.test_memory_versions.Repository object at 0x7f22c0d26a80>
+
+    async def test_private_source_delete_cleans_registered_consent_not_unrelated_history(repo):
+        args, mid = await handshake(repo, remember=True)
+        assert await SocialService(repo.store).consent(**args)
+>       assert await repo.memory.delete(OWNER, PRIVATE, mid)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m4b6_consents.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+nianqing/memory.py:1313: in delete
+    return await asyncio.to_thread(self._delete, owner, scope, memory_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/memory.py:1287: in _delete
+    intent = self._privacy_intent(
+nianqing/memory.py:197: in _privacy_intent
+    apply(conn, impact, private=private, reason=action)
+nianqing/dependency_impact.py:490: in apply
+    forget(conn, impact.owner, ids=impact.memory_ids, events=impact.event_ids)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7f22c0d06b60>, owner = 'qq:versions'
+ids = ('386b6ee57a074230839cd7de61fd6b7b',)
+events = ('character-consent', 'user-consent')
+
+    def forget(conn, owner, ids=(), events=()):
+        """Privacy propagation for known metadata; caller owns the original delete.
+    
+        Unknown old metadata cannot be reconstructed. Remove exact known receipts,
+        deactivate the affected grant and keep only the existing minimal audit.
+        """
+        if not conn.in_transaction:
+            raise RuntimeError("Consent deletion requires the original transaction")
+        rows = conn.execute(
+            "SELECT rowid,event_id,outcome FROM audit WHERE category=? LIMIT 513", (CATEGORY,)
+        ).fetchall()
+        if len(rows) > 512:
+            raise ValueError("Consent privacy audit budget exceeded")
+        wanted_ids, wanted_events = set(ids), set(events)
+        for row in rows:
+            try:
+                proof = Proof.model_validate_json(row["outcome"])
+            except (ValidationError, ValueError):
+                continue  # A corrupt proof never grants access.
+            if proof.actor != owner:
+                continue
+            memories, _revisions, source_events, complete = refs(proof.model_dump(mode="json"))
+            if complete and (
+                memories.intersection(wanted_ids) or source_events.intersection(wanted_events)
+            ):
+>               conn.execute("DELETE FROM audit WHERE rowid=?", (row["rowid"],))
+                                                                 ^^^^^^^^^^^^
+E               IndexError: No item with that key
+
+nianqing/consent_sources.py:300: IndexError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_consents.py::test_private_source_delete_cleans_registered_consent_not_unrelated_history
+1 failed, 15 passed in 2.12s

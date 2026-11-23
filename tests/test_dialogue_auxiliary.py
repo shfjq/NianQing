@@ -152,7 +152,7 @@ async def test_bound_social_source_and_row_changes_are_detected(repository, muta
     assert not valid(repository, manifest)
 
 
-async def test_active_special_consent_keeps_unknown_coverage(repository):
+async def test_active_legacy_consent_cannot_be_promoted_by_the_auxiliary_reader(repository):
     repository.source("consent-user")
     repository.source("consent-character")
     with repository.store._connect() as conn:
@@ -160,8 +160,13 @@ async def test_active_special_consent_keeps_unknown_coverage(repository):
             "INSERT INTO relationship_consents VALUES(?,?,?,?,0,1,NULL)",
             (OWNER, PRIVATE, "consent-user", "consent-character"),
         )
-    with pytest.raises(auxiliary.UnavailableAuxiliary):
-        snapshot(repository)
+    manifest = snapshot(repository)
+    assert manifest["consent"] is None
+    assert (
+        await SocialService(repository.store).relationship(OWNER, PRIVATE)
+    ).relationship_type != "special"
+    assert len(repository.rows("relationship_consents")) == 1
+    assert not [r for r in repository.rows("audit") if r["category"] == "consent_sources_v1"]
 
 
 async def test_social_bound_is_real_not_silent_truncation(repository, monkeypatch):

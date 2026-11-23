@@ -1,0 +1,107 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+________ test_legacy_active_consent_is_not_trusted_current_relationship ________
+
+repo = <tests.test_memory_versions.Repository object at 0x7f88446c7560>
+
+    async def test_legacy_active_consent_is_not_trusted_current_relationship(repo):
+        args, _ = await handshake(repo)
+        with repo.store._connect() as conn:
+            conn.execute(
+                "INSERT INTO relationship_consents VALUES(?,?,?,?,0,1,NULL)",
+                (OWNER, PRIVATE, args["user_event"], args["character_event"]),
+            )
+>       assert (
+            await SocialService(repo.store).relationship(OWNER, PRIVATE)
+        ).relationship_type != "special"
+E       AssertionError: assert 'special' != 'special'
+E        +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type
+
+tests/test_m4b6_consents.py:67: AssertionError
+________ test_changed_dialogue_no_longer_supports_special_relationship _________
+
+repo = <tests.test_memory_versions.Repository object at 0x7f8844c69520>
+
+    async def test_changed_dialogue_no_longer_supports_special_relationship(repo):
+        args, _ = await handshake(repo)
+        social = SocialService(repo.store)
+        assert await social.consent(**args)
+        with repo.store._connect() as conn:
+            conn.execute(
+                "UPDATE dialogue SET response='我并没有同意。' WHERE event_id=?",
+                (args["character_event"],),
+            )
+>       assert (await social.relationship(OWNER, PRIVATE)).relationship_type != "special"
+E       AssertionError: assert 'special' != 'special'
+E        +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type
+
+tests/test_m4b6_consents.py:82: AssertionError
+______ test_revoked_exact_source_no_longer_supports_special_relationship _______
+
+repo = <tests.test_memory_versions.Repository object at 0x7f88446b3aa0>
+
+    async def test_revoked_exact_source_no_longer_supports_special_relationship(repo):
+        args, mid = await handshake(repo, remember=True)
+        social = SocialService(repo.store)
+        assert await social.consent(**args)
+        with repo.store._connect() as conn:
+            conn.execute("UPDATE memory_revisions SET status='retracted' WHERE memory_id=?", (mid,))
+>       assert (await social.relationship(OWNER, PRIVATE)).relationship_type != "special"
+E       AssertionError: assert 'special' != 'special'
+E        +  where 'special' = RelationshipState(actor='qq:versions', first_impression=None, familiarity=0.0, affection=50.0, intimacy=0.0, trust=50....ust_ceiling=100.0, relationship_type='special', important_events=[], history=[], trend='stable', repair_difficulty=1.0).relationship_type
+
+tests/test_m4b6_consents.py:92: AssertionError
+__________ test_mutating_unbound_planner_field_is_not_a_valid_context __________
+
+runtime = <test_activity.Runtime object at 0x7f884467f0e0>
+
+    async def test_mutating_unbound_planner_field_is_not_a_valid_context(runtime):
+        await runtime.seed()
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        assert await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+        snapshot["event_ids"].append("an-unread-event")
+>       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:17: AssertionError
+_______ test_completed_activity_metadata_is_an_exact_planning_dependency _______
+
+runtime = <test_activity.Runtime object at 0x7f884467db80>
+
+    async def test_completed_activity_metadata_is_an_exact_planning_dependency(runtime):
+        event, _ = await runtime.seed()
+        identifier = await runtime.chat.activity.enqueue(
+            OWNER,
+            PRIVATE,
+            ActivityProposal(kind="review", reason="真实完成回顾。"),
+            source_event=event,
+        )
+        assert (await runtime.chat.activity._execute(identifier))["status"] == "completed"
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        assert snapshot["activity_history"]
+        with runtime.chat.store._connect() as conn:
+            conn.execute("UPDATE activities SET kind='reflect' WHERE id=?", (identifier,))
+>       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:33: AssertionError
+_____ test_planner_public_persona_cannot_diverge_from_the_bound_rendering ______
+
+runtime = <test_activity.Runtime object at 0x7f88446674d0>
+
+    async def test_planner_public_persona_cannot_diverge_from_the_bound_rendering(runtime):
+        await runtime.seed()
+        snapshot = await runtime.chat.activity.context(OWNER, PRIVATE)
+        snapshot["persona"]["short_term"]["focus"] = ["未被读取的额外输入"]
+>       assert not await runtime.chat.activity._context_current(OWNER, PRIVATE, snapshot)
+E       assert not True
+
+tests/test_m4b6_planning.py:40: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_consents.py::test_legacy_active_consent_is_not_trusted_current_relationship
+FAILED tests/test_m4b6_consents.py::test_changed_dialogue_no_longer_supports_special_relationship
+FAILED tests/test_m4b6_consents.py::test_revoked_exact_source_no_longer_supports_special_relationship
+FAILED tests/test_m4b6_planning.py::test_mutating_unbound_planner_field_is_not_a_valid_context
+FAILED tests/test_m4b6_planning.py::test_completed_activity_metadata_is_an_exact_planning_dependency
+FAILED tests/test_m4b6_planning.py::test_planner_public_persona_cannot_diverge_from_the_bound_rendering
+6 failed in 2.02s

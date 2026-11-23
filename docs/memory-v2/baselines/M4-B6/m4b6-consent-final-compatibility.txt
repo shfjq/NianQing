@@ -1,0 +1,73 @@
+.....................F.................................................. [ 35%]
+........................................................................ [ 71%]
+..........................................................               [100%]
+=================================== FAILURES ===================================
+____ test_real_auxiliary_none_does_not_retroactively_create_a_consent_cycle ____
+
+repo = <tests.test_memory_versions.Repository object at 0x7f38a055dd30>
+
+    async def test_real_auxiliary_none_does_not_retroactively_create_a_consent_cycle(repo):
+        from nianqing import consent_sources
+        from nianqing.config import Settings
+        from nianqing.history_validation import HistoryValidator
+        from nianqing.memory_recall import RecallView
+        from nianqing.persona import PersonaService
+    
+        persona, social = PersonaService(repo.store), SocialService(repo.store)
+        await persona.ensure(Settings())
+    
+        async def rendered(event, prompt, response):
+            repo.source(event)
+            context = await repo.memory.prepare(OWNER, PRIVATE, prompt, turns=0)
+            snapshot = await repo.memory.auxiliary_snapshot(OWNER, PRIVATE)
+            context.persona_prompt = await persona.render(owner=OWNER, scope=PRIVATE)
+            context.social_prompt = await social.render(OWNER, PRIVATE)
+            await repo.memory.bind_auxiliary(OWNER, PRIVATE, context, snapshot)
+            await repo.memory.capture_reads(OWNER, PRIVATE, context)
+            assert await repo.memory.commit_turn(
+                OWNER, PRIVATE, event, prompt, response, [], context.epoch, turns=6, context=context
+            )
+            return snapshot
+    
+>       assert (await rendered("user", AGREE, "收到明确选择。"))["consent"] is None
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m4b6_consents.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m4b6_consents.py:349: in rendered
+    snapshot = await repo.memory.auxiliary_snapshot(OWNER, PRIVATE)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+nianqing/memory.py:1011: in auxiliary_snapshot
+    return await asyncio.to_thread(self._auxiliary_snapshot, owner, scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <nianqing.memory.MemoryStore object at 0x7f38a055fe90>
+owner = 'qq:versions', scope = 'private:versions'
+
+    def _auxiliary_snapshot(self, owner, scope):
+        from .dialogue_auxiliary import InvalidAuxiliary, UnavailableAuxiliary, snapshot
+    
+        conn = self.store._connect()
+        try:
+            conn.execute("BEGIN")
+            try:
+                return snapshot(conn, owner, scope, self.settings)
+            except (InvalidAuxiliary, UnavailableAuxiliary):
+                # Do not reintroduce a filtered source through derived prompts.
+                try:
+                    return snapshot(conn, owner, scope, self.settings, static_only=True)
+                except (InvalidAuxiliary, UnavailableAuxiliary):
+>                   raise MemoryContextChanged from None
+E                   nianqing.memory.MemoryContextChanged
+
+nianqing/memory.py:1006: MemoryContextChanged
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_consents.py::test_real_auxiliary_none_does_not_retroactively_create_a_consent_cycle
+1 failed, 201 passed in 16.72s

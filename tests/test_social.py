@@ -54,9 +54,32 @@ class Ledger:
                 "UPDATE events SET created_at=?,status=? WHERE id=?",
                 (self.now.isoformat(), status, event_id),
             )
-            conn.execute(
-                "INSERT INTO dialogue VALUES(?,?,?,?,?,?)",
-                (event_id, actor, scope, prompt, response, self.now.isoformat()),
+            if status != "generated":
+                conn.execute(
+                    "INSERT INTO dialogue VALUES(?,?,?,?,?,?)",
+                    (event_id, actor, scope, prompt, response, self.now.isoformat()),
+                )
+        if status == "generated":
+            # Real new reply writer + observed D2 reads, not retroactive
+            # certificates for unknown historical rows.
+            memory = MemoryStore(self.store)
+            context = memory._prepare(actor, scope, prompt, 0, 0, 8000)
+            from nianqing.dialogue_reads import freeze
+
+            with self.store._connect() as conn:
+                conn.execute("BEGIN")
+                context.read_receipt = freeze(conn, actor, scope, context)
+            assert memory._commit_turn(
+                actor,
+                scope,
+                event_id,
+                prompt,
+                response,
+                [],
+                context.epoch,
+                10000,
+                8_000_000,
+                context=context,
             )
         return event_id
 
@@ -372,6 +395,7 @@ async def test_new_mutual_consent_invalidates_old_generation_once(ledger):
     memory = MemoryStore(ledger.store)
     pending = ledger.source(prompt="ordinary ongoing conversation")
     stale = await memory.prepare(ACTOR, "private:1001", "continue")
+    original_dialogue = ledger.rows("dialogue")
     assert await ledger.social.consent(**arguments, authorized=True)
     assert not await memory.commit_turn(
         ACTOR, "private:1001", pending, "continue", "old relationship state", [], stale.epoch
@@ -379,23 +403,21 @@ async def test_new_mutual_consent_invalidates_old_generation_once(ledger):
     epoch = ledger.rows("memory_epochs")[0]["revision"]
     assert await ledger.social.consent(**arguments, authorized=True)
     assert ledger.rows("memory_epochs")[0]["revision"] == epoch
-    assert {row["event_id"] for row in ledger.rows("dialogue")} == {
-        arguments["user_event"],
-        arguments["character_event"],
-    }
+    assert ledger.rows("dialogue") == original_dialogue
 
 
-async def test_ending_invalidates_pending_special_reply_and_clears_old_context(ledger):
+async def test_ending_invalidates_pending_special_reply_and_preserves_legal_history(ledger):
     assert await ledger.social.consent(**handshake(ledger), authorized=True)
     memory = MemoryStore(ledger.store)
     pending = ledger.source(prompt="a pending conversation")
     stale = await memory.prepare(ACTOR, "private:1001", "continue")
     end_text = "我决定结束我们的特殊亲密关系。"
     ending = ledger.source(prompt=end_text)
+    original_dialogue = ledger.rows("dialogue")
     assert await ledger.social.end_relationship(
         ACTOR, "private:1001", ending, evidence=end_text, authorized=True
     )
-    assert ledger.rows("dialogue") == []
+    assert ledger.rows("dialogue") == original_dialogue
     assert not await memory.commit_turn(
         ACTOR, "private:1001", pending, "continue", "old special reply", [], stale.epoch
     )

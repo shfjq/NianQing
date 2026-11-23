@@ -1,0 +1,25 @@
+........................................................................ [ 32%]
+........................................................................ [ 64%]
+.F...................................................................... [ 97%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+______________ test_active_special_consent_keeps_unknown_coverage ______________
+
+repository = <test_memory_versions.Repository object at 0x7f285440b470>
+
+    async def test_active_special_consent_keeps_unknown_coverage(repository):
+        repository.source("consent-user")
+        repository.source("consent-character")
+        with repository.store._connect() as conn:
+            conn.execute(
+                "INSERT INTO relationship_consents VALUES(?,?,?,?,0,1,NULL)",
+                (OWNER, PRIVATE, "consent-user", "consent-character"),
+            )
+>       with pytest.raises(auxiliary.UnavailableAuxiliary):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE UnavailableAuxiliary
+
+tests/test_dialogue_auxiliary.py:163: Failed
+=========================== short test summary info ============================
+FAILED tests/test_dialogue_auxiliary.py::test_active_special_consent_keeps_unknown_coverage
+1 failed, 221 passed in 32.02s

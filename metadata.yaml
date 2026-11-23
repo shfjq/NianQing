@@ -1,7 +1,7 @@
 name: astrbot_plugin_nianqing
 display_name: 念晴
 desc: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
-version: v0.6.0a38
+version: v0.6.0a39
 author: shfjq
 repo: https://github.com/shfjq/NianQing
 astrbot_version: '>=4.29.4,<4.30.0'
