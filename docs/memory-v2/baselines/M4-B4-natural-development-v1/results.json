@@ -1,0 +1,127 @@
+{
+  "stage": "Natural Chinese development corpus v1",
+  "baseline": "c8bb268e6a90f41652c5257ddc6fdb18a54b1fe1",
+  "business_version": "v0.6.0a39",
+  "schema": 9,
+  "production_changed": false,
+  "counts": {
+    "cases": 12,
+    "evidence": 34,
+    "candidates": 24
+  },
+  "released_splits": [
+    "development"
+  ],
+  "not_created": [
+    "validation",
+    "holdout"
+  ],
+  "source_seal": "1fba8f8d70857c3bfd6a9419cbd9ef0611fbb9fa8b0ed1740710360b61b1cd79",
+  "old_packages_and_interface": "unchanged",
+  "protected_baseline_files": 1027,
+  "python": {
+    "passed": 79,
+    "failed": 0,
+    "skipped": 0,
+    "new": 34,
+    "seconds": 3.6
+  },
+  "browser": {
+    "status": "PASS",
+    "tests": 14,
+    "results": [
+      {
+        "name": "no_defaults_and_technical_fields_collapsed",
+        "status": "PASS"
+      },
+      {
+        "name": "practice_is_not_saved_or_exported",
+        "status": "PASS"
+      },
+      {
+        "name": "missing_fields_prevent_advance_and_export",
+        "status": "PASS"
+      },
+      {
+        "name": "sha256_utf8_and_no_webcrypto_dependency",
+        "status": "PASS"
+      },
+      {
+        "name": "draft_survives_reload_previous_and_placeholder",
+        "status": "PASS"
+      },
+      {
+        "name": "count_constraints_not_answers_are_checked",
+        "status": "PASS"
+      },
+      {
+        "name": "local_backup_download_and_cross_split_rejection",
+        "status": "PASS"
+      },
+      {
+        "name": "form_works_after_network_is_disconnected",
+        "status": "PASS"
+      },
+      {
+        "name": "all_required_rows_can_be_completed_and_exported",
+        "status": "PASS"
+      },
+      {
+        "name": "edits_invalidate_completion_and_export_attestation",
+        "status": "PASS"
+      },
+      {
+        "name": "multi_tab_conflict_never_overwrites_other_progress",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile_layout_and_natural_visible_language",
+        "status": "PASS"
+      },
+      {
+        "name": "new_seal_rejects_old_materials_and_tamper",
+        "status": "PASS"
+      },
+      {
+        "name": "blocked_storage_warns_and_backup_still_works",
+        "status": "PASS"
+      }
+    ],
+    "page_errors": [],
+    "external_requests": [],
+    "runtime": "Linux Chromium 155.0.8059.79",
+    "windows_file_open": "NOT_RUN; managed browser file:// policy blocks it",
+    "human_reviewers": 0,
+    "human_annotations": 0
+  },
+  "actual_export_readback": {
+    "format": "PASS",
+    "candidate_rows": 24,
+    "query_rows": 12,
+    "same_contract_admission": "PASS_TEST_ONLY",
+    "production_admission": "REJECTS_TEST_ONLY",
+    "human_reviewers": 0,
+    "human_annotations": 0
+  },
+  "same_admission_and_scoring_AST": true,
+  "producer_and_release_hashes": "PASS",
+  "full_business_regression": "NOT_RERUN",
+  "quality": "AGENT_AUTHORED_SYNTHETIC_NOT_HUMAN_GOLD",
+  "human_reviewers": 0,
+  "human_annotations": 0,
+  "human_status": "PENDING_HUMAN",
+  "readability_and_difficulty_calibration": "PENDING_USER_TRIAL; no human statistics",
+  "M4-C": "NOT_QUALIFIED",
+  "switches": "fusion/rank/compact/formal recovery OFF, unchanged",
+  "checks": {
+    "ruff": "PASS",
+    "python_formatted": 250,
+    "node_syntax": "PASS"
+  },
+  "limitations": [
+    "Actual Windows/Edge/Firefox offline file-open not run",
+    "No independent human comprehension or difficulty equivalence results",
+    "Only development released; do not pool scores with old corpus",
+    "Author intent accessible to maintainers; not included in reviewer ZIP or score inputs"
+  ]
+}

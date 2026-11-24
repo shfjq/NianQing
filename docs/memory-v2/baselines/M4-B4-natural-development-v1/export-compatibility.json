@@ -1,0 +1,9 @@
+{
+  "format": "PASS",
+  "candidate_rows": 24,
+  "query_rows": 12,
+  "same_contract_admission": "PASS_TEST_ONLY",
+  "production_admission": "REJECTS_TEST_ONLY",
+  "human_reviewers": 0,
+  "human_annotations": 0
+}
