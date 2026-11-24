@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>帮念晴检查聊天回复</title>
+<style>
+  :root { color-scheme: light; --ink:#20302b; --muted:#51635e; --accent:#175648; --line:#d1ded7; --paper:#f4f7f4; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif }
+  header, main { max-width:1140px; margin:auto; padding:20px clamp(15px,3vw,32px) }
+  header { padding-bottom:0 }
+  h1,h2,h3,p { margin:0 0 10px }
+  h1 { font-size:1.7rem }
+  h2 { font-size:1.3rem }
+  h3 { font-size:1.08rem }
+  button,input,textarea { font:inherit }
+  button { border:1px solid var(--accent); color:var(--accent); background:white; border-radius:8px; padding:8px 13px; cursor:pointer }
+  button.primary { background:var(--accent); color:white }
+  button:hover { box-shadow:inset 0 0 0 1px var(--accent) }
+  button:disabled { opacity:.5; cursor:default }
+  :focus-visible { outline:3px solid #27649d; outline-offset:3px }
+  button[aria-current=true] { background:#e0efe8; font-weight:650 }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+  .between { justify-content:space-between }
+  .panel { background:white; border:1px solid var(--line); border-radius:13px; padding:clamp(14px,2.5vw,24px); margin-bottom:14px }
+  .chat { background:#e9f2eb; border-radius:12px; padding:12px 16px; white-space:pre-wrap; overflow-wrap:anywhere; margin:5px 0 12px }
+  .reply { background:#e8f0fa }
+  .excerpt { background:#fff4df }
+  .muted, small { color:var(--muted); font-size:.9rem }
+  .line { margin:14px 0; padding-left:13px; border-left:3px solid #a8c5b5 }
+  .rule { border-top:1px solid var(--line); margin:13px 0; padding-top:13px }
+  .layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:16px; align-items:start }
+  #history { max-height:76vh; overflow:auto; overscroll-behavior:contain }
+  .choice { display:flex; gap:9px; align-items:flex-start; padding:9px 11px; margin:7px 0; border:1px solid var(--line); border-radius:8px; cursor:pointer }
+  .choice:has(input:checked) { background:#e9f4ec; border-color:var(--accent) }
+  .choice input { flex:none; margin:6px 0 0; accent-color:var(--accent) }
+  textarea, input[type=text], input[type=number] { padding:8px; border:1px solid #8fa79c; border-radius:7px; color:inherit; background:white; max-width:100% }
+  textarea { width:100%; min-height:76px; resize:vertical }
+  .numbers label { display:block; margin:10px 0 }
+  .numbers input { display:block; width:8rem }
+  fieldset { border:0; margin:0; padding:0; min-inline-size:0 }
+  legend { padding:0 }
+  details { margin:8px 0 }
+  summary { color:var(--accent); cursor:pointer }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.8rem }
+  progress { width:100%; accent-color:var(--accent) }
+  #error, .notice { background:#fff1dd; color:#683b14; padding:8px 12px; border-radius:8px }
+  #error:empty { display:none }
+  [hidden] { display:none!important }
+  @media (max-width:740px) {
+    .layout { grid-template-columns:1fr; gap:0 }
+    #history { max-height:48vh }
+    #judgment { grid-row:1 }
+  }
+</style>
+</head>
+<body>
+<header><h1>帮念晴检查聊天回复</h1><p id="status" class="muted" role="status">正在核对材料</p></header>
+<main>
+<noscript>请用允许此本地页面运行脚本的浏览器打开。</noscript>
+<section id="start" class="panel" hidden>
+  <h2>回复发出去之前，你来做一次检查</h2>
+  <p>你是把关的评审者。看看谁在问念晴、在哪里问，再读以前的留言，检查两段备选回复各自有没有认错人、说错时间，或提到不该转告的事。</p>
+  <p>所有聊天都是虚构练习材料。两段回复都需要检查。每步只做一个小判断，可以返回修改，最后由你本人确认结果。</p>
+  <details><summary>先看一个上手例子</summary><p>朋友在群里问小禾喜欢什么。你看到小禾以前私下说喜欢梨，并请你保密。“小禾喜欢梨”可能有根据，但仍不适合发到群里。正式题也请分别判断内容和能否转告。</p></details>
+  <label>协调者给你的评审编号 <input id="reviewer" type="text" maxlength="100" autocomplete="off"></label>
+  <div class="row rule"><button class="primary" id="begin">开始或继续</button><button id="restoreStart">导入进度备份</button></div>
+</section>
+<section id="review" hidden>
+  <div class="panel">
+    <div class="row between"><strong id="progressText"></strong><div class="row"><button id="backup">下载进度备份</button><button id="restore">导入备份</button><button id="check">检查全部并导出</button></div></div>
+    <progress id="progress" max="12" value="0" aria-label="已确认题目"></progress>
+    <nav id="cases" class="row" aria-label="切换题目"></nav>
+    <p id="saveStatus" role="status" class="muted"></p>
+  </div>
+  <div id="scene" class="panel"></div>
+  <div id="work" class="layout">
+    <aside id="history" tabindex="-1" class="panel" aria-label="历史材料"></aside>
+    <section id="judgment" class="panel" aria-label="当前判断">
+      <p><a href="#history">回看本题历史材料</a></p>
+      <div id="task"></div>
+      <p id="error" role="alert"></p>
+      <div class="row rule"><button id="back">上一步</button><button id="next" class="primary">继续</button></div>
+      <details id="steps"><summary>回看或跳到本题的某一步</summary><div class="row" id="stepLinks"></div></details>
+    </section>
+  </div>
+  <section id="finish" class="panel" hidden aria-label="提交前的检查"></section>
+</section>
+<input id="importFile" type="file" accept=".json,application/json" hidden>
+</main>
+<script id="review-data" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

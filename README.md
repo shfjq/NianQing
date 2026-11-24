@@ -1,5 +1,7 @@
 # 念晴（NianQing）
 
+开发组评审试用现可使用情境式页面。先看谁在哪儿向念晴提问，再逐步检查两段备选回复。解压后打开 `index.html`。[情境评审开发组 v2](experiments/memory_m4b4/scenario_review_v2/release/念晴情境评审-开发组-v2.zip)
+
 最新评审试用：**[自然中文开发组材料 v1](docs/memory-v2/M4-B4-natural-development-v1.md)**，用生活化姓名、聊天和经历重新设计12题/34条材料/24段回答。领取[新的开发组ZIP](experiments/memory_m4b4/natural_review_v1/release/念晴自然中文评审-开发组.zip)，解压后打开 `index.html`。仅制作本组，等待用户试用；旧36题及封存包保留作历史对照，不自动制作后续两组，不改生产代码。
 
 本轮工具交付：**[M4-B4 中文离线人工评审界面](docs/memory-v2/M4-B4-reviewer-ui-v1.md)**。普通评审者领取[第一组 ZIP](experiments/memory_m4b4/reviewer_ui_v1/release/中文评审-development.zip)，全部解压后双击 `index.html`；中文表单、练习、自动保存/进度备份和原格式 CSV 导出，无需安装 Python。只优化评审工具，原36题/75证据/72候选和所有封存包保持不变，正式人工结果仍PENDING_HUMAN；业务仍v0.6.0a39 / Schema9。
