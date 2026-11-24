@@ -1,0 +1,20 @@
+PASS no_defaults_and_technical_fields_collapsed
+PASS practice_is_not_saved_or_exported
+PASS missing_fields_prevent_advance_and_export
+PASS sha256_utf8_and_no_webcrypto_dependency
+PASS draft_survives_reload_previous_and_placeholder
+PASS count_constraints_not_answers_are_checked
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert((await p.locator('#globalMessage').innerText()).includes('无法导入'))
+
+    at /workspace/NianQing/experiments/memory_m4b4/reviewer_ui_v1/browser_test.cjs:34:522
+    at async check (/workspace/NianQing/experiments/memory_m4b4/reviewer_ui_v1/browser_test.cjs:13:30)
+    at async /workspace/NianQing/experiments/memory_m4b4/reviewer_ui_v1/browser_test.cjs:34:2 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

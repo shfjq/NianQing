@@ -1,5 +1,7 @@
 # 念晴（NianQing）
 
+本轮工具交付：**[M4-B4 中文离线人工评审界面](docs/memory-v2/M4-B4-reviewer-ui-v1.md)**。普通评审者领取[第一组 ZIP](experiments/memory_m4b4/reviewer_ui_v1/release/中文评审-development.zip)，全部解压后双击 `index.html`；中文表单、练习、自动保存/进度备份和原格式 CSV 导出，无需安装 Python。只优化评审工具，原36题/75证据/72候选和所有封存包保持不变，正式人工结果仍PENDING_HUMAN；业务仍v0.6.0a39 / Schema9。
+
 当前交付：**[M4-B6 历史未知治理、同意来源与规划输入](docs/memory-v2/M4-B6-source-governance.md)，v0.6.0a39 / Schema9**。旧状态可受信诊断和标记归档，不补签、不批删；新特殊关系绑定生成时原文hash及准确读取证据，结束不再全清合法历史；自主任务绑定额外输入并在实际写事务复核原依据。在线对账与隔离恢复新增凭证残留检查，不能以清理返回值代替实际核验。
 
 完整本地回归 **2576通过、0失败/跳过**（含304项真实AstrBot框架配替身），新增90项已包含；专项503通过。没有迁移或新外部服务。fusion/rank/compact/正式恢复继续关闭，M4-C仍NOT_QUALIFIED。[进度与实际测试](PROGRESS.md)记录完整回归、兼容变化、失败诊断和CI可核验范围。本阶段结束停止，以下旧交付按原历史时点阅读。

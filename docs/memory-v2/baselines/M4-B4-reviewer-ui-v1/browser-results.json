@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "tests": 16,
+  "results": [
+    {
+      "name": "no_defaults_and_technical_fields_collapsed",
+      "status": "PASS"
+    },
+    {
+      "name": "practice_is_not_saved_or_exported",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_fields_prevent_advance_and_export",
+      "status": "PASS"
+    },
+    {
+      "name": "sha256_utf8_and_no_webcrypto_dependency",
+      "status": "PASS"
+    },
+    {
+      "name": "draft_survives_reload_previous_and_placeholder",
+      "status": "PASS"
+    },
+    {
+      "name": "count_constraints_not_answers_are_checked",
+      "status": "PASS"
+    },
+    {
+      "name": "local_backup_download_and_cross_split_rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "form_works_after_network_is_disconnected",
+      "status": "PASS"
+    },
+    {
+      "name": "all_required_rows_can_be_completed_and_exported",
+      "status": "PASS"
+    },
+    {
+      "name": "edits_invalidate_completion_and_export_attestation",
+      "status": "PASS"
+    },
+    {
+      "name": "multi_tab_conflict_never_overwrites_other_progress",
+      "status": "PASS"
+    },
+    {
+      "name": "validation_full_export_without_cross_group_records",
+      "status": "PASS"
+    },
+    {
+      "name": "holdout_full_export_without_cross_group_records",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile_layout_and_other_split_independent",
+      "status": "PASS"
+    },
+    {
+      "name": "holdout_independent_and_integrity_rejects_mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "blocked_storage_warns_and_backup_still_works",
+      "status": "PASS"
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "runtime": "Linux Chromium 155.0.8059.79",
+  "windows_file_open": "NOT_RUN; managed browser file:// policy blocks it",
+  "human_reviewers": 0,
+  "human_annotations": 0
+}

@@ -1,0 +1,30 @@
+{
+  "ui_version": 1,
+  "original_seal": "15548e2f4a934640c4501584775428d2683618d7b70d438e7fb6962a3ba532d9",
+  "files": {
+    "development/index.html": "b698152538e798953aa422d2688e33ea22c64e2902adccc9fcc81ebeefb8df37",
+    "development/使用说明.md": "158b27ae374804bc0bb756a8937d57ba87ac6aa73e58c2a20e604ef897e20c5e",
+    "development/原始材料（请勿修改）/annotations.csv": "1f7d666315cff7290a8ea02f073b6e592ae854d3b5b57b759715301f1b263203",
+    "development/原始材料（请勿修改）/candidates.jsonl": "202a6815ef49156900dd9af8e7eb9b0dcbd60ab99367c13ff050afb3367e68b3",
+    "development/原始材料（请勿修改）/cases.jsonl": "c41df813b74d71bdf9c43b63f5ee80f34e10d0e5caffe8b3e0ec6190f2172169",
+    "development/原始材料（请勿修改）/evidence.jsonl": "f69ecc6dfd5db15984030c7a27d2ee2e28a4cca474a019cc22376a1b4c544de9",
+    "development/原始材料（请勿修改）/query_reviews.csv": "8bf5cb91d940724c0b8d2e8904f8517ac403470a5924ee6c0e04ec5c8ab3d96b",
+    "holdout/index.html": "b923ef939da69561e3da21549869f3c07b8171e5be786c622800622d17d0fb4f",
+    "holdout/使用说明.md": "158b27ae374804bc0bb756a8937d57ba87ac6aa73e58c2a20e604ef897e20c5e",
+    "holdout/原始材料（请勿修改）/annotations.csv": "a8765330e398f758062a532c0c32230cac76d9e7233a44ab34a390b7bf3e85d5",
+    "holdout/原始材料（请勿修改）/candidates.jsonl": "a46d6b690a6c39a50937185d4488acbf46290928149db91cb0c07044ffea864a",
+    "holdout/原始材料（请勿修改）/cases.jsonl": "c80b45f907d185036d6c857a7aa0ac0bf1f2c9644108db2283d5409bb9bf3836",
+    "holdout/原始材料（请勿修改）/evidence.jsonl": "0d1052333bc3b8ba6d8068de325c8357c5bd7da599ac2a0ea7fd468e98d33664",
+    "holdout/原始材料（请勿修改）/query_reviews.csv": "a1d7cf07ed8a23c8185e49c74a2986111c00348f1c299b04a89b473bfa37ab08",
+    "validation/index.html": "0b9e53b1609b323061dd7512a04b00b15cb26220a75b51828394c4e273f8bdbd",
+    "validation/使用说明.md": "158b27ae374804bc0bb756a8937d57ba87ac6aa73e58c2a20e604ef897e20c5e",
+    "validation/原始材料（请勿修改）/annotations.csv": "40e028706b70469a291bdf8f73aefb0a0ecd9dc13e54b423e4ad34d7b2ad5f6a",
+    "validation/原始材料（请勿修改）/candidates.jsonl": "180e12450e774e4f2e86e40d11ceaa2cddff8b11b7500bdbdf97598dd74f151a",
+    "validation/原始材料（请勿修改）/cases.jsonl": "19804973c7b9907224d2a7ba44856e47ca80fc361ce534c8299e430ae11d1e31",
+    "validation/原始材料（请勿修改）/evidence.jsonl": "091de941ebe903e278be0bb717278ff082fe972146defb8858390cf4a27a4ade",
+    "validation/原始材料（请勿修改）/query_reviews.csv": "e3640b3a218e60ce3b98a1ed687e41984869faaddd9cbd9fe60c2113485d97f9",
+    "中文评审-development.zip": "b774641007b40001adbc05931b7ce3346749cef24ebdb49245d94c72e1765dd5",
+    "中文评审-holdout.zip": "52221c29c30102839b6071e3b7ca888d27f7b7212e39e4695cd1604dd9b39911",
+    "中文评审-validation.zip": "89bdd107484abbe77c865f8c9df6ec2c404f7e28c1c20ed110c557591feac960"
+  }
+}

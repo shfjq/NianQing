@@ -1,0 +1,151 @@
+{
+  "stage": "M4-B4 reviewer UI independent v1",
+  "baseline": "9ba25116ef4e603322872c570d1a0a1037b837dd",
+  "business_version": "v0.6.0a39",
+  "schema": 9,
+  "business_code_changed": false,
+  "schema_changed": false,
+  "full_business_regression": "NOT_RERUN; isolated review tool only",
+  "python": {
+    "passed": 45,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 3.107,
+    "new_tests": 9
+  },
+  "browser": {
+    "status": "PASS",
+    "tests": 16,
+    "results": [
+      {
+        "name": "no_defaults_and_technical_fields_collapsed",
+        "status": "PASS"
+      },
+      {
+        "name": "practice_is_not_saved_or_exported",
+        "status": "PASS"
+      },
+      {
+        "name": "missing_fields_prevent_advance_and_export",
+        "status": "PASS"
+      },
+      {
+        "name": "sha256_utf8_and_no_webcrypto_dependency",
+        "status": "PASS"
+      },
+      {
+        "name": "draft_survives_reload_previous_and_placeholder",
+        "status": "PASS"
+      },
+      {
+        "name": "count_constraints_not_answers_are_checked",
+        "status": "PASS"
+      },
+      {
+        "name": "local_backup_download_and_cross_split_rejection",
+        "status": "PASS"
+      },
+      {
+        "name": "form_works_after_network_is_disconnected",
+        "status": "PASS"
+      },
+      {
+        "name": "all_required_rows_can_be_completed_and_exported",
+        "status": "PASS"
+      },
+      {
+        "name": "edits_invalidate_completion_and_export_attestation",
+        "status": "PASS"
+      },
+      {
+        "name": "multi_tab_conflict_never_overwrites_other_progress",
+        "status": "PASS"
+      },
+      {
+        "name": "validation_full_export_without_cross_group_records",
+        "status": "PASS"
+      },
+      {
+        "name": "holdout_full_export_without_cross_group_records",
+        "status": "PASS"
+      },
+      {
+        "name": "mobile_layout_and_other_split_independent",
+        "status": "PASS"
+      },
+      {
+        "name": "holdout_independent_and_integrity_rejects_mutation",
+        "status": "PASS"
+      },
+      {
+        "name": "blocked_storage_warns_and_backup_still_works",
+        "status": "PASS"
+      }
+    ],
+    "page_errors": [],
+    "external_requests": [],
+    "runtime": "Linux Chromium 155.0.8059.79",
+    "windows_file_open": "NOT_RUN; managed browser file:// policy blocks it",
+    "human_reviewers": 0,
+    "human_annotations": 0
+  },
+  "exports": {
+    "development": {
+      "format": "PASS",
+      "candidate_rows": 24,
+      "query_rows": 12,
+      "original_admission": "PASS_TEST_ONLY",
+      "production_admission": "REJECTS_TEST_ONLY",
+      "human_reviewers": 0,
+      "human_annotations": 0
+    },
+    "validation": {
+      "format": "PASS",
+      "candidate_rows": 24,
+      "query_rows": 12,
+      "original_admission": "PASS_TEST_ONLY",
+      "production_admission": "REJECTS_TEST_ONLY",
+      "human_reviewers": 0,
+      "human_annotations": 0
+    },
+    "holdout": {
+      "format": "PASS",
+      "candidate_rows": 24,
+      "query_rows": 12,
+      "original_admission": "PASS_TEST_ONLY",
+      "production_admission": "REJECTS_TEST_ONLY",
+      "human_reviewers": 0,
+      "human_annotations": 0
+    }
+  },
+  "original_materials": {
+    "cases": 36,
+    "evidence": 75,
+    "candidates": 72,
+    "package_v1_v2": "unchanged",
+    "sealed_archives": "unchanged",
+    "source_seal": "15548e2f4a934640c4501584775428d2683618d7b70d438e7fb6962a3ba532d9"
+  },
+  "protected_baseline_files_verified": 985,
+  "human_reviewers": 0,
+  "human_annotations": 0,
+  "human_status": "PENDING_HUMAN",
+  "M4-C": "NOT_QUALIFIED",
+  "production_switches": "unchanged; fusion/rank/compact/formal restore OFF",
+  "checks": {
+    "ruff": "PASS",
+    "format_python_files": 244,
+    "node_syntax": "PASS"
+  },
+  "known_limits": [
+    "Windows/Edge/Firefox actual offline file-open not run",
+    "managed Chromium file:// blocked; loopback HTTP and disconnected interaction tested",
+    "browser storage is best-effort; backup required",
+    "page cannot prove identity or sign submissions; original external ceremony required"
+  ],
+  "development_failure": {
+    "test_import_race": "fixed test waits for async file read/finally; safety semantics unchanged",
+    "file_navigation": "net::ERR_BLOCKED_BY_ADMINISTRATOR; browser policy not modified"
+  },
+  "release_manifest_sha256": "16c49a18f3b26f940998446f17171f7e76ac1dd8175967eec1435a97615e67da"
+}
