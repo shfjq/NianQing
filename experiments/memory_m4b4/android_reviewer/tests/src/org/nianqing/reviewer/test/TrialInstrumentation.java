@@ -16,6 +16,36 @@ import org.json.JSONObject;
 
 public final class TrialInstrumentation extends Instrumentation {
     private String mode;
+    private volatile String mainResponse = "no main request observed";
+    private volatile String renderer = "no renderer failure observed";
+
+    @Override public void callActivityOnCreate(Activity activity, Bundle state) {
+        super.callActivityOnCreate(activity, state);
+        if (!"org.nianqing.reviewer.ReviewActivity".equals(activity.getClass().getName())) return;
+        WebView page = find(activity.getWindow().getDecorView());
+        if (page == null) return;
+        android.webkit.WebViewClient actual = page.getWebViewClient();
+        page.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView v, android.webkit.WebResourceRequest req) {
+                return actual.shouldOverrideUrlLoading(v, req);
+            }
+            @Override public android.webkit.WebResourceResponse shouldInterceptRequest(
+                    WebView v, android.webkit.WebResourceRequest req) {
+                android.webkit.WebResourceResponse res = actual.shouldInterceptRequest(v,req);
+                if (req.isForMainFrame()) {
+                    mainResponse = req.getUrl() + " " + res.getStatusCode() + " " + res.getMimeType();
+                    android.util.Log.i("OfflineReviewTest", mainResponse);
+                }
+                return res;
+            }
+            @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail detail) {
+                renderer = "renderer gone, didCrash=" + detail.didCrash();
+                android.util.Log.i("OfflineReviewTest", renderer);
+                return actual.onRenderProcessGone(v,detail);
+            }
+        });
+    }
+
     private WebView web;
     private static final String A="TEST_ONLY_UI", B="TEST_ONLY_OTHER";
     @Override public void onCreate(Bundle args){super.onCreate(args);mode=args.getString("mode","partial");start();}
@@ -32,7 +62,7 @@ public final class TrialInstrumentation extends Instrumentation {
         ArrayBlockingQueue<String> box=new ArrayBlockingQueue<>(1);
         runOnMainSync(()->web.evaluateJavascript("(()=>{try{return {v:("+expression+")}}catch(e){return {error:String(e)}}})()",box::offer));
         String value=box.poll(120,TimeUnit.SECONDS);
-        if(value==null)throw new AssertionError("WebView timeout");
+        if(value==null)throw new AssertionError("WebView timeout: " + mainResponse + ", " + renderer);
         JSONObject result=new JSONObject(value);
         if(result.has("error"))throw new AssertionError(result.toString());
         return result.optString("v","");
@@ -164,6 +194,12 @@ public final class TrialInstrumentation extends Instrumentation {
     @Override public void onStart() {
         Bundle report=new Bundle();
         try {
+            if ("routes".equals(mode)) {
+                LocalRouteTest.run(getTargetContext());
+                report.putString("result","PASS routes");
+                finish(Activity.RESULT_OK,report);
+                return;
+            }
             if(mode.startsWith("native")){
                 nativeCheck();report.putString("result","PASS "+mode);finish(Activity.RESULT_OK,report);return;
             }
@@ -177,6 +213,13 @@ public final class TrialInstrumentation extends Instrumentation {
                 if(SystemClock.elapsedRealtime()>deadline) throw new AssertionError("Homepage unavailable: "+js("document.body?.innerText"));
                 SystemClock.sleep(500);
             }
+            check("location.href==='https://appassets.androidplatform.net/review/index.html'");
+            check("document.characterSet==='UTF-8'");
+            if (!"https://appassets.androidplatform.net/review/index.html 200 text/html".equals(mainResponse))
+                throw new AssertionError("Unexpected main document response: " + mainResponse);
+            check("(()=>{const f=JSON.parse(document.querySelector('#review-data').textContent).files;"
+                +"return ['cases.jsonl','evidence.jsonl','candidates.jsonl'].every((k,i)=>"
+                +"f[k].trim().split('\\n').length===[12,34,24][i]);})()");
             if("partial".equals(mode)) {
                 enter(A,"begin"); js("document.querySelector('#task input[value=\"0\"]').click()");click("next");
                 check("document.querySelector('#progressText').textContent.includes('本题 2 /')");

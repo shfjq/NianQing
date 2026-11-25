@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.nianqing.reviewer" android:versionCode="1" android:versionName="1.0.0-test1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.nianqing.reviewer" android:versionCode="2" android:versionName="1.0.0-test2">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
     <application android:enableOnBackInvokedCallback="false" android:icon="@drawable/review_icon" android:label="念晴 · 记忆评审" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
         <activity android:name=".ReviewActivity" android:launchMode="singleTop" android:exported="true" android:windowSoftInputMode="adjustResize">

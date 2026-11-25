@@ -13,7 +13,7 @@ from experiments.memory_m4b4.android_reviewer import compose
 from experiments.memory_m4b4.android_reviewer.verify_result import verify
 
 HERE = compose.HERE
-APK = HERE / "release" / "NianQing-Memory-Reviewer-1.0.0-test1.apk"
+APK = HERE / "release" / "NianQing-Memory-Reviewer-1.0.0-test2.apk"
 
 
 def data(page):
@@ -23,9 +23,12 @@ def data(page):
 
 
 def test_download_is_signed_package_with_frozen_content_and_no_test_payloads():
-    assert (HERE / "release/SHA256SUMS").read_text().strip() == (
-        hashlib.sha256(APK.read_bytes()).hexdigest() + "  " + APK.name
-    )
+    checks = (HERE / "release/SHA256SUMS").read_text().splitlines()
+    assert len(checks) == 2
+    for version in ["test1", "test2"]:
+        name = f"NianQing-Memory-Reviewer-1.0.0-{version}.apk"
+        digest = hashlib.sha256((APK.parent / name).read_bytes()).hexdigest()
+        assert f"{digest}  {name}" in checks
     assert b"APK Sig Block 42" in APK.read_bytes()
     with ZipFile(APK) as z:
         assert z.testzip() is None
@@ -92,3 +95,49 @@ def test_invalid_result_bundle_rejected(tmp_path):
         z.writestr("progress_backup.json", "{}")
     with pytest.raises(ValueError, match="inconsistent"):
         verify(archive)
+
+
+def test_startup_routes_only_through_the_bundled_virtual_origin():
+    java = HERE / "src/org/nianqing/reviewer"
+    activity = (java / "ReviewActivity.java").read_text()
+    assert "web.loadUrl(ReviewAssetClient.PAGE)" in activity
+    assert "new ReviewAssetClient(getAssets())" in activity
+    assert "loadData" not in activity
+    assert "setBlockNetworkLoads(true)" in activity
+    from html.parser import HTMLParser
+
+    class AssetReferences(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.urls = []
+
+        def handle_starttag(self, tag, attrs):
+            self.urls.extend(
+                value for key, value in attrs if key in {"src", "href", "srcset", "action"}
+            )
+
+    parser = AssetReferences()
+    parser.feed(compose.document())
+    assert set(parser.urls) == {"#history"}
+    assert not re.search(
+        r"url\s*\(|@import\b",
+        compose.document().split("<style>", 1)[1].split("</style>", 1)[0],
+        re.I,
+    )
+
+
+def test_same_package_version_increment_and_unmodified_test1():
+    old = HERE / "release/NianQing-Memory-Reviewer-1.0.0-test1.apk"
+    assert (
+        hashlib.sha256(old.read_bytes()).hexdigest()
+        == "cb861d60229611d852fbdefa2790d0a1cec45fd4a87dc14f2f5d5a225b2f52d5"
+    )
+    root = ET.parse(HERE / "AndroidManifest.xml").getroot()
+    android = "{http://schemas.android.com/apk/res/android}"
+    assert root.get(android + "versionCode") == "2"
+    assert root.get(android + "versionName") == "1.0.0-test2"
+    assert root.get("package") == "org.nianqing.reviewer"
+    with ZipFile(old) as first, ZipFile(APK) as second:
+        assert data(first.read("assets/review.html").decode()) == data(
+            second.read("assets/review.html").decode()
+        )

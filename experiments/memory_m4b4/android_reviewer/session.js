@@ -21,7 +21,7 @@ function home() {
   $('review').hidden = true;
   $('start').hidden = false;
   $('reviewer').readOnly = false;
-  $('status').textContent = 'Android 开发测试版 1.0.0-test1 · 自然中文开发组 V2 · 12 题';
+  $('status').textContent = 'Android 开发测试版 1.0.0-test2 · 自然中文开发组 V2 · 12 题';
   for (const id of ['scene','task','history','finish','cases','stepLinks']) $(id).replaceChildren();
   state.reviewer = ''; state.answers = {}; state.reviewed = {};
   blocked = false;

@@ -20,7 +20,7 @@ import java.util.zip.ZipOutputStream;
 /** Private to the independent APK. Never opens a NianQing business database. */
 final class ReviewStore extends SQLiteOpenHelper {
     static final String SEAL = "1fba8f8d70857c3bfd6a9419cbd9ef0611fbb9fa8b0ed1740710360b61b1cd79";
-    static final String VERSION = "1.0.0-test1";
+    static final String VERSION = "1.0.0-test2";
     private final File directory;
 
     ReviewStore(Context context) {

@@ -8,16 +8,18 @@ const out=process.argv[2];
 if (!out || fs.existsSync(out)) throw Error('Supply a new temporary output directory.');
 const root=path.resolve(__dirname,'..');
 async function main(){
- const zip=await JSZip.loadAsync(fs.readFileSync(path.join(root,'release/NianQing-Memory-Reviewer-1.0.0-test1.apk')));
+ const zip=await JSZip.loadAsync(fs.readFileSync(path.join(root,'release/NianQing-Memory-Reviewer-1.0.0-test2.apk')));
  const html=await zip.file('assets/review.html').async('string');
  const old=fs.readFileSync(path.join(root,'../scenario_review_v2/release/index.html'),'utf8');
  const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
  try{
   const page=await browser.newPage({viewport:{width:360,height:740},acceptDownloads:true});
+  const main='https://appassets.androidplatform.net/review/index.html';
+  await page.context().setOffline(true);
   const visited=[];
   await page.route('**/*',route=>{
    visited.push(route.request().url());
-   if(route.request().url()==='https://trial.invalid/review')return route.fulfill({contentType:'text/html',body:html});
+   if(route.request().url()===main)return route.fulfill({contentType:'text/html',body:html});
    if(route.request().url()==='https://trial.invalid/original')return route.fulfill({contentType:'text/html',body:old});
    return route.abort();
   });
@@ -36,7 +38,9 @@ async function main(){
     offerExport:send((id,revision,draft,a,q)=>{window.syntheticExport={draft,a,q};return {};}),
    };
   });
-  await page.goto('https://trial.invalid/review');
+  await page.goto(main);
+  assert.equal(await page.evaluate(()=>location.href),main);
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
   const begin=async(id,button)=>{await page.locator('#reviewer').fill(id);await page.locator('#'+button).click();};
   await begin('TEST_ONLY_UI','begin');
   await page.locator('#task input[value="0"]').check();
@@ -60,6 +64,7 @@ async function main(){
   const result=await page.evaluate(()=>window.syntheticExport);
   fs.mkdirSync(out);
   fs.writeFileSync(path.join(out,'progress_backup.json'),result.draft);
+  assert(visited.every(u=>u===main));
   await page.goto('https://trial.invalid/original');
   await page.locator('#importFile').setInputFiles(path.join(out,'progress_backup.json'));
   await page.locator('#check').click();await page.locator('#attest').check();
@@ -69,7 +74,7 @@ async function main(){
    await (await download).saveAs(path.join(out,name));
    assert.deepEqual(fs.readFileSync(path.join(out,name)),Buffer.from(body));
   }
-  assert(visited.every(u=>u.startsWith('https://trial.invalid/')));
+  assert(visited.every(u=>u===main || u==='https://trial.invalid/original'));
   console.log('PASS: APK document, partial reload, ID separation, completion gate, 12 confirmations, original V2 byte-exact CSV pair.');
  }finally{await browser.close();}
 }

@@ -3,17 +3,13 @@ package org.nianqing.reviewer;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.ViewGroup;
 import android.webkit.*;
 import org.json.JSONObject;
-import java.io.ByteArrayInputStream;
-import java.util.Collections;
 
 /** This WebView has one bundled document, no file chooser, popup handler or network permission. */
 public final class ReviewActivity extends Activity {
-    private static final String PAGE = "https://appassets.androidplatform.net/review/index.html";
     private WebView web;
     private ReviewStore store;
     private volatile boolean active = true;
@@ -48,16 +44,7 @@ public final class ReviewActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_NO_CACHE);
         WebView.setWebContentsDebuggingEnabled(false);
-        web.setWebViewClient(new WebViewClient() {
-            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri u=request.getUrl();
-                return !(request.isForMainFrame() && PAGE.equals(u.buildUpon().fragment(null).build().toString())
-                    && u.getFragment()!=null);
-            }
-            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                return new WebResourceResponse("text/plain","UTF-8",403,"Forbidden",
-                    Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));
-            }
+        web.setWebViewClient(new ReviewAssetClient(getAssets()) {
             @Override public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
                 active=false;
                 detachWeb();
@@ -70,20 +57,7 @@ public final class ReviewActivity extends Activity {
         });
         web.addJavascriptInterface(new Bridge(),"Reviewer");
         setContentView(web);
-        // Initial document comes from the APK. No HTTP request (even to a loopback server).
-        try (java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(
-                getAssets().open("review.html"), java.nio.charset.StandardCharsets.UTF_8))) {
-            StringBuilder html = new StringBuilder();
-            char[] chunk = new char[4096];
-            int length;
-            while ((length = reader.read(chunk)) != -1) html.append(chunk,0,length);
-            web.loadDataWithBaseURL(PAGE,html.toString(),"text/html","UTF-8",PAGE);
-        } catch (java.io.IOException e) {
-            detachWeb();
-            android.widget.TextView error=new android.widget.TextView(this);
-            error.setText("未能读取安装包中的试题，请核对安装包后重开。");
-            setContentView(error);
-        }
+        web.loadUrl(ReviewAssetClient.PAGE);
     }
 
     private static boolean modernEngine(String version) {
