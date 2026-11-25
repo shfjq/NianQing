@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.nianqing.reviewer" android:versionCode="1" android:versionName="1.0.0-test1">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <application android:enableOnBackInvokedCallback="false" android:icon="@drawable/review_icon" android:label="念晴 · 记忆评审" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+        <activity android:name=".ReviewActivity" android:launchMode="singleTop" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".ExportActivity" android:exported="false"/>
+        <provider android:name=".ResultProvider" android:authorities="org.nianqing.reviewer.results" android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>
