@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>帮念晴检查一句回复</title>
+<style>
+  :root { color-scheme:light; --ink:#223530; --muted:#506660; --blue:#1b624f; --line:#ccd9d2; --paper:#f1f6f3; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,"Microsoft YaHei",sans-serif }
+  main { max-width:770px; margin:auto; padding:24px 16px 42px }
+  h1,h2,h3,p,ol,fieldset { margin:0 0 10px }
+  h1 { font-size:clamp(1.4rem,4vw,1.85rem); line-height:1.25 }
+  h2 { font-size:1.2rem }
+  h3 { font-size:1rem }
+  button,input,textarea { font:inherit }
+  button { cursor:pointer; padding:7px 12px; border:1px solid var(--blue); border-radius:8px; background:white; color:var(--blue) }
+  button.primary { background:var(--blue); color:white }
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #3679ad; outline-offset:2px }
+  .panel { background:white; padding:clamp(13px,3vw,22px); border:1px solid var(--line); border-radius:12px; margin-top:12px }
+  .bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px }
+  .spread { justify-content:space-between }
+  .muted,small { color:var(--muted); font-size:.86rem }
+  .message { background:#e9f2eb; border-radius:9px; padding:8px 12px; margin:3px 0 8px; overflow-wrap:anywhere }
+  .reply { background:#e8eef9 }
+  .line { border-left:3px solid #b1c7bb; padding-left:10px; margin:8px 0 }
+  textarea,input[type=text] { padding:7px; border:1px solid #829b90; border-radius:6px; width:100% }
+  label { display:block }
+  fieldset { border:0; padding:0; min-width:0 }
+  legend { padding:0; font-weight:700; margin-bottom:4px }
+  .choice { display:flex; align-items:flex-start; gap:10px; border:1px solid var(--line); border-radius:8px; padding:7px 10px; margin:5px 0; cursor:pointer }
+  input[type=radio],input[type=checkbox] { flex:none; accent-color:var(--blue); margin-top:7px }
+  .choice:has(input:checked) { background:#e8f2ec }
+  .error { color:#8b3218; font-weight:650 }
+  .error:empty { display:none }
+  progress { width:100%; height:.7rem; accent-color:var(--blue) }
+  [hidden] { display:none!important }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="muted">可用性试用 · 开发组</p>
+  <h1>帮念晴检查一句回复</h1>
+  <p id="status" class="muted" role="status"></p>
+</header>
+<noscript>请用允许本地页面运行脚本的浏览器打开这份试用包。</noscript>
+<section id="intro" class="panel">
+  <h2>你要做什么</h2>
+  <p>读一小段聊天，看看念晴准备怎么答。每题下面有一句要你判断的话。选最符合你想法的一项，再指出哪条旧留言让你这么想。</p>
+  <p>人物和对话都是虚构的。这次试用是为了看看题目好不好理解。</p>
+  <label for="reviewer">你的试用编号</label>
+  <input id="reviewer" type="text" maxlength="40" autocomplete="off">
+  <p class="muted">填写安排试用的人给你的编号。</p>
+  <div class="bar"><button id="begin" class="primary">开始或继续</button><button data-restore>导入进度</button></div>
+</section>
+<section id="review" hidden>
+  <div class="panel">
+    <div class="bar spread"><strong id="step"></strong><button id="check">查看已答和下载</button></div>
+    <progress id="progress" value="0" max="12" aria-label="已记录的题数"></progress>
+    <p id="saved" class="muted" role="status"></p>
+  </div>
+  <div id="question" class="panel"></div>
+  <section id="summary" class="panel" hidden></section>
+  <div class="bar"><button id="backup">下载进度备份</button><button data-restore>导入进度</button></div>
+</section>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

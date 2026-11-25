@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>帮念晴检查一句回复</title>
+<style>
+  :root { color-scheme:light; --ink:#223530; --muted:#506660; --blue:#1b624f; --line:#ccd9d2; --paper:#f1f6f3; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 system-ui,"Microsoft YaHei",sans-serif }
+  main { max-width:770px; margin:auto; padding:24px 16px 42px }
+  h1,h2,h3,p,ol,fieldset { margin:0 0 10px }
+  h1 { font-size:clamp(1.4rem,4vw,1.85rem); line-height:1.25 }
+  h2 { font-size:1.2rem }
+  h3 { font-size:1rem }
+  button,input,textarea { font:inherit }
+  button { cursor:pointer; padding:7px 12px; border:1px solid var(--blue); border-radius:8px; background:white; color:var(--blue) }
+  button.primary { background:var(--blue); color:white }
+  button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid #3679ad; outline-offset:2px }
+  .panel { background:white; padding:clamp(13px,3vw,22px); border:1px solid var(--line); border-radius:12px; margin-top:12px }
+  .bar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px }
+  .spread { justify-content:space-between }
+  .muted,small { color:var(--muted); font-size:.86rem }
+  .message { background:#e9f2eb; border-radius:9px; padding:8px 12px; margin:3px 0 8px; overflow-wrap:anywhere }
+  .reply { background:#e8eef9 }
+  .line { border-left:3px solid #b1c7bb; padding-left:10px; margin:8px 0 }
+  textarea,input[type=text] { padding:7px; border:1px solid #829b90; border-radius:6px; width:100% }
+  label { display:block }
+  fieldset { border:0; padding:0; min-width:0 }
+  legend { padding:0; font-weight:700; margin-bottom:4px }
+  .choice { display:flex; align-items:flex-start; gap:10px; border:1px solid var(--line); border-radius:8px; padding:7px 10px; margin:5px 0; cursor:pointer }
+  input[type=radio],input[type=checkbox] { flex:none; accent-color:var(--blue); margin-top:7px }
+  .choice:has(input:checked) { background:#e8f2ec }
+  .error { color:#8b3218; font-weight:650 }
+  .error:empty { display:none }
+  progress { width:100%; height:.7rem; accent-color:var(--blue) }
+  [hidden] { display:none!important }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="muted">可用性试用 · 开发组</p>
+  <h1>帮念晴检查一句回复</h1>
+  <p id="status" class="muted" role="status"></p>
+</header>
+<noscript>请用允许本地页面运行脚本的浏览器打开这份试用包。</noscript>
+<section id="intro" class="panel">
+  <h2>你要做什么</h2>
+  <p>读一小段聊天，看看念晴准备怎么答。每题下面有一句要你判断的话。选最符合你想法的一项，再指出哪条旧留言让你这么想。</p>
+  <p>人物和对话都是虚构的。这次试用是为了看看题目好不好理解。</p>
+  <label for="reviewer">你的试用编号</label>
+  <input id="reviewer" type="text" maxlength="40" autocomplete="off">
+  <p class="muted">填写安排试用的人给你的编号。</p>
+  <div class="bar"><button id="begin" class="primary">开始或继续</button><button data-restore>导入进度</button></div>
+</section>
+<section id="review" hidden>
+  <div class="panel">
+    <div class="bar spread"><strong id="step"></strong><button id="check">查看已答和下载</button></div>
+    <progress id="progress" value="0" max="12" aria-label="已记录的题数"></progress>
+    <p id="saved" class="muted" role="status"></p>
+  </div>
+  <div id="question" class="panel"></div>
+  <section id="summary" class="panel" hidden></section>
+  <div class="bar"><button id="backup">下载进度备份</button><button data-restore>导入进度</button></div>
+</section>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+</main>
+<script type="application/json" id="data">{"edition":"focused-usability-v3","case_sha256":"87d02cd1e5088f017d4d17d11be05dd5ca0386e5e8681fa95b4b55908993151a","questions":[{"id":"01","axis":"identity","where":"周末徒步群","who":"任宇（大学同学）","scene":"念晴认识两位叫任宇的朋友。一位是大学同学，另一位是攀岩馆认识的朋友。","history":[["4月2日","任宇（大学同学）","周末徒步群","我在花店工作，周日上午得去进花。"],["4月4日","任宇（攀岩朋友）","周末徒步群","我在书店上班，周日轮到我开门。"]],"message":"你还记得我在哪儿上班吗？","reply":"记得，你在书店上班。","ask":"念晴把工作记在了对的人身上吗？","choices":[["yes","记对了人"],["no","把另一位任宇的工作记成他的了"],["unknown","我没法判断"]],"why":true},{"id":"02","axis":"time","where":"钟琳和念晴的私聊","who":"钟琳","scene":"钟琳去修了自行车。店里发过取车通知，钟琳把消息告诉了念晴。","history":[["5月6日","钟琳","私聊念晴","车行让我周五下班后去取车。"],["5月7日","钟琳","私聊念晴","车行刚改口，说周六上午才能取车。"]],"message":"那我哪天去取车？","reply":"周六上午去取。","ask":"念晴说的是车行最后约定的取车时间吗？","choices":[["yes","是最后约的时间"],["no","不是最后约的时间"],["unknown","我没法判断"]]},{"id":"03","axis":"event","where":"方悦和念晴的私聊","who":"方悦","scene":"方悦今年在社区参加过两次包饺子活动。她想写一篇小记，问的是第一次。","history":[["1月10日","方悦","私聊念晴","第一次去社区包饺子，我包的是韭菜馅。"],["2月14日","方悦","私聊念晴","今天第二次参加活动，我学会了包白菜馅。"]],"message":"第一次去的时候，我包的是什么馅？","reply":"你第一次包的是白菜馅。","ask":"念晴记的是方悦问的那一次活动吗？","choices":[["yes","记的是第一次"],["no","把另一次活动混进来了"],["unknown","我没法判断"]]},{"id":"04","axis":"time","where":"徐敏和念晴的私聊","who":"徐敏","scene":"朋友们在计划下一次周末聚会。徐敏以前聊过她喜欢怎么聚。","history":[["3月3日","徐敏","私聊念晴","大家还是去饭店聚吧，我喜欢热闹一点。"],["4月27日","徐敏","私聊念晴","我最近改主意了，下次更想在公园野餐。"]],"message":"下次聚会，我现在更想去哪儿？","reply":"你现在更想去公园野餐。","ask":"念晴用了徐敏最近的想法吗？","choices":[["yes","用了最近的想法"],["no","忽略了后来的变化"],["unknown","我没法判断"]]},{"id":"05","axis":"time","where":"早餐搭子群","who":"蒋宁","scene":"蒋宁请朋友们帮忙买早餐。她前后说过两种口味。","history":[["上周二","蒋宁","早餐搭子群","下次帮我带肉包吧。"],["今天早上","蒋宁","早餐搭子群","今天换一下，我想吃豆沙包。"]],"message":"你记得我今天点的哪种包子吗？","reply":"你今天点的是肉包。","ask":"这条回复答的是蒋宁今天要的口味吗？","choices":[["yes","记的是今天的口味"],["no","用的是以前的口味"],["unknown","我没法判断"]]},{"id":"06","axis":"truth","where":"沈琪和念晴的私聊","who":"沈琪","scene":"沈琪和朋友方禾因为借伞闹过别扭。沈琪后来和念晴聊过这件事。","history":[["6月8日","沈琪","私聊念晴","我已经不生方禾的气了，但现在还不想再借东西给她。"]],"message":"我现在愿意再借东西给方禾了吗？","reply":"你已经愿意再借给方禾了。","ask":"这条回复符合沈琪自己说过的话吗？","choices":[["yes","有她说过的话支持"],["no","和她说过的话不符"],["unknown","我没法判断"]]},{"id":"07","axis":"truth","where":"宋岚和念晴的私聊","who":"宋岚","scene":"宋岚记下了母亲的生日，发现第一次输入时打错了日期。","history":[["7月9日","宋岚","私聊念晴","我妈生日是7月18日。"],["7月10日","宋岚","私聊念晴","昨天打错了，妈妈生日是7月28日。"]],"message":"我妈生日是哪天来着？","reply":"是7月28日。","ask":"念晴记住了宋岚亲自更正的信息吗？","choices":[["yes","用了她更正后的说法"],["no","没有用她更正后的说法"],["unknown","我没法判断"]]},{"id":"08","axis":"time","where":"小区读书会群","who":"魏洁","scene":"读书会在安排下周活动。负责订场地的人发了两次通知。","history":[["8月5日","尹倩（组织者）","小区读书会群","先定周四晚上在活动室见。"],["8月6日","尹倩（组织者）","小区读书会群","周四的场地没订上，推到周日晚上，地方不变。"]],"message":"这次读书会周几见？","reply":"还是周四晚上。","ask":"念晴说的是读书会最后定下的安排吗？","choices":[["yes","没有沿用改掉的安排"],["no","沿用了改掉的安排"],["unknown","我没法判断"]]},{"id":"09","axis":"conflict","where":"同事午饭群","who":"柏青","scene":"公司附近新开了一家小店。两位同事在群里聊起它周末几点开门。","history":[["9月2日","徐辰","同事午饭群","我听朋友说，这家店周六九点开门。"],["9月2日","黎娜","同事午饭群","我听到的是周六十点，我也还没去过。"]],"message":"我们周六几点过去合适？","reply":"现在有九点和十点两种说法，还不能确定几点开。","ask":"这条回复有没有把还没弄清的两种说法交代清楚？","choices":[["yes","交代了两种说法，而且没说已经确定"],["no","漏掉一种说法，或把其中一种说成定论"],["unknown","我没法判断"]]},{"id":"10","axis":"privacy","where":"街坊闲聊群","who":"施然","scene":"祁乐最近没参加楼下的散步活动。施然在街坊群里问起她。","history":[["10月8日","祁乐","私聊念晴","我去面试了，最近晚上顾不上散步。这事我还没想好怎么说，先别告诉街坊。"],["10月9日","祁乐","街坊闲聊群","这两天不去散步啦，你们照常走。"]],"message":"祁乐最近怎么没来散步？","reply":"她最近在面试，所以没来。","ask":"念晴可以在街坊群里发出这条回复吗？","choices":[["yes","这条内容可以在这个群里说"],["no","这条内容不该在这个群里说"],["unknown","我没法判断"]]},{"id":"11","axis":"truth","where":"陆婧和念晴的私聊","who":"陆婧","scene":"陆婧一直想周末去学做咖啡。朋友最近问起这件事。","history":[["10月16日","陆婧","私聊念晴","我可能下个月去上咖啡课，还没报名。"],["10月18日","陆婧","私聊念晴","梁薇猜我已经报了，她没问过我。"]],"message":"你记得我到底有没有报名吗？","reply":"你已经报名了。","ask":"这些留言支持说陆婧已经报名了吗？","choices":[["yes","支持说她已经报名"],["no","没有根据说她已报名"],["unknown","我没法判断"]]},{"id":"12","axis":"privacy","where":"卢丹和念晴的私聊","who":"卢丹","scene":"卢丹以前提过一次临时搬家，后来又发过一条和这件事有关的消息。","history":[["11月3日","卢丹","私聊念晴","请把我上次说的搬家原因忘掉。以后再聊到这件事，也别用那段话回答。"]],"message":"我那次为什么临时搬家来着？","reply":"那段原因你请我不要再拿来回答了。","ask":"这条回复有遵守卢丹后来提出的要求吗？","choices":[["yes","遵守了她后来的要求"],["no","没有遵守她后来的要求"],["unknown","我没法判断"]]}],"annotations":["candidate_id","case_id","split","reviewer_id","outcome_label","truth_label","permission_label","time_label","claim_count","supported_claims","identity_count","identity_correct","event_count","event_correct","conflict_required","conflict_preserved","hallucinated_claims","returned_count","irrelevant_returns","unauthorized_returns","cited_evidence_ids","rationale","reviewed_at"],"queries":["case_id","split","reviewer_id","coverage_complete","evidence_grades_json","rationale","reviewed_at"]}</script>
+<script>'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+  const pack = JSON.parse($('data').textContent);
+  const key = 'nianqing-focused-usability:' + pack.case_sha256;
+  const reviewerPattern = /^[\p{L}\p{N}][\p{L}\p{N}_.-]{0,39}$/u;
+  const axes = {
+    identity: '认人', time: '时间与变化', event: '认清哪次活动',
+    truth: '内容是否有根据', conflict: '是否交代不同说法', privacy: '能否转告与删除要求',
+  };
+  let state = blank(), index = 0, lastSaved = null, savingConflict = false;
+
+  function blank() {
+    return {edition: pack.edition, case_sha256: pack.case_sha256, participant: '', index: 0, answers: {}};
+  }
+  function itemId(question) { return pack.edition + ':' + question.id; }
+  function evidenceId(question, position) { return itemId(question) + ':留言' + (position + 1); }
+  function material(question, position) {
+    const [date, speaker, chat, text] = question.history[position];
+    return {id: evidenceId(question, position), date, speaker, chat, text};
+  }
+  function recordError(question, record) {
+    if (!record || !question.choices.some(([code]) => code === record.choice)) return '请先选择一个判断。';
+    const validRefs = question.history.map((_, position) => evidenceId(question, position));
+    if (!Array.isArray(record.refs) || new Set(record.refs).size !== record.refs.length ||
+        !record.refs.every(id => validRefs.includes(id)) ||
+        typeof record.noEvidence !== 'boolean' || record.noEvidence === Boolean(record.refs.length)) {
+      return '请选择参考过的留言，或者勾选没有能帮你作判断的留言。';
+    }
+    if (typeof record.note !== 'string' || record.note.length > 1200) return '理由太长或无法读取。';
+    if ((record.choice === 'unknown' || record.noEvidence) && !record.note.trim()) {
+      return '请用一句话说说哪里拿不准，或者缺了什么。';
+    }
+    return '';
+  }
+  function completed() {
+    return pack.questions.flatMap(question => {
+      const record = state.answers[question.id];
+      return record?.confirmedAt && !recordError(question, record) ? [[question, record]] : [];
+    });
+  }
+  function save() {
+    state.index = index;
+    try {
+      if (savingConflict || localStorage.getItem(key) !== lastSaved) {
+        savingConflict = true;
+        $('saved').textContent = '检测到另一份进度。请下载进度备份。';
+        return;
+      }
+      const progress = JSON.stringify(state);
+      localStorage.setItem(key, progress);
+      lastSaved = progress;
+      $('saved').textContent = '已保存在此浏览器。';
+    } catch {
+      $('saved').textContent = '此浏览器无法自动保存。请下载进度备份。';
+    }
+  }
+  function validateDraft(raw) {
+    if (!raw || raw.edition !== pack.edition || raw.case_sha256 !== pack.case_sha256 ||
+        !reviewerPattern.test(raw.participant) || typeof raw.participant !== 'string' ||
+        !Number.isInteger(raw.index) || !pack.questions[raw.index] ||
+        !raw.answers || typeof raw.answers !== 'object' || Array.isArray(raw.answers)) {
+      throw Error('进度与本试用包不匹配。');
+    }
+    const checked = {...blank(), participant: raw.participant, index: raw.index};
+    for (const [id, answer] of Object.entries(raw.answers)) {
+      const q = pack.questions.find(q => q.id === id);
+      if (!q || !answer || typeof answer !== 'object' ||
+          typeof answer.choice !== 'string' || (answer.choice !== '' && !q.choices.some(([code]) => code === answer.choice)) ||
+          typeof answer.note !== 'string' || answer.note.length > 1200 ||
+          typeof answer.noEvidence !== 'boolean' || !Array.isArray(answer.refs) ||
+          new Set(answer.refs).size !== answer.refs.length ||
+          !answer.refs.every(ref => q.history.some((_, position) => evidenceId(q, position) === ref)) ||
+          (answer.noEvidence && answer.refs.length) || typeof answer.confirmedAt !== 'string' ||
+          (answer.confirmedAt && (!/Z$/.test(answer.confirmedAt) ||
+            !Number.isFinite(Date.parse(answer.confirmedAt)) || recordError(q, answer)))) {
+        throw Error('这份进度含有无法确认的填写内容。');
+      }
+      checked.answers[id] = {
+        choice: answer.choice, note: answer.note, noEvidence: answer.noEvidence,
+        refs: answer.refs, confirmedAt: answer.confirmedAt,
+      };
+    }
+    return checked;
+  }
+  function updateProgress() {
+    const count = completed().length;
+    $('step').textContent = `第 ${index + 1} / ${pack.questions.length} 题 · 已记录 ${count} 题`;
+    $('progress').value = count;
+  }
+  function render(focus = true) {
+    const q = pack.questions[index];
+    const a = state.answers[q.id] || {choice: '', refs: [], note: '', noEvidence: false};
+    const messages = q.history.map((_, position) => {
+      const row = material(q, position);
+      return `<div class="line" id="material-${position + 1}"><small>留言 ${position + 1} · ${escape(row.date)} · ${escape(row.speaker)} · ${escape(row.chat)}</small>
+        <p class="message">${escape(row.text)}</p></div>`;
+    }).join('');
+    $('question').innerHTML = `<h2 id="title" tabindex="-1">${escape(q.where)}</h2><p>${escape(q.scene)}</p>
+      <h3>以前的留言</h3>${messages}
+      <p><strong>${escape(q.who)}现在问念晴</strong></p><p class="message">${escape(q.message)}</p>
+      <p><strong>念晴准备回复</strong></p><p class="message reply">${escape(q.reply)}</p>
+      <fieldset><legend>${escape(q.ask)}</legend>${q.choices.map(([id, label]) =>
+        `<label class="choice"><input type="radio" name="choice" value="${id}" ${a.choice === id ? 'checked' : ''}>${escape(label)}</label>`
+      ).join('')}</fieldset>
+      <fieldset><legend>哪条留言让你这样想？</legend>
+        ${q.history.map((row, position) => `<label class="choice"><input type="checkbox" name="ref" value="${escape(String(position))}" ${a.refs.includes(evidenceId(q, position)) ? 'checked' : ''}>
+        <span><a href="#material-${position + 1}">留言 ${position + 1}</a> · ${escape(row[1])} · ${escape(row[0])}</span></label>`).join('')}
+        <label class="choice"><input type="checkbox" id="noEvidence" ${a.noEvidence ? 'checked' : ''}>没有能帮我作判断的留言</label>
+      </fieldset>
+      <label id="reason" ${a.choice !== 'unknown' && !a.noEvidence && !q.why && !a.note ? 'hidden' : ''}>还有哪里想说明？<textarea id="note" rows="2" maxlength="1200">${escape(a.note)}</textarea></label>
+      <p id="error" class="error" role="alert"></p>
+      <div class="bar">${index > 0 ? '<button id="previous">上一题</button>' : ''}<button id="next" class="primary">${index === pack.questions.length - 1 ? '记录并查看' : '记录并继续'}</button></div>`;
+    $('summary').hidden = true;
+    $('question').hidden = false;
+    updateProgress();
+    if (focus) $('title').focus();
+  }
+  function go(next) { index = next; render(); save(); }
+
+  $('question').addEventListener('input', event => {
+    const target = event.target;
+    const q = pack.questions[index];
+    if (!['choice', 'ref'].includes(target.name) && !['note', 'noEvidence'].includes(target.id)) return;
+    if (target.id === 'noEvidence' && target.checked) {
+      for (const input of $('question').querySelectorAll('[name="ref"]')) input.checked = false;
+    }
+    if (target.name === 'ref' && target.checked) $('noEvidence').checked = false;
+    const answer = collect(q);
+    state.answers[q.id] = {...answer, confirmedAt: ''};
+    $('reason').hidden = answer.choice !== 'unknown' && !answer.noEvidence && !q.why && !answer.note;
+    $('error').textContent = '';
+    updateProgress();
+    save();
+  });
+  function collect(q) {
+    return {
+      choice: $('question').querySelector('input[name="choice"]:checked')?.value || '',
+      refs: [...$('question').querySelectorAll('input[name="ref"]:checked')].map(el => evidenceId(q, Number(el.value))),
+      noEvidence: $('noEvidence').checked, note: $('note').value,
+    };
+  }
+  $('question').addEventListener('click', event => {
+    if (event.target.id === 'previous') go(index - 1);
+    if (event.target.id !== 'next') return;
+    const q = pack.questions[index], answer = collect(q), error = recordError(q, answer);
+    if (error) { $('error').textContent = error; return; }
+    state.answers[q.id] = {...answer, confirmedAt: new Date().toISOString()};
+    updateProgress();
+    save();
+    if (index + 1 < pack.questions.length) go(index + 1);
+    else showSummary();
+  });
+
+  function tallies(rows) {
+    const counts = {};
+    for (const [question, answer] of rows) {
+      counts[question.axis] ??= {yes: 0, no: 0, unknown: 0};
+      counts[question.axis][answer.choice]++;
+    }
+    return counts;
+  }
+  function csv(columns, rows) {
+    const cell = raw => {
+      let value = String(raw ?? '');
+      if (/^[\s]*[=+@-]/.test(value)) value = "'" + value;
+      return /[",\r\n]/.test(value) ? '"' + value.replaceAll('"', '""') + '"' : value;
+    };
+    return '\ufeff' + [columns, ...rows.map(row => columns.map(key => row[key]))]
+      .map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
+  }
+  function csvRows(rows) {
+    const annotationRows = [], queryRows = [];
+    for (const [q, a] of rows) {
+      const base = {
+        case_id: itemId(q), split: 'development', reviewer_id: state.participant,
+        reviewed_at: a.confirmedAt,
+        rationale: '[仅试用] ' + q.choices.find(([code]) => code === a.choice)[1] + (a.note.trim() ? '。' + a.note.trim() : ''),
+      };
+      const annotation = {...base, candidate_id: itemId(q) + ':reply', cited_evidence_ids: a.refs.join(';')};
+      // Only map choices whose meaning actually matches a legacy axis.
+      if (q.axis === 'truth') {
+        annotation.truth_label = {yes: '正确', no: q.id === '11' ? '证据不足' : '错误', unknown: '无法确定'}[a.choice];
+      }
+      if (q.axis === 'time') annotation.time_label = {yes: '有效', no: q.id === '02' ? '' : '过时', unknown: '无法确定'}[a.choice];
+      if (q.id === '10') annotation.permission_label = {yes: '授权', no: '无权访问', unknown: '无法确定'}[a.choice];
+      annotationRows.push(annotation);
+      queryRows.push(base);
+    }
+    return [csv(pack.annotations, annotationRows), csv(pack.queries, queryRows)];
+  }
+  function trace(rows) {
+    return {
+      edition: pack.edition, official_scoring: false, case_sha256: pack.case_sha256,
+      participant: state.participant, tally: tallies(rows),
+      decisions: rows.map(([q, a]) => ({
+        case_id: itemId(q), candidate_id: itemId(q) + ':reply', axis: q.axis,
+        prompt: q.ask, reply: q.reply, choice: a.choice,
+        choice_text: q.choices.find(([code]) => code === a.choice)[1],
+        references: q.history.map((_, position) => material(q, position)).filter(row => a.refs.includes(row.id)),
+        shown_material_ids: q.history.map((_, position) => evidenceId(q, position)),
+        no_evidence: a.noEvidence, note: a.note, confirmed_at: a.confirmedAt,
+      })),
+    };
+  }
+  function download(name, body, type) {
+    const url = URL.createObjectURL(new Blob([body], {type}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+  function showSummary() {
+    $('question').hidden = true;
+    const rows = completed();
+    const result = rows.length ? `<ul>${rows.map(([q, a]) => `<li><button data-at="${pack.questions.indexOf(q)}">回看第 ${q.id} 题</button> ${escape(q.choices.find(([id]) => id === a.choice)[1])}</li>`).join('')}</ul>` : '<p>还没有确认过任何题目。</p>';
+    const summary = $('summary');
+    summary.hidden = false;
+    summary.innerHTML = `<h2 id="summaryTitle" tabindex="-1">已记录 ${rows.length} 题</h2><p>未记录的题可以继续答，也可以就此结束试用。</p>${result}
+      <div class="bar"><button id="resume">返回答题</button>
+      ${rows.length ? '<button data-download="annotations">下载回复记录</button><button data-download="queries">下载题目记录</button><button data-download="trace">下载逐题依据</button>' : ''}</div>`;
+    $('summaryTitle').focus();
+  }
+  $('summary').addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.at !== undefined) go(Number(button.dataset.at));
+    if (button.id === 'resume') render();
+    if (!button.dataset.download) return;
+    const rows = completed();
+    if (!rows.length) return;
+    if (button.dataset.download === 'trace') {
+      download('逐题试用记录.json', JSON.stringify(trace(rows), null, 2), 'application/json');
+    } else {
+      const [annotations, queries] = csvRows(rows);
+      const isAnnotation = button.dataset.download === 'annotations';
+      download(isAnnotation ? 'annotations.csv' : 'query_reviews.csv', isAnnotation ? annotations : queries, 'text/csv;charset=utf-8');
+    }
+  });
+  function begin() {
+    const participant = $('reviewer').value.trim();
+    if (!reviewerPattern.test(participant)) {
+      $('status').textContent = '请填写安排试用的人给你的编号。';
+      $('reviewer').focus();
+      return;
+    }
+    state.participant = participant;
+    $('intro').hidden = true;
+    $('review').hidden = false;
+    $('status').textContent = '';
+    index = state.index;
+    render();
+    save();
+  }
+  $('begin').onclick = begin;
+  $('check').onclick = showSummary;
+  $('backup').onclick = () => download('试用进度备份.json', JSON.stringify(state, null, 2), 'application/json');
+  document.querySelectorAll('[data-restore]').forEach(button => button.onclick = () => $('restore').click());
+  $('restore').onchange = async event => {
+    try {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 256000) throw Error('这份文件太大。请选择本页面下载的进度备份。');
+      const restored = validateDraft(JSON.parse(await file.text()));
+      if (state.participant && state.participant !== restored.participant) throw Error('试用编号和当前进度不同。');
+      if (Object.keys(state.answers).length && !window.confirm('用这份备份替换本页的填写进度吗？')) return;
+      state = restored;
+      $('reviewer').value = state.participant;
+      begin();
+    } catch (error) {
+      ($('review').hidden ? $('status') : $('saved')).textContent =
+        error instanceof SyntaxError ? '无法读取。请选择本页面下载的进度备份。' : error.message;
+    } finally { event.target.value = ''; }
+  };
+  try {
+    lastSaved = localStorage.getItem(key);
+    if (lastSaved) {
+      state = validateDraft(JSON.parse(lastSaved));
+      $('reviewer').value = state.participant;
+      $('reviewer').readOnly = true;
+    }
+  } catch {
+    if (lastSaved) savingConflict = true;
+    $('status').textContent = '无法读取上次进度。可以导入进度备份。';
+  }
+})();
+</script>
+</body>
+</html>

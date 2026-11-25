@@ -177,9 +177,19 @@ def test_new_ids_and_texts_do_not_overwrite_or_alias_old_dataset():
 
 def test_new_admission_preserves_original_function_logic_and_metrics():
     for name in ("admit_human_submission", "score_human_submission"):
-        assert ast.dump(ast.parse(inspect.getsource(getattr(admission, name)))) == ast.dump(
-            ast.parse(inspect.getsource(getattr(lab, name)))
-        )
+        tree = ast.parse(inspect.getsource(getattr(admission, name)))
+        body = tree.body[0].body
+        guards = [
+            statement
+            for statement in body
+            if isinstance(statement, ast.Expr)
+            and isinstance(statement.value, ast.Call)
+            and isinstance(statement.value.func, ast.Name)
+            and statement.value.func.id == "_require_test_only"
+        ]
+        assert len(guards) == 1
+        body.remove(guards[0])
+        assert ast.dump(tree) == ast.dump(ast.parse(inspect.getsource(getattr(lab, name))))
 
 
 def test_new_bundle_only_development_no_intent_or_answers_in_reviewer_payload(built):
@@ -343,6 +353,21 @@ def test_new_submission_format_and_scores_remain_test_only(built, tmp_path):
     assert report["human_reviewers"] == report["human_annotations"] == 0
     assert report["human_status"] == "TEST_ONLY_NOT_HUMAN_ACCEPTANCE"
     assert set(report["axes"]) == {"truth_label", "permission_label", "time_label"}
+
+
+def test_archived_shared_seal_refuses_real_admission_and_previous_admitted_rows(built, tmp_path):
+    args, _, _ = submission_files(built, tmp_path)
+    args = list(args)
+    registry = json.loads(args[4].read_text())
+    registry["environment"] = "production"
+    args[4].write_text(json.dumps(registry))
+    args[5] = digest(args[4].read_bytes())
+    before = [path.read_bytes() for path in (args[2], args[3], args[4], args[6])]
+    with pytest.raises(ValueError, match="archived for usability only"):
+        admission.admit_human_submission(*args, allow_test_only=True)
+    with pytest.raises(ValueError, match="archived for usability only"):
+        admission.score_human_submission({"test_only": False}, args[0], args[1])
+    assert [path.read_bytes() for path in (args[2], args[3], args[4], args[6])] == before
 
 
 @pytest.mark.parametrize(

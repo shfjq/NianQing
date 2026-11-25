@@ -1,8 +1,8 @@
 """Development-only natural corpus admission, using the original human-review contract.
 
-The two functions below preserve the original lab function AST. Only their imported
-package verifier is new: do not fabricate validation/holdout to satisfy the old loader.
-No author intent or fixture answer is used for human score admission or metrics.
+The legacy validation and metrics remain available for TEST_ONLY regression.
+V1 and V2 share a seal and their original submission format cannot distinguish the
+interfaces. Both are held from official scoring after the failed V2 usability trial.
 """
 
 from __future__ import annotations
@@ -30,6 +30,11 @@ from experiments.memory_m4b4.quality.lab import (
 )
 
 
+def _require_test_only(test_only):
+    if test_only is not True:
+        raise ValueError("Natural development V1/V2 submissions are archived for usability only")
+
+
 def admit_human_submission(
     package,
     expected_seal,
@@ -55,6 +60,7 @@ def admit_human_submission(
     test_only = roster.get("environment") == "test_only"
     if test_only and not allow_test_only:
         raise ValueError("Test-only identity registry is not human evidence")
+    _require_test_only(test_only)
     authorization = roster.get("owner_authorization", {})
     if (
         roster.get("purpose") != "M4-B4 independent human review"
@@ -184,6 +190,7 @@ def admit_human_submission(
 
 def score_human_submission(submission, package, expected_seal):
     """A single review is provisional; two reviews and adjudication remain required."""
+    _require_test_only(submission["test_only"])
     cases, evidence, candidates = verify_package(package, expected_seal)
     cmap = {r["candidate_id"]: r for r in candidates}
     cases_by_id = {r["case_id"]: r for r in cases}

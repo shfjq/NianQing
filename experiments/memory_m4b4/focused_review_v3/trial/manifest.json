@@ -1,0 +1,11 @@
+{
+  "edition": "focused-usability-v3",
+  "official_scoring": false,
+  "author_intent_sha256": "e9d764a3fb2d6ce5d3ab6a20bc79f20a06c6b421b78f1450c43aca0a4debd16b",
+  "case_sha256": "87d02cd1e5088f017d4d17d11be05dd5ca0386e5e8681fa95b4b55908993151a",
+  "files": {
+    "index.html": "0f8edbb80f9382d5506cf2de3bd4d1b4aea22b5360504be629228376f0d4cc1d",
+    "使用说明.md": "5b23f1be254ef4cd4cfd983d1212ed62d247c81ab26e93de5ec7f643425952a3",
+    "念晴评审可用性试用-v3.zip": "dc8b5c325b48a032474912bde2f3eeb0d2263ad5423b4912be35ed2195ca3048"
+  }
+}

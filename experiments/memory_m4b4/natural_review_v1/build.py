@@ -16,6 +16,12 @@ from experiments.memory_m4b4.quality.lab import (
 )
 
 HERE = Path(__file__).resolve().parent
+# These files gained an administrative hold after the original edition was sealed.
+# The manifest still identifies the producer revisions that shipped that edition.
+FROZEN_PRODUCERS = {
+    "admission.py": "379964f0152949bf939b1c913a06d242668b2760290e1ca79ccdd4a96770509b",
+    "build.py": "c7a4685e5d7988d2f2b5a92d5341dce671eab9a7dabbbf1ec525a5989a011d5a",
+}
 FILES = (
     "cases.jsonl",
     "evidence.jsonl",
@@ -81,8 +87,8 @@ def build(package=None, release=None):
             if p.is_file() and p.name not in {"seal_manifest.json", "seal.sha256"}
         },
         "producer_sha256": {
-            name: digest((HERE / name).read_bytes())
-            for name in ("materials.py", "package.py", "admission.py", "build.py")
+            **FROZEN_PRODUCERS,
+            **{name: digest((HERE / name).read_bytes()) for name in ("materials.py", "package.py")},
         },
     }
     raw_manifest = canonical(manifest) + b"\n"

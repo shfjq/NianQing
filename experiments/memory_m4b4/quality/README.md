@@ -2,7 +2,7 @@
 
 **正式人工验收：PENDING_HUMAN。真人0人、真实人工标注0条，所有正式质量指标N/A。** 这里的原始证据、候选和fixture oracle均为Agent编写的合成材料，不能充当独立人工gold。未接触真实聊天、QQ、模型或外部API，未改生产源码、依赖、旧黄金或旧报告。
 
-先由协调者复制并发放[development评审ZIP](release/reviewer-development.zip)，解压后双击`index.html`，按`README.md`填写`annotations.csv`与`query_reviews.csv`。网页可完全离线打开，无需安装软件或启动服务。也可直接查看[本地开发组页面](package/reviewer/development/index.html)与[完整说明](package/reviewer/README.md)。填写时复制CSV到封存包之外，保留原始包。
+**正式评审暂停发放。** 原[开发组 ZIP](release/reviewer-development.zip)与[封存说明](package/reviewer/README.md)作为历史材料保留，协调者执行当前试用和归档流程。[暂停与重设计记录](../../../docs/memory-v2/M4-B4-usability-redesign.md)
 
 共36题、75条原始证据、72个匿名待评候选，覆盖身份、历史事件、连续性、观点变化、偏好变化、关系、纠错、时间有效性、来源、隐私、不确定、删除12领域。每组12题/25证据/24候选。故事、稳定身份、事件和证据ID在development/validation/holdout之间不交叉；模板和领域相同，**不声称未见模板或未见领域泛化**。
 

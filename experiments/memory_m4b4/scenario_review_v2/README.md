@@ -1,6 +1,6 @@
 # 念晴情境式评审 · 开发组 v2
 
-把开发组压缩包发给评审者。解压后双击 `index.html`。包内有中文使用说明和试用反馈表。[开发组下载](release/念晴情境评审-开发组-v2.zip)
+**已归档。2026-11-25 普通用户可用性验收失败，暂停发放。** 旧答卷与材料按原版本留存，仅供可用性诊断。共享封存根的正式评分入口已关闭。[暂停与重设计记录](../../../docs/memory-v2/M4-B4-usability-redesign.md)
 
 页面把评审者放在回复发出前的检查环节。聊天场景、提问者、历史留言和念晴的备选回复相邻呈现。每步只问一件事。人物、时间、隐私和冲突题会先提问对应维度，其余评价项随后完成。总结页可以回到每个判断修改，并重新确认。
 
@@ -17,7 +17,7 @@
 
 旧整数列只能表示确认的数量。无法判断的选择和解释保留在浏览器进度及下载备份中。相关理由随正式结果导出，避免把不确定当作允许转告。可以在总结页检查、修改每项原始输入。修改已确认题目的任何判断都会撤销原确认，重新确认时记录实际时间。
 
-正式文件沿用 `annotations.csv` 和 `query_reviews.csv` 的列名、标签和身份准入。协调者继续使用 [原自然中文开发组的评价入口](../natural_review_v1/README.md)。工具没有签署入口。浏览器测试用的填写数据只验证格式和行为，正式准入仍拒绝测试身份。
+历史导出采用 `annotations.csv` 和 `query_reviews.csv`。协调者归档现有文件及外部收件记录。归档后仅保留 TEST_ONLY 兼容性检查。
 
 从仓库根目录构建和检查：
 
@@ -28,4 +28,4 @@ node experiments/memory_m4b4/scenario_review_v2/browser_test.cjs /tmp/nianqing-s
 python -m experiments.memory_m4b4.natural_review_v1.verify_exports /tmp/nianqing-scenario-review-check
 ```
 
-发行文件摘要见 [manifest.json](release/manifest.json)。浏览器检查使用 Linux Chromium、本机页面和断网填写。普通用户能否独立完成、觉得哪些步骤重复、Windows 双击打开效果均等待试用。请随包发放 [试用反馈表](试用反馈表.md)。
+发行文件摘要见 [manifest.json](release/manifest.json)。浏览器检查使用 Linux Chromium、本机页面和断网填写。原普通用户试用结果见页首暂停记录。Windows 双击打开效果未验证。原反馈表留作过程档案。
