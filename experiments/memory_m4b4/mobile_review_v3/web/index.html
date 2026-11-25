@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7f1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>帮念晴看一句回复 · 手机试用</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./jszip.min.js"></script>
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+<header class="mast"><span>念晴 <b>·</b> 手机试用</span><span>开发组 / 12 题</span></header>
+<aside id="embedded" hidden></aside>
+<section id="intro">
+  <h1>帮念晴<br>看一句回复</h1>
+  <p class="lead">读几条旧留言，看看念晴准备怎么答。选出你的看法，再点选让你这样想的留言。</p>
+  <p class="hint">这些聊天都是虚构的。你也可以选「我没法判断」。</p>
+  <form id="entry">
+    <label for="reviewer">你的试用编号</label>
+    <input id="reviewer" type="text" maxlength="40" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="填安排试用的人给你的编号">
+    <button class="primary" id="begin">开始或继续答题</button>
+  </form>
+  <p class="hint">进度保存在当前浏览器。请用普通窗口，每次从同一网址输入原编号继续。换浏览器或手机前，先备份进度。</p>
+  <p id="entryStatus" class="notice" role="status"></p>
+  <noscript>需要在支持 JavaScript 的手机浏览器里打开。</noscript>
+</section>
+<section id="review" hidden>
+  <header class="progressBox">
+    <div class="row"><strong id="step"></strong><button type="button" id="overview">答题目录</button></div>
+    <progress id="progress" max="12" value="0" aria-label="确认完成的题数"></progress>
+    <div id="saved" role="status"></div>
+  </header>
+  <article id="question"></article>
+  <section id="summary" hidden></section>
+  <details id="tools">
+    <summary>保存进度与更换编号</summary>
+    <p id="activeNumber"></p>
+    <p>更换手机或浏览器时先下载备份，在新页面输入同一编号，再导入文件。</p>
+    <button id="backup">下载进度备份</button>
+    <button id="import">导入进度备份</button>
+    <input id="restore" type="file" accept=".json,application/json" hidden>
+    <button id="switchId">退出当前编号</button>
+    <p id="toolStatus" role="status"></p>
+  </details>
+</section>
+<footer><span id="offline" role="status">首次打开请保持联网，等待离线准备完成。</span></footer>
+</main>
+</body>
+</html>

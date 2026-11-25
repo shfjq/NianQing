@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>制作手机试用入口二维码</title>
+<style>*{box-sizing:border-box}body{max-width:34rem;margin:2rem auto;padding:1rem;font:17px/1.6 system-ui;color:#243c41}input,button{font:inherit;padding:.65rem;max-width:100%}input{width:100%}button{margin:.5rem 0}canvas{display:block;width:min(80vw,320px);height:auto;image-rendering:pixelated}p{overflow-wrap:anywhere}</style>
+<h1>制作手机入口二维码</h1><p>先在手机浏览器打开已部署的试用页，确认可以答题，再把同一网址粘贴到这里。只填写公开入口，不填试用编号。</p>
+<label for="url">已验证的 HTTPS 网址</label><input id="url" type="url" autocomplete="off">
+<button id="make">生成二维码</button><p id="status" role="status"></p><canvas hidden aria-label="手机试用入口二维码"></canvas><a id="save" hidden download="念晴手机试用入口.png">下载二维码图片</a>
+<script>/*ENCODER*/
+const input=document.querySelector('input'), canvas=document.querySelector('canvas'), save=document.querySelector('a'), statusLine=document.querySelector('#status');
+function clearCode(){canvas.hidden=true;canvas.style.display='none';save.hidden=true;save.removeAttribute('href');statusLine.textContent='';}
+input.oninput=clearCode;
+clearCode();
+document.querySelector('#make').onclick=()=>{
+  clearCode();
+  try{
+    const url=new URL(input.value.trim());
+    if(url.protocol!=='https:' || url.username || url.password || url.search || url.hash || !url.hostname.includes('.') || url.href.length>500) throw new Error();
+    const code=new QRCode(-1,0);code.addData(url.href);code.make();
+    const count=code.getModuleCount(), unit=10;
+    canvas.width=canvas.height=(count+8)*unit;
+    const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#000';for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(code.isDark(y,x))ctx.fillRect((x+4)*unit,(y+4)*unit,unit,unit);
+    save.href=canvas.toDataURL('image/png');canvas.hidden=false;canvas.style.display='block';save.hidden=false;
+    statusLine.textContent='二维码指向 '+url.href+'。发放前请再扫码核对网址。';
+  }catch{statusLine.textContent='请输入完整的 HTTPS 页面地址，去掉登录信息、问号参数和井号后面的内容。';}
+};
+</script><script type="text/plain" id="licenses">/*NOTICE*/</script></html>
