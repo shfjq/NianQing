@@ -1,0 +1,225 @@
+"""AstrBot-native OpenAI-compatible adapter, outside every production import path.
+
+Credentials remain in the explicitly selected existing host configuration or its
+referenced environment variables. Neither configuration nor headers are exported.
+"""
+
+import asyncio
+import copy
+import json
+import os
+from types import SimpleNamespace
+from urllib.request import getproxies, proxy_bypass
+
+from .config import ConfigurationError, endpoint, read_json
+
+
+def resolve_config(path, profile):
+    """Read one enabled native binding without importing or starting AstrBot."""
+    document = read_json(path)
+    if not isinstance(document, dict):
+        raise ConfigurationError("INVALID_HOST_CONFIGURATION")
+    providers, sources = document.get("provider", []), document.get("provider_sources", [])
+    for group in (providers, sources):
+        if not isinstance(group, list) or any(not isinstance(x, dict) for x in group):
+            raise ConfigurationError("INVALID_PROVIDER_LIST")
+        ids = [x.get("id") for x in group]
+        if any(not isinstance(x, str) or not x for x in ids) or len(ids) != len(set(ids)):
+            raise ConfigurationError("AMBIGUOUS_PROVIDER_IDENTITY")
+    matches = [x for x in providers if x["id"] == profile.provider_id]
+    if len(matches) != 1:
+        raise ConfigurationError("PROVIDER_NOT_CONFIGURED")
+    selected = copy.deepcopy(matches[0])
+    source_id = selected.get("provider_source_id")
+    if source_id:
+        matches = [x for x in sources if x["id"] == source_id]
+        if len(matches) != 1 or matches[0].get("enable", True) is not True:
+            raise ConfigurationError("SOURCE_UNAVAILABLE")
+        selected = {**copy.deepcopy(matches[0]), **selected}
+    if selected.get("enable") is not True:
+        raise ConfigurationError("PROVIDER_DISABLED")
+    if (
+        selected.get("type") != "openai_chat_completion"
+        or selected.get("provider_type", "chat_completion") != "chat_completion"
+    ):
+        raise ConfigurationError("PROVIDER_TYPE_NOT_SUPPORTED")
+    if (
+        selected.get("model") != profile.model
+        or endpoint(selected.get("api_base", "")) != profile.api_base
+    ):
+        raise ConfigurationError("MODEL_OR_DESTINATION_MISMATCH")
+    if (
+        "api_version" in selected
+        or selected.get("custom_extra_body")
+        or selected.get("custom_headers")
+    ):
+        raise ConfigurationError("ADVANCED_PROVIDER_OPTIONS_NOT_QUALIFIED")
+    if selected.get("proxy"):
+        raise ConfigurationError("EXPLICIT_PROVIDER_PROXY_NOT_QUALIFIED")
+    keys = selected.get("key", [])
+    if not isinstance(keys, list) or len(keys) > 1 or any(not isinstance(k, str) for k in keys):
+        raise ConfigurationError("SINGLE_CREDENTIAL_REQUIRED")
+    keys = keys or [""]
+    if keys[0].startswith("$"):
+        variable = keys[0][1:].removeprefix("{").removesuffix("}")
+        value = os.environ.get(variable) if variable else None
+        if not value:
+            raise ConfigurationError("CREDENTIAL_BINDING_MISSING")
+        keys = [value]
+    if profile.deployment == "cloud" and not keys[0]:
+        raise ConfigurationError("CREDENTIAL_BINDING_MISSING")
+    if keys[0] and any(
+        keys[0] in value
+        for value in (
+            profile.provider_id,
+            profile.model,
+            profile.api_base,
+            profile.approval_reference,
+        )
+    ):
+        raise ConfigurationError("SECRET_IN_NON_SECRET_PROFILE")
+    selected["key"] = keys
+    selected["api_base"] = profile.api_base
+    selected["provider_type"] = "chat_completion"
+    selected.pop("provider_source_id", None)  # Already resolved; no fallback source search.
+    return selected
+
+
+class NativeBackend:
+    """One native Provider with a per-attempt HTTP gate; never a QQ sender."""
+
+    def __init__(self, profile, configuration, *, save_wire=None):
+        self.profile = profile
+        self._configuration = copy.deepcopy(configuration)
+        self._secrets = tuple(x for x in configuration.get("key", []) if x)
+        self.save_wire = save_wire
+        self.manager = self.provider = None
+        self.logical_calls = self.responses = 0
+        self.failure_code = None
+        self.wire_requests = []
+        self._case_sent = False
+        self._busy = False
+
+    async def open(self, cases=12):
+        from .cases import corpus_sha256
+
+        self.profile.require_authorized(corpus_sha256(), cases=cases)
+        # The CLI establishes a private ASTRBOT_ROOT and suppresses SDK logging
+        # before this import. Never call ProviderManager.initialize().
+        from astrbot.core import db_helper
+        from astrbot.core.provider.manager import ProviderManager
+        from astrbot.core.provider.sources.openai_source import ProviderOpenAIOfficial
+
+        if self.profile.deployment == "local":
+            from urllib.parse import urlsplit
+
+            if getproxies() and not proxy_bypass(urlsplit(self.profile.api_base).hostname):
+                raise ConfigurationError("LOCAL_PROXY_BYPASS_NOT_CONFIRMED")
+        config = {
+            "provider": [self._configuration],
+            "provider_sources": [],
+            "provider_settings": {"enable": True},
+        }
+        self.manager = ProviderManager(
+            SimpleNamespace(confs={"default": config}),
+            db_helper,
+            SimpleNamespace(default_persona=None),
+        )
+        await self.manager.load_provider(self._configuration)
+        self.provider = await self.manager.get_provider_by_id(self.profile.provider_id)
+        if (
+            type(self.provider) is not ProviderOpenAIOfficial
+            or self.provider.get_model() != self.profile.model
+            or endpoint(str(self.provider.client.base_url)) != self.profile.api_base
+        ):
+            raise ConfigurationError("NATIVE_BINDING_NOT_VERIFIED")
+        # 4.29.4 ignores free kwargs while preparing chat payloads. Its native
+        # _query merges this field into the request; change only this isolated
+        # instance, never the user's configuration file or a running Provider.
+        self.provider.provider_config["custom_extra_body"] = {
+            "max_tokens": self.profile.max_output_tokens,
+            "temperature": 0,
+        }
+        self.provider.client._client.event_hooks["request"].append(self.before_request)
+
+    async def before_request(self, request):
+        """Reserve an approved wire attempt before sending; no headers recorded."""
+        if not self._busy or self._case_sent or len(self.wire_requests) >= self.profile.max_calls:
+            raise PermissionError("WIRE_REQUEST_NOT_AUTHORIZED")
+        expected = self.profile.api_base + "/chat/completions"
+        if request.method != "POST" or str(request.url) != expected:
+            raise PermissionError("WIRE_DESTINATION_CHANGED")
+        try:
+            payload = json.loads(request.content)
+        except (TypeError, ValueError):
+            raise PermissionError("INVALID_WIRE_PAYLOAD") from None
+        if (
+            payload.get("model") != self.profile.model
+            or type(payload.get("max_tokens")) is not int
+            or not 1 <= payload["max_tokens"] <= self.profile.max_output_tokens
+            or payload.get("stream") is not False
+            or payload.get("tools")
+            or payload.get("functions")
+            or len(request.content) > 200_000
+            or any(secret in request.content.decode("utf-8") for secret in self._secrets)
+        ):
+            raise PermissionError("WIRE_PARAMETERS_NOT_AUTHORIZED")
+        self._case_sent = True
+        self.wire_requests.append({"logical_call": self.logical_calls, "payload": payload})
+        if self.save_wire:
+            self.save_wire(self.wire_requests)
+
+    async def complete(self, arguments):
+        if self._busy or self.logical_calls >= self.profile.max_calls:
+            raise PermissionError("MODEL_CALL_BUDGET_EXHAUSTED")
+        if not self.provider or arguments.get("chat_provider_id") != self.profile.provider_id:
+            raise PermissionError("PROVIDER_BINDING_CHANGED")
+        if set(arguments) - {"chat_provider_id", "prompt", "system_prompt", "contexts"}:
+            raise PermissionError("UNEXPECTED_PROVIDER_ARGUMENTS")
+        self.logical_calls += 1
+        self._case_sent, self._busy = False, True
+        try:
+            async with asyncio.timeout(self.profile.timeout_seconds):
+                response = await self.provider.text_chat(
+                    prompt=arguments.get("prompt"),
+                    system_prompt=arguments.get("system_prompt"),
+                    contexts=arguments.get("contexts", []),
+                    func_tool=None,
+                    request_max_retries=1,
+                    max_tokens=self.profile.max_output_tokens,
+                    temperature=0,
+                )
+            if not self._case_sent:
+                raise PermissionError("NO_VERIFIED_REQUEST_ATTEMPT")
+            # Do not let a remote error/echo place a credential in a result file.
+            if any(secret in response.completion_text for secret in self._secrets):
+                raise PermissionError("SENSITIVE_OUTPUT_WITHHELD")
+            self.responses += 1
+            return response
+        except asyncio.CancelledError:
+            raise
+        except PermissionError as exc:
+            approved_codes = {
+                "SENSITIVE_OUTPUT_WITHHELD",
+                "NO_VERIFIED_REQUEST_ATTEMPT",
+                "WIRE_REQUEST_NOT_AUTHORIZED",
+                "WIRE_DESTINATION_CHANGED",
+                "INVALID_WIRE_PAYLOAD",
+                "WIRE_PARAMETERS_NOT_AUTHORIZED",
+            }
+            self.failure_code = (
+                exc.args[0]
+                if exc.args and exc.args[0] in approved_codes
+                else "PROVIDER_REQUEST_REFUSED"
+            )
+            raise PermissionError(self.failure_code) from None
+        except Exception:
+            self.failure_code = "PROVIDER_REQUEST_OUTCOME_UNKNOWN"
+            raise RuntimeError("PROVIDER_REQUEST_OUTCOME_UNKNOWN") from None
+        finally:
+            self._busy = False
+
+    async def close(self):
+        if self.provider is not None:
+            await self.provider.terminate()
+            self.provider = None
