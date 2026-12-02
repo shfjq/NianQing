@@ -1,0 +1,349 @@
+FFFF....                                                                 [100%]
+=================================== FAILURES ===================================
+________ test_daily_reply_rechecks_evidence_after_activity_wait[revoke] ________
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f146c43eb40>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f146e4718e0>
+change = 'revoke'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+>       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[05:53:19.946] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:20.306] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:20.306] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:20.340] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:53:20.515] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:53:20.522] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:53:20.522] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:53:20.522] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:53:20.526] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:20.729] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:20.730] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:20.756] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+________ test_daily_reply_rechecks_evidence_after_activity_wait[delete] ________
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f14642ad460>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f146c4b6f00>
+change = 'delete'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+>       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[05:53:21.881] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:53:21.887] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:53:21.887] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:53:21.887] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:53:21.892] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:22.101] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:22.101] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:22.118] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:53:22.315] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:53:22.322] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:53:22.323] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:53:22.323] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:53:22.327] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:22.541] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:22.541] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:22.568] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+______ test_daily_reply_rechecks_evidence_after_activity_wait[supersede] _______
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f146c414320>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f146c13e2a0>
+change = 'supersede'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+>       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[05:53:22.848] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:53:22.852] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:53:22.852] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:53:22.852] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:53:22.857] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:23.061] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:23.062] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:23.077] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:53:23.274] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:53:23.281] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:53:23.281] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:53:23.281] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:53:23.286] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:23.482] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:23.482] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:23.508] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+____ test_daily_reply_rechecks_evidence_after_activity_wait[failed_source] _____
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f14642540b0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f146c231730>
+change = 'failed_source'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+>       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[05:53:23.790] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:53:23.796] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:53:23.797] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:53:23.797] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:53:23.801] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:24.005] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:24.005] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:24.021] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:53:24.217] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:53:24.224] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:53:24.224] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:53:24.224] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:53:24.229] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:53:24.425] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:53:24.425] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:53:24.452] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+=============================== warnings summary ===============================
+tests/integration/test_daily_reply_outbound_astrbot.py::test_daily_reply_rechecks_evidence_after_activity_wait[revoke]
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_daily_reply_outbound_astrbot.py::test_daily_reply_rechecks_evidence_after_activity_wait[revoke]
+FAILED tests/integration/test_daily_reply_outbound_astrbot.py::test_daily_reply_rechecks_evidence_after_activity_wait[delete]
+FAILED tests/integration/test_daily_reply_outbound_astrbot.py::test_daily_reply_rechecks_evidence_after_activity_wait[supersede]
+FAILED tests/integration/test_daily_reply_outbound_astrbot.py::test_daily_reply_rechecks_evidence_after_activity_wait[failed_source]
+4 failed, 4 passed, 1 warning in 11.92s

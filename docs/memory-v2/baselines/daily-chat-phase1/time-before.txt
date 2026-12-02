@@ -1,0 +1,347 @@
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_default_provider_distinguishes_real_event_time_from_receipt_time[False] _
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-608/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f0d3c672a20>)
+known_event_time = False
+
+    @pytest.mark.parametrize("known_event_time", [False, True])
+    async def test_default_provider_distinguishes_real_event_time_from_receipt_time(
+        loaded_plugin, known_event_time
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load(
+            {"data_path": "daily-time-contract-" + str(known_event_time), "context_turns": 0}
+        )
+        provider, owner, scope, memory = await introduce(runtime, plugin, str(known_event_time))
+        before = revision(plugin, memory["id"])
+        assert before["event_time_start"] is None and before["event_time_precision"] == "unknown"
+        assert datetime.fromisoformat(before["received_at"]) == datetime.fromisoformat(
+            memory["occurred_at"]
+        )
+        if known_event_time:
+            # A trusted, existing exact revision can have a reported event date. This
+            # isolated fixture changes only its time metadata, never a legacy row.
+            with plugin.store._connect() as conn:
+                conn.execute(
+                    "UPDATE memory_revisions SET event_time_start=?,event_time_precision='day',"
+                    "event_time_basis='reported' WHERE id=?",
+                    ("2025-12-13T00:00:00+00:00", before["id"]),
+                )
+        exact = revision(plugin, memory["id"])
+        assert exact["id"] == before["id"]
+        provider.responder = lambda call: "我会保留已知时间，没确定的日期不会乱补。"
+        reply = await runtime.dispatch(
+            runtime.event(
+                "念晴 你还记得皮划艇课的经历吗", message_id="daily-time-recall-" + str(known_event_time)
+            )
+        )
+        assert reply == ["我会保留已知时间，没确定的日期不会乱补。"]
+        item = recall_record(provider.calls[-1], memory["id"])
+>       assert item["revision_id"] == exact["id"]
+               ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'revision_id'
+
+tests/integration/test_daily_memory_time_astrbot.py:107: KeyError
+---------------------------- Captured stdout setup -----------------------------
+[05:55:36.069] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:36.586] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:36.586] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:36.619] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:55:36.798] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:36.804] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:36.805] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:36.805] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:55:36.809] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:37.019] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:37.020] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:37.044] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+_ test_default_provider_distinguishes_real_event_time_from_receipt_time[True] __
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-608/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f0d337aa930>)
+known_event_time = True
+
+    @pytest.mark.parametrize("known_event_time", [False, True])
+    async def test_default_provider_distinguishes_real_event_time_from_receipt_time(
+        loaded_plugin, known_event_time
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load(
+            {"data_path": "daily-time-contract-" + str(known_event_time), "context_turns": 0}
+        )
+        provider, owner, scope, memory = await introduce(runtime, plugin, str(known_event_time))
+        before = revision(plugin, memory["id"])
+        assert before["event_time_start"] is None and before["event_time_precision"] == "unknown"
+        assert datetime.fromisoformat(before["received_at"]) == datetime.fromisoformat(
+            memory["occurred_at"]
+        )
+        if known_event_time:
+            # A trusted, existing exact revision can have a reported event date. This
+            # isolated fixture changes only its time metadata, never a legacy row.
+            with plugin.store._connect() as conn:
+                conn.execute(
+                    "UPDATE memory_revisions SET event_time_start=?,event_time_precision='day',"
+                    "event_time_basis='reported' WHERE id=?",
+                    ("2025-12-13T00:00:00+00:00", before["id"]),
+                )
+        exact = revision(plugin, memory["id"])
+        assert exact["id"] == before["id"]
+        provider.responder = lambda call: "我会保留已知时间，没确定的日期不会乱补。"
+        reply = await runtime.dispatch(
+            runtime.event(
+                "念晴 你还记得皮划艇课的经历吗", message_id="daily-time-recall-" + str(known_event_time)
+            )
+        )
+        assert reply == ["我会保留已知时间，没确定的日期不会乱补。"]
+        item = recall_record(provider.calls[-1], memory["id"])
+>       assert item["revision_id"] == exact["id"]
+               ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'revision_id'
+
+tests/integration/test_daily_memory_time_astrbot.py:107: KeyError
+---------------------------- Captured stdout setup -----------------------------
+[05:55:38.155] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:38.161] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:38.162] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:38.162] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:55:38.167] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:38.387] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:38.388] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:38.403] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:55:38.620] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:38.627] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:38.627] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:38.628] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:55:38.634] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:38.850] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:38.851] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:38.878] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+_ test_default_chat_rechecks_the_exact_metadata_actually_given_to_provider[event_time] _
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-608/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f0d3c588860>)
+changed_metadata = 'event_time'
+
+    @pytest.mark.parametrize("changed_metadata", ["event_time", "source_kind"])
+    async def test_default_chat_rechecks_the_exact_metadata_actually_given_to_provider(
+        loaded_plugin, changed_metadata
+    ):
+        from test_prepare_safety_astrbot import assert_uncommitted
+    
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load(
+            {"data_path": "daily-time-race-" + changed_metadata, "context_turns": 0}
+        )
+        provider, _, _, memory = await introduce(runtime, plugin, "race-" + changed_metadata)
+        exact = revision(plugin, memory["id"])
+        called = []
+        extraction_calls = len(provider.extraction_calls)
+        withheld = "这段基于旧时间或来源类型的回复不能送出。"
+    
+        def change_during_generation(call):
+            called.append(recall_record(call, memory["id"]))
+            # The exact revision ID and legacy memory row stay the same. These
+            # metadata are newly visible model inputs and need their own recheck.
+            with plugin.store._connect() as conn:
+                if changed_metadata == "event_time":
+                    conn.execute(
+                        "UPDATE memory_revisions SET event_time_start=?,event_time_precision='day',"
+                        "event_time_basis='reported' WHERE id=?",
+                        ("2025-12-14T00:00:00+00:00", exact["id"]),
+                    )
+                else:
+                    conn.execute(
+                        "UPDATE memory_revision_provenance SET source_kind='third_party' "
+                        "WHERE revision_id=?",
+                        (exact["id"],),
+                    )
+            return withheld
+    
+        provider.responder = change_during_generation
+        event = runtime.event(
+            "念晴 你还记得那次皮划艇课吗", message_id="daily-time-race-query-" + changed_metadata
+        )
+        response = await runtime.dispatch(event)
+        assert len(called) == 1 and called[0]["content"] == SOURCE
+>       assert response and withheld not in str(response)
+E       assert (['这段基于旧时间或来源类型的回复不能送出。'] and '这段基于旧时间或来源类型的回复不能送出。' not in "['这段基于旧时间或来源类型的回复不能送出。']"
+E         
+E         '这段基于旧时间或来源类型的回复不能送出。' is contained here:
+E           ['这段基于旧时间或来源类型的回复不能送出。'])
+
+tests/integration/test_daily_memory_time_astrbot.py:174: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[05:55:39.157] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:39.161] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:39.161] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:39.161] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:55:39.165] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:39.364] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:39.364] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:39.380] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:55:39.787] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:39.794] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:39.794] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:39.794] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:55:39.800] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:39.998] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:39.999] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:40.026] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+_ test_default_chat_rechecks_the_exact_metadata_actually_given_to_provider[source_kind] _
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-608/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f0d2bd20440>)
+changed_metadata = 'source_kind'
+
+    @pytest.mark.parametrize("changed_metadata", ["event_time", "source_kind"])
+    async def test_default_chat_rechecks_the_exact_metadata_actually_given_to_provider(
+        loaded_plugin, changed_metadata
+    ):
+        from test_prepare_safety_astrbot import assert_uncommitted
+    
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load(
+            {"data_path": "daily-time-race-" + changed_metadata, "context_turns": 0}
+        )
+        provider, _, _, memory = await introduce(runtime, plugin, "race-" + changed_metadata)
+        exact = revision(plugin, memory["id"])
+        called = []
+        extraction_calls = len(provider.extraction_calls)
+        withheld = "这段基于旧时间或来源类型的回复不能送出。"
+    
+        def change_during_generation(call):
+            called.append(recall_record(call, memory["id"]))
+            # The exact revision ID and legacy memory row stay the same. These
+            # metadata are newly visible model inputs and need their own recheck.
+            with plugin.store._connect() as conn:
+                if changed_metadata == "event_time":
+                    conn.execute(
+                        "UPDATE memory_revisions SET event_time_start=?,event_time_precision='day',"
+                        "event_time_basis='reported' WHERE id=?",
+                        ("2025-12-14T00:00:00+00:00", exact["id"]),
+                    )
+                else:
+                    conn.execute(
+                        "UPDATE memory_revision_provenance SET source_kind='third_party' "
+                        "WHERE revision_id=?",
+                        (exact["id"],),
+                    )
+            return withheld
+    
+        provider.responder = change_during_generation
+        event = runtime.event(
+            "念晴 你还记得那次皮划艇课吗", message_id="daily-time-race-query-" + changed_metadata
+        )
+        response = await runtime.dispatch(event)
+        assert len(called) == 1 and called[0]["content"] == SOURCE
+>       assert response and withheld not in str(response)
+E       assert (['这段基于旧时间或来源类型的回复不能送出。'] and '这段基于旧时间或来源类型的回复不能送出。' not in "['这段基于旧时间或来源类型的回复不能送出。']"
+E         
+E         '这段基于旧时间或来源类型的回复不能送出。' is contained here:
+E           ['这段基于旧时间或来源类型的回复不能送出。'])
+
+tests/integration/test_daily_memory_time_astrbot.py:174: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[05:55:40.303] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:40.309] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:40.310] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:40.310] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:55:40.315] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:40.508] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:40.508] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:40.525] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:55:40.720] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:40.727] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:40.727] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:40.727] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:55:40.732] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:55:40.929] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:55:40.929] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:55:40.954] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+--------------------------- Captured stdout teardown ---------------------------
+[05:55:41.220] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:55:41.227] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:694]: NianQing stopped.
+[05:55:41.227] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:55:41.227] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+---------------------------- Captured log teardown -----------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:694 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+=============================== warnings summary ===============================
+tests/integration/test_daily_memory_time_astrbot.py::test_default_provider_distinguishes_real_event_time_from_receipt_time[False]
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_daily_memory_time_astrbot.py::test_default_provider_distinguishes_real_event_time_from_receipt_time[False]
+FAILED tests/integration/test_daily_memory_time_astrbot.py::test_default_provider_distinguishes_real_event_time_from_receipt_time[True]
+FAILED tests/integration/test_daily_memory_time_astrbot.py::test_default_chat_rechecks_the_exact_metadata_actually_given_to_provider[event_time]
+FAILED tests/integration/test_daily_memory_time_astrbot.py::test_default_chat_rechecks_the_exact_metadata_actually_given_to_provider[source_kind]
+4 failed, 1 warning in 8.74s

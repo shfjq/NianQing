@@ -1,0 +1,8 @@
+...............................................................          [100%]
+=============================== warnings summary ===============================
+tests/integration/test_daily_memory_acceptance_astrbot.py::test_daily_identity_same_nickname_keeps_different_people_separate
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+63 passed, 1 warning in 38.11s

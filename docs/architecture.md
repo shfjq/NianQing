@@ -1,5 +1,11 @@
 # 念晴架构与边界
 
+## 2026-12-02 · 日常聊天证据呈现及最终交接
+
+当前业务 **v0.6.0a40 / Schema9**，沿用单一SQLite权威库和可替换通信边界。`RecallView.presentation`从现有版本表提供精确版本、来源性质、事件/陈述/接收/记录及有效时间，旧occurred_at保留接收/记录语义。实际呈现的资料与原recall快照一起参与生成期验证。
+
+`reply_delivery`是当前已生成回复的瞬时变化检测，不是新权限、队列、数据库或历史补签。它在原回复事务内冻结精确读取、版本、关联、上游历史及辅助控制的事务后状态；本轮合法更新可以纳入提交基线，之后异步期间的新撤权使交接拒绝。`main.chat`在可选后处理之后验证该证明并再次核对宿主路由，再交给AstrBot。原未知读取、D2、journal、排队和恢复边界保持原语义。[完整说明与验证范围](memory-v2/Daily-chat-evidence-acceptance-phase1.md)
+
 2026-11-23 [M4-B6 来源治理](memory-v2/M4-B6-source-governance.md)，运行 **v0.6.0a39 / Schema9**，无迁移。`dialogue_origin`在原回复事务登记正文和实际读取hash；`consent_sources`以原origin、D2及准确版本证明新双方明确同意，旧unknown不补证。辅助、历史、queue和删除闭包共享原依据；同意/结束推进epoch而不全清dialogue，原同意控制历史作为不授权限的metadata保留。
 
 `planning_sources`在原任务payload绑定完整公开投影与额外目标/完成活动/触发来源；执行不重新发现新背景，原节点与人格控制/子目标域在实际写事务核验。`PersonaService.project_in_connection`只抽取原同一投影逻辑，无第二人格状态。`source_governance`只提供受信原场景诊断和unknown管理视图标记，不注册模型权限或追认过去。共用隐私apply清新证明；在线pending和隔离inspect独立拒绝残留，未知旧事件范围保持未验证。原SQLite/AstrBot/QQ可替换边界、Schema9和冻结检查点协议保留；四项生产开关仍关闭，M4-C仍NOT_QUALIFIED。以下内容保持历史语义。

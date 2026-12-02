@@ -1,0 +1,183 @@
+...........................F.                                            [100%]
+=================================== FAILURES ===================================
+_____________ test_daily_reply_rechecks_after_optional_emote_wait ______________
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-609/astrbot-runtime2'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7fe5780a2d50>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fe5886e2c90>
+
+    async def test_daily_reply_rechecks_after_optional_emote_wait(loaded_plugin, monkeypatch):
+        from types import SimpleNamespace
+    
+        from test_astrbot import qq_message
+        from test_emote_astrbot import setup_emotes
+    
+        runtime = loaded_plugin.runtime
+        event = await qq_message(runtime, "/念晴 乌龙茶", message_id=61101)
+        plugin, _ = await setup_emotes(runtime, event, automatic=True)
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-emote-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def revoke_during_emote(query, *, route, port, automatic):
+            assert automatic
+            assert route["actor"] == owner and route["scope"] == scope
+            assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            changed.append(route["event_id"])
+            return SimpleNamespace(status="denied", reason="synthetic_no_emote")
+    
+        monkeypatch.setattr(plugin.service.emote_sender, "send", revoke_during_emote)
+>       result = await runtime.dispatch(event)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/integration/test_daily_reply_outbound_astrbot.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = <astrbot.core.platform.sources.aiocqhttp.aiocqhttp_message_event.AiocqhttpMessageEvent object at 0x7fe56f5ef290>
+
+    async def dispatch(event):
+        handlers = star_handlers_registry.get_handlers_by_module_name(module_path)
+        matching = [
+            (handler, condition)
+            for handler in handlers
+            for condition in handler.event_filters
+            if isinstance(condition, CommandFilter) and condition.filter(event, astrbot_config)
+        ]
+>       assert len(matching) == 1, "expected the real command filter to select exactly one handler"
+E       AssertionError: expected the real command filter to select exactly one handler
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/integration/conftest.py:306: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[05:57:32.507] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:57:32.513] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:712]: NianQing stopped.
+[05:57:32.513] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:57:32.513] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:57:32.518] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:57:32.706] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:57:32.706] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:57:32.725] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:712 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[05:57:33.030] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[05:57:33.037] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:712]: NianQing stopped.
+[05:57:33.037] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[05:57:33.037] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[05:57:33.042] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[05:57:33.232] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.232] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.232] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.233] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:271]: Config key order fixed: qq
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:271]: Config key order fixed: tools
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:219]: Config key missing; added default.
+[05:57:33.234] [Core] [INFO] [config.astrbot_config:271]: Config key order fixed: vision
+[05:57:33.237] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[05:57:33.238] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[05:57:33.262] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:173]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:712 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:271 Config key order fixed: qq
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:271 Config key order fixed: tools
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:219 Config key missing; added default.
+INFO     astrbot:astrbot_config.py:271 Config key order fixed: vision
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a39) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:173 NianQing initialized with scoped dialogue and authorized multimodal state.
+=============================== warnings summary ===============================
+tests/integration/test_daily_memory_time_astrbot.py::test_default_provider_distinguishes_real_event_time_from_receipt_time[False]
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_daily_reply_outbound_astrbot.py::test_daily_reply_rechecks_after_optional_emote_wait
+1 failed, 28 passed, 1 warning in 33.92s

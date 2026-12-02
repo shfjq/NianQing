@@ -1,0 +1,126 @@
+{
+  "stage": "日常聊天入口的记忆证据与自然回复验收，第一阶段",
+  "report_date": "2026-12-02",
+  "date_timezone": "Asia/Shanghai",
+  "baseline_commit": "69e4f1ea1204e29209945f6ff7daefa7733a5f0b",
+  "tested_code_commit": "1e9346cb1b250fd2e64b68cdfba30206b309ebf1",
+  "business_version": "v0.6.0a40",
+  "schema_version": 9,
+  "environment": {
+    "python": "3.12.16",
+    "sqlite": "3.46.1",
+    "astrbot": "4.29.4",
+    "platform": "Linux isolated synthetic databases",
+    "interpreter": "/workspace/.nianqing-m4b3-31216/bin/python"
+  },
+  "full_regression": {
+    "passed": 2670,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_seconds": 521.49,
+    "junit_seconds": 521.365,
+    "framework_integration": 336,
+    "other_local": 2334,
+    "new_cases": 32,
+    "prior_existing_cases": 2638,
+    "warning": "existing audioop DeprecationWarning"
+  },
+  "specialized_runs": {
+    "new_integration": {
+      "scenarios": 15,
+      "time_provenance": 4,
+      "final_handoff": 13,
+      "total": 32
+    },
+    "targeted_final": {
+      "passed": 63,
+      "failed": 0,
+      "skipped": 0,
+      "includes_new_cases": 32,
+      "includes_original_dialogue_reads": 31
+    },
+    "fusion_compatibility": {
+      "passed": 58,
+      "failed": 0,
+      "skipped": 0
+    },
+    "counts_are_subsets_of_full_regression": true
+  },
+  "code_freeze": {
+    "files": 206,
+    "changed_after_test": [],
+    "manifest": "tested-code-final.json"
+  },
+  "evidence": {
+    "actual_provider_trace_cases": 13,
+    "actual_provider_trace": "provider-traces.json",
+    "outbound": "real AstrBot pipeline with local OneBot send capture; selected boundary tests use plugin dispatch",
+    "input_data": "independent synthetic fixtures; author review and retained answers not used"
+  },
+  "validation_boundaries": {
+    "real_astrbot_framework": true,
+    "real_qq": false,
+    "real_model": false,
+    "paid_api": false,
+    "independent_human_review": false,
+    "naturalness": "NOT_EVALUATED; user explicitly selected test doubles for this stage",
+    "historical_recall": "LIMITED; existing legal old versions may be absent from default Provider input",
+    "conflict_view": "LIMITED; pending/conflicting memories can be conservatively omitted if usable history is absent",
+    "delivery": "host handoff and test adapter request capture only; not recipient receipt or read confirmation"
+  },
+  "gates": {
+    "memory_fusion_enabled": false,
+    "memory_rank_enabled": false,
+    "memory_compact_enabled": false,
+    "formal_database_restore": false,
+    "M4_C": "NOT_QUALIFIED"
+  },
+  "unchanged_boundaries": {
+    "schema": true,
+    "published_migrations": true,
+    "qq_adapter_and_host_bridge": true,
+    "existing_tests_and_golden_answers": true,
+    "dependencies": true,
+    "personality_and_relation_rules": true
+  },
+  "failed_runs_preserved": {
+    "full_interrupted": "INCOMPLETE; not a pass",
+    "full_before_fusion": {
+      "passed": 2669,
+      "failed": 1,
+      "reason": "shared fact presentation format mismatch after fusion rollback and restart; original assertion retained"
+    },
+    "fixture_and_compatibility_failures": "see README.md; do not aggregate repeated tests"
+  },
+  "ci": "not yet independently verified; local results do not imply GitHub Actions success",
+  "artifact_sha256": {
+    "compatibility-first.txt": "9cb05f0048952e9ad0a41a5087dc4d72dfb6f0a98a600975ed5818b01a26da9c",
+    "compatibility-first.xml": "8519029e393bf3c88843389bb01e2bddb7a829170edde3eef378ca2237f95a64",
+    "emote-before.txt": "a9ac9fec33c506a49eadef311053fb26c3d2ee9d8bb43bb4ad646daddacf5d49",
+    "emote-before.xml": "f46b8274b75e164d80a809e0b7337f61932b76b3faa9d84ebb56e24abea42581",
+    "full-before-fusion.txt": "25c19d243b7a6b6c9596fb5ef8293b41dc41336cf0c702a25f45c09248883e3e",
+    "full-before-fusion.xml": "158d1b540ec8f22099bc6f71662879295bf8afc23b43302dd741a33b8c35d2ec",
+    "full-interrupted.txt": "663ee6908c6a095d312bf26ba38209b3ff9fbb37185bdb31b48b59e14a8b73a9",
+    "full.txt": "4534ebf524508bc41b9d5b7d063839b27bcfc7e511992b0693cf9bd50838fe0e",
+    "full.xml": "d6ed34f61d66f6bf05ad8a51966ae8a773832564c89a9b39392c640053f8e8ba",
+    "fusion-compatibility.txt": "f500c387ad360ca0ea3103355fa03a32b04f4206bf6e2dfdebf557157df1e321",
+    "fusion-compatibility.xml": "dd9d509bf9a82816e347ac0c5660302ae37a3aa5d40ffeac87f6740a4e37b664",
+    "outbound-before.txt": "74d9d51f77c47f791250d9bc16e73b0cdbe8813f197ffe5ca6a88cb1e613c7bb",
+    "outbound-before.xml": "791de7d67e097499cbaea96beea4020d32f28fe0e28877cb7ab91df8c6916ac1",
+    "own-update-before.txt": "3a1addf0ae01ce205eb6d601db97735e462bb4f94b353cfa163f284e069c8ff2",
+    "own-update-before.xml": "0b0b0e89fc9d060b76b379214169483298d157775a35779805b3a01bdce6bda1",
+    "provider-traces.json": "127cfde118c0c627df0d1ce387e7fbfa02ffb965096633148e537f082b70adac",
+    "run-index.json": "6aaa4b8d20c810ec0b0a4724f51b3afc1fe45ba8d6d5bcd4c8b7aad175703e63",
+    "targeted-final.txt": "79de365084da0858e5c6c0b66506a263787fe5826e85b610e0f28bd85c3399a8",
+    "targeted-final.xml": "4060e3c0e10fa9c6f5e3d3d87f4d02cab782b704e7068f0d2d9930575d3eb892",
+    "targeted-first.txt": "f6bbdddd15d9902263b047cf5937f3a2ac6df6d687a1b9050b177c1dc8f8e2b0",
+    "targeted-first.xml": "af0a05cb2b03ff587bfb1b87ca28df6305d0b0fa759bf77037e7b646ddc494a7",
+    "tested-code-final.json": "11397e77027dc2a2b596a09c9bf2d43862d43cc734a096115a85299c1fdba821",
+    "tested-code.json": "0c5756442f0192d17b6aa948aad512493fbbbe3e5fdb9636d2278eef1bed7897",
+    "time-after.txt": "436547b868b4569f24390e62b15fba3dbac49127ce528c9d079590b6ef3f3a6e",
+    "time-after.xml": "ba7650a291f6cfb3e1b406640ba766fdceeed6020ec96129a8ddaa0408854371",
+    "time-before.txt": "66c35d22bb856b6a844266c7690c1283ab7f5c532492c9cfb4f9db266a5be39f",
+    "time-before.xml": "e52b88fb62e98762550fb4482c59d5eaa1799435169ad48168f36ab76180c897"
+  }
+}

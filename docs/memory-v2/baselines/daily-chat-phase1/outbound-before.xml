@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="8" time="11.919" timestamp="2026-12-02T05:53:16.487334+00:00" hostname="518ab2906cef"><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_rechecks_evidence_after_activity_wait[revoke]" time="5.187"><failure message="AssertionError: Withdrawn evidence must not survive in the final reply&#10;assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']">loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=&lt;data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f146c43eb40&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f146e4718e0&gt;
+change = 'revoke'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+&gt;       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError</failure></testcase><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_rechecks_evidence_after_activity_wait[delete]" time="0.963"><failure message="AssertionError: Withdrawn evidence must not survive in the final reply&#10;assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']">loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=&lt;data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f14642ad460&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f146c4b6f00&gt;
+change = 'delete'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+&gt;       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError</failure></testcase><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_rechecks_evidence_after_activity_wait[supersede]" time="0.937"><failure message="AssertionError: Withdrawn evidence must not survive in the final reply&#10;assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']">loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=&lt;data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f146c414320&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f146c13e2a0&gt;
+change = 'supersede'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+&gt;       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError</failure></testcase><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_rechecks_evidence_after_activity_wait[failed_source]" time="0.953"><failure message="AssertionError: Withdrawn evidence must not survive in the final reply&#10;assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']">loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-603/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=&lt;data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f14642540b0&gt;)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f146c231730&gt;
+change = 'failed_source'
+
+    @pytest.mark.parametrize("change", ["revoke", "delete", "supersede", "failed_source"])
+    async def test_daily_reply_rechecks_evidence_after_activity_wait(
+        loaded_plugin, monkeypatch, change
+    ):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "daily-outbound-after-activity-" + change})
+        provider, owner, scope, memory = await introduce(runtime, plugin, "daily-source")
+        provider.responder = lambda call: QUOTE
+        changed = []
+    
+        async def change_after_commit(event_id, actor, scene, prompt):
+            with plugin.store._connect() as conn:
+                saved = conn.execute(
+                    "SELECT response FROM dialogue WHERE event_id=?", (event_id,)
+                ).fetchone()
+                assert saved and saved[0] == QUOTE
+            assert (actor, scene) == (owner, scope)
+            if change == "revoke":
+                assert await plugin.service.memory.revoke_source(owner, scope, memory["id"])
+            elif change == "delete":
+                assert await plugin.service.memory.delete(owner, scope, memory["id"])
+            else:
+                with plugin.store._connect() as conn:
+                    if change == "supersede":
+                        conn.execute(
+                            "UPDATE memory_revisions SET status='superseded' "
+                            "WHERE id=(SELECT current_revision_id FROM memory_v2_meta WHERE memory_id=?)",
+                            (memory["id"],),
+                        )
+                    else:
+                        conn.execute(
+                            "UPDATE events SET status='failed' WHERE id=?", (memory["source_event"],)
+                        )
+            changed.append(event_id)
+    
+        monkeypatch.setattr(plugin.service.activity, "observe_chat", change_after_commit)
+        event = runtime.event("念晴 乌龙茶", message_id="daily-handoff-query")
+        result = await runtime.dispatch(event)
+        assert changed == [event_key(event)]
+        assert memory["content"] in provider.calls[-1]["system_prompt"]
+&gt;       assert QUOTE not in result, "Withdrawn evidence must not survive in the final reply"
+E       AssertionError: Withdrawn evidence must not survive in the final reply
+E       assert '你喜欢喝乌龙茶。' not in ['你喜欢喝乌龙茶。']
+
+tests/integration/test_daily_reply_outbound_astrbot.py:56: AssertionError</failure></testcase><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_valid_evidence_still_reaches_final_text" time="0.942" /><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_new_fact_without_retained_history_is_usable[0]" time="0.886" /><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_new_fact_without_retained_history_is_usable[6]" time="0.876" /><testcase classname="tests.integration.test_daily_reply_outbound_astrbot" name="test_daily_reply_new_social_contribution_does_not_block_or_repeat" time="0.951" /></testsuite></testsuites>

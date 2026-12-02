@@ -1,0 +1,90 @@
+[
+  {
+    "file": "compatibility-first.xml",
+    "tests": "168",
+    "errors": "0",
+    "failures": "1",
+    "skipped": "0",
+    "time": "33.402"
+  },
+  {
+    "file": "emote-before.xml",
+    "tests": "1",
+    "errors": "0",
+    "failures": "1",
+    "skipped": "0",
+    "time": "5.529"
+  },
+  {
+    "file": "full-before-fusion.xml",
+    "tests": "2670",
+    "errors": "0",
+    "failures": "1",
+    "skipped": "0",
+    "time": "522.025"
+  },
+  {
+    "file": "full.xml",
+    "tests": "2670",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "521.365"
+  },
+  {
+    "file": "fusion-compatibility.xml",
+    "tests": "58",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "22.446"
+  },
+  {
+    "file": "outbound-before.xml",
+    "tests": "8",
+    "errors": "0",
+    "failures": "4",
+    "skipped": "0",
+    "time": "11.919"
+  },
+  {
+    "file": "own-update-before.xml",
+    "tests": "1",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "5.186"
+  },
+  {
+    "file": "targeted-final.xml",
+    "tests": "63",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "38.108"
+  },
+  {
+    "file": "targeted-first.xml",
+    "tests": "29",
+    "errors": "0",
+    "failures": "1",
+    "skipped": "0",
+    "time": "33.916"
+  },
+  {
+    "file": "time-after.xml",
+    "tests": "4",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "7.788"
+  },
+  {
+    "file": "time-before.xml",
+    "tests": "4",
+    "errors": "0",
+    "failures": "4",
+    "skipped": "0",
+    "time": "8.738"
+  }
+]
