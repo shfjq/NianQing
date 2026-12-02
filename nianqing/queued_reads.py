@@ -58,6 +58,11 @@ def _original_context_current(conn, owner, scope, context, settings):
     if MemoryStore._epoch(conn, owner) != context.epoch or state.get("policy") != policy(settings):
         raise ValueError("Queued context epoch or policy changed")
     fusion = state.get("fusion")
+    if state.get("review"):
+        from .memory_review import valid as valid_review
+
+        if not valid_review(conn, settings, owner, scope, context):
+            raise ValueError("Queued daily review evidence changed")
     if fusion:
         from .memory_evidence import trusted_request
         from .memory_fusion import projection

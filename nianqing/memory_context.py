@@ -618,6 +618,15 @@ def output_digest(context):
     return digest([context.memory_prompt, context.memories, context.history, context.retrieval])
 
 
+def submitted_mode(context):
+    """Shared exact-read contract; reuse does not enable fusion or compression."""
+    state = context.recall_state
+    if state.get("fusion") and state.get("review"):
+        raise ValueError("Ambiguous context producer")
+    producer = state.get("fusion") or state.get("review") or {}
+    return producer.get("context_v1")
+
+
 def validate_manifest(conn, manifest, reads):
     """Metadata only; this never grants permission or substitutes for D2 checks."""
     if not isinstance(manifest, dict) or set(manifest) != {

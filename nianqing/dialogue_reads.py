@@ -127,11 +127,13 @@ def freeze(conn, owner, scope, context, *, contextual=True, settings=None):
             return
         reads.add((mid, revision_id, revision["source_event"], role, via))
 
-    compact = state.get("fusion", {}).get("context_v1")
+    from .memory_context import submitted_mode
+
+    compact = submitted_mode(context)
     if compact:
         from .memory_context import valid
 
-        if not valid(conn, context, state["fusion"]):
+        if not valid(conn, context, {"context_v1": compact}):
             raise ValueError("Compressed input sources changed")
         for mid, revision_id, source_event, role, via in compact["reads"]:
             add(mid, revision_id, role, via)
@@ -302,7 +304,9 @@ def persist(conn, owner, scope, event_id, context, at):
         or receipt.projection != projection(context)
     ):
         raise ValueError("Submitted dialogue context changed")
-    mode = context.recall_state.get("fusion", {}).get("context_v1") if context else None
+    from .memory_context import submitted_mode
+
+    mode = submitted_mode(context) if context else None
     if mode:
         from .memory_context import validate_manifest
 

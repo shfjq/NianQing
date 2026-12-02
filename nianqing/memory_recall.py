@@ -8,12 +8,54 @@ is available; speech dialogue keeps its existing guarded opt-in.
 
 import hashlib
 import json
+from datetime import UTC, datetime
 
 from . import media_provenance
 from .memory_evidence import accessible
 from .memory_query import EvidenceView
 from .memory_support import live_event
 from .memory_versions import _matches
+
+
+def temporal_state(revision, now=None):
+    """Known validity bounds only; receipt/event time never fills unknown bounds."""
+    if revision is None:
+        return "invalid"
+    now = now or datetime.now(UTC)
+    bounds = []
+    for key in ("valid_from", "valid_to"):
+        raw = revision[key]
+        if raw is None:
+            bounds.append(None)
+            continue
+        try:
+            value = datetime.fromisoformat(raw)
+            if value.tzinfo is None or value.utcoffset() is None:
+                return "invalid"
+            bounds.append(value)
+        except (ValueError, TypeError):
+            return "invalid"
+    start, end = bounds
+    if start is not None and end is not None and start >= end:
+        return "invalid"
+    if start is not None and now < start:
+        return "not_yet_valid"
+    if end is not None and now >= end:
+        return "expired"
+    return "active"
+
+
+def read_time_valid(row, revision, role):
+    """Current assertions/pending inputs expire; explicit historical quotes do not."""
+    if row is None or revision is None:
+        return False
+    current_claim = (
+        role == "event_evidence"
+        and revision["status"] == "current"
+        and row["kind"] == "context"
+        and row["key"].startswith("claim:")
+    )
+    return role != "direct" and not current_claim or temporal_state(revision) == "active"
 
 
 class RecallView(EvidenceView):
@@ -157,6 +199,7 @@ class RecallView(EvidenceView):
             row is not None
             and row["epistemic"] in {"reported", "observed"}
             and self.snapshot(identifier)
+            and (not self.versioned or temporal_state(self.head(identifier)) == "active")
         )
 
     def dialogue(self, event_id, include_speech):

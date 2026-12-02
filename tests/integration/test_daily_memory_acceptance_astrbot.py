@@ -179,26 +179,36 @@ async def test_daily_current_preference_uses_new_version_and_retains_legal_histo
     trace(trace_property, "temporal", call, reply)
 
 
-async def test_daily_historical_preference_request_exposes_default_recall_coverage_gap(
+async def test_daily_historical_preference_request_now_reads_precise_legal_history(
     loaded_plugin, monkeypatch, trace_property
 ):
     runtime, plugin, provider, pipeline = await chat_host(loaded_plugin, "preference-timeline")
     await send(runtime, pipeline, "我喜欢喝桂花茶", 410211)
     await send(runtime, pipeline, "我现在喜欢喝玫瑰茶", 410212)
     captured = watch_prepare(plugin, monkeypatch)
-    provider.responder = lambda call: "这次只取到了你最近说喜欢玫瑰茶的记录。"
-    _, call, reply = await send(runtime, pipeline, "我的饮品偏好前后有什么变化", 410213)
+    provider.responder = lambda call: "你以前提过桂花茶，后来改说喜欢玫瑰茶。"
+    event, call, reply = await send(runtime, pipeline, "我的饮品偏好前后有什么变化", 410213)
     context = captured[-1][-1]
-    assert "玫瑰茶" in context.memory_prompt and "桂花茶" not in context.memory_prompt
+    assert "玫瑰茶" in context.memory_prompt and "桂花茶" in context.memory_prompt
     assert call["contexts"] == []
-    assert "桂花茶" not in actual_context(call)
+    assert "桂花茶" in actual_context(call)
+    old = next(
+        item
+        for item in context.retrieval["daily_review"]["items"]
+        if item["status"] == "historical"
+    )
+    assert old["supports_current"] is False and old["revision_status"] == "superseded"
+    assert any(
+        row["revision_id"] == old["revision_id"] and row["role"] == "event_evidence"
+        for row in reads(plugin, event)["dialogue_memory_reads"]
+    )
     with plugin.store._connect() as conn:
         assert conn.execute(
             "SELECT 1 FROM memory_revisions WHERE content LIKE ?", ("%桂花茶%",)
         ).fetchone()
     trace_property(
         "coverage_limit",
-        "Historical preference exists in SQLite but the default Provider input has only current fact; complete timeline not qualified",
+        "Explicit self slot history now reaches Provider with exact reads; arbitrary historical timelines remain unqualified",
     )
     trace(trace_property, "temporal", call, reply)
 

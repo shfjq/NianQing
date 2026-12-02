@@ -106,6 +106,10 @@ class HistoryValidator:
                 "memory.evidence_reassessment",
             } and not _usable(self.view, row, head):
                 raise RejectedHistory
+        from .memory_recall import read_time_valid
+
+        if not read_time_valid(row, evidence, entry["role"]):
+            raise RejectedHistory
         # Keep the exact graph state, not merely the source's display name.
         links = self.conn.execute(
             "SELECT * FROM memory_associations WHERE source_revision=? OR target_revision=? "

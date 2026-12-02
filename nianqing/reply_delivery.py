@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from .dialogue_origin import _reads
 from .dialogue_origin import read as origin
 from .dialogue_reads import MAX_READS, ReadReceipt
-from .memory_recall import RecallView, policy
+from .memory_recall import RecallView, policy, read_time_valid
 from .queued_reads import _association_guards
 from .writer_sources import digest
 
@@ -38,6 +38,9 @@ def _state(conn, settings, owner, scope, event_id, inputs):
     versions = {r[1] for r in inputs.memories}
     identifiers = {r[0] for r in inputs.memories}
     events = {event_id} | {r[2] for r in inputs.memories}
+    for mid, revision, _, role, _ in inputs.memories:
+        if not read_time_valid(view.memory(mid), view.revision(revision), role):
+            raise ValueError("Reply delivery fact validity changed")
     capsules = [json.loads(inputs.auxiliary)] if inputs.auxiliary else []
     # Use the original history graph, including auxiliary-only inputs in each node.
     pending = [r[0] for r in inputs.history]
@@ -56,13 +59,15 @@ def _state(conn, settings, owner, scope, event_id, inputs):
             (identifier,),
         ).fetchall()
         inherited = conn.execute(
-            "SELECT memory_id,revision_id,source_event FROM dialogue_memory_reads "
+            "SELECT memory_id,revision_id,source_event,role FROM dialogue_memory_reads "
             "WHERE event_id=? LIMIT ?",
             (identifier, MAX_READS + 1),
         ).fetchall()
         if len(upstream) > 64 or len(inherited) > MAX_READS:
             raise ValueError("Reply delivery history budget exceeded")
         for entry in inherited:
+            if not read_time_valid(view.memory(entry[0]), view.revision(entry[1]), entry[3]):
+                raise ValueError("Reply delivery history fact validity changed")
             identifiers.add(entry[0])
             versions.add(entry[1])
             events.add(entry[2])

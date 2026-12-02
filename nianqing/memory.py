@@ -910,6 +910,14 @@ class MemoryStore:
                 )
             if not await self.context_valid(owner, scope, result):
                 raise MemoryContextChanged
+        elif request_event and run_id:
+            from .memory_review import prepare as prepare_review
+
+            result = await prepare_review(
+                self, owner, scope, prompt, result, request_event, run_id, chars
+            )
+            if not await self.context_valid(owner, scope, result):
+                raise MemoryContextChanged
         return result
 
     def _context_valid(self, conn, owner, scope, context):
@@ -956,6 +964,10 @@ class MemoryStore:
             from .memory_fusion import valid
 
             return valid(conn, self, owner, scope, state["fusion"], context=context)
+        if state.get("review"):
+            from .memory_review import valid as valid_review
+
+            return valid_review(conn, self.settings, owner, scope, context)
         return True
 
     def _check_context(self, owner, scope, context):
