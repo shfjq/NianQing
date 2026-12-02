@@ -329,6 +329,7 @@ class ChatService:
                 if not committed:
                     await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
                     return "记忆权限或内容已变化，本次结果已撤回，请重新发送。"
+                context.reply_committed = True
             except MemoryContextChanged:
                 await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
                 return "记忆权限或内容已变化，本次结果已撤回，请重新发送。"

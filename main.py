@@ -310,6 +310,7 @@ class NianQingPlugin(Star):
         tts_privacy_sources = ()
         tts_privacy_memory_ids = ()
         suppress_text = False
+        reply_context = None
         speech_backend = AstrBotSpeechBackend(self.context)
 
         async def transcribe_input():
@@ -387,7 +388,8 @@ class NianQingPlugin(Star):
             return visual
 
         async def generate(dialogue: DialogueContext) -> str:
-            nonlocal provider_id, tts_privacy_sources, tts_privacy_memory_ids
+            nonlocal provider_id, tts_privacy_sources, tts_privacy_memory_ids, reply_context
+            reply_context = dialogue
             tts_privacy_memory_ids = tuple(dialogue.speech_sources)
             tts_privacy_sources = tuple(
                 source
@@ -680,6 +682,24 @@ class NianQingPlugin(Star):
             if self._ingress.reply_context(event) != route_context:
                 event.stop_event()
                 return
+            if reply_context is not None and reply_context.reply_committed:
+                try:
+                    allowed = await self.service.memory.delivery_valid(
+                        actor,
+                        scope,
+                        event_id,
+                        reply_context.input_prompt,
+                        answer,
+                        reply_context.delivery_receipt,
+                    )
+                except Exception:
+                    allowed = False
+                if not allowed or self._ingress.reply_context(event) != route_context:
+                    self.logger.warning(
+                        "NianQing reply evidence or route changed; reply suppressed."
+                    )
+                    event.stop_event()
+                    return
             yield event.plain_result(answer)
         # Stop only after the yielded result has traversed the sending stages.
         event.stop_event()

@@ -119,6 +119,38 @@ class RecallView(EvidenceView):
         self.checked[key] = tuple(snapshot)
         return self.checked[key]
 
+    def presentation(self, row):
+        """Expose current evidence times without upgrading a legacy processing time."""
+        result = {
+            key: row[key]
+            for key in (
+                "id",
+                "kind",
+                "key",
+                "content",
+                "confidence",
+                "epistemic",
+                "occurred_at",
+                "source_event",
+            )
+        }
+        head = self.head(row["id"]) if self.versioned else None
+        result["revision_id"] = head["id"] if head else None
+        result["source_kind"] = head["source_kind"] if head else "unconfirmed"
+        for key in (
+            "event_time_start",
+            "event_time_end",
+            "event_time_precision",
+            "event_time_basis",
+            "asserted_at",
+            "received_at",
+            "recorded_at",
+            "valid_from",
+            "valid_to",
+        ):
+            result[key] = head[key] if head else None
+        return result
+
     def visible(self, identifier):
         row = self.memory(identifier)
         return bool(
