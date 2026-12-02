@@ -66,6 +66,10 @@ def resolve_config(path, profile):
         if not value:
             raise ConfigurationError("CREDENTIAL_BINDING_MISSING")
         keys = [value]
+    # ProviderManager also resolves environment references. Never allow our
+    # resolved secret to become a second, unselected reference inside the SDK.
+    if keys[0].startswith("$"):
+        raise ConfigurationError("NESTED_CREDENTIAL_REFERENCE_NOT_SUPPORTED")
     if profile.deployment == "cloud" and not keys[0]:
         raise ConfigurationError("CREDENTIAL_BINDING_MISSING")
     if keys[0] and any(
@@ -99,11 +103,25 @@ class NativeBackend:
         self.wire_requests = []
         self._case_sent = False
         self._busy = False
+        self._opened_for_calls = False
+        self._purpose = "evaluation"
+        self._call_limit = profile.max_calls
+        self._output_limit = profile.max_output_tokens
 
-    async def open(self, cases=12):
-        from .cases import corpus_sha256
+    async def open(self, cases=12, purpose="evaluation", inspect_only=False):
+        from .cases import connectivity_sha256, corpus_sha256
 
-        self.profile.require_authorized(corpus_sha256(), cases=cases)
+        if self.provider is not None or purpose not in {"evaluation", "connectivity"}:
+            raise ConfigurationError("INVALID_PROVIDER_LIFECYCLE")
+        if not inspect_only:
+            fingerprint = connectivity_sha256() if purpose == "connectivity" else corpus_sha256()
+            self.profile.require_authorized(fingerprint, cases=cases, purpose=purpose)
+        self._purpose, self._call_limit = purpose, cases
+        self._output_limit = (
+            min(32, self.profile.max_output_tokens)
+            if purpose == "connectivity"
+            else self.profile.max_output_tokens
+        )
         # The CLI establishes a private ASTRBOT_ROOT and suppresses SDK logging
         # before this import. Never call ProviderManager.initialize().
         from astrbot.core import db_helper
@@ -137,14 +155,19 @@ class NativeBackend:
         # _query merges this field into the request; change only this isolated
         # instance, never the user's configuration file or a running Provider.
         self.provider.provider_config["custom_extra_body"] = {
-            "max_tokens": self.profile.max_output_tokens,
+            "max_tokens": self._output_limit,
             "temperature": 0,
         }
         self.provider.client._client.event_hooks["request"].append(self.before_request)
+        self._opened_for_calls = not inspect_only
 
     async def before_request(self, request):
         """Reserve an approved wire attempt before sending; no headers recorded."""
-        if not self._busy or self._case_sent or len(self.wire_requests) >= self.profile.max_calls:
+        if (
+            not self._busy
+            or self._case_sent
+            or len(self.wire_requests) >= min(self.profile.max_calls, self._call_limit)
+        ):
             raise PermissionError("WIRE_REQUEST_NOT_AUTHORIZED")
         expected = self.profile.api_base + "/chat/completions"
         if request.method != "POST" or str(request.url) != expected:
@@ -156,21 +179,42 @@ class NativeBackend:
         if (
             payload.get("model") != self.profile.model
             or type(payload.get("max_tokens")) is not int
-            or not 1 <= payload["max_tokens"] <= self.profile.max_output_tokens
+            or not 1 <= payload["max_tokens"] <= self._output_limit
             or payload.get("stream") is not False
             or payload.get("tools")
             or payload.get("functions")
             or len(request.content) > 200_000
-            or any(secret in request.content.decode("utf-8") for secret in self._secrets)
         ):
             raise PermissionError("WIRE_PARAMETERS_NOT_AUTHORIZED")
+        pending, visited = [payload], 0
+        while pending:
+            value = pending.pop()
+            visited += 1
+            if visited > 4096:
+                raise PermissionError("WIRE_PARAMETERS_NOT_AUTHORIZED")
+            if isinstance(value, str) and any(secret in value for secret in self._secrets):
+                raise PermissionError("WIRE_PARAMETERS_NOT_AUTHORIZED")
+            if isinstance(value, dict):
+                pending.extend(value.keys())
+                pending.extend(value.values())
+            elif isinstance(value, list):
+                pending.extend(value)
         self._case_sent = True
         self.wire_requests.append({"logical_call": self.logical_calls, "payload": payload})
         if self.save_wire:
             self.save_wire(self.wire_requests)
 
     async def complete(self, arguments):
-        if self._busy or self.logical_calls >= self.profile.max_calls:
+        from .cases import connectivity_sha256, corpus_sha256
+
+        if not self._opened_for_calls:
+            raise PermissionError("MODEL_CALLS_NOT_AUTHORIZED")
+        self.profile.require_authorized(
+            connectivity_sha256() if self._purpose == "connectivity" else corpus_sha256(),
+            cases=self._call_limit,
+            purpose=self._purpose,
+        )
+        if self._busy or self.logical_calls >= min(self.profile.max_calls, self._call_limit):
             raise PermissionError("MODEL_CALL_BUDGET_EXHAUSTED")
         if not self.provider or arguments.get("chat_provider_id") != self.profile.provider_id:
             raise PermissionError("PROVIDER_BINDING_CHANGED")
@@ -191,8 +235,34 @@ class NativeBackend:
                 )
             if not self._case_sent:
                 raise PermissionError("NO_VERIFIED_REQUEST_ATTEMPT")
+            # Native SDKs may construct response fields without runtime type
+            # validation. Only these safe visible fields can reach artifacts.
+            from astrbot.core.provider.entities import TokenUsage
+
+            if response.role != "assistant" or not isinstance(response.completion_text, str):
+                raise PermissionError("INVALID_VISIBLE_RESPONSE")
+            if len(response.completion_text) > 20000:
+                raise PermissionError("VISIBLE_RESPONSE_TOO_LARGE")
+            # 4.29.4 substitutes TokenUsage() when the API omitted usage. Only
+            # inspect its presence in memory; never serialize raw_completion.
+            raw_usage = getattr(response.raw_completion, "usage", None)
+            if raw_usage is None or any(
+                getattr(raw_usage, field, None) is None
+                for field in ("prompt_tokens", "completion_tokens")
+            ):
+                response.usage = None
+            if response.usage is not None and (
+                type(response.usage) is not TokenUsage
+                or set(vars(response.usage)) != {"input_other", "input_cached", "output"}
+                or any(type(x) is not int or x < 0 for x in vars(response.usage).values())
+            ):
+                raise PermissionError("INVALID_PROVIDER_USAGE")
             # Do not let a remote error/echo place a credential in a result file.
-            if any(secret in response.completion_text for secret in self._secrets):
+            if any(
+                secret in value
+                for secret in self._secrets
+                for value in (response.role, response.completion_text)
+            ):
                 raise PermissionError("SENSITIVE_OUTPUT_WITHHELD")
             self.responses += 1
             return response
@@ -202,6 +272,9 @@ class NativeBackend:
             approved_codes = {
                 "SENSITIVE_OUTPUT_WITHHELD",
                 "NO_VERIFIED_REQUEST_ATTEMPT",
+                "INVALID_VISIBLE_RESPONSE",
+                "VISIBLE_RESPONSE_TOO_LARGE",
+                "INVALID_PROVIDER_USAGE",
                 "WIRE_REQUEST_NOT_AUTHORIZED",
                 "WIRE_DESTINATION_CHANGED",
                 "INVALID_WIRE_PAYLOAD",
@@ -220,6 +293,7 @@ class NativeBackend:
             self._busy = False
 
     async def close(self):
+        self._opened_for_calls = False
         if self.provider is not None:
             await self.provider.terminate()
             self.provider = None

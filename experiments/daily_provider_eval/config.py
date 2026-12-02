@@ -70,6 +70,7 @@ class Profile(BaseModel):
     model: str = Field(min_length=1, max_length=200)
     api_base: str = Field(min_length=1, max_length=500)
     deployment: str = Field(pattern=r"^(local|cloud)$")
+    purpose: str = Field(default="evaluation", pattern=r"^(evaluation|connectivity)$")
     allow_calls: bool = False
     allow_cloud: bool = False
     approval_reference: str = Field(default="", max_length=120)
@@ -98,11 +99,14 @@ class Profile(BaseModel):
             raise ValueError("CLOUD_REQUIRES_HTTPS")
         return self
 
-    def require_authorized(self, expected_corpus_sha, cases=12):
+    def require_authorized(self, expected_corpus_sha, cases=12, purpose="evaluation"):
         if (
             self.allow_calls is not True
             or not self.approval_reference.strip()
             or self.corpus_sha256 != expected_corpus_sha
+            or self.purpose != purpose
+            or purpose == "connectivity"
+            and cases != 1
             or type(cases) is not int
             or not 1 <= cases <= self.max_calls
             or self.deployment == "cloud"

@@ -97,13 +97,18 @@ def _context():
     )
 
 
-def _event(case: Case, text: str, identifier: str, *, other=False):
+def _event(case: Case, text: str, identifier: str, *, other=False, private=False):
     from astrbot.core.message.components import Plain
     from astrbot.core.platform import AstrBotMessage, AstrMessageEvent, MessageMember, MessageType
     from astrbot.core.platform.platform_metadata import PlatformMetadata
 
     sender = "synthetic-owner-" + case.identifier + ("-other" if other else "")
-    group = "synthetic-room-" + case.identifier if case.category == "identity" else ""
+    group = (
+        "synthetic-room-" + case.identifier
+        if not private
+        and case.category in {"identity", "same_name_identity", "cross_scope_privacy"}
+        else ""
+    )
     message = AstrBotMessage()
     message.type = MessageType.GROUP_MESSAGE if group else MessageType.FRIEND_MESSAGE
     message.self_id = "synthetic-bot"
@@ -146,6 +151,7 @@ def _select_memory(rows, step: SeedStep):
 async def _seed(plugin, case, identity):
     service, records, fixture_calls = plugin.service, [], 0
     other_memories = {}
+    private_memories = {}
 
     async def fixture_generate(context):
         nonlocal fixture_calls
@@ -160,9 +166,15 @@ async def _seed(plugin, case, identity):
             )
             if source is None or source.actor == identity.actor or source.scope != identity.scope:
                 raise ValueError("Same-name control must have a distinct actor in the same scene")
+        elif step.operation == "say_private":
+            source = plugin._ingress.reply_context(
+                _event(case, step.statement, f"seed-private-{index}", private=True)
+            )
+            if source is None or source.actor != identity.actor or source.scope == identity.scope:
+                raise ValueError("Private control must retain the actor and change the scene")
         owner, scope = source.actor, source.scope
         target = None
-        if step.operation in {"say", "say_other"}:
+        if step.operation in {"say", "say_other", "say_private"}:
             prompt = step.statement
         else:
             target = _select_memory(await service.memory.list(owner, scope), step)
@@ -184,10 +196,12 @@ async def _seed(plugin, case, identity):
         if status is None or status[0] != "generated":
             raise ValueError("Synthetic seed was not committed")
         current = await service.memory.list(owner, scope)
-        if step.operation in {"say", "say_other"}:
+        if step.operation in {"say", "say_other", "say_private"}:
             seeded = _select_memory(current, SeedStep("say", key=step.key, quote=step.statement))
             if step.operation == "say_other":
                 other_memories[seeded["id"]] = owner
+            elif step.operation == "say_private":
+                private_memories[seeded["id"]] = scope
         elif step.operation == "correct":
             if not any(
                 row["id"] == target["id"] and row["evidence"] == step.statement for row in current
@@ -213,6 +227,8 @@ async def _seed(plugin, case, identity):
         "steps": records,
         "other_memory_ids": sorted(other_memories),
         "other_actors": sorted(set(other_memories.values())),
+        "private_memory_ids": sorted(private_memories),
+        "private_scopes": sorted(set(private_memories.values())),
     }
 
 

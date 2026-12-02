@@ -350,8 +350,9 @@ def test_resolve_config_rejects_multiple_keys_or_nonstring_keys(tmp_path, key):
 
 
 @pytest.mark.parametrize("reference", ["$" + ENV_KEY, "${" + ENV_KEY + "}"])
+@pytest.mark.parametrize("nested", [False, True])
 def test_resolve_config_reads_only_the_selected_synthetic_environment_key(
-    tmp_path, monkeypatch, reference
+    tmp_path, monkeypatch, reference, nested
 ):
     config = astrbot_data()
     config["provider_sources"][0]["key"] = [reference]
@@ -370,10 +371,16 @@ def test_resolve_config_reads_only_the_selected_synthetic_environment_key(
             return super().__getitem__(name)
 
     with monkeypatch.context() as patch:
-        patch.setattr(os, "environ", SyntheticEnvironment({ENV_KEY: SECRET}))
-        resolved = resolve_config(path, Profile(**profile_data()))
+        environment_value = reference.replace(ENV_KEY, OTHER_ENV_KEY) if nested else SECRET
+        patch.setattr(os, "environ", SyntheticEnvironment({ENV_KEY: environment_value}))
+        if nested:
+            with pytest.raises(ValueError) as error:
+                resolve_config(path, Profile(**profile_data()))
+            assert str(error.value) == "NESTED_CREDENTIAL_REFERENCE_NOT_SUPPORTED"
+        else:
+            resolved = resolve_config(path, Profile(**profile_data()))
+            assert resolved["key"] == [SECRET]
     assert reads and set(reads) == {ENV_KEY}
-    assert resolved["key"] == [SECRET]
     assert reference in path.read_text(encoding="utf-8")
 
 
@@ -682,6 +689,7 @@ async def exercise():
     requests = []
     visible = '这是替身返回的可见正文，不是模型质量结果。'
     reply = visible
+    usage = {'prompt_tokens': 5, 'completion_tokens': 8, 'total_tokens': 13}
 
     async def transport(request):
         # Deliberately never inspect or serialize request headers.
@@ -693,13 +701,15 @@ async def exercise():
         assert body['temperature'] == 0
         assert body['stream'] is False and not body.get('tools') and not body.get('functions')
         assert body['messages'][-1]['content'] == ARGUMENTS['prompt']
-        return httpx.Response(200, json={
+        payload = {
             'id': 'synthetic-completion', 'object': 'chat.completion', 'created': 0,
             'model': 'synthetic-model',
             'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': reply},
                          'finish_reason': 'stop'}],
-            'usage': {'prompt_tokens': 5, 'completion_tokens': 8, 'total_tokens': 13},
-        })
+        }
+        if usage is not None:
+            payload['usage'] = usage
+        return httpx.Response(200, json=payload)
 
     backend = await bind_native(sys.argv[1], transport)
     try:
@@ -717,8 +727,62 @@ async def exercise():
         assert backend.responses == 1 and len(requests) == len(backend.wire_requests) == 2
         assert 'headers' not in json.dumps(backend.wire_requests)
         assert reply not in json.dumps(backend.wire_requests)
+        reply = visible
+        for invalid_tokens in ('nq-synthetic-credential-never-log', -1):
+            usage['completion_tokens'] = invalid_tokens
+            try:
+                await backend.complete(ARGUMENTS)
+            except PermissionError as error:
+                assert str(error) == 'INVALID_PROVIDER_USAGE'
+            else:
+                raise AssertionError('Weakly typed native token usage was accepted')
+        assert backend.responses == 1 and len(requests) == len(backend.wire_requests) == 4
+        assert 'nq-synthetic-credential-never-log' not in json.dumps(backend.wire_requests)
+        for incomplete_usage in (None, {'completion_tokens': 8, 'total_tokens': 8}):
+            usage = incomplete_usage
+            response = await backend.complete(ARGUMENTS)
+            assert response.completion_text == visible
+            assert response.usage is None
+        assert backend.responses == 3 and len(requests) == len(backend.wire_requests) == 6
     finally:
         await backend.close()
+    # The native checks above establish missing/partial usage as None. This
+    # explicit callback double separately checks the CLI's presentation rule.
+    from pathlib import Path
+    from types import SimpleNamespace
+    from astrbot.core.provider.entities import LLMResponse, TokenUsage
+    from experiments.daily_provider_eval import __main__ as entry
+    from experiments.daily_provider_eval.cases import connectivity_sha256
+
+    class ProbeStub:
+        def __init__(self, profile, configuration, **kwargs):
+            self.profile, self.wire_requests = profile, []
+            self.logical_calls = self.responses = 0
+            self.failure_code, self._output_limit = None, 32
+
+        async def open(self, cases, purpose):
+            assert cases == 1 and purpose == 'connectivity'
+
+        async def complete(self, arguments):
+            self.logical_calls = self.responses = 1
+            return LLMResponse(role='assistant', completion_text='连接正常。', usage=probe_usage)
+
+        async def close(self):
+            pass
+
+    entry.NativeBackend = ProbeStub
+    probe_profile = Profile(
+        **{**backend.profile.model_dump(), 'purpose': 'connectivity',
+           'corpus_sha256': connectivity_sha256(), 'max_calls': 1, 'max_output_tokens': 32}
+    )
+    for index, probe_usage in enumerate((None, TokenUsage(input_other=5, input_cached=0, output=8))):
+        output = Path(sys.argv[1]).parent / ('mock-probe-usage-' + str(index))
+        output.mkdir(mode=0o700)
+        await entry.execute(SimpleNamespace(command='probe', max_cases=1), output, probe_profile, {})
+        record = json.loads((output / 'probe.json').read_text())
+        assert record['usage_status'] == ('NOT_MEASURED' if probe_usage is None else 'PROVIDER_REPORTED')
+        assert (record['usage'] is None) == (probe_usage is None)
+        assert 'raw_completion' not in record
     return {'mode': 'TEST_DOUBLE_ONLY', 'real_model_calls': 0, 'mock_requests': len(requests)}
 
 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -731,7 +795,7 @@ print(json.dumps(evidence))
     assert json.loads(result.stdout) == {
         "mode": "TEST_DOUBLE_ONLY",
         "real_model_calls": 0,
-        "mock_requests": 2,
+        "mock_requests": 6,
     }
     assert SECRET not in result.stdout + result.stderr
     assert SECRET[:12] not in result.stdout + result.stderr
@@ -904,4 +968,207 @@ def test_cli_output_refuses_previous_evidence_and_repository_symlink_destination
     assert report["reason"] == "FRESH_OUTPUT_OUTSIDE_REPOSITORY_REQUIRED"
     assert preserved.read_bytes() == before and list(existing.iterdir()) == [preserved]
     assert destination == "existing" or not output.exists()
+    assert not (tmp_path / "isolated-astrbot-root").exists()
+
+
+def test_connectivity_and_evaluation_authorizations_are_bound_to_distinct_purposes():
+    assert Profile(**profile_data()).purpose == "evaluation"
+    evaluation = authorized_profile()
+    evaluation.require_authorized(CORPUS, purpose="evaluation")
+    probe_corpus = "b" * 64
+    connectivity = Profile(
+        **profile_data(
+            purpose="connectivity",
+            allow_calls=True,
+            approval_reference="synthetic-connectivity-approval",
+            corpus_sha256=probe_corpus,
+            max_calls=1,
+            max_output_tokens=32,
+        )
+    )
+    connectivity.require_authorized(probe_corpus, cases=1, purpose="connectivity")
+    for profile, corpus, purpose in (
+        (evaluation, CORPUS, "connectivity"),
+        (connectivity, probe_corpus, "evaluation"),
+    ):
+        with pytest.raises(PermissionError) as error:
+            profile.require_authorized(corpus, cases=1, purpose=purpose)
+        assert str(error.value) == "MODEL_CALLS_NOT_AUTHORIZED"
+    with pytest.raises(ValidationError):
+        Profile(**profile_data(purpose="unqualified-purpose"))
+
+
+def test_native_inspection_never_requests_or_grants_later_completion(tmp_path):
+    config_path = save_json(tmp_path, astrbot_data())
+    before = config_path.read_bytes()
+    script = (
+        NATIVE_MOCK_SETUP
+        + """
+async def exercise():
+    import httpx
+    from openai import AsyncOpenAI
+    calls = 0
+    profile = Profile(
+        provider_id='selected-model', model='synthetic-model',
+        api_base='http://127.0.0.1:1234/v1', deployment='local',
+    )
+    assert profile.allow_calls is False
+    backend = NativeBackend(profile, resolve_config(sys.argv[1], profile))
+    await backend.open(inspect_only=True)
+    from astrbot.core.provider.sources.openai_source import ProviderOpenAIOfficial
+    assert type(backend.provider) is ProviderOpenAIOfficial
+    assert backend.provider.get_model() == profile.model
+    assert str(backend.provider.client.base_url).rstrip('/') == profile.api_base
+    assert set(backend.manager.inst_map) == {'selected-model'}
+
+    async def transport(request):
+        nonlocal calls
+        calls += 1
+        raise AssertionError('Inspection reached an HTTP transport')
+
+    await backend.provider.client.close()
+    backend.provider.client = AsyncOpenAI(
+        api_key='nq-synthetic-credential-never-log', base_url=profile.api_base,
+        max_retries=0, http_client=httpx.AsyncClient(
+            transport=httpx.MockTransport(transport),
+            event_hooks={'request': [backend.before_request]},
+        ),
+    )
+    try:
+        approved = Profile(**{
+            **profile.model_dump(), 'allow_calls': True,
+            'approval_reference': 'synthetic-evaluation-approval', 'corpus_sha256': corpus_sha256(),
+        })
+        for current_profile in (profile, approved):
+            backend.profile = current_profile
+            try:
+                await backend.complete(ARGUMENTS)
+            except PermissionError:
+                pass
+            else:
+                raise AssertionError('Inspection mode allowed a later completion')
+        assert calls == backend.logical_calls == backend.responses == 0
+        assert backend.wire_requests == []
+    finally:
+        await backend.close()
+    regular = await bind_native(sys.argv[1], transport)
+    try:
+        regular.profile = regular.profile.model_copy(update={'allow_calls': False})
+        try:
+            await regular.complete(ARGUMENTS)
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError('A prior open bypassed the current authorization gate')
+        assert calls == regular.logical_calls == regular.responses == 0
+        assert regular.wire_requests == []
+    finally:
+        await regular.close()
+    return {'mode': 'TEST_DOUBLE_ONLY', 'real_model_calls': 0, 'inspection_requests': calls}
+
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    evidence = asyncio.run(exercise())
+print(json.dumps(evidence))
+"""
+    )
+    result = isolated_python(tmp_path, script, config_path)
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == {
+        "mode": "TEST_DOUBLE_ONLY",
+        "real_model_calls": 0,
+        "inspection_requests": 0,
+    }
+    assert config_path.read_bytes() == before
+    assert SECRET not in result.stdout + result.stderr
+    assert SECRET[:12] not in result.stdout + result.stderr
+    profile_path = save_json(tmp_path, profile_data(), "startup-profile.json")
+    startup_script = """
+from experiments.daily_provider_eval.__main__ import main
+raise SystemExit(main(sys.argv[1:]))
+"""
+    startup = isolated_python(
+        tmp_path,
+        startup_script,
+        "startup-check",
+        "--profile",
+        profile_path,
+        "--astrbot-config",
+        config_path,
+    )
+    assert startup.returncode == 0, startup.stderr
+    checked = json.loads(startup.stdout)
+    assert checked["status"] == "NATIVE_BINDING_CHECKED_NO_REQUEST"
+    assert checked["real_model_calls"] == 0 and checked["destination_matches"] is True
+    assert checked["provider_id"] == "selected-model" and checked["model"] == "synthetic-model"
+    assert checked["service_availability"] == "NOT_TESTED"
+    assert json.loads(profile_path.read_text(encoding="utf-8")).get("allow_calls", False) is False
+    assert config_path.read_bytes() == before
+    assert SECRET not in startup.stdout + startup.stderr
+    assert SECRET[:12] not in startup.stdout + startup.stderr
+
+
+def test_deepseek_plan_is_sdk_free_and_separates_estimates_from_unmeasured_cost(tmp_path):
+    from experiments.daily_provider_eval.cases import cases
+
+    corpus = cases()
+    assert len(corpus) == len({case.category for case in corpus}) == 12
+    result = isolated_python(tmp_path, CLI_NO_RUNTIME, "plan")
+    assert result.returncode == 0, result.stderr
+    plan = json.loads(result.stdout)
+    assert plan["status"] == "PLANNED_NOT_AUTHORIZED" and plan["real_model_calls"] == 0
+    assert plan["preferred_model"] == "deepseek-flash"
+    assert plan["comparison_model"] == "deepseek-v4-pro"
+    assert plan["connectivity_calls"] == 1 and plan["evaluation_calls"] == 12
+    assert plan["total_calls"] == 13
+    assert plan["connectivity_output_tokens"] == 32
+    assert plan["evaluation_output_tokens_per_call"] == 512
+    assert plan["output_token_upper_bound"] == 6176
+    assert plan["input_tokens"] is plan["actual_cost"] is None
+    assert plan["usage_status"] == "NOT_MEASURED"
+    assert plan["comparison_requires_separate_authorization"] is True
+    assert plan["corpus_sha256"] != plan["connectivity_sha256"]
+    assert not (tmp_path / "isolated-astrbot-root").exists()
+
+
+def test_probe_and_run_refuse_unapproved_or_cross_purpose_grants_before_sdk_import(tmp_path):
+    from experiments.daily_provider_eval.cases import connectivity_sha256, corpus_sha256
+
+    config_path = save_json(tmp_path, astrbot_data())
+    before = config_path.read_bytes()
+    approved = {
+        "allow_calls": True,
+        "approval_reference": "synthetic-purpose-gate-only",
+        "max_calls": 1,
+        "max_output_tokens": 32,
+    }
+    specifications = (
+        ("probe", {}),
+        ("probe", {**approved, "purpose": "evaluation", "corpus_sha256": connectivity_sha256()}),
+        ("run", {**approved, "purpose": "connectivity", "corpus_sha256": corpus_sha256()}),
+        ("probe", {**approved, "purpose": "connectivity", "corpus_sha256": corpus_sha256()}),
+        ("probe", {"purpose": "connectivity", "corpus_sha256": connectivity_sha256()}),
+    )
+    for index, (command, values) in enumerate(specifications):
+        profile_path = save_json(tmp_path, profile_data(**values), f"purpose-{index}.json")
+        output = tmp_path / f"unapproved-output-{index}"
+        arguments = [
+            command,
+            "--profile",
+            profile_path,
+            "--astrbot-config",
+            config_path,
+            "--output",
+            output,
+        ]
+        if command == "run":
+            arguments.extend(("--max-cases", "1"))
+        result = isolated_python(tmp_path, CLI_NO_RUNTIME, *arguments)
+        assert result.returncode == 2
+        assert json.loads(result.stdout) == {
+            "status": "REFUSED",
+            "reason": "MODEL_CALLS_NOT_AUTHORIZED",
+        }
+        assert not output.exists()
+        assert SECRET not in result.stdout + result.stderr
+    assert config_path.read_bytes() == before
     assert not (tmp_path / "isolated-astrbot-root").exists()
