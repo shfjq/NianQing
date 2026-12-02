@@ -1,5 +1,11 @@
 # 念晴架构与边界
 
+## 2026-12-02 · 默认聊天的有限历史与待核实资料
+
+业务 **v0.6.0a41 / Schema9**。`memory_review`仅识别受信当前人物在当前场景明确询问本人饮品/颜色/居住地的历史或未确认说法；原当前事实不被替换。补充原句沿用EvidenceView/Sources及确切版本：superseded合法过去、corrected仅更正元数据、pending非事实分区。来源、scope和依赖先于输出，多个相似事件或名字不自动合并。
+
+`submitted_mode`复用同一raw1 `context_v1`清单供原D2、历史验证、队列和删除闭包使用，不是新权威库或启用M3-C。队列沿原FORMAT2保存有manifest的声明，既有内部kind=compact表示该引用清单形状，不代表compact开关开启。新当前事实/当前claim读取补上已知有效期的半开区间判断；显式旧版本不因此被删除。瞬时交付证明继续冻结原实际读取，跨期、撤权和版本变化阻断交接。[完整数据流及兼容边界](memory-v2/Daily-chat-history-conflict-phase2.md)
+
 ## 2026-12-02 · 日常聊天证据呈现及最终交接
 
 当前业务 **v0.6.0a40 / Schema9**，沿用单一SQLite权威库和可替换通信边界。`RecallView.presentation`从现有版本表提供精确版本、来源性质、事件/陈述/接收/记录及有效时间，旧occurred_at保留接收/记录语义。实际呈现的资料与原recall快照一起参与生成期验证。

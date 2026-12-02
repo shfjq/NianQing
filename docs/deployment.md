@@ -1,5 +1,11 @@
 # 安装、配置与 Memory V2.1 恢复兼容验收
 
+## 2026-12-02 · v0.6.0a41 日常历史输入增量
+
+保持Schema9、Python3.12/AstrBot4.29.4及现有依赖，无新Provider、服务、模型或配置授权。更新插件源码即可保留原库与ID；运行实例及消费同库的维护程序须同步更新，不把同Schema旧客户端视为具备新有效期安全门。无需迁移、重置或补签记忆。
+
+明确本人固定槽问题（例如“我的饮品偏好前后有什么变化？”、“我的居住地有哪些未确认的说法？”）可触发同场景有限证据读取。当前问题及不受支持的第三人、模糊事件仍沿原路径，不能把不支持当作历史不存在。完整说明见[阶段报告](memory-v2/Daily-chat-history-conflict-phase2.md)。fusion、rank、compact和正式恢复均继续关闭，实际QQ/模型验收仍待授权。以下内容按各历史版本理解。
+
 当前交付**v0.6.0a36 / Schema9，M3-C**，仍使用Python3.12/AstrBot4.29.4，无新增依赖、模型下载、凭据或服务要求。`compact=False`为默认；仅在本地隔离测试以`MemoryStore.prepare(..., fuse=True, compact=True, rank=False/True)`选择新编译器。配置中的融合默认False、rank默认False不变；不建议用本轮结果启用生产融合或rank。测试/性能/限制见[M3-C结果](memory-v2/M3-C-results.md)。
 
 没有数据库迁移，稳定memory_id/Schema9数据与旧路径保留。新回复coverage的`context_v1`是有版本的读取元数据扩展；需要固定a36代码，不能把同Schema旧reader视为已具备新安全验证。历史查询仍需当前来源/版本/权限和D2闭包，legacy_unknown不补造；隔离恢复对未知新元数据继续保守处理，**正式恢复激活关闭**，不可将本轮报告作为正式切换许可。未运行真实QQ、真实模型、云API或Windows/SSD验收。以下部署内容为历史增量，当前以本段和最新进度为准。

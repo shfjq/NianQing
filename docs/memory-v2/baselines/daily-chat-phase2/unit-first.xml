@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="35" time="2.714" timestamp="2026-12-02T06:55:32.543156+00:00" hostname="518ab2906cef"><testcase classname="tests.test_daily_memory_review" name="test_explicit_history_uses_exact_old_version_without_replacing_current" time="0.801" /><testcase classname="tests.test_daily_memory_review" name="test_no_trusted_request_preserves_legacy_current_only_behavior" time="0.052" /><testcase classname="tests.test_daily_memory_review" name="test_another_actors_request_cannot_authorize_review" time="0.044" /><testcase classname="tests.test_daily_memory_review" name="test_ordinary_current_question_does_not_automatically_disclose_history" time="0.046" /><testcase classname="tests.test_daily_memory_review" name="test_pending_plan_remains_nonfact_and_does_not_change_current_residence" time="0.044" /><testcase classname="tests.test_daily_memory_review" name="test_corrected_old_record_is_identified_as_error_not_legal_past_fact" time="0.056" /><testcase classname="tests.test_daily_memory_review" name="test_shared_current_fact_does_not_share_private_historical_versions" time="0.057" /><testcase classname="tests.test_daily_memory_review" name="test_another_person_never_receives_original_persons_history" time="0.046" /><testcase classname="tests.test_daily_memory_review" name="test_unknown_event_times_are_not_invented_from_recorded_time" time="0.057" /><testcase classname="tests.test_daily_memory_review" name="test_review_reads_persist_both_precise_old_and_current_guard_versions" time="0.066" /><testcase classname="tests.test_daily_memory_review" name="test_historical_reply_survives_restart_but_source_failure_blocks_reread" time="0.069" /><testcase classname="tests.test_daily_memory_review" name="test_duplicate_commit_never_duplicates_historical_reads" time="0.065" /><testcase classname="tests.test_daily_memory_review" name="test_queue_freezes_history_manifest_and_validates_without_reconstructing_it" time="0.058" /><testcase classname="tests.test_daily_memory_review" name="test_queue_after_connection_restart_still_rejects_old_source_revocation" time="0.058" /><testcase classname="tests.test_daily_memory_review" name="test_queue_does_not_resign_old_manifest_after_head_changes" time="0.060"><failure message="AssertionError: assert not True&#10; +  where True = queued_valid(&lt;test_memory_versions.Repository object at 0x7f52a53335c0&gt;, {'_read_dependencies_v1': {'format': 2, 'owner': 'qq:versions', 'scope': 'private:versions', 'mode': 'contextual', ...}})">repository = &lt;test_memory_versions.Repository object at 0x7f52a53335c0&gt;
+
+    async def test_queue_does_not_resign_old_manifest_after_head_changes(repository):
+        await changed(repository)
+        context = await prepare(repository)
+        payload = bind(repository, context)
+        assert queued_valid(repository, payload)
+        await repository.put("later-drink", "我现在只喜欢喝白开水")
+&gt;       assert not queued_valid(repository, payload)
+E       AssertionError: assert not True
+E        +  where True = queued_valid(&lt;test_memory_versions.Repository object at 0x7f52a53335c0&gt;, {'_read_dependencies_v1': {'format': 2, 'owner': 'qq:versions', 'scope': 'private:versions', 'mode': 'contextual', ...}})
+
+tests/test_daily_memory_review.py:261: AssertionError</failure></testcase><testcase classname="tests.test_daily_memory_review" name="test_source_mutation_without_epoch_invalidates_context_and_cannot_bind_queue" time="0.057" /><testcase classname="tests.test_daily_memory_review" name="test_privacy_delete_removes_historical_disclosure_and_derived_reply" time="0.067"><failure message="AssertionError: assert [{'event_id':...artial', ...}] == []&#10;  &#10;  Left contains one more item: {'event_id': 'review', 'owner': 'qq:versions', 'scope': 'private:versions', 'status': 'partial', ...}&#10;  Use -v to get more diff">repository = &lt;test_memory_versions.Repository object at 0x7f52a534b350&gt;
+
+    async def test_privacy_delete_removes_historical_disclosure_and_derived_reply(repository):
+        identifier, (old, _current) = await changed(repository)
+        context = await prepare(repository)
+        await repository.memory.capture_reads(OWNER, PRIVATE, context)
+        reply = "你以前喜欢桂花红茶，现在改喝茉莉绿茶。"
+        assert await commit(repository, "review", context, reply=reply)
+        assert await repository.memory.delete(OWNER, PRIVATE, identifier)
+        assert repository.revisions(identifier) == []
+&gt;       assert rows(repository, "dialogue_read_receipts", "review") == []
+E       AssertionError: assert [{'event_id':...artial', ...}] == []
+E         
+E         Left contains one more item: {'event_id': 'review', 'owner': 'qq:versions', 'scope': 'private:versions', 'status': 'partial', ...}
+E         Use -v to get more diff
+
+tests/test_daily_memory_review.py:288: AssertionError</failure></testcase><testcase classname="tests.test_daily_memory_review" name="test_review_transaction_failure_leaves_no_reply_or_partial_read_ledger" time="0.057" /><testcase classname="tests.test_daily_memory_review" name="test_repeated_review_is_read_only_and_keeps_all_feature_flags_off" time="0.086" /><testcase classname="tests.test_daily_memory_review" name="test_similar_question_about_two_slots_does_not_guess_which_history_to_select" time="0.067" /><testcase classname="tests.test_daily_memory_review" name="test_third_party_guess_about_another_person_is_not_selected_as_self_history" time="0.043" /><testcase classname="tests.test_daily_memory_review" name="test_failed_supplement_keeps_safe_current_fact_without_partial_history" time="0.044" /><testcase classname="tests.test_daily_memory_review" name="test_revocation_after_supplement_assembly_is_not_swallowed_as_fallback" time="0.048" /><testcase classname="tests.test_daily_memory_review" name="test_supplement_cancellation_never_creates_a_reply_or_a_read_receipt" time="0.044" /><testcase classname="tests.test_daily_memory_review" name="test_historical_output_is_bounded_and_truncation_does_not_cut_quotes" time="0.066"><failure message="AssertionError: assert (1 == 1 and False is True)&#10; +  where 1 = len([{'memory_id': '703a40d543204ef4ab31cd0cc69c0696', 'revision_id': '2f0d49ee54804690ac27856180e96505', 'source_event': 'old-drink', 'key': 'preference:饮品', ...}])">repository = &lt;test_memory_versions.Repository object at 0x7f52a516db80&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f52a516f9e0&gt;
+
+    async def test_historical_output_is_bounded_and_truncation_does_not_cut_quotes(
+        repository, monkeypatch
+    ):
+        from nianqing import memory_review
+    
+        identifier, _versions = await changed(repository)
+        await repository.put("newest-drink", "我现在只喜欢喝白开水")
+        versions = repository.revisions(identifier)
+        monkeypatch.setattr(memory_review, "MAX_NOTES", 1)
+        context = await prepare(repository)
+        items = reviewed(context)
+&gt;       assert len(items) == 1 and context.retrieval["daily_review"]["truncated"] is True
+E       AssertionError: assert (1 == 1 and False is True)
+E        +  where 1 = len([{'memory_id': '703a40d543204ef4ab31cd0cc69c0696', 'revision_id': '2f0d49ee54804690ac27856180e96505', 'source_event': 'old-drink', 'key': 'preference:饮品', ...}])
+
+tests/test_daily_memory_review.py:438: AssertionError</failure></testcase><testcase classname="tests.test_daily_memory_review" name="test_queue_literal_scope_mismatch_cannot_reuse_private_review" time="0.060" /><testcase classname="tests.test_daily_memory_review" name="test_old_history_source_failure_does_not_erase_unrelated_persons_data" time="0.063" /><testcase classname="tests.test_daily_memory_review" name="test_temporal_state_respects_known_half_open_validity_not_processing_time[None-None-active]" time="0.000" /><testcase classname="tests.test_daily_memory_review" name="test_temporal_state_respects_known_half_open_validity_not_processing_time[None-2026-01-01T00:00:00+00:00-expired]" time="0.000" /><testcase classname="tests.test_daily_memory_review" name="test_temporal_state_respects_known_half_open_validity_not_processing_time[2027-01-01T00:00:00+00:00-None-not_yet_valid]" time="0.000" /><testcase classname="tests.test_daily_memory_review" name="test_temporal_state_respects_known_half_open_validity_not_processing_time[2026-01-01-None-invalid]" time="0.000" /><testcase classname="tests.test_daily_memory_review" name="test_temporal_state_respects_known_half_open_validity_not_processing_time[None-broken-date-invalid]" time="0.000" /><testcase classname="tests.test_daily_memory_review" name="test_temporal_state_respects_known_half_open_validity_not_processing_time[2025-01-01T00:00:00+00:00-2026-12-02T00:00:00+00:00-expired]" time="0.000" /><testcase classname="tests.test_daily_memory_review" name="test_current_row_outside_known_validity_is_not_injected_as_current_fact[valid_to-2000-01-01T00:00:00+00:00]" time="0.031" /><testcase classname="tests.test_daily_memory_review" name="test_current_row_outside_known_validity_is_not_injected_as_current_fact[valid_from-2100-01-01T00:00:00+00:00]" time="0.028" /></testsuite></testsuites>
