@@ -1,0 +1,18 @@
+{
+  "status": "PLANNED_NOT_AUTHORIZED",
+  "real_model_calls": 0,
+  "preferred_model": "deepseek-flash",
+  "comparison_model": "deepseek-v4-pro",
+  "connectivity_calls": 1,
+  "evaluation_calls": 12,
+  "total_calls": 13,
+  "connectivity_output_tokens": 32,
+  "evaluation_output_tokens_per_call": 512,
+  "output_token_upper_bound": 6176,
+  "input_tokens": null,
+  "actual_cost": null,
+  "usage_status": "NOT_MEASURED",
+  "corpus_sha256": "bf3e03e89200c6fd31e957de487c1336d6e01c274a506833c691eb2b1d80d01e",
+  "connectivity_sha256": "6c228b9166c5996c22ee8cb0afc785e1405f453fc38581001f37b2bd61f05404",
+  "comparison_requires_separate_authorization": true
+}

@@ -1,5 +1,7 @@
 # 念晴（NianQing）
 
+DeepSeek首选接入准备：[Provider方案与配置清单](docs/memory-v2/Daily-provider-entry.md)、[DSH实机部署交接](docs/memory-v2/DeepSeek-DSH-handoff.md)、[独立测试入口](experiments/daily_provider_eval/README.md)。plan/prepare/check/startup-check不发模型请求，probe/run须分别授权；真实模型明确NOT_RUN。业务仍v0.6.0a41/Schema9，生产行为和开关不变。
+
 当前业务交付 **v0.6.0a41 / Schema9**：[默认聊天的历史变化与未确认说法](docs/memory-v2/Daily-chat-history-conflict-phase2.md)仅处理明确本人饮品、颜色或居住地问题，同场景、精确版本、当前事实与历史分开。沿用D2读取、队列及隐私机制；没有数据库迁移。fusion/rank/compact/正式恢复保持关闭，真实模型与QQ验收仍待进行。[最新进度](PROGRESS.md)记录实际测试及剩余限制；下列旧交付保留各自历史含义。
 
 **M4-B4 正式人工评审暂停发放。** V2 普通用户可用性验收失败，已有试用答卷留作记录并排除正式评分。V3 仅供依次进行认知访谈。三人均独立理解并通过后，由协调者另行安排正式评审。[评审重新设计与试用入口](docs/memory-v2/M4-B4-usability-redesign.md)

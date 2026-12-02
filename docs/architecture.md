@@ -1,5 +1,13 @@
 # 念晴架构与边界
 
+## 2026-12-02 · 独立Provider评测边界
+
+`experiments.daily_provider_eval`不被生产导入。非秘密Profile与只读宿主配置选择负责模型绑定；隔离的AstrBot原生Provider负责实际推理；薄宿主调用原main.py和ChatService准备/提交及交付验证，MemoryStore继续掌管权限、来源、版本和D2读取。更换模型无需改核心记忆或迁移Schema9。
+
+plan/prepare/check/startup-check/probe/run分离；startup-check只实例化选中原生Provider，不能随后调用；probe与run须分别通过明确用途授权。运行目录在仓库外新建，临时ASTRBOT_ROOT早于SDK导入，原生日志丢弃；请求只输出安全payload，不存headers、credential、隐藏reasoning或raw_completion。原始可见正文与最终Plain分别记录；命中已知凭据的回复拒绝保存，拒绝凭据二次环境引用；原生补出的零usage不得冒充真实测量。请求预留不证明服务实际执行，替身与离线报告的真实调用固定为0，真实运行也不自行判自然度或生产资格。[详细契约](memory-v2/Daily-provider-entry.md)
+
+DeepSeek为首选配置策略，不是新的核心客户端；Settings.provider_id绑定普通聊天、社交分析及自主模型入口，空值仍沿用已有宿主回退，正式验收必须明确设置ID。Speech聊天覆盖、Vision、STT、TTS的独立路由不自动改为DeepSeek。用户指定的模型ID/官方根地址与DSH账户验证分开，不做自动模型别名替换；更换Provider不迁移Schema9或清除记忆。[部署边界](memory-v2/DeepSeek-DSH-handoff.md)
+
 ## 2026-12-02 · 默认聊天的有限历史与待核实资料
 
 业务 **v0.6.0a41 / Schema9**。`memory_review`仅识别受信当前人物在当前场景明确询问本人饮品/颜色/居住地的历史或未确认说法；原当前事实不被替换。补充原句沿用EvidenceView/Sources及确切版本：superseded合法过去、corrected仅更正元数据、pending非事实分区。来源、scope和依赖先于输出，多个相似事件或名字不自动合并。

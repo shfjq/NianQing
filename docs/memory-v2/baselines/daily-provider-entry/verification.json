@@ -1,0 +1,117 @@
+{
+  "status": "COMPLETED_NO_REAL_MODEL_CALLS",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "base_commit": "9aa03847888bd8499a097050a80891a35451f95c",
+  "real_model_calls": 0,
+  "real_service_status": "NOT_RUN",
+  "profiles": [
+    {
+      "file": "profile.deepseek-pro.example.json",
+      "provider_id": "nianqing-deepseek-v4-pro",
+      "model": "deepseek-v4-pro",
+      "purpose": "evaluation",
+      "calls_enabled": false
+    },
+    {
+      "file": "profile.deepseek-probe.example.json",
+      "provider_id": "nianqing-deepseek-flash",
+      "model": "deepseek-flash",
+      "purpose": "connectivity",
+      "calls_enabled": false
+    },
+    {
+      "file": "profile.deepseek.example.json",
+      "provider_id": "nianqing-deepseek-flash",
+      "model": "deepseek-flash",
+      "purpose": "evaluation",
+      "calls_enabled": false
+    },
+    {
+      "file": "profile.local.example.json",
+      "provider_id": "existing-local-provider",
+      "model": "configured-local-model",
+      "purpose": "evaluation",
+      "calls_enabled": false
+    }
+  ],
+  "prepared_cases_v1": 12,
+  "prepared_cases_v2": 12,
+  "independent_domains_v2": 12,
+  "facts": "NOT_REVIEWED",
+  "naturalness": "NOT_REVIEWED",
+  "cost": null,
+  "official_deepseek_documents": {
+    "status": "UNAVAILABLE_IN_THIS_ENVIRONMENT",
+    "reason": "GET through configured proxy returned CONNECT 403; no authentication or model endpoint requested"
+  },
+  "interrupted_run": {
+    "log": "full-interrupted-before-final-fixes.txt",
+    "status": "INTERRUPTED_NOT_A_COMPLETE_REGRESSION",
+    "reason": "Stopped before final two safety fixes; SIGINT then SIGTERM when cleanup did not exit",
+    "complete_result": false
+  },
+  "production_changes": false,
+  "protected_baseline_files_unchanged": 1195,
+  "targeted": {
+    "passed": 91,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 30.95,
+    "junit": "targeted-final.xml",
+    "runtime": "environment.json"
+  },
+  "first_completed_full": {
+    "passed": 2805,
+    "failed": 16,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 551.41,
+    "junit": "full-first-completed.xml",
+    "log": "full-first-completed.txt",
+    "code_checkpoint": "f274140",
+    "failure_scope": "Only 16 new subprocess tests; each child failed before Python initialization because libpython3.12.so.1.0 was not found",
+    "original_2730_passed": true,
+    "fix_checkpoint": "189d6e1",
+    "fix": "Only test child environment now constructs LD_LIBRARY_PATH from sys.base_prefix/lib; no credential/proxy environment inherited"
+  },
+  "full": {
+    "passed": 2821,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 580.58,
+    "junit_seconds": 580.496,
+    "junit": "full-final.xml",
+    "log": "full-final.txt",
+    "tests_in_integration_directory": 352,
+    "other_tests": 2469,
+    "new_91_included_not_added_again": true
+  },
+  "source_verification": {
+    "project_python_files": 275,
+    "unchanged_during_final_run": true,
+    "original_protected_files": 1195,
+    "original_protected_files_identical": true
+  },
+  "checks": {
+    "ruff": "PASSED",
+    "format_files": 275,
+    "git_diff_check": "PASSED",
+    "local_document_links": {
+      "checked": 475,
+      "missing": 0
+    }
+  },
+  "unverified": [
+    "DeepSeek official model/account availability",
+    "Real external model authentication/connectivity",
+    "Real model facts and naturalness",
+    "Real QQ delivery",
+    "Windows ACL and Portable security",
+    "Real STT/Vision/TTS services",
+    "Input Token usage and actual fees"
+  ],
+  "remote_delivery": "Final remote HEAD and CI are verified after this evidence commit; see delivery response"
+}

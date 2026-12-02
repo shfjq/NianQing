@@ -1,5 +1,15 @@
 # 念晴开发进度
 
+## 2026-12-02 · DeepSeek首选Provider接入与真实模型验收准备
+
+业务保持 **v0.6.0a41 / Schema9**，基线`9aa0384`。首选DeepSeek `deepseek-flash`，`deepseek-v4-pro`仅为另行授权的对照目标；官方资料站在本环境CONNECT 403，模型账户可用性仍待DSH核验，不擅自替换别名。新增独立工具`experiments.daily_provider_eval`：无参数只报未运行；prepare复用真实插件与MemoryStore准备12类独立合成场景；check只读指定AstrBot配置；startup-check实例化原生Provider但零请求；probe与run分别绑定不同用途、语料指纹和预算。DeepSeek、OpenAI兼容及本地兼容服务复用固定AstrBot4.29.4原生Provider，不让模型配置进入核心记忆。
+
+输入、检索证据、精确来源版本、读取清单、原始可见回复及最终Plain分开保存，人工事实与自然度均保持未评。原生SDK日志可能含密钥前缀，因此先隔离ASTRBOT_ROOT并抑制日志；无API Key新配置或正文输出。每案一个HTTP请求预留、总预算、输出Token/模型/目的地门在原生请求前核验，失败后不继续调用。SDK的自由kwargs未生效已由真实库+MockTransport验证，改用隔离实例支持的参数位置，不改原宿主文件。
+
+最终专项 **91 passed（30.95秒）**；最终完整回归 **2821 passed，0 failed，0 skipped（580.58秒）**，其中352项在原框架集成目录，新增91项已包含、不重复累计。12类实际离线准备全部成功，真实模型/服务/QQ调用为0。复审修正原生SDK缺usage补零和环境变量二次展开问题：缺失或不完整usage标未测量，解析后的凭据不能再次作为引用。早期运行主动中断，另一次完整运行2805过/16失败，全部为新增隔离子进程缺libpython而在导入SDK前退出，原2730项通过；只修两处测试动态库环境后在同一Python3.12.16完成终验，所有失败/中断记录保留。275份项目Python及1195份原文件核验通过。[接入方案与验收记录](docs/memory-v2/Daily-provider-entry.md)和[机器证据](docs/memory-v2/baselines/daily-provider-entry/verification.json)分别记录实际范围。不是模型质量验收通过，未购买服务、安装模型、修改生产代码/Schema/配置/开关。fusion/rank/compact/正式恢复仍关，M4-C仍NOT_QUALIFIED。
+
+后续由DSH按[部署交接清单](docs/memory-v2/DeepSeek-DSH-handoff.md)在实机安全配置Key并提供非秘密Provider ID；本轮不接收密钥或发起请求。默认计划是独立授权的1次probe和12次evaluation，输出上限32+12×512=6176 Token，输入及实际费用未测，不推算费用。对照模型需独立授权；模型不可用或结果未知时停止，不切换Provider重试。真实事实遵循与自然度分别人工评价，其余规划保留，交付后停止。
+
 ## 2026-12-02 · 默认聊天受控使用历史变化与冲突资料，第二阶段
 
 远端基线`9712470`，交付 **v0.6.0a41 / Schema 9**。保留原当前事实召回，只在受信活动请求明确询问本人饮品、颜色或居住地历史/未确认说法时，补充同场景的有限精确版本。合法旧态、已更正记录和pending分开；更正不恢复错误正文，计划与转述不覆盖当前事实。引号、转述示例、明确不查、模糊第三人和多槽问题不触发该分支。

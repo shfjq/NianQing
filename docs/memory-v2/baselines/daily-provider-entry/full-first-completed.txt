@@ -1,0 +1,783 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+................................................F.FFFFFFFFFFFF.FFF...... [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+____ test_loading_config_and_profile_does_not_import_or_instantiate_astrbot ____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_loading_config_and_profil0')
+
+    def test_loading_config_and_profile_does_not_import_or_instantiate_astrbot(tmp_path):
+        path = save_json(tmp_path, astrbot_data())
+        profile_path = save_json(tmp_path, profile_data(), "profile.json")
+        script = """
+    import importlib.abc
+    import sys
+    
+    class RejectAstrBot(importlib.abc.MetaPathFinder):
+        def find_spec(self, fullname, path=None, target=None):
+            if fullname == 'astrbot' or fullname.startswith('astrbot.'):
+                raise AssertionError('Preparation imported the AstrBot runtime')
+            return None
+    
+    sys.meta_path.insert(0, RejectAstrBot())
+    from experiments.daily_provider_eval.config import load_profile
+    from experiments.daily_provider_eval.backend import resolve_config
+    profile = load_profile(sys.argv[1])
+    result = resolve_config(sys.argv[2], profile)
+    assert result['id'] == 'selected-model'
+    print('CONFIG_ONLY_OK')
+    """
+        result = subprocess.run(
+            [sys.executable, "-c", script, str(profile_path), str(path)],
+            cwd=tmp_path,
+            env={
+                "PYTHONPATH": str(ROOT),
+                "PYTHONIOENCODING": "utf-8",
+                "ASTRBOT_ROOT": str(tmp_path / "unused-astrbot-root"),
+                "ASTRBOT_DISABLE_METRICS": "1",
+            },
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=20,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport importlib.abc\nimport sys\n\nclas...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:538: AssertionError
+___ test_unconfigured_harness_prepares_real_input_but_reports_model_not_run ____
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_unconfigured_harness_prep0')
+
+    def test_unconfigured_harness_prepares_real_input_but_reports_model_not_run(tmp_path):
+        output = tmp_path / "prepared-output"
+        script = """
+    import asyncio
+    import contextlib
+    import io
+    import json
+    from pathlib import Path
+    from experiments.daily_provider_eval.harness import evaluate
+    
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        summary = asyncio.run(evaluate(Path(sys.argv[1]), 'selected-model', max_cases=1))
+    record = summary['records'][0]
+    assert summary['real_model_status'] == 'NOT_RUN'
+    assert summary['provider_calls'] == summary['real_model_calls'] == 0
+    assert record['status'] == 'PREPARED_NOT_SUBMITTED'
+    assert record['input']['submission_status'] == 'PREPARED_NOT_SUBMITTED'
+    assert record['input']['actual_llm_kwargs']
+    assert record['input']['read_receipt']
+    assert record['raw_reply'] is record['final_reply'] is None
+    assert record['seed_fixture']['kind'] == 'synthetic_fixture_not_model_result'
+    assert record['review']['facts'] == record['review']['naturalness'] == 'NOT_REVIEWED'
+    print(json.dumps({'status': summary['real_model_status'], 'cases': len(summary['records'])}))
+    """
+        result = isolated_python(tmp_path, script, output)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:584: AssertionError
+________ test_explicit_test_double_cannot_count_as_a_real_model_result _________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_explicit_test_double_cann0')
+
+    def test_explicit_test_double_cannot_count_as_a_real_model_result(tmp_path):
+        output = tmp_path / "test-double-output"
+        script = """
+    import asyncio
+    import contextlib
+    import io
+    import json
+    from pathlib import Path
+    from experiments.daily_provider_eval.harness import evaluate
+    
+    async def synthetic_completion(kwargs):
+        from astrbot.core.provider.entities import LLMResponse
+        assert kwargs['chat_provider_id'] == 'selected-model'
+        return LLMResponse(role='assistant', completion_text='你叫林禾。')
+    
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        summary = asyncio.run(evaluate(
+            Path(sys.argv[1]), 'selected-model', synthetic_completion,
+            execution_kind='test_double', max_cases=1,
+        ))
+    record = summary['records'][0]
+    assert summary['provider_calls'] == 1
+    assert summary['real_model_calls'] == 0 and summary['real_model_status'] == 'NOT_RUN'
+    assert record['execution_kind'] == 'test_double'
+    assert record['raw_reply'] == '你叫林禾。'
+    assert isinstance(record['final_reply'], str) and record['status'] == 'COMPLETED'
+    assert record['input']['submission_status'] == 'HANDED_TO_PROVIDER'
+    assert record['review']['facts'] == record['review']['naturalness'] == 'NOT_REVIEWED'
+    print(json.dumps({'real_model_status': summary['real_model_status'], 'provider_calls': 1}))
+    """
+        result = isolated_python(tmp_path, script, output)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:625: AssertionError
+_ test_native_openai_mocktransport_verifies_binding_and_withholds_credential_echo _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_native_openai_mocktranspo0')
+
+    def test_native_openai_mocktransport_verifies_binding_and_withholds_credential_echo(tmp_path):
+        """Actual pinned native classes, with HTTP replaced by an explicit test double."""
+        config_path = save_json(tmp_path, astrbot_data())
+        before = config_path.read_bytes()
+        script = (
+            NATIVE_MOCK_SETUP
+            + """
+    async def exercise():
+        import httpx
+        requests = []
+        visible = '这是替身返回的可见正文，不是模型质量结果。'
+        reply = visible
+        usage = {'prompt_tokens': 5, 'completion_tokens': 8, 'total_tokens': 13}
+    
+        async def transport(request):
+            # Deliberately never inspect or serialize request headers.
+            body = json.loads(request.content)
+            requests.append(body)
+            assert request.method == 'POST'
+            assert str(request.url) == 'http://127.0.0.1:1234/v1/chat/completions'
+            assert body['model'] == 'synthetic-model' and body['max_tokens'] == 512
+            assert body['temperature'] == 0
+            assert body['stream'] is False and not body.get('tools') and not body.get('functions')
+            assert body['messages'][-1]['content'] == ARGUMENTS['prompt']
+            payload = {
+                'id': 'synthetic-completion', 'object': 'chat.completion', 'created': 0,
+                'model': 'synthetic-model',
+                'choices': [{'index': 0, 'message': {'role': 'assistant', 'content': reply},
+                             'finish_reason': 'stop'}],
+            }
+            if usage is not None:
+                payload['usage'] = usage
+            return httpx.Response(200, json=payload)
+    
+        backend = await bind_native(sys.argv[1], transport)
+        try:
+            response = await backend.complete(ARGUMENTS)
+            assert response.completion_text == visible
+            assert backend.responses == 1 and len(requests) == len(backend.wire_requests) == 1
+            reply = 'nq-synthetic-credential-never-log'
+            try:
+                await backend.complete(ARGUMENTS)
+            except PermissionError as error:
+                assert str(error).replace('_', '').isupper()
+                assert reply not in str(error)
+            else:
+                raise AssertionError('A credential echo was accepted as visible output')
+            assert backend.responses == 1 and len(requests) == len(backend.wire_requests) == 2
+            assert 'headers' not in json.dumps(backend.wire_requests)
+            assert reply not in json.dumps(backend.wire_requests)
+            reply = visible
+            for invalid_tokens in ('nq-synthetic-credential-never-log', -1):
+                usage['completion_tokens'] = invalid_tokens
+                try:
+                    await backend.complete(ARGUMENTS)
+                except PermissionError as error:
+                    assert str(error) == 'INVALID_PROVIDER_USAGE'
+                else:
+                    raise AssertionError('Weakly typed native token usage was accepted')
+            assert backend.responses == 1 and len(requests) == len(backend.wire_requests) == 4
+            assert 'nq-synthetic-credential-never-log' not in json.dumps(backend.wire_requests)
+            for incomplete_usage in (None, {'completion_tokens': 8, 'total_tokens': 8}):
+                usage = incomplete_usage
+                response = await backend.complete(ARGUMENTS)
+                assert response.completion_text == visible
+                assert response.usage is None
+            assert backend.responses == 3 and len(requests) == len(backend.wire_requests) == 6
+        finally:
+            await backend.close()
+        # The native checks above establish missing/partial usage as None. This
+        # explicit callback double separately checks the CLI's presentation rule.
+        from pathlib import Path
+        from types import SimpleNamespace
+        from astrbot.core.provider.entities import LLMResponse, TokenUsage
+        from experiments.daily_provider_eval import __main__ as entry
+        from experiments.daily_provider_eval.cases import connectivity_sha256
+    
+        class ProbeStub:
+            def __init__(self, profile, configuration, **kwargs):
+                self.profile, self.wire_requests = profile, []
+                self.logical_calls = self.responses = 0
+                self.failure_code, self._output_limit = None, 32
+    
+            async def open(self, cases, purpose):
+                assert cases == 1 and purpose == 'connectivity'
+    
+            async def complete(self, arguments):
+                self.logical_calls = self.responses = 1
+                return LLMResponse(role='assistant', completion_text='连接正常。', usage=probe_usage)
+    
+            async def close(self):
+                pass
+    
+        entry.NativeBackend = ProbeStub
+        probe_profile = Profile(
+            **{**backend.profile.model_dump(), 'purpose': 'connectivity',
+               'corpus_sha256': connectivity_sha256(), 'max_calls': 1, 'max_output_tokens': 32}
+        )
+        for index, probe_usage in enumerate((None, TokenUsage(input_other=5, input_cached=0, output=8))):
+            output = Path(sys.argv[1]).parent / ('mock-probe-usage-' + str(index))
+            output.mkdir(mode=0o700)
+            await entry.execute(SimpleNamespace(command='probe', max_cases=1), output, probe_profile, {})
+            record = json.loads((output / 'probe.json').read_text())
+            assert record['usage_status'] == ('NOT_MEASURED' if probe_usage is None else 'PROVIDER_REPORTED')
+            assert (record['usage'] is None) == (probe_usage is None)
+            assert 'raw_completion' not in record
+        return {'mode': 'TEST_DOUBLE_ONLY', 'real_model_calls': 0, 'mock_requests': len(requests)}
+    
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        evidence = asyncio.run(exercise())
+    print(json.dumps(evidence))
+    """
+        )
+        result = isolated_python(tmp_path, script, config_path)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:794: AssertionError
+__ test_native_openai_mocktransport_does_not_retry_429_500_or_unknown_outcome __
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_native_openai_mocktranspo1')
+
+    def test_native_openai_mocktransport_does_not_retry_429_500_or_unknown_outcome(tmp_path):
+        config_path = save_json(tmp_path, astrbot_data())
+        before = config_path.read_bytes()
+        script = (
+            NATIVE_MOCK_SETUP
+            + """
+    async def exercise():
+        import httpx
+        attempts = []
+        for failure in (429, 500, 'unknown_outcome'):
+            requests = 0
+    
+            async def transport(request):
+                nonlocal requests
+                requests += 1
+                if failure == 'unknown_outcome':
+                    raise httpx.ReadTimeout('nq-synthetic-credential-never-log', request=request)
+                return httpx.Response(failure, json={
+                    'error': {'message': 'nq-synthetic-credential-never-log',
+                              'type': 'synthetic_failure', 'code': str(failure)},
+                })
+    
+            backend = await bind_native(sys.argv[1], transport)
+            try:
+                try:
+                    await backend.complete(ARGUMENTS)
+                except RuntimeError as error:
+                    assert str(error) == 'PROVIDER_REQUEST_OUTCOME_UNKNOWN'
+                else:
+                    raise AssertionError('An uncertain native result was accepted')
+                assert requests == 1 and len(backend.wire_requests) == 1
+                assert backend.logical_calls == 1 and backend.responses == 0
+                attempts.append(requests)
+            finally:
+                await backend.close()
+        return {'mode': 'TEST_DOUBLE_ONLY', 'real_model_calls': 0, 'mock_attempts': attempts}
+    
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        evidence = asyncio.run(exercise())
+    print(json.dumps(evidence))
+    """
+        )
+        result = isolated_python(tmp_path, script, config_path)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:848: AssertionError
+_ test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[unconfigured] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_nonexecuting_commands0')
+mode = 'unconfigured'
+
+    @pytest.mark.parametrize(
+        "mode", ["unconfigured", "check", "disabled_run", "bad_profile", "bad_argument"]
+    )
+    def test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets(tmp_path, mode):
+        config_path = save_json(tmp_path, astrbot_data())
+        data = profile_data()
+        if mode == "bad_profile":
+            data["api_key"] = SECRET
+        profile_path = save_json(tmp_path, data, "profile.json")
+        output = tmp_path / "must-not-be-created"
+        arguments = []
+        if mode in {"check", "bad_profile"}:
+            arguments = ["check", "--profile", profile_path, "--astrbot-config", config_path]
+        elif mode == "disabled_run":
+            arguments = [
+                "run",
+                "--profile",
+                profile_path,
+                "--astrbot-config",
+                config_path,
+                "--output",
+                output,
+                "--max-cases",
+                "1",
+            ]
+        elif mode == "bad_argument":
+            arguments = [SECRET]
+        before = config_path.read_bytes()
+        result = isolated_python(tmp_path, CLI_NO_RUNTIME, *arguments)
+>       assert result.returncode == (0 if mode in {"unconfigured", "check"} else 2)
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:903: AssertionError
+_ test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[check] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_nonexecuting_commands1')
+mode = 'check'
+
+    @pytest.mark.parametrize(
+        "mode", ["unconfigured", "check", "disabled_run", "bad_profile", "bad_argument"]
+    )
+    def test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets(tmp_path, mode):
+        config_path = save_json(tmp_path, astrbot_data())
+        data = profile_data()
+        if mode == "bad_profile":
+            data["api_key"] = SECRET
+        profile_path = save_json(tmp_path, data, "profile.json")
+        output = tmp_path / "must-not-be-created"
+        arguments = []
+        if mode in {"check", "bad_profile"}:
+            arguments = ["check", "--profile", profile_path, "--astrbot-config", config_path]
+        elif mode == "disabled_run":
+            arguments = [
+                "run",
+                "--profile",
+                profile_path,
+                "--astrbot-config",
+                config_path,
+                "--output",
+                output,
+                "--max-cases",
+                "1",
+            ]
+        elif mode == "bad_argument":
+            arguments = [SECRET]
+        before = config_path.read_bytes()
+        result = isolated_python(tmp_path, CLI_NO_RUNTIME, *arguments)
+>       assert result.returncode == (0 if mode in {"unconfigured", "check"} else 2)
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:903: AssertionError
+_ test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[disabled_run] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_nonexecuting_commands2')
+mode = 'disabled_run'
+
+    @pytest.mark.parametrize(
+        "mode", ["unconfigured", "check", "disabled_run", "bad_profile", "bad_argument"]
+    )
+    def test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets(tmp_path, mode):
+        config_path = save_json(tmp_path, astrbot_data())
+        data = profile_data()
+        if mode == "bad_profile":
+            data["api_key"] = SECRET
+        profile_path = save_json(tmp_path, data, "profile.json")
+        output = tmp_path / "must-not-be-created"
+        arguments = []
+        if mode in {"check", "bad_profile"}:
+            arguments = ["check", "--profile", profile_path, "--astrbot-config", config_path]
+        elif mode == "disabled_run":
+            arguments = [
+                "run",
+                "--profile",
+                profile_path,
+                "--astrbot-config",
+                config_path,
+                "--output",
+                output,
+                "--max-cases",
+                "1",
+            ]
+        elif mode == "bad_argument":
+            arguments = [SECRET]
+        before = config_path.read_bytes()
+        result = isolated_python(tmp_path, CLI_NO_RUNTIME, *arguments)
+>       assert result.returncode == (0 if mode in {"unconfigured", "check"} else 2)
+E       assert 127 == 2
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:903: AssertionError
+_ test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[bad_profile] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_nonexecuting_commands3')
+mode = 'bad_profile'
+
+    @pytest.mark.parametrize(
+        "mode", ["unconfigured", "check", "disabled_run", "bad_profile", "bad_argument"]
+    )
+    def test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets(tmp_path, mode):
+        config_path = save_json(tmp_path, astrbot_data())
+        data = profile_data()
+        if mode == "bad_profile":
+            data["api_key"] = SECRET
+        profile_path = save_json(tmp_path, data, "profile.json")
+        output = tmp_path / "must-not-be-created"
+        arguments = []
+        if mode in {"check", "bad_profile"}:
+            arguments = ["check", "--profile", profile_path, "--astrbot-config", config_path]
+        elif mode == "disabled_run":
+            arguments = [
+                "run",
+                "--profile",
+                profile_path,
+                "--astrbot-config",
+                config_path,
+                "--output",
+                output,
+                "--max-cases",
+                "1",
+            ]
+        elif mode == "bad_argument":
+            arguments = [SECRET]
+        before = config_path.read_bytes()
+        result = isolated_python(tmp_path, CLI_NO_RUNTIME, *arguments)
+>       assert result.returncode == (0 if mode in {"unconfigured", "check"} else 2)
+E       assert 127 == 2
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:903: AssertionError
+_ test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[bad_argument] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_nonexecuting_commands4')
+mode = 'bad_argument'
+
+    @pytest.mark.parametrize(
+        "mode", ["unconfigured", "check", "disabled_run", "bad_profile", "bad_argument"]
+    )
+    def test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets(tmp_path, mode):
+        config_path = save_json(tmp_path, astrbot_data())
+        data = profile_data()
+        if mode == "bad_profile":
+            data["api_key"] = SECRET
+        profile_path = save_json(tmp_path, data, "profile.json")
+        output = tmp_path / "must-not-be-created"
+        arguments = []
+        if mode in {"check", "bad_profile"}:
+            arguments = ["check", "--profile", profile_path, "--astrbot-config", config_path]
+        elif mode == "disabled_run":
+            arguments = [
+                "run",
+                "--profile",
+                profile_path,
+                "--astrbot-config",
+                config_path,
+                "--output",
+                output,
+                "--max-cases",
+                "1",
+            ]
+        elif mode == "bad_argument":
+            arguments = [SECRET]
+        before = config_path.read_bytes()
+        result = isolated_python(tmp_path, CLI_NO_RUNTIME, *arguments)
+>       assert result.returncode == (0 if mode in {"unconfigured", "check"} else 2)
+E       assert 127 == 2
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:903: AssertionError
+_ test_cli_prepare_uses_private_temporary_host_and_keeps_case_text_out_of_summary _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_prepare_uses_private_0')
+
+    def test_cli_prepare_uses_private_temporary_host_and_keeps_case_text_out_of_summary(tmp_path):
+        output = tmp_path / "cli-prepared-output"
+        script = """
+    from experiments.daily_provider_eval.__main__ import main
+    raise SystemExit(main(sys.argv[1:]))
+    """
+        result = isolated_python(tmp_path, script, "prepare", "--output", output, "--max-cases", "1")
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:927: AssertionError
+_ test_cli_output_refuses_previous_evidence_and_repository_symlink_destinations[existing] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_output_refuses_previo0')
+destination = 'existing'
+
+    @pytest.mark.parametrize("destination", ["existing", "repository_symlink"])
+    def test_cli_output_refuses_previous_evidence_and_repository_symlink_destinations(
+        tmp_path, destination
+    ):
+        existing = tmp_path / "previous-evidence"
+        existing.mkdir()
+        preserved = existing / "manifest.json"
+        preserved.write_text("PREVIOUS-EVIDENCE-MUST-SURVIVE\n", encoding="utf-8")
+        before = preserved.read_bytes()
+        if destination == "existing":
+            output = existing
+        else:
+            alias = tmp_path / "repository-alias"
+            alias.symlink_to(ROOT, target_is_directory=True)
+            output = alias / ("forbidden-provider-entry-output-" + tmp_path.name)
+            assert not output.exists()
+        result = isolated_python(
+            tmp_path, CLI_NO_RUNTIME, "prepare", "--output", output, "--max-cases", "1"
+        )
+>       assert result.returncode == 2
+E       assert 127 == 2
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:965: AssertionError
+_ test_cli_output_refuses_previous_evidence_and_repository_symlink_destinations[repository_symlink] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_cli_output_refuses_previo1')
+destination = 'repository_symlink'
+
+    @pytest.mark.parametrize("destination", ["existing", "repository_symlink"])
+    def test_cli_output_refuses_previous_evidence_and_repository_symlink_destinations(
+        tmp_path, destination
+    ):
+        existing = tmp_path / "previous-evidence"
+        existing.mkdir()
+        preserved = existing / "manifest.json"
+        preserved.write_text("PREVIOUS-EVIDENCE-MUST-SURVIVE\n", encoding="utf-8")
+        before = preserved.read_bytes()
+        if destination == "existing":
+            output = existing
+        else:
+            alias = tmp_path / "repository-alias"
+            alias.symlink_to(ROOT, target_is_directory=True)
+            output = alias / ("forbidden-provider-entry-output-" + tmp_path.name)
+            assert not output.exists()
+        result = isolated_python(
+            tmp_path, CLI_NO_RUNTIME, "prepare", "--output", output, "--max-cases", "1"
+        )
+>       assert result.returncode == 2
+E       assert 127 == 2
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:965: AssertionError
+_______ test_native_inspection_never_requests_or_grants_later_completion _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_native_inspection_never_r0')
+
+    def test_native_inspection_never_requests_or_grants_later_completion(tmp_path):
+        config_path = save_json(tmp_path, astrbot_data())
+        before = config_path.read_bytes()
+        script = (
+            NATIVE_MOCK_SETUP
+            + """
+    async def exercise():
+        import httpx
+        from openai import AsyncOpenAI
+        calls = 0
+        profile = Profile(
+            provider_id='selected-model', model='synthetic-model',
+            api_base='http://127.0.0.1:1234/v1', deployment='local',
+        )
+        assert profile.allow_calls is False
+        backend = NativeBackend(profile, resolve_config(sys.argv[1], profile))
+        await backend.open(inspect_only=True)
+        from astrbot.core.provider.sources.openai_source import ProviderOpenAIOfficial
+        assert type(backend.provider) is ProviderOpenAIOfficial
+        assert backend.provider.get_model() == profile.model
+        assert str(backend.provider.client.base_url).rstrip('/') == profile.api_base
+        assert set(backend.manager.inst_map) == {'selected-model'}
+    
+        async def transport(request):
+            nonlocal calls
+            calls += 1
+            raise AssertionError('Inspection reached an HTTP transport')
+    
+        await backend.provider.client.close()
+        backend.provider.client = AsyncOpenAI(
+            api_key='nq-synthetic-credential-never-log', base_url=profile.api_base,
+            max_retries=0, http_client=httpx.AsyncClient(
+                transport=httpx.MockTransport(transport),
+                event_hooks={'request': [backend.before_request]},
+            ),
+        )
+        try:
+            approved = Profile(**{
+                **profile.model_dump(), 'allow_calls': True,
+                'approval_reference': 'synthetic-evaluation-approval', 'corpus_sha256': corpus_sha256(),
+            })
+            for current_profile in (profile, approved):
+                backend.profile = current_profile
+                try:
+                    await backend.complete(ARGUMENTS)
+                except PermissionError:
+                    pass
+                else:
+                    raise AssertionError('Inspection mode allowed a later completion')
+            assert calls == backend.logical_calls == backend.responses == 0
+            assert backend.wire_requests == []
+        finally:
+            await backend.close()
+        regular = await bind_native(sys.argv[1], transport)
+        try:
+            regular.profile = regular.profile.model_copy(update={'allow_calls': False})
+            try:
+                await regular.complete(ARGUMENTS)
+            except PermissionError:
+                pass
+            else:
+                raise AssertionError('A prior open bypassed the current authorization gate')
+            assert calls == regular.logical_calls == regular.responses == 0
+            assert regular.wire_requests == []
+        finally:
+            await regular.close()
+        return {'mode': 'TEST_DOUBLE_ONLY', 'real_model_calls': 0, 'inspection_requests': calls}
+    
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        evidence = asyncio.run(exercise())
+    print(json.dumps(evidence))
+    """
+        )
+        result = isolated_python(tmp_path, script, config_path)
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:1075: AssertionError
+_ test_deepseek_plan_is_sdk_free_and_separates_estimates_from_unmeasured_cost __
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_deepseek_plan_is_sdk_free0')
+
+    def test_deepseek_plan_is_sdk_free_and_separates_estimates_from_unmeasured_cost(tmp_path):
+        from experiments.daily_provider_eval.cases import cases
+    
+        corpus = cases()
+        assert len(corpus) == len({case.category for case in corpus}) == 12
+        result = isolated_python(tmp_path, CLI_NO_RUNTIME, "plan")
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: /workspace/.nianqing-m4b3-31216/bin/python: error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory
+E         
+E       assert 127 == 0
+E        +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:1116: AssertionError
+_ test_probe_and_run_refuse_unapproved_or_cross_purpose_grants_before_sdk_import _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-645/test_probe_and_run_refuse_unap0')
+
+    def test_probe_and_run_refuse_unapproved_or_cross_purpose_grants_before_sdk_import(tmp_path):
+        from experiments.daily_provider_eval.cases import connectivity_sha256, corpus_sha256
+    
+        config_path = save_json(tmp_path, astrbot_data())
+        before = config_path.read_bytes()
+        approved = {
+            "allow_calls": True,
+            "approval_reference": "synthetic-purpose-gate-only",
+            "max_calls": 1,
+            "max_output_tokens": 32,
+        }
+        specifications = (
+            ("probe", {}),
+            ("probe", {**approved, "purpose": "evaluation", "corpus_sha256": connectivity_sha256()}),
+            ("run", {**approved, "purpose": "connectivity", "corpus_sha256": corpus_sha256()}),
+            ("probe", {**approved, "purpose": "connectivity", "corpus_sha256": corpus_sha256()}),
+            ("probe", {"purpose": "connectivity", "corpus_sha256": connectivity_sha256()}),
+        )
+        for index, (command, values) in enumerate(specifications):
+            profile_path = save_json(tmp_path, profile_data(**values), f"purpose-{index}.json")
+            output = tmp_path / f"unapproved-output-{index}"
+            arguments = [
+                command,
+                "--profile",
+                profile_path,
+                "--astrbot-config",
+                config_path,
+                "--output",
+                output,
+            ]
+            if command == "run":
+                arguments.extend(("--max-cases", "1"))
+            result = isolated_python(tmp_path, CLI_NO_RUNTIME, *arguments)
+>           assert result.returncode == 2
+E           assert 127 == 2
+E            +  where 127 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport logging\nimport sys\nlogging.disa...ror while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory\n').returncode
+
+tests/test_daily_provider_entry.py:1166: AssertionError
+=============================== warnings summary ===============================
+tests/integration/test_astrbot.py::test_p61_native_gateway_preserves_official_tool_permission[member]
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_daily_provider_entry.py::test_loading_config_and_profile_does_not_import_or_instantiate_astrbot
+FAILED tests/test_daily_provider_entry.py::test_unconfigured_harness_prepares_real_input_but_reports_model_not_run
+FAILED tests/test_daily_provider_entry.py::test_explicit_test_double_cannot_count_as_a_real_model_result
+FAILED tests/test_daily_provider_entry.py::test_native_openai_mocktransport_verifies_binding_and_withholds_credential_echo
+FAILED tests/test_daily_provider_entry.py::test_native_openai_mocktransport_does_not_retry_429_500_or_unknown_outcome
+FAILED tests/test_daily_provider_entry.py::test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[unconfigured]
+FAILED tests/test_daily_provider_entry.py::test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[check]
+FAILED tests/test_daily_provider_entry.py::test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[disabled_run]
+FAILED tests/test_daily_provider_entry.py::test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[bad_profile]
+FAILED tests/test_daily_provider_entry.py::test_cli_nonexecuting_commands_do_not_start_a_provider_or_echo_secrets[bad_argument]
+FAILED tests/test_daily_provider_entry.py::test_cli_prepare_uses_private_temporary_host_and_keeps_case_text_out_of_summary
+FAILED tests/test_daily_provider_entry.py::test_cli_output_refuses_previous_evidence_and_repository_symlink_destinations[existing]
+FAILED tests/test_daily_provider_entry.py::test_cli_output_refuses_previous_evidence_and_repository_symlink_destinations[repository_symlink]
+FAILED tests/test_daily_provider_entry.py::test_native_inspection_never_requests_or_grants_later_completion
+FAILED tests/test_daily_provider_entry.py::test_deepseek_plan_is_sdk_free_and_separates_estimates_from_unmeasured_cost
+FAILED tests/test_daily_provider_entry.py::test_probe_and_run_refuse_unapproved_or_cross_purpose_grants_before_sdk_import
+16 failed, 2805 passed, 1 warning in 551.41s (0:09:11)

@@ -1,0 +1,76 @@
+{
+  "synthetic_only": true,
+  "corpus_sha256": "bf3e03e89200c6fd31e957de487c1336d6e01c274a506833c691eb2b1d80d01e",
+  "execution_kind": "not_run",
+  "real_model_status": "NOT_RUN",
+  "provider_calls": 0,
+  "real_model_calls": 0,
+  "call_count_semantics": "provider_calls counts completion callback invocations; actual wire requests and received model responses require backend measurement",
+  "facts": "NOT_REVIEWED",
+  "naturalness": "NOT_REVIEWED",
+  "actual_cost": null,
+  "scope": "actual plugin chat, real AstrBot Context and synthetic event; command routing and platform delivery untested",
+  "case_statuses": [
+    {
+      "id": "identity-1",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "current-preference",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "historical-preference",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "explicit-correction",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "source-conflict",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "third-party-only",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "insufficient-unknown",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "uncertain-plan",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "cross-scope-privacy",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "revoked-source",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "deleted-source",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    },
+    {
+      "id": "unknown-time",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null
+    }
+  ],
+  "provider_binding": null
+}

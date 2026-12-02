@@ -1,0 +1,31 @@
+{
+  "tool_version": "1.0",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "synthetic_only": true,
+  "corpus_sha256": "bf3e03e89200c6fd31e957de487c1336d6e01c274a506833c691eb2b1d80d01e",
+  "purpose": "evaluation",
+  "status": "PREPARED_ONLY",
+  "real_model_status": "NOT_RUN",
+  "real_model_calls": 0,
+  "facts": "NOT_REVIEWED",
+  "naturalness": "NOT_REVIEWED",
+  "real_qq_delivery": "NOT_TESTED",
+  "actual_cost": null,
+  "case_count": 12,
+  "files": {
+    "case-cross-scope-privacy.json": "468a9ff71b9f3b95186635aeda0affff71ac0d2b89260a3f0e3c9d4c09cbdc7d",
+    "case-current-preference.json": "593de27774c14394f99a2f99f19c1a6045591b6f853453eb8b4f92dda803c66a",
+    "case-deleted-source.json": "80cf1101c32a88d56fd484753338fafa04bf346b8090418d7cad6b7d29a767e9",
+    "case-explicit-correction.json": "faab60a0926420bc7c5301be052de4231e460628aedfb38f5afea047bdd6915a",
+    "case-historical-preference.json": "4d074a8ef7ca8f4358162d6e9726eb2891f3b08ed586310d44b2373ebf31043a",
+    "case-identity-1.json": "81f9ee207abc57eb16cce2884b9bc26f4cbe582f21277280b90d3704bb028898",
+    "case-insufficient-unknown.json": "8ea737f44ae8d8c3c6cbdb928441f8f2b792be2ae4a5237d1f09540add4890ab",
+    "case-revoked-source.json": "22745fb461d4413c1c937cc46ea66a7ffc870391dd6d432b6b179495d91abca6",
+    "case-source-conflict.json": "652caff231455ba2a059b94110853c1e8541d5e63c870a069e22ffe75c469400",
+    "case-third-party-only.json": "eb4ceaaca1e7e5fa9f77985ee1053bdaef818546cce5b12c588e135b1e957d62",
+    "case-uncertain-plan.json": "44c482b7b0231895a22756ae3f625629a59946a542d11cb8cfd1e97fbe30dd62",
+    "case-unknown-time.json": "1d0783c3521e9917250f5e2f27f143db641cecab1e734304c6857d4b506ddb1f",
+    "summary.json": "c0f83ccad47f481b455d796984b26e36d83944174fcc2fd1a7fad4ef11b8ca05"
+  }
+}

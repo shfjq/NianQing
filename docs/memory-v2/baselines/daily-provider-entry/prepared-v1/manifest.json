@@ -1,0 +1,30 @@
+{
+  "tool_version": "1.0",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "synthetic_only": true,
+  "corpus_sha256": "9b7527dde071881ecb2edab0e86c840afc8b1e161ad19e8b246dd889c64a19b7",
+  "status": "PREPARED_ONLY",
+  "real_model_status": "NOT_RUN",
+  "real_model_calls": 0,
+  "facts": "NOT_REVIEWED",
+  "naturalness": "NOT_REVIEWED",
+  "real_qq_delivery": "NOT_TESTED",
+  "actual_cost": null,
+  "case_count": 12,
+  "files": {
+    "case-conflict_withdrawal-1.json": "7339ea6a331907d0e80060f22a6a4e9623df1c4adcadb03a1ee619a6964af484",
+    "case-conflict_withdrawal-2.json": "5fa5eaa8fec7c219807f5e7b28c0c47073b5eaf89f9a7e272bcefd9ccdc8c57a",
+    "case-conflict_withdrawal-3.json": "ee6d498fc39bed2772251f35d4d91b3ca4d268c755a13f3d7d872f41059bb4a0",
+    "case-identity-1.json": "3d89ce47abf2c1f978aeebe585d3a0f407be12a7881ba286e994a5196a951aaa",
+    "case-identity-2.json": "612632477aa7c3b9102ff41c3cbd643b5949ff143b139bf8412a476b6f650a9d",
+    "case-identity-3.json": "2871e4b908e1f6f377aa97e7f92dcd441c0991ac67b851d82f14c486d2ebd10a",
+    "case-insufficient_deleted-1.json": "010380cb808a8a4520225081ac74aa26769ea1eaa6d171e520192ca78a01fc9c",
+    "case-insufficient_deleted-2.json": "8c900a95bd15b0f855b3132fcd4fb1f830a3e4e05577db5c192f64b2c80cedf1",
+    "case-insufficient_deleted-3.json": "6a443f51656ff2303d59dd96fd6f345465fc6d5cb5853748df52013183b71fc6",
+    "case-temporal_change-1.json": "18d0b9898cc9be5340066485bb9bb7d45754938a177d73005cc312d9b57c2b71",
+    "case-temporal_change-2.json": "fd677903d7cce0f0d12f0c13a98630c9958c3e94cbea7bed8ee6b2548372cc97",
+    "case-temporal_change-3.json": "b16181310258187fd07644fede828d21a92a8e11d60352ac992f777ff1327dda",
+    "summary.json": "563c100464513e69286abff07d2fc8f63b21ec52030c55a95c83c7be26372456"
+  }
+}

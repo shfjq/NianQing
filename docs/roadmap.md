@@ -1,5 +1,11 @@
 # 需求追踪与阶段路线图
 
+## 2026-12-02 · DeepSeek首选Provider接入准备
+
+已交付[独立Provider方案及入口](memory-v2/Daily-provider-entry.md)和[DSH交接清单](memory-v2/DeepSeek-DSH-handoff.md)，业务仍v0.6.0a41/Schema9。首选deepseek-flash、对照deepseek-v4-pro按用户决定记录，官方账户可用性待核验。plan/prepare零调用，check只读配置，startup-check零请求核对原生绑定，probe/run分别绑定用途、模型、目的地、语料和预算。真实模型未测试，不以SDK/框架替身冒充结果，不自动授权13次或对照模型。
+
+后续仅在用户完成安全配置并明确授权后开展固定12场景或更小子集，事实与自然度分别人工评价；当前不自动调用、不采购、不改生产开关或进入其它阶段。M3/M4、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint及Portable规划保留。
+
 ## 2026-12-02 · 默认聊天历史与冲突的有限接线
 
 当前 **v0.6.0a41 / Schema9**：在原安全当前事实入口旁增加明确本人固定槽问题的只读补充，复用原确切版本、context_v1和D2机制，区分合法过去、已纠正错误及待核实原话。已知有效期在准备、历史、排队和最后文本交接检查。[审查、实施、实际测试及边界](memory-v2/Daily-chat-history-conflict-phase2.md)
