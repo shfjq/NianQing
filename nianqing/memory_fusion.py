@@ -556,7 +556,7 @@ def assemble(
             )
             selected.append(item)
             if fact:
-                facts.append(old)
+                facts.append(current.presentation(row))
                 seen_slots.add(slot)
         context.memories = facts
         context.memory_prompt = HEADER + json.dumps(payload, ensure_ascii=False)
