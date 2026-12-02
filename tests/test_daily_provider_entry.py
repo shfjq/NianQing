@@ -105,6 +105,7 @@ sys.addaudithook(refuse_network)
         [sys.executable, "-c", guard + script, *map(str, arguments)],
         cwd=tmp_path,
         env={
+            "LD_LIBRARY_PATH": str(Path(sys.base_prefix) / "lib"),
             "PYTHONPATH": str(ROOT),
             "PYTHONIOENCODING": "utf-8",
             "ASTRBOT_ROOT": str(tmp_path / "isolated-astrbot-root"),
@@ -525,6 +526,7 @@ print('CONFIG_ONLY_OK')
         [sys.executable, "-c", script, str(profile_path), str(path)],
         cwd=tmp_path,
         env={
+            "LD_LIBRARY_PATH": str(Path(sys.base_prefix) / "lib"),
             "PYTHONPATH": str(ROOT),
             "PYTHONIOENCODING": "utf-8",
             "ASTRBOT_ROOT": str(tmp_path / "unused-astrbot-root"),
