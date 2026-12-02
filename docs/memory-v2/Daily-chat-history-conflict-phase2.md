@@ -109,8 +109,8 @@ D2 历史门读取持久化清单时，继续核验准确来源和版本。队�
 | 最终验收项 | 结果 |
 | --- | --- |
 | 新增 60 项 | 44 项本地、16 项框架检查均通过，包含在下列 92 项联合专项及完整回归中，未重复累加 |
-| 新增与原日常链路的联合专项 | **92 passed，0 failed，0 skipped**，56.65 秒，见 targeted-final.xml/log |
-| 原 D2、默认安全检索及队列兼容专项 | **110 passed，0 failed，0 skipped**，6.23 秒，见 compatibility.xml/log |
+| 新增与原日常链路的联合专项 | **92 passed，0 failed，0 skipped**，56.65 秒，见 targeted-final.xml/txt |
+| 原 D2、默认安全检索及队列兼容专项 | **110 passed，0 failed，0 skipped**，6.23 秒，见 compatibility.xml/txt |
 | 最终完整业务回归 | **2730 passed，0 failed，0 skipped**，pytest 543.95 秒、JUnit 543.879 秒；352 项真实框架配替身、2378 项其余本地测试 |
 | Ruff、格式及材料哈希 | Ruff 通过，268 份 Python 格式通过；209 份源码与测试的冻结摘要一致，原实验/黄金材料及受保护模块不变 |
 | 真实模型、QQ、普通人自然度评审 | 未运行 |

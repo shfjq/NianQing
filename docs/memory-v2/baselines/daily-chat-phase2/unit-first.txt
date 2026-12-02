@@ -1,0 +1,62 @@
+..............F.F.......F..........                                      [100%]
+=================================== FAILURES ===================================
+__________ test_queue_does_not_resign_old_manifest_after_head_changes __________
+
+repository = <test_memory_versions.Repository object at 0x7f52a53335c0>
+
+    async def test_queue_does_not_resign_old_manifest_after_head_changes(repository):
+        await changed(repository)
+        context = await prepare(repository)
+        payload = bind(repository, context)
+        assert queued_valid(repository, payload)
+        await repository.put("later-drink", "我现在只喜欢喝白开水")
+>       assert not queued_valid(repository, payload)
+E       AssertionError: assert not True
+E        +  where True = queued_valid(<test_memory_versions.Repository object at 0x7f52a53335c0>, {'_read_dependencies_v1': {'format': 2, 'owner': 'qq:versions', 'scope': 'private:versions', 'mode': 'contextual', ...}})
+
+tests/test_daily_memory_review.py:261: AssertionError
+_____ test_privacy_delete_removes_historical_disclosure_and_derived_reply ______
+
+repository = <test_memory_versions.Repository object at 0x7f52a534b350>
+
+    async def test_privacy_delete_removes_historical_disclosure_and_derived_reply(repository):
+        identifier, (old, _current) = await changed(repository)
+        context = await prepare(repository)
+        await repository.memory.capture_reads(OWNER, PRIVATE, context)
+        reply = "你以前喜欢桂花红茶，现在改喝茉莉绿茶。"
+        assert await commit(repository, "review", context, reply=reply)
+        assert await repository.memory.delete(OWNER, PRIVATE, identifier)
+        assert repository.revisions(identifier) == []
+>       assert rows(repository, "dialogue_read_receipts", "review") == []
+E       AssertionError: assert [{'event_id':...artial', ...}] == []
+E         
+E         Left contains one more item: {'event_id': 'review', 'owner': 'qq:versions', 'scope': 'private:versions', 'status': 'partial', ...}
+E         Use -v to get more diff
+
+tests/test_daily_memory_review.py:288: AssertionError
+_____ test_historical_output_is_bounded_and_truncation_does_not_cut_quotes _____
+
+repository = <test_memory_versions.Repository object at 0x7f52a516db80>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f52a516f9e0>
+
+    async def test_historical_output_is_bounded_and_truncation_does_not_cut_quotes(
+        repository, monkeypatch
+    ):
+        from nianqing import memory_review
+    
+        identifier, _versions = await changed(repository)
+        await repository.put("newest-drink", "我现在只喜欢喝白开水")
+        versions = repository.revisions(identifier)
+        monkeypatch.setattr(memory_review, "MAX_NOTES", 1)
+        context = await prepare(repository)
+        items = reviewed(context)
+>       assert len(items) == 1 and context.retrieval["daily_review"]["truncated"] is True
+E       AssertionError: assert (1 == 1 and False is True)
+E        +  where 1 = len([{'memory_id': '703a40d543204ef4ab31cd0cc69c0696', 'revision_id': '2f0d49ee54804690ac27856180e96505', 'source_event': 'old-drink', 'key': 'preference:饮品', ...}])
+
+tests/test_daily_memory_review.py:438: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_daily_memory_review.py::test_queue_does_not_resign_old_manifest_after_head_changes
+FAILED tests/test_daily_memory_review.py::test_privacy_delete_removes_historical_disclosure_and_derived_reply
+FAILED tests/test_daily_memory_review.py::test_historical_output_is_bounded_and_truncation_does_not_cut_quotes
+3 failed, 32 passed in 3.16s
