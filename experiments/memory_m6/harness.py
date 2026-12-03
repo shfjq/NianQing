@@ -353,11 +353,17 @@ def _long_term(spec, snapshot, previous, database):
     }
 
 
-async def _turn(plugin, scenario, spec, row, previous, artifact, record, complete):
+async def _turn(
+    plugin, scenario, spec, row, previous, artifact, record, complete, *, attempt_prefix=None
+):
     from astrbot.core.message.components import Plain
     from astrbot.core.provider.entities import LLMResponse
 
-    event = _event(scenario, spec.statement, f"m6-{scenario.identifier}-{row['ordinal']}")
+    original_message_id = f"m6-{scenario.identifier}-{row['ordinal']}"
+    message_id = (
+        original_message_id if attempt_prefix is None else f"{attempt_prefix}-{original_message_id}"
+    )
+    event = _event(scenario, spec.statement, message_id)
     identity = plugin._ingress.reply_context(event)
     if identity is None:
         raise ValueError("M6_IDENTITY_REJECTED")
@@ -374,6 +380,23 @@ async def _turn(plugin, scenario, spec, row, previous, artifact, record, complet
     row["persona_before"] = _json_value(
         await plugin.service.persona.project(identity.actor, identity.scope)
     )
+    original_diagnostic_factory = plugin._make_chat_diagnostics
+    backend = getattr(complete, "__self__", None)
+    if record["execution_kind"] == "real_provider":
+        from experiments.daily_provider_eval.backend import NativeBackend
+
+        if not isinstance(backend, NativeBackend):
+            raise ValueError("M6_REAL_BACKEND_REQUIRED")
+
+        def request_counter():
+            return len(backend.wire_requests)
+    else:
+        # Explicit offline callbacks never measure a real model result.
+        def request_counter():
+            return 0
+
+    diagnostics = type(original_diagnostic_factory())(request_counter=request_counter)
+    plugin._make_chat_diagnostics = lambda: diagnostics
     original_capture = plugin.service.memory.capture_reads
     captured_context = None
 
@@ -432,6 +455,7 @@ async def _turn(plugin, scenario, spec, row, previous, artifact, record, complet
             row["status"] = "PREPARED_NOT_SUBMITTED"
             artifact.save(record)
             raise PreparationFinished
+        diagnostics.mark_provider()
         record["provider_calls"] += 1
         call["submission_status"] = "HANDED_TO_PROVIDER"
         artifact.save(record)
@@ -531,6 +555,16 @@ async def _turn(plugin, scenario, spec, row, previous, artifact, record, complet
         raise
     finally:
         plugin.service.memory.capture_reads = original_capture
+        plugin._make_chat_diagnostics = original_diagnostic_factory
+        row["diagnostics"] = diagnostics.snapshot()
+        row["dispatch_started"] = row["diagnostics"]["dispatch_started"]
+        row["provider_request_count"] = row["diagnostics"]["provider_request_count"]
+        if row.get("failure") is not None:
+            row["primary_failure"] = {
+                "stage": row["diagnostics"]["failure_stage"] or "commit",
+                "reason": row["diagnostics"]["primary_failure"] or row["failure"],
+                "exception_type": row["diagnostics"]["exception_type"],
+            }
         artifact.save(record)
 
 
@@ -695,7 +729,25 @@ async def evaluate(
                 record["termination_failure"] = "PLUGIN_TERMINATION_INCOMPLETE"
                 record["status"], stop = "INCOMPLETE_STOPPED", True
             artifact.save(record)
-    primary = next((r for r in records if r.get("failure")), None)
+    primary = None
+    for record in records:
+        for turn in record["turns"]:
+            if turn.get("failure"):
+                primary = {
+                    "sequence_id": record["id"],
+                    "turn": turn["ordinal"],
+                    **turn.get("primary_failure", {"stage": "commit", "reason": turn["failure"]}),
+                }
+                break
+        if primary:
+            break
+        if record.get("failure"):
+            primary = {
+                "sequence_id": record["id"],
+                "stage": record["initialization"]["stage"],
+                "reason": record["failure"],
+            }
+            break
     return {
         "status": "INCOMPLETE_WITH_FAILURE"
         if stop
@@ -710,15 +762,7 @@ async def evaluate(
             {"id": r["id"], **r["initialization"], "attempts": r["initialization_attempts"]}
             for r in records
         ],
-        "primary_failure": (
-            {
-                "sequence_id": primary["id"],
-                "stage": primary["initialization"]["stage"],
-                "reason": primary["failure"],
-            }
-            if primary
-            else None
-        ),
+        "primary_failure": primary,
         "sequence_count": len(records),
         "provider_calls": sum(r["provider_calls"] for r in records),
         "responses_received": sum(r["responses_received"] for r in records),

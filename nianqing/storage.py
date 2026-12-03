@@ -9,6 +9,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from . import dialogue_reads, memory_v2, memory_versions
+from .chat_diagnostics import validate_snapshot
 from .persistence import JournalPersistence, _JournalObservations
 
 
@@ -311,7 +312,8 @@ class Storage:
     async def claim(self, event_id: str, scope: str, actor: str, run_id: str) -> bool:
         return await asyncio.to_thread(self._claim, event_id, scope, actor, run_id)
 
-    def _finish(self, event_id: str, status: str, outcome: str) -> None:
+    def _finish(self, event_id: str, status: str, outcome: str, diagnostics=None) -> None:
+        safe = validate_snapshot(diagnostics) if diagnostics is not None else None
         conn = self._connect()
         try:
             with conn:
@@ -320,6 +322,18 @@ class Storage:
                     "UPDATE events SET status=?,updated_at=? WHERE id=? AND status='processing'",
                     (status, now, event_id),
                 )
+                if safe is not None:
+                    conn.execute(
+                        "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
+                        (
+                            now,
+                            "chat_failure_diagnostics",
+                            event_id,
+                            json.dumps(safe, sort_keys=True, separators=(",", ":")),
+                        ),
+                    )
+                # Keep the original terminal audit outcome for existing readers.
+                # Metadata and the event status share the same transaction.
                 conn.execute(
                     "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                     (now, "model", event_id, outcome),
@@ -327,8 +341,8 @@ class Storage:
         finally:
             conn.close()
 
-    async def finish(self, event_id: str, status: str, outcome: str) -> None:
-        await asyncio.to_thread(self._finish, event_id, status, outcome)
+    async def finish(self, event_id: str, status: str, outcome: str, *, diagnostics=None) -> None:
+        await asyncio.to_thread(self._finish, event_id, status, outcome, diagnostics)
 
     def _stop(self, run_id: str) -> None:
         conn = self._connect()

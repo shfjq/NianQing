@@ -15,6 +15,7 @@ from astrbot.core.agent.message import AssistantMessageSegment, UserMessageSegme
 from astrbot.core.star.filter.command import GreedyStr
 
 from .nianqing.audio import AudioPolicy, AudioRejected, bounded_qq_audio_fetch, extract_audio
+from .nianqing.chat_diagnostics import TurnDiagnostics
 from .nianqing.config import Settings
 from .nianqing.host_bridge import TrustedMessageBridge
 from .nianqing.images import ImagePolicy, ImageRejected, bounded_qq_fetch, extract_images
@@ -100,6 +101,34 @@ class NianQingPlugin(Star):
         the isolated instance. This is not a Settings or environment switch.
         """
         return Storage(path)
+
+    def _chat_arguments(self, dialogue, question, provider_id):
+        """Build the original text-only AstrBot arguments without dispatching."""
+        return {
+            "chat_provider_id": provider_id,
+            "prompt": dialogue.input_prompt or str(question),
+            "system_prompt": "\n\n".join(
+                (
+                    self.settings.system_prompt(),
+                    dialogue.persona_prompt,
+                    dialogue.memory_prompt,
+                    dialogue.social_prompt,
+                    dialogue.activity_prompt,
+                    dialogue.visual_prompt,
+                    dialogue.speech_prompt,
+                )
+            ),
+            "contexts": [
+                (UserMessageSegment if item["role"] == "user" else AssistantMessageSegment)(
+                    content=item["content"]
+                )
+                for item in dialogue.history
+            ],
+        }
+
+    def _make_chat_diagnostics(self):
+        """Request-local metadata only; no model, authority or configuration switch."""
+        return TurnDiagnostics()
 
     async def initialize(self):
         default = StarTools.get_data_dir("astrbot_plugin_nianqing")
@@ -301,6 +330,7 @@ class NianQingPlugin(Star):
             event.stop_event()
             return
         actor, scope, event_id = (route_context.actor, route_context.scope, route_context.event_id)
+        diagnostics = self._make_chat_diagnostics()
         provider_id = self.settings.provider_id.strip()
         has_images = route_context.personal_qq and any(
             isinstance(c, Image) for c in event.message_obj.message
@@ -397,6 +427,7 @@ class NianQingPlugin(Star):
 
         async def generate(dialogue: DialogueContext) -> str:
             nonlocal provider_id, tts_privacy_sources, tts_privacy_memory_ids, reply_context
+            diagnostics.stage("prompt")
             reply_context = dialogue
             tts_privacy_memory_ids = tuple(dialogue.speech_sources)
             tts_privacy_sources = tuple(
@@ -445,27 +476,10 @@ class NianQingPlugin(Star):
                 raise SpeechUnavailable("speech_history_route_denied")
             if not await self.service.memory.context_valid(actor, scope, dialogue):
                 raise MemoryContextChanged
-            response = await self.context.llm_generate(
-                chat_provider_id=provider_id,
-                prompt=dialogue.input_prompt or str(question),
-                system_prompt="\n\n".join(
-                    (
-                        self.settings.system_prompt(),
-                        dialogue.persona_prompt,
-                        dialogue.memory_prompt,
-                        dialogue.social_prompt,
-                        dialogue.activity_prompt,
-                        dialogue.visual_prompt,
-                        dialogue.speech_prompt,
-                    )
-                ),
-                contexts=[
-                    (UserMessageSegment if item["role"] == "user" else AssistantMessageSegment)(
-                        content=item["content"]
-                    )
-                    for item in dialogue.history
-                ],
-            )
+            arguments = self._chat_arguments(dialogue, question, provider_id)
+            diagnostics.mark_dispatch()
+            response = await self.context.llm_generate(**arguments)
+            diagnostics.mark_provider()
             if response.role != "assistant" or response.tools_call_name:
                 raise ValueError("NianQing only supports assistant text, not tool calls")
             if speech is not None and not await self.service.speech.check_chat_route(
@@ -502,10 +516,12 @@ class NianQingPlugin(Star):
 
         async def analyze(prompt: str) -> str:
             nonlocal provider_id
+            diagnostics.stage("prompt")
             if not provider_id:
                 provider_id = await self.context.get_current_chat_provider_id(
                     route_context.provider_origin
                 )
+            diagnostics.mark_dispatch()
             response = await self.context.llm_generate(
                 chat_provider_id=provider_id,
                 prompt=prompt,
@@ -524,16 +540,19 @@ class NianQingPlugin(Star):
                 ),
                 contexts=[],
             )
+            diagnostics.mark_provider()
             if response.role != "assistant" or response.tools_call_name:
                 raise ValueError("Social appraisal must return assistant JSON without tools")
             return response.completion_text
 
         async def extract(prompt: str) -> str:
             nonlocal provider_id
+            diagnostics.stage("prompt")
             if not provider_id:
                 provider_id = await self.context.get_current_chat_provider_id(
                     route_context.provider_origin
                 )
+            diagnostics.mark_dispatch()
             response = await self.context.llm_generate(
                 chat_provider_id=provider_id,
                 prompt=prompt,
@@ -549,6 +568,7 @@ class NianQingPlugin(Star):
                 ),
                 contexts=[],
             )
+            diagnostics.mark_provider()
             if response.role != "assistant" or response.tools_call_name:
                 raise ValueError("Memory extraction must return assistant JSON without tools")
             return response.completion_text
@@ -642,6 +662,7 @@ class NianQingPlugin(Star):
                 event_id=event_id,
                 scope=scope,
                 actor=actor,
+                diagnostics=diagnostics,
                 prompt=str(question),
                 generate_contextual=generate,
                 extract=extract
@@ -665,10 +686,15 @@ class NianQingPlugin(Star):
                     else None
                 ),
             )
-        except Exception:
+        except Exception as exc:
             # Do not print raw exceptions: even transport errors can embed secret values.
+            diagnostics.record_failure(exc)
             self.logger.error("NianQing could not persist or process this message.")
             answer = "状态存储暂时不可用，本次处理未完成。"
+        finally:
+            # Event metadata carries only bounded, validated enums/counters.
+            # No exception object, message, stack or prompt is retained here.
+            event.set_extra("nianqing_chat_diagnostics", diagnostics.snapshot())
         # The host route must still match after asynchronous model work. Never
         # yield a private reply to an event whose destination has changed.
         if self._ingress.reply_context(event) != route_context:

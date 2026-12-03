@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .activity import ActivityEngine
 from .appraisal import Appraisal, ambiguous, rule_appraise, validate_proposal
+from .chat_diagnostics import TurnDiagnostics
 from .config import Settings
 from .emote_send import EmoteSendService
 from .memory import (
@@ -98,7 +99,10 @@ class ChatService:
         send_emote: Callable[[str], Awaitable[object]] | None = None,
         transcribe_input: Callable[[], Awaitable[dict]] | None = None,
         synthesize_reply: Callable[[str, int], Awaitable[object]] | None = None,
+        diagnostics: TurnDiagnostics | None = None,
     ) -> str | None:
+        diagnostics = diagnostics if diagnostics is not None else TurnDiagnostics()
+        diagnostics.stage("retrieval")
         async with self._lock:
             if self.run_id is None or self._closing:
                 return "念晴正在关闭，请稍后再试。"
@@ -148,6 +152,7 @@ class ChatService:
                     run_id=self.run_id,
                 )
                 context.input_prompt = input_prompt
+                diagnostics.stage("prompt")
                 if speech is not None:
                     if context.epoch != speech["revision"]:
                         raise SpeechUnavailable("speech_source_revision_changed")
@@ -204,13 +209,17 @@ class ChatService:
                 )
                 async with asyncio.timeout(self.settings.model_timeout_seconds):
                     if generate_contextual is not None:
+                        # The host adapter marks dispatch only after constructing
+                        # its actual arguments. Entering this callback is not wire proof.
                         reply = Reply(text=await generate_contextual(context)).text
                     elif generate is not None:
+                        diagnostics.mark_dispatch()
                         reply = Reply(text=await generate()).text
                     else:
                         raise ValueError("No model adapter")
                 # Do not upload stale known_memories to extraction, nor commit
                 # a reply whose evidence was withdrawn during generation.
+                diagnostics.stage("commit")
                 if not await self.memory.context_valid(actor, scope, context):
                     raise MemoryContextChanged
                 drafts = []
@@ -260,6 +269,7 @@ class ChatService:
                             # Bad extraction must not discard a valid reply or existing memories.
                             pass
                 source_key = "social:" + hashlib.sha256(event_id.encode()).hexdigest()
+                diagnostics.stage("commit")
                 if self.settings.affect_enabled and appraisal.kind not in {"neutral", "unanswered"}:
                     # One canonical quote supports the social interpretation; no copied facts.
                     drafts = [
@@ -330,24 +340,51 @@ class ChatService:
                     await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
                     return "记忆权限或内容已变化，本次结果已撤回，请重新发送。"
                 context.reply_committed = True
-            except MemoryContextChanged:
-                await self.store.finish(event_id, "interrupted", "privacy_revision_changed")
+            except MemoryContextChanged as exc:
+                diagnostics.record_failure(exc, reason="CONTEXT_CHANGED")
+                await self.store.finish(
+                    event_id,
+                    "interrupted",
+                    "privacy_revision_changed",
+                    diagnostics=diagnostics.snapshot(),
+                )
                 return "记忆权限或内容已变化，本次结果已撤回，请重新发送。"
-            except asyncio.CancelledError:
-                await self.store.finish(event_id, "interrupted", "cancelled_no_replay")
+            except asyncio.CancelledError as exc:
+                diagnostics.record_failure(exc, reason="CANCELLED")
+                await self.store.finish(
+                    event_id,
+                    "interrupted",
+                    "cancelled_no_replay",
+                    diagnostics=diagnostics.snapshot(),
+                )
                 raise
-            except VisualUnavailable:
-                await self.store.finish(event_id, "failed", "visual_unavailable_no_facts_saved")
+            except VisualUnavailable as exc:
+                diagnostics.record_failure(exc, reason="VISUAL_UNAVAILABLE")
+                await self.store.finish(
+                    event_id,
+                    "failed",
+                    "visual_unavailable_no_facts_saved",
+                    diagnostics=diagnostics.snapshot(),
+                )
                 return "本次图片理解未完成或未获授权，未将图片推测保存为事实。"
-            except SpeechUnavailable:
-                await self.store.finish(event_id, "failed", "speech_unavailable_no_facts_saved")
+            except SpeechUnavailable as exc:
+                diagnostics.record_failure(exc, reason="SPEECH_UNAVAILABLE")
+                await self.store.finish(
+                    event_id,
+                    "failed",
+                    "speech_unavailable_no_facts_saved",
+                    diagnostics=diagnostics.snapshot(),
+                )
                 return "本次语音处理未完成或未获授权，请检查格式、语音及回复模型配置，或改用文字。"
             except Exception as exc:
                 # Provider errors can contain credentials or private text: never persist them.
+                diagnostics.record_failure(exc)
                 outcome = (
                     "timeout" if isinstance(exc, TimeoutError) else "invalid_or_failed_response"
                 )
-                await self.store.finish(event_id, "failed", outcome)
+                await self.store.finish(
+                    event_id, "failed", outcome, diagnostics=diagnostics.snapshot()
+                )
                 return "本次模型调用未完成，请稍后发送一条新消息重试。"
             await self.store.finish(event_id, "generated", "text_generated_delivery_unconfirmed")
             try:
