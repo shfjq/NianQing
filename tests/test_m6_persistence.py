@@ -39,13 +39,42 @@ def environment():
 def execute_child(tmp_path, mode):
     output = tmp_path / "isolated-output"
     code = r"""
-import asyncio, contextlib, importlib, io, json, sys
+import asyncio, contextlib, importlib, io, json, socket, sys
 from pathlib import Path
 from types import SimpleNamespace
+# Windows Proactor creates a stdlib-only localhost socketpair. Bootstrap that
+# OS resource before importing any plugin, then deny every connection/DNS call.
+native_loop = asyncio.new_event_loop() if sys.platform == 'win32' else None
+original_run = asyncio.run
+if native_loop is not None:
+    def run_with_native_loop(coroutine, **kwargs):
+        assert 'loop_factory' not in kwargs
+        return original_run(coroutine, loop_factory=lambda: native_loop, **kwargs)
+    asyncio.run = run_with_native_loop
+network_denials = 0
 def deny(event, args):
+    global network_denials
     if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo'}:
+        network_denials += 1
         raise AssertionError('Persistence preparation must not use a network')
 sys.addaudithook(deny)
+probe = socket.socket()
+try:
+    try:
+        probe.connect(('127.0.0.1', 9))
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('The installed guard allowed a connection')
+    try:
+        socket.getaddrinfo('m6-unit.invalid', 443)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('The installed guard allowed DNS')
+finally:
+    probe.close()
+assert network_denials == 2
 from experiments.memory_m6 import __main__ as entry
 mode, output = sys.argv[1], Path(sys.argv[2])
 capture = io.StringIO()
@@ -82,7 +111,9 @@ else:
         result = asyncio.run(entry.execute(SimpleNamespace(command='prepare',
             plan='minimum', persistence_profile=profile), fresh_output(output)))
     exit_code = 0 if result['status'] == 'PREPARED_ONLY' else 2
-print(json.dumps({'exit_code': exit_code, 'result': result}, ensure_ascii=False))
+assert network_denials == 2, 'Plugin attempted an unexpected network operation'
+print(json.dumps({'exit_code': exit_code, 'result': result,
+                  'fixture_network_denials': network_denials}, ensure_ascii=False))
 """
     process = subprocess.run(
         [sys.executable, "-c", code, mode, str(output)],
@@ -96,6 +127,7 @@ print(json.dumps({'exit_code': exit_code, 'result': result}, ensure_ascii=False)
     )
     assert process.returncode == 0, process.stderr
     result = json.loads(process.stdout)
+    assert result["fixture_network_denials"] == 2
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     return output, result, manifest
 
