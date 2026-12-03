@@ -1,0 +1,17 @@
+{
+  "command": "LD_LIBRARY_PATH=/workspace/.nianqing-python/3.12.16-actions/lib /workspace/.nianqing-m4b3-31216/bin/python -m pytest -q tests/test_m6_native_no_retry.py tests/test_daily_provider_entry.py tests/test_m6_entry.py",
+  "execution": "require_escalated, known native SDK threaded sandbox limitation; child socket audit denial remains active",
+  "python": "3.12.16",
+  "astrbot": "4.29.4",
+  "result": "125 passed in 57.92s",
+  "new_tests": 5,
+  "real_model_calls": 0,
+  "network_model_calls": 0,
+  "quality_review": "NOT_REVIEWED",
+  "windows": "NOT_EXECUTED",
+  "source_files_owned_by_this_subtask": [
+    "experiments/daily_provider_eval/backend.py",
+    "tests/test_m6_native_no_retry.py"
+  ],
+  "static_checks": "Ruff check, Ruff format --check and git diff --check passed"
+}

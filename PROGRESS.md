@@ -1,5 +1,15 @@
 # 念晴开发进度
 
+## 2026-12-03 · M6 最小方案获授权，交接 DSH Windows 一次性执行
+
+用户明确授权**仅由DSH执行2×10轮、最多37次总请求（20聊天+17真实记忆抽取）、单次最大400输出Token、仅deepseek-flash、无重试/额外probe**。Codex负责云端代码及结果审查，本轮真实模型/QQ请求0；真实结果为`PENDING_DSH_RESULT`，不预填事实、人格连续、自然度或记忆更新评分。先前准备提交`10b3083`与远端main一致、Actions[#70](https://github.com/shfjq/NianQing/actions/runs/47080573117)实际成功已核验。业务仍v0.6.0a41/Schema9，生产人格、数据库、QQ与开关均未改。
+
+新增本次专属非秘密授权材料及[DSH操作清单](docs/memory-v2/M6-DSH-handoff.md)。原默认关闭Profile不变，91次推荐方案没有授权。独立`dsh_once`只在Windows/Python3.12及原AstrBot4.29.4进入，固定37/400/flash/语料指纹/授权引用与输出路径；任何模型请求前永久独占登记started，重复/并发/崩溃后重跑拒绝，finished只记退出不认定质量。登记只是同一工作区的协作防误用，不能抵抗复制/手工删标记/跨域回滚，授权总量不因换目录重置。仍由原NativeBackend逐请求预留、限额和阻断未知重试。
+
+原生4.29.4本来已设置SDK重试0；本轮只在隔离实例显式设定并核验该契约，增加保留原SDK与HTTPX对象的离线传输反例，不声称此前发生了重复发送。Windows预检必须先零调用`prepare`达到PREPARED_ONLY；现有privacy_journal目录open/fsync兼容仍未实机验证、未在本轮改造，拒绝时不得绕过持久化或发模型探针。准备参考与真实run分目录，新建两个空白合成库，不导入原首轮快照。
+
+一次性入口专项54项通过；原生传输/Provider与M6入口兼容联合125项通过（含5项新增），均是测试替身/无网络检查。完整回归结果待本次实际结束后登记；不能以先前3002或上述专项代替。早期sandbox线程超时及后续诊断保留，不当作模型失败或Windows通过。M6真实四维质量、usage、费用与Windows运行仍待DSH回传单个完整ZIP后审查。包与实测边界见[本次机器记录](docs/memory-v2/baselines/M6-DSH/verification.json)。完成本次交接后停止，不代DSH执行或扩大91次方案；所有后续阶段保留。
+
 ## 2026-12-03 · M6 真实连续对话与长期记忆验收准备
 
 起始本地/远端`fdc84e4`及Actions#69成功已核验，工作区原干净。业务保持**v0.6.0a41 / Schema9 / AstrBot4.29.4**。用户报告M5八次真实末轮均COMPLETED；本轮不重评其答卷，也不把fixture前置算作真实连续对话。**M6真实模型请求0，调用尚未授权。**

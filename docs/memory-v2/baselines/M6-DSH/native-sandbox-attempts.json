@@ -1,0 +1,47 @@
+{
+  "campaign": "M6 minimum handoff native transport verification",
+  "real_model_calls": 0,
+  "network": "Child Python audit hooks deny socket.connect, socket.connect_ex and socket.getaddrinfo; HTTP failures are in-memory mocks.",
+  "attempts": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/test_m6_native_no_retry.py",
+      "python": "3.12.14",
+      "astrbot": "4.29.4",
+      "sandbox": "default workspace sandbox",
+      "observed_result": "First test timed out at the 45 second subprocess limit (F observed); parent test process was explicitly terminated with SIGTERM during investigation (exit 143). No completed suite result.",
+      "test_instrumentation_at_attempt": "Initial sleep interception replaced shared asyncio.sleep/anyio.sleep; changed afterward to module-local namespaces. This is not established as the timeout cause."
+    },
+    {
+      "command": "LD_LIBRARY_PATH=/workspace/.nianqing-python/3.12.16-actions/lib /workspace/.nianqing-m4b3-31216/bin/python -m pytest -q tests/test_m6_native_no_retry.py -k 500",
+      "python": "3.12.16",
+      "astrbot": "4.29.4",
+      "sandbox": "default workspace sandbox",
+      "observed_result": "1 failed, 3 deselected in 45.13s",
+      "failure": "subprocess.TimeoutExpired after 45 seconds, not a model or mocked HTTP assertion failure",
+      "test_instrumentation_at_attempt": "Module-local native asyncio and SDK anyio sleep namespaces; host event loop sleep unchanged."
+    }
+  ],
+  "diagnostic": {
+    "method": "Temporary in-memory script instrumentation printed the coroutine await chain, with all socket guards retained; no diagnostic source changes persisted.",
+    "observed_await_chain": [
+      "experiments/daily_provider_eval/backend.py:247 NativeBackend.complete",
+      "astrbot/core/provider/sources/openai_source.py:1237 text_chat",
+      "astrbot/core/provider/sources/openai_source.py:570 _query",
+      "astrbot/core/provider/sources/request_retry.py:126 retry_provider_request",
+      "openai/resources/chat/completions/completions.py:3414 create",
+      "openai/_base_client.py:2085 post",
+      "openai/_base_client.py:1764 request",
+      "openai/_utils/_sync.py:56 wrapper",
+      "openai/_utils/_sync.py:20 to_thread",
+      "asyncio/threads.py:25 to_thread",
+      "FutureIter"
+    ],
+    "interpretation": "Matches the known sandbox threaded SDK wait. Re-running unchanged final test under require_escalated completed. Does not prove Windows behavior or real provider availability."
+  },
+  "first_completed_escalated_run": {
+    "command": "LD_LIBRARY_PATH=/workspace/.nianqing-python/3.12.16-actions/lib /workspace/.nianqing-m4b3-31216/bin/python -m pytest -q tests/test_m6_native_no_retry.py",
+    "source_state": "Four transport/inspect-only tests; direct CLI test added afterward.",
+    "result": "4 passed in 14.71s",
+    "real_model_calls": 0
+  }
+}

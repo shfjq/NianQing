@@ -1,0 +1,9 @@
+{
+  "base_commit": "10b308368cee93808d59462753bbf1ee5fb8ca87",
+  "prior_protected_count": 98,
+  "unchanged_count": 97,
+  "allowed_experiment_only_change": [
+    "experiments/daily_provider_eval/backend.py"
+  ],
+  "production_changes": false
+}

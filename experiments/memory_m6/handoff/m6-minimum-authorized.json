@@ -1,0 +1,17 @@
+{
+  "provider_id": "nianqing-deepseek-flash",
+  "model": "deepseek-flash",
+  "api_base": "https://api.deepseek.com",
+  "deployment": "cloud",
+  "purpose": "evaluation",
+  "allow_calls": true,
+  "allow_cloud": true,
+  "approval_reference": "USER-M6-MINIMUM-DSH-20261203",
+  "corpus_sha256": "2c337ffa829594798b54d2c7b7fd9f8b65e2f48ac79531b9e3bf08a8b1cb1b8a",
+  "max_calls": 37,
+  "max_output_tokens": 400,
+  "timeout_seconds": 45,
+  "campaign": "M6",
+  "context_turns": 6,
+  "plan_name": "minimum"
+}

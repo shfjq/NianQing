@@ -1,5 +1,7 @@
 # 需求追踪与阶段路线图
 
+2026-12-03后续授权：**仅DSH在隔离Windows执行M6 minimum 2×10轮，最多37总请求、单次400输出Token、flash、无重试/探针**。[一次性执行交接](memory-v2/M6-DSH-handoff.md)提供固定非秘密授权、永久本地启动标记、零调用Windows预检和单结果ZIP回传。先前准备及Actions#70已通过不等于真实M6通过，Codex不运行模型，真实四维/usage/Windows结果保持PENDING_DSH_RESULT。91次方案没有授权；失败或未知先冻结审查，不自动补跑。Windows journal目录持久化兼容仍待预检，不能放宽安全门。交接后等待DSH回传再审查，不自动进入下一阶段；原生产关闭状态及其它规划不变。
+
 2026-12-03：[M6真实连续对话准备](memory-v2/M6-preparation.md)提供37/91请求两档、原生Provider和独立持久库。先等待用户选择与真实调用授权；每轮必须真实生成，后续实际上下文不由fixture补写。四维质量未评，不自动进入执行或其它阶段。
 
 2026-12-03：先完成[M5 CI67素材准备隔离与现场诊断](memory-v2/M5-CI67-investigation.md)；原artifact已收到，不再重复索取。实际恢复断言保留，原CI现场分支不补造；M5八次真实末轮仍未授权执行。

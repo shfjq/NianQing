@@ -164,6 +164,15 @@ class NativeBackend:
             or endpoint(str(self.provider.client.base_url)) != self.profile.api_base
         ):
             raise ConfigurationError("NATIVE_BINDING_NOT_VERIFIED")
+        # Pinned AstrBot already disables SDK retries. Assert that contract on
+        # this isolated client as well; request_max_retries below controls a
+        # different, native retry layer and is not an SDK retry setting.
+        self.provider.client.max_retries = 0
+        if (
+            type(self.provider.client.max_retries) is not int
+            or self.provider.client.max_retries != 0
+        ):
+            raise ConfigurationError("NATIVE_RETRY_POLICY_NOT_VERIFIED")
         # 4.29.4 ignores free kwargs while preparing chat payloads. Its native
         # _query merges this field into the request; change only this isolated
         # instance, never the user's configuration file or a running Provider.

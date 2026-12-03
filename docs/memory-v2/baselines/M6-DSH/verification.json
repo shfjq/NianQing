@@ -1,0 +1,44 @@
+{
+  "status": "AUTHORIZED_FOR_DSH_PENDING_LOCAL_FULL_REGRESSION",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "base_commit": "10b308368cee93808d59462753bbf1ee5fb8ca87",
+  "base_ci": {
+    "number": 70,
+    "run_id": 47080573117,
+    "conclusion": "success"
+  },
+  "authorization_reference": "USER-M6-MINIMUM-DSH-20261203",
+  "maximum_authorized_requests": 37,
+  "max_output_tokens_per_request": 400,
+  "model": "deepseek-flash",
+  "real_requests_by_codex": 0,
+  "dsh_execution": "PENDING_DSH_RESULT",
+  "quality": {
+    "facts_memory": "NOT_REVIEWED",
+    "persona_continuity": "NOT_REVIEWED",
+    "naturalness": "NOT_REVIEWED",
+    "memory_updates": "NOT_REVIEWED"
+  },
+  "special": {
+    "one_shot": {
+      "passed": 54,
+      "seconds": 1.48,
+      "junit": "once-final.xml"
+    },
+    "native_provider_and_entry_compatibility": {
+      "passed": 125,
+      "seconds": 57.92,
+      "new_tests": 5,
+      "record": "native-compatibility.json"
+    }
+  },
+  "new_tests": 59,
+  "full": null,
+  "production_changed": false,
+  "schema_migration": false,
+  "windows_tested": false,
+  "new_model_service": false,
+  "new_hardware": false,
+  "qualification": "M6_REAL_RESULTS_NOT_RUN_BY_CODEX"
+}
