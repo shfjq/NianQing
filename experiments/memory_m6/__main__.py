@@ -11,7 +11,13 @@ from experiments.daily_provider_eval.backend import NativeBackend, resolve_confi
 from experiments.daily_provider_eval.config import ConfigurationError
 from experiments.memory_m5.__main__ import private_host
 
-from .config import campaign_sha256, load_profile, request_plan
+from .config import (
+    PERSISTENCE_PROFILES,
+    campaign_sha256,
+    load_profile,
+    persistence_contract,
+    request_plan,
+)
 
 
 def plan(plan_name="minimum"):
@@ -36,7 +42,7 @@ def plan(plan_name="minimum"):
     }
 
 
-def _seal_databases(output, *, expected_count=None):
+def _seal_databases(output, *, expected_count=None, initialization_complete=True):
     """Checkpoint only this new experiment's synthetic state before hashing.
 
     After owned plugin writers stop, a successful TRUNCATE checkpoint leaves
@@ -45,7 +51,7 @@ def _seal_databases(output, *, expected_count=None):
     exit, so only these verified databases' exact sidecars are transient.
     This is artifact sealing, not production backup or restore activation.
     """
-    rows, excluded = [], set()
+    rows, diagnostics, excluded = [], [], set()
     databases = sorted(output.rglob("*.sqlite3"))
     if expected_count is not None and len(databases) != expected_count:
         raise ConfigurationError("M6_STATE_DATABASE_COUNT_MISMATCH")
@@ -60,12 +66,33 @@ def _seal_databases(output, *, expected_count=None):
         connection = None
         try:
             connection = sqlite3.connect(
-                path.resolve().as_uri() + "?mode=rw", uri=True, timeout=0.1
+                path.resolve().as_uri() + "?mode=ro", uri=True, timeout=0.1
             )
             version = connection.execute("PRAGMA user_version").fetchone()[0]
             mode = connection.execute("PRAGMA journal_mode").fetchone()[0]
-            if version != 9 or mode != "wal":
-                raise ConfigurationError("M6_STATE_DATABASE_NOT_COMPATIBLE")
+            diagnostics.append(
+                {
+                    "path": relative.as_posix(),
+                    "schema": version,
+                    "journal_mode": mode,
+                    "inspection": "RAW_SQLITE_READ_ONLY",
+                }
+            )
+            if not initialization_complete:
+                continue
+            if version != 9:
+                raise ConfigurationError("M6_SCHEMA_UNSUPPORTED")
+            if mode != "wal":
+                raise ConfigurationError("M6_WAL_INCOMPATIBLE")
+            connection.close()
+            connection = sqlite3.connect(
+                path.resolve().as_uri() + "?mode=rw", uri=True, timeout=0.1
+            )
+            # Recheck after reopening; this directory belongs only to this run.
+            if connection.execute("PRAGMA user_version").fetchone()[0] != 9:
+                raise ConfigurationError("M6_SCHEMA_UNSUPPORTED")
+            if connection.execute("PRAGMA journal_mode").fetchone()[0] != "wal":
+                raise ConfigurationError("M6_WAL_INCOMPATIBLE")
             checkpoint = tuple(connection.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone())
             if checkpoint != (0, 0, 0):
                 raise ConfigurationError("M6_DATABASE_CHECKPOINT_INCOMPLETE")
@@ -87,12 +114,32 @@ def _seal_databases(output, *, expected_count=None):
             )
             excluded.update(relative.as_posix() + suffix for suffix in ("-wal", "-shm"))
         except sqlite3.Error:
+            if not initialization_complete:
+                diagnostics.append(
+                    {
+                        "path": relative.as_posix(),
+                        "inspection": "RAW_SQLITE_READ_ONLY",
+                        "failure": "M6_DATABASE_DIAGNOSTIC_UNAVAILABLE",
+                    }
+                )
+                continue
             raise ConfigurationError("M6_DATABASE_SEAL_FAILED") from None
         finally:
             if connection is not None:
                 connection.close()
     return {
-        "status": "CHECKPOINTED_AND_VERIFIED" if rows else "NO_DATABASES_CREATED",
+        "status": (
+            "REFUSED_INITIALIZATION_INCOMPLETE"
+            if not initialization_complete and databases
+            else "CHECKPOINTED_AND_VERIFIED"
+            if rows
+            else "NO_DATABASES_CREATED"
+        ),
+        "failure": "M6_INITIALIZATION_INCOMPLETE"
+        if not initialization_complete and databases
+        else None,
+        "refusal": "M6_INITIALIZATION_INCOMPLETE" if not initialization_complete else None,
+        "diagnostics": diagnostics,
         "databases": rows,
         "transient_exclusions": sorted(excluded),
         "exclusion_semantics": "Only the exact -wal/-shm files of the listed, successfully TRUNCATE-checkpointed Schema 9 state databases; main databases and every other material remain hashed.",
@@ -122,12 +169,21 @@ async def execute(args, output, profile=None, configuration=None):
     from .harness import evaluate
 
     plan_name = profile.plan_name if profile else args.plan
+    persistence_profile = (
+        profile.persistence_profile
+        if profile
+        else getattr(args, "persistence_profile", "production-strict-v1")
+    )
     manifest = {
         **plan(plan_name),
         "status": "PREPARING",
         "business_version": "v0.6.0a41",
         "schema": 9,
         "synthetic_only": True,
+        "persistence_profile": persistence_profile,
+        "persistence_contract": persistence_contract(persistence_profile),
+        "persistence_reports": [],
+        "initialization": [],
         "real_model_status": "NOT_RUN",
         "real_qq_delivery": "NOT_TESTED",
         "persistent_database_semantics": "Only independently created synthetic per-sequence SQLite files under this new output; no production database is opened.",
@@ -150,6 +206,7 @@ async def execute(args, output, profile=None, configuration=None):
             plan_name=plan_name,
             complete=backend.complete if backend else None,
             execution_kind="real_provider" if backend else "not_run",
+            persistence_profile=persistence_profile,
         )
         summary = {key: value for key, value in result.items() if key != "records"}
         summary.update(
@@ -163,6 +220,13 @@ async def execute(args, output, profile=None, configuration=None):
             backend_failure=backend.failure_code if backend else None,
         )
         save_json(output / "summary.json", summary)
+        manifest.update(
+            persistence_reports=summary.get("persistence_reports", []),
+            initialization=summary.get("initialization", []),
+            primary_failure=summary.get("primary_failure"),
+        )
+        if manifest["primary_failure"]:
+            manifest["reason"] = manifest["primary_failure"]["reason"]
         save_json(
             output / "planning-analysis.json",
             planning_report(plan_name, prepared_records=result.get("records")),
@@ -179,19 +243,46 @@ async def execute(args, output, profile=None, configuration=None):
             )
         else:
             manifest["status"] = result.get("status", "PREPARED_ONLY")
-        sealing = _seal_databases(
-            output,
-            expected_count=request_plan(plan_name)["sequence_count"]
-            if manifest["status"] in {"PREPARED_ONLY", "RECORDED_UNREVIEWED"}
-            else None,
+        initialization_complete = not any(
+            item.get("status") == "FAILED" for item in summary.get("initialization", [])
         )
+        try:
+            sealing = _seal_databases(
+                output,
+                expected_count=request_plan(plan_name)["sequence_count"]
+                if manifest["status"] in {"PREPARED_ONLY", "RECORDED_UNREVIEWED"}
+                else None,
+                initialization_complete=initialization_complete,
+            )
+        except ConfigurationError as exc:
+            sealing = {
+                "status": "REFUSED",
+                "failure": exc.args[0],
+                "databases": [],
+                "diagnostics": [],
+                "transient_exclusions": [],
+            }
+            manifest["status"] = "INCOMPLETE_WITH_FAILURE"
+            if not manifest.get("primary_failure"):
+                manifest["primary_failure"] = {"stage": "database_sealing", "reason": exc.args[0]}
+                manifest["reason"] = exc.args[0]
+        sealed = initialization_complete and sealing["status"] in {
+            "CHECKPOINTED_AND_VERIFIED",
+            "NO_DATABASES_CREATED",
+        }
         manifest.update(
             real_model_calls=summary["real_model_calls"],
             wire_request_attempts=summary["wire_request_attempts"],
             responses_received=summary["responses_received"],
             sequence_count=request_plan(plan_name)["sequence_count"],
             database_sealing=sealing,
-            files=_artifact_hashes(output, excluded=sealing["transient_exclusions"]),
+            artifact_hashing={
+                "status": "COMPLETED" if sealed else "NOT_PERFORMED_DATABASE_SEAL_REFUSED",
+                "complete": sealed,
+            },
+            files=_artifact_hashes(output, excluded=sealing["transient_exclusions"])
+            if sealed
+            else {},
         )
         save_json(output / "manifest.json", manifest)
         return manifest
@@ -224,6 +315,11 @@ def main(argv=None):
             p.add_argument("--astrbot-config", type=Path, required=True)
         else:
             p.add_argument("--plan", choices=("minimum", "recommended"), default="minimum")
+            p.add_argument(
+                "--persistence-profile",
+                choices=PERSISTENCE_PROFILES,
+                default="production-strict-v1",
+            )
         if name in {"prepare", "run"}:
             p.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
@@ -249,6 +345,8 @@ def main(argv=None):
                     "model": profile.model,
                     "plan_name": profile.plan_name,
                     "real_model_calls": 0,
+                    "persistence_profile": profile.persistence_profile,
+                    "persistence_contract": persistence_contract(profile.persistence_profile),
                 }
             else:
                 output = None if args.command == "startup-check" else fresh_output(args.output)
@@ -272,6 +370,8 @@ def main(argv=None):
                     "provider_id",
                     "model",
                     "service_availability",
+                    "persistence_profile",
+                    "reason",
                 )
                 if key in result
             }

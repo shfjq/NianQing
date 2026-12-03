@@ -17,7 +17,7 @@ from pathlib import Path
 
 from experiments.daily_provider_eval.__main__ import SafeParser
 
-from .config import load_profile
+from .config import load_profile, persistence_contract
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 CAMPAIGN_SHA256 = "2c337ffa829594798b54d2c7b7fd9f8b65e2f48ac79531b9e3bf08a8b1cb1b8a"
@@ -189,6 +189,8 @@ def main(argv=None):
                     "model": profile.model,
                     "approval_reference": APPROVAL_REFERENCE,
                     "corpus_sha256": CAMPAIGN_SHA256,
+                    "persistence_profile": profile.persistence_profile,
+                    "persistence_contract": persistence_contract(profile.persistence_profile),
                     "allow_calls": True,
                     "allow_cloud": True,
                     "max_calls": 37,

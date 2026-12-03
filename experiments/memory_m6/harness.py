@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import asyncio
 import copy
+import json
+import sys
 from pathlib import Path
 
 from experiments.daily_provider_eval.harness import (
@@ -22,10 +24,159 @@ from experiments.daily_provider_eval.harness import (
 from experiments.memory_m5.harness import _event_result, _observed_input, _settings, _state
 from nianqing.memory import Extraction, ambiguous_statement
 
+from .config import PERSISTENCE_PROFILES, persistence_contract
 from .scenarios import REVIEW_DIMENSIONS, sequences
 
 PROVIDER = "nianqing-deepseek-flash"
 KINDS = {"not_run", "test_double", "real_provider"}
+
+
+class _InitializationError(ValueError):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
+
+def _initialization_reason(exc):
+    """Accept only native fixed codes/messages, including qualified host imports."""
+    code = getattr(exc, "code", None)
+    if isinstance(code, str) and code in {
+        "directory_durability_unavailable",
+        "M6_SCHEMA_UNSUPPORTED",
+        "M6_WAL_INCOMPATIBLE",
+        "M6_JOURNAL_UNAVAILABLE",
+        "M6_PERSISTENCE_LEVEL_NOT_ALLOWED",
+        "M6_INITIALIZATION_INCOMPLETE",
+    }:
+        return code
+    if any(base.__name__ == "JournalError" for base in type(exc).__mro__):
+        message = exc.args[0] if exc.args and isinstance(exc.args[0], str) else None
+        if message in {
+            "synthetic_persistence_scope_invalid",
+            "synthetic_persistence_scope_mismatch",
+        }:
+            return "M6_PERSISTENCE_LEVEL_NOT_ALLOWED"
+        return "M6_JOURNAL_UNAVAILABLE"
+    if exc.args == ("Database schema is newer than this plugin",):
+        return "M6_SCHEMA_UNSUPPORTED"
+    return "M6_INITIALIZATION_INCOMPLETE"
+
+
+def _persistence_report(plugin, fallback=None):
+    store = getattr(plugin, "store", None) or fallback
+    if store is None:
+        return None
+    report = getattr(store, "persistence_report", None)
+    return _json_value(report()) if callable(report) else None
+
+
+def _bind_synthetic_storage(plugin, database, policy_store=None):
+    """Bind only this instance using its host module's Storage and exact dataset."""
+    module = sys.modules[type(plugin).__module__]
+    storage_class = module.Storage
+    first = policy_store is None
+    store = storage_class.for_synthetic_test(database) if first else policy_store
+    policy = store.persistence
+
+    def make_storage(path):
+        if Path(path).resolve() != database.resolve():
+            raise _InitializationError("M6_PERSISTENCE_LEVEL_NOT_ALLOWED")
+        return store if first else storage_class(path, persistence=policy)
+
+    plugin._make_storage = make_storage
+    return store
+
+
+def _check_initialized(plugin, expected_profile, initialization):
+    """Check each prerequisite without hiding the earlier initialization error."""
+    checks = initialization["checks"]
+    store = getattr(plugin, "store", None)
+    if store is None or getattr(plugin, "service", None) is None:
+        raise _InitializationError("M6_INITIALIZATION_INCOMPLETE")
+    report = _persistence_report(plugin)
+    allowed = report is not None and report.get("profile") == expected_profile
+    checks["persistence_policy"] = {"status": "PASSED" if allowed else "FAILED"}
+    if not allowed:
+        raise _InitializationError("M6_PERSISTENCE_LEVEL_NOT_ALLOWED")
+    with store._connect() as connection:
+        version = connection.execute("PRAGMA user_version").fetchone()[0]
+        checks["sqlite_schema"] = {
+            "status": "PASSED" if version == 9 else "FAILED",
+            "observed": version,
+        }
+        if version != 9:
+            raise _InitializationError("M6_SCHEMA_UNSUPPORTED")
+        mode = connection.execute("PRAGMA journal_mode").fetchone()[0]
+        checks["sqlite_wal"] = {"status": "PASSED" if mode == "wal" else "FAILED", "observed": mode}
+        if mode != "wal":
+            raise _InitializationError("M6_WAL_INCOMPATIBLE")
+        try:
+            journal = store.privacy_journal
+            journal.load()
+            checkpoint = journal.checkpoint()
+            row = connection.execute(
+                "SELECT outcome FROM audit WHERE category='privacy_registry' ORDER BY id DESC LIMIT 1"
+            ).fetchone()
+            binding = json.loads(row[0]) if row else None
+            bound = (
+                isinstance(binding, dict)
+                and set(binding) == {"ledger_id", "format"}
+                and binding["format"] == 1
+                and binding["ledger_id"] == checkpoint["ledger_id"]
+            )
+        except Exception:
+            checks["privacy_journal"] = {
+                "status": "FAILED",
+                "initialized": False,
+                "binding_verified": False,
+            }
+            raise _InitializationError("M6_JOURNAL_UNAVAILABLE") from None
+        checks["privacy_journal"] = {
+            "status": "PASSED" if bound else "FAILED",
+            "initialized": True,
+            "binding_verified": bound,
+        }
+        if not bound:
+            raise _InitializationError("M6_JOURNAL_UNAVAILABLE")
+
+
+def _initialization():
+    return {
+        "status": "NOT_STARTED",
+        "stage": "not_started",
+        "reason": None,
+        "checks": {
+            name: {"status": "NOT_CHECKED"}
+            for name in ("sqlite_schema", "sqlite_wal", "privacy_journal", "persistence_policy")
+        },
+    }
+
+
+async def _initialize_plugin(
+    plugin, database, record, artifact, persistence_profile, policy_store=None
+):
+    initialization = _initialization()
+    record["initialization"] = initialization
+    record["initialization_attempts"].append(initialization)
+    initialization.update(status="INITIALIZING", stage="storage_policy_binding", reason=None)
+    try:
+        if persistence_profile == "synthetic-windows-file-sync-v1":
+            policy_store = _bind_synthetic_storage(plugin, database, policy_store)
+            record["persistence"] = _persistence_report(plugin, policy_store)
+        initialization["stage"] = "plugin_initialize"
+        artifact.save(record)
+        await plugin.initialize()
+        record["persistence"] = _persistence_report(plugin, policy_store)
+        initialization["stage"] = "state_compatibility"
+        _check_initialized(plugin, persistence_profile, initialization)
+        initialization["persistence"] = copy.deepcopy(record["persistence"])
+        initialization.update(status="INITIALIZED", stage="ready")
+        return policy_store
+    except Exception as exc:
+        initialization.update(status="FAILED", reason=_initialization_reason(exc))
+        record["persistence"] = _persistence_report(plugin, policy_store)
+        initialization["persistence"] = copy.deepcopy(record["persistence"])
+        raise
 
 
 def _review():
@@ -390,7 +541,10 @@ async def evaluate(
     plan_name="minimum",
     complete=None,
     execution_kind="not_run",
+    persistence_profile="production-strict-v1",
 ):
+    if persistence_profile not in PERSISTENCE_PROFILES:
+        raise ValueError("M6_PERSISTENCE_LEVEL_NOT_ALLOWED")
     if execution_kind not in KINDS or provider_id != PROVIDER:
         raise ValueError("M6_EXECUTION_BINDING_INVALID")
     if (execution_kind == "not_run") != (complete is None):
@@ -418,6 +572,10 @@ async def evaluate(
             "title": scenario.title,
             "execution_kind": execution_kind,
             "synthetic_only": True,
+            "persistence_profile": persistence_profile,
+            "persistence": None,
+            "initialization": _initialization(),
+            "initialization_attempts": [],
             "status": "NOT_EXECUTED_AFTER_CAMPAIGN_STOP" if stop else "PREPARING",
             "provider_id": provider_id,
             "provider_calls": 0,
@@ -458,8 +616,11 @@ async def evaluate(
         data_path.mkdir(mode=0o700, parents=True)
         record["dataset_path"] = str((data_path / "nianqing.sqlite3").relative_to(output_dir))
         plugin = plugin_class(_context(), _settings(provider_id, data_path))
+        policy_store = None
         try:
-            await plugin.initialize()
+            policy_store = await _initialize_plugin(
+                plugin, data_path / "nianqing.sqlite3", record, artifact, persistence_profile
+            )
             record["settings"] = {
                 "context_turns": plugin.settings.context_turns,
                 "automatic_extraction": plugin.settings.automatic_extraction,
@@ -472,13 +633,22 @@ async def evaluate(
                     old_run = plugin.service.run_id
                     await plugin.terminate()
                     plugin = plugin_class(_context(), _settings(provider_id, data_path))
-                    await plugin.initialize()
+                    policy_store = await _initialize_plugin(
+                        plugin,
+                        data_path / "nianqing.sqlite3",
+                        record,
+                        artifact,
+                        persistence_profile,
+                        policy_store,
+                    )
                     record["restarts"].append(
                         {
                             "before_turn": index + 1,
                             "previous_run": old_run,
                             "new_run": plugin.service.run_id,
                             "same_dataset": True,
+                            "initialization": copy.deepcopy(record["initialization"]),
+                            "persistence": copy.deepcopy(record["persistence"]),
                         }
                     )
                 row = record["turns"][index]
@@ -510,10 +680,22 @@ async def evaluate(
             raise
         except Exception:
             record["status"], stop = "INCOMPLETE_STOPPED", True
-            record["failure"] = "SEQUENCE_FAILED_OR_EVIDENCE_UNAVAILABLE"
+            record["failure"] = (
+                record["initialization"]["reason"]
+                if record["initialization"]["status"] == "FAILED"
+                else "SEQUENCE_FAILED_OR_EVIDENCE_UNAVAILABLE"
+            )
         finally:
-            await plugin.terminate()
+            record["persistence"] = (
+                _persistence_report(plugin, policy_store) or record["persistence"]
+            )
+            try:
+                await plugin.terminate()
+            except Exception:
+                record["termination_failure"] = "PLUGIN_TERMINATION_INCOMPLETE"
+                record["status"], stop = "INCOMPLETE_STOPPED", True
             artifact.save(record)
+    primary = next((r for r in records if r.get("failure")), None)
     return {
         "status": "INCOMPLETE_WITH_FAILURE"
         if stop
@@ -521,6 +703,22 @@ async def evaluate(
         if complete is None
         else "COMPLETED",
         "execution_kind": execution_kind,
+        "persistence_profile": persistence_profile,
+        "persistence_contract": persistence_contract(persistence_profile),
+        "persistence_reports": [{"id": r["id"], "report": r["persistence"]} for r in records],
+        "initialization": [
+            {"id": r["id"], **r["initialization"], "attempts": r["initialization_attempts"]}
+            for r in records
+        ],
+        "primary_failure": (
+            {
+                "sequence_id": primary["id"],
+                "stage": primary["initialization"]["stage"],
+                "reason": primary["failure"],
+            }
+            if primary
+            else None
+        ),
         "sequence_count": len(records),
         "provider_calls": sum(r["provider_calls"] for r in records),
         "responses_received": sum(r["responses_received"] for r in records),

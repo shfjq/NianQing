@@ -25,16 +25,19 @@ from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
+from .persistence import (
+    JournalError,
+    JournalPersistence,
+    _JournalObservations,
+    check_unlinked_path,
+)
+
 _MAX_BYTES = 16 * 1024 * 1024
 _MAX_RECORDS = 50_000
 _HASH_PATTERN = r"^[0-9a-f]{64}$"
 _UUID_PATTERN = r"^[0-9a-f]{32}$"
 _LOCKS: dict[str, threading.RLock] = {}
 _LOCKS_GUARD = threading.Lock()
-
-
-class JournalError(RuntimeError):
-    """Fixed-message failure; never includes journal content or filesystem secrets."""
 
 
 class _Model(BaseModel):
@@ -127,8 +130,17 @@ def _checkpoint(document) -> dict:
 
 
 class PrivacyJournal:
-    def __init__(self, path: Path):
+    def __init__(
+        self,
+        path: Path,
+        *,
+        persistence: JournalPersistence | None = None,
+        _observations: _JournalObservations | None = None,
+    ):
         self.path = Path(path)
+        self.persistence = persistence if persistence is not None else JournalPersistence()
+        self.persistence.check_journal_scope(self.path)
+        self._observations = _observations if _observations is not None else _JournalObservations()
         key = os.path.normcase(os.path.abspath(self.path))
         with _LOCKS_GUARD:
             self._lock = _LOCKS.setdefault(key, threading.RLock())
@@ -136,16 +148,20 @@ class PrivacyJournal:
     def _check_path(self):
         # Reject links for both the ledger and its containing path. No absolute
         # location becomes part of the portable ledger's identity.
-        for part in (self.path, *self.path.absolute().parents):
-            if part.is_symlink():
-                raise JournalError("Privacy journal links are not allowed")
+        check_unlinked_path(self.path)
+        self.persistence.check_journal_scope(self.path)
 
     def _read(self) -> dict:
         self._check_path()
         try:
             if not stat.S_ISREG(self.path.lstat().st_mode):
                 raise JournalError("Privacy journal file is invalid")
-            flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+            flags = (
+                os.O_RDONLY
+                | getattr(os, "O_NOFOLLOW", 0)
+                | getattr(os, "O_NONBLOCK", 0)
+                | getattr(os, "O_BINARY", 0)
+            )
             fd = os.open(self.path, flags)
             with os.fdopen(fd, "rb") as stream:
                 info = os.fstat(stream.fileno())
@@ -242,6 +258,7 @@ class PrivacyJournal:
                 revoked.add(event_id)
 
     def _write(self, document, *, exclusive=False):
+        self.persistence.preflight_journal(self.path)
         self._validate(document)
         payload = _canonical(document)
         if len(payload) > _MAX_BYTES:
@@ -251,28 +268,46 @@ class PrivacyJournal:
         try:
             self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
             self._check_path()
-            fd = os.open(
-                temporary,
-                os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0),
-                0o600,
-            )
+            with self._observations.operation("exclusive_create"):
+                fd = os.open(
+                    temporary,
+                    os.O_WRONLY
+                    | os.O_CREAT
+                    | os.O_EXCL
+                    | getattr(os, "O_NOFOLLOW", 0)
+                    | getattr(os, "O_BINARY", 0),
+                    0o600,
+                )
             with os.fdopen(fd, "wb") as stream:
                 stream.write(payload)
                 stream.flush()
-                os.fsync(stream.fileno())
+                with self._observations.operation("file_fsync"):
+                    os.fsync(stream.fileno())
             if exclusive:
                 # Publish only a fully fsynced file, and never overwrite another
                 # initializer's ledger. Both paths are in the same directory.
-                os.link(temporary, self.path, follow_symlinks=False)
-                temporary.unlink()
+                with self._observations.operation("no_replace_publish"):
+                    if self.persistence.is_windows:
+                        # Windows rename refuses an existing destination. Never
+                        # use POSIX rename here, where it would overwrite it.
+                        os.rename(temporary, self.path)
+                    else:
+                        os.link(temporary, self.path, follow_symlinks=False)
+                if not self.persistence.is_windows:
+                    temporary.unlink()
             else:
                 self._check_path()
-                os.replace(temporary, self.path)
-            parent = os.open(self.path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
-            try:
-                os.fsync(parent)
-            finally:
-                os.close(parent)
+                with self._observations.operation("atomic_replace"):
+                    os.replace(temporary, self.path)
+            if not self.persistence.is_windows:
+                with self._observations.operation("directory_sync"):
+                    parent = os.open(
+                        self.path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
+                    )
+                    try:
+                        os.fsync(parent)
+                    finally:
+                        os.close(parent)
         except (OSError, ValueError, NotImplementedError):
             raise JournalError("Privacy journal write failed") from None
         finally:

@@ -93,10 +93,18 @@ class NianQingPlugin(Star):
         self._autonomy_scheduler = None
         self._autonomy_job_id = "astrbot_plugin_nianqing:activity"
 
+    def _make_storage(self, path):
+        """Trusted instance dependency boundary; production always uses strict defaults.
+
+        Synthetic evaluators may bind their own exact-path Storage factory on
+        the isolated instance. This is not a Settings or environment switch.
+        """
+        return Storage(path)
+
     async def initialize(self):
         default = StarTools.get_data_dir("astrbot_plugin_nianqing")
         path = self.settings.resolve_data_path(default)
-        self.store = Storage(path / "nianqing.sqlite3")
+        self.store = self._make_storage(path / "nianqing.sqlite3")
         self.service = ChatService(self.settings, self.store)
         await self.service.start()
         QQInputFilter.settings = self.settings

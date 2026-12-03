@@ -13,5 +13,6 @@
   "timeout_seconds": 45,
   "campaign": "M6",
   "context_turns": 6,
-  "plan_name": "minimum"
+  "plan_name": "minimum",
+  "persistence_profile": "synthetic-windows-file-sync-v1"
 }

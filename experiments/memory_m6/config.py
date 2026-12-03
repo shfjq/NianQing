@@ -8,6 +8,31 @@ from pydantic import Field, model_validator
 
 from experiments.daily_provider_eval.config import ConfigurationError, Profile, read_json
 
+PERSISTENCE_PROFILES = (
+    "production-strict-v1",
+    "synthetic-windows-file-sync-v1",
+)
+
+
+def persistence_contract(profile="production-strict-v1"):
+    """Report the environment choice separately from the unchanged conversation grant."""
+    if profile not in PERSISTENCE_PROFILES:
+        raise ConfigurationError("M6_PERSISTENCE_LEVEL_NOT_ALLOWED")
+    contract = {
+        "format": "nianqing-m6-persistence/1",
+        "requested_profile": profile,
+        "schema": 9,
+        "synthetic_only": True,
+        "scope": "one_new_database_and_default_journal_per_sequence",
+        "campaign_fingerprint_includes_persistence": False,
+    }
+    return {
+        **contract,
+        "sha256": hashlib.sha256(
+            json.dumps(contract, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest(),
+    }
+
 
 def request_plan(plan_name="minimum"):
     """Count the real chat and native memory-extraction callbacks separately.
@@ -95,6 +120,9 @@ class M6Profile(Profile):
     purpose: Literal["evaluation"] = "evaluation"
     context_turns: Literal[6] = 6
     plan_name: Literal["minimum", "recommended"] = "minimum"
+    persistence_profile: Literal["production-strict-v1", "synthetic-windows-file-sync-v1"] = (
+        "production-strict-v1"
+    )
     max_calls: int = Field(default=96, ge=1, le=96)
     max_output_tokens: int = Field(default=400, ge=1, le=400)
 

@@ -9,6 +9,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from . import dialogue_reads, memory_v2, memory_versions
+from .persistence import JournalPersistence, _JournalObservations
 
 
 def utc_now() -> str:
@@ -18,18 +19,38 @@ def utc_now() -> str:
 class Storage:
     SCHEMA_VERSION = 9
 
-    def __init__(self, path: Path, *, privacy_journal_path: Path | None = None):
+    def __init__(
+        self,
+        path: Path,
+        *,
+        privacy_journal_path: Path | None = None,
+        persistence: JournalPersistence | None = None,
+    ):
         self.path = path
         self.last_migration_backup: Path | None = None
         self.privacy_journal_path = privacy_journal_path or path.with_name(
             path.name + ".privacy.json"
         )
+        self.persistence = persistence if persistence is not None else JournalPersistence()
+        self._persistence_observations = _JournalObservations()
+        self.persistence.check_journal_scope(self.privacy_journal_path)
+
+    @classmethod
+    def for_synthetic_test(cls, path: Path):
+        return cls(path, persistence=JournalPersistence.for_synthetic_database(path))
+
+    def persistence_report(self):
+        return self.persistence.report(self._persistence_observations)
 
     @property
     def privacy_journal(self):
         from .privacy_journal import PrivacyJournal
 
-        return PrivacyJournal(self.privacy_journal_path)
+        return PrivacyJournal(
+            self.privacy_journal_path,
+            persistence=self.persistence,
+            _observations=self._persistence_observations,
+        )
 
     def record_privacy(self, conn, ids, owner, action):
         from .privacy_registry import intent
@@ -71,6 +92,7 @@ class Storage:
         )
 
     def _connect(self) -> sqlite3.Connection:
+        self.persistence.preflight_database(self.path)
         conn = sqlite3.connect(self.path, timeout=10)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA foreign_keys=ON")
@@ -81,6 +103,8 @@ class Storage:
         return conn
 
     def _initialize(self, settings: dict) -> str:
+        self.persistence.preflight_database(self.path)
+        self.persistence.preflight_journal(self.privacy_journal_path)
         if self.path.with_name(self.path.name + ".restore-quarantine").exists():
             raise RuntimeError("Restored database is quarantined; activation is not implemented")
         self.path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
