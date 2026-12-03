@@ -1,0 +1,17 @@
+{
+  "provider_id": "nianqing-deepseek-flash",
+  "model": "deepseek-flash",
+  "api_base": "https://api.deepseek.com",
+  "deployment": "cloud",
+  "purpose": "evaluation",
+  "allow_calls": false,
+  "allow_cloud": false,
+  "approval_reference": "",
+  "corpus_sha256": "",
+  "max_calls": 91,
+  "max_output_tokens": 400,
+  "timeout_seconds": 45,
+  "campaign": "M6",
+  "context_turns": 6,
+  "plan_name": "recommended"
+}
