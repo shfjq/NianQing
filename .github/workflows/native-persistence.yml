@@ -110,9 +110,11 @@ jobs:
                       if emitted > 10:
                           break
                       title = (case.get('classname', '') + '.' + case.get('name', ''))[:220]
-                      body = (problem.get('message', '') + '\n' + (problem.text or ''))
-                      if len(body) > 6500:
-                          body = body[:1500] + '\n[bounded excerpt]\n' + body[-5000:]
+                      # GitHub truncates annotation messages at 4096 chars.
+                      # Keep the terminal traceback rather than the embedded
+                      # subprocess source so the actual cause is not lost.
+                      body = problem.text or problem.get('message', '')
+                      body = body.encode('utf-8')[-3000:].decode('utf-8', errors='replace')
                       print('::error title=Native failure ' + str(emitted) + '::' +
                             escape(title + '\n' + body))
               assert counts['tests'] > 0 and counts['skipped'] == 0, counts
