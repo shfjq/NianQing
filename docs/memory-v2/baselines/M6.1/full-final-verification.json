@@ -1,0 +1,16 @@
+{
+  "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+  "python_file_count": 320,
+  "all_python_bytes_unchanged": true,
+  "counts": {
+    "tests": 3318,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "real_framework_integration_test_count": 361,
+  "real_model_calls": 0,
+  "qq_operations": 0,
+  "wall_seconds": 844.19,
+  "scope": "Complete local regression at corrected source checkpoint; targeted publication tests follow separately."
+}

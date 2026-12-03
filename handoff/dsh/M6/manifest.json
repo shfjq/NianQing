@@ -1,56 +1,67 @@
 {
-  "task": "M6",
-  "sourceCommit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
-  "packageSha256": "4f968378f678792959125042ed55074a84f6f72ff6e38f8d0d23f723715fa424",
-  "packageRoot": "nianqing-m6-minimum-dsh-20261203",
-  "model": "deepseek-flash",
-  "requestLimit": 37,
-  "maxOutputTokens": 400,
-  "format": "nianqing-dsh-handoff/2",
+  "budget": {
+    "automaticRetry": false,
+    "extractions": 13,
+    "originalCap": 37,
+    "outputTokensPerRequest": 400,
+    "parentSpent": 9,
+    "probeRequests": 0,
+    "realRequestsInThisPackage": 0,
+    "remaining": 28,
+    "replies": 15
+  },
+  "continuation": {
+    "maxRemaining": 28,
+    "originalException": "UNKNOWN",
+    "paidEnabled": false,
+    "parentCalls": 9,
+    "sourceFixQualified": false
+  },
   "files": [
     "README.md",
     "manifest.json",
     "SHA256SUMS",
+    "package.zip",
+    "Get-M6.ps1",
     "WINDOWS-LIMITATIONS.md",
     "TEST-REPORT.md",
-    "Get-M6.ps1",
-    "package.zip"
+    "INVESTIGATION.md",
+    "OFFLINE-REPORT.md",
+    "CONTINUATION.md"
   ],
+  "format": "nianqing-dsh-handoff/3",
+  "maxOutputTokens": 400,
+  "model": "deepseek-flash",
+  "packageRoot": "nianqing-m61-diagnostic-dsh-20261203",
+  "packageSha256": "fa5082a1ea6dde50129c0b96812509b65d84d89a6fad1e8e2a0562a611e3ffb4",
+  "parentDeliveryCommit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
+  "persistence": {
+    "hardwarePowerLossVerified": false,
+    "productionProfile": "production-strict-v1",
+    "productionWindowsWritesAllowed": false,
+    "profile": "synthetic-windows-file-sync-v1",
+    "scope": "fresh-isolated-M6-databases-only",
+    "windowsDirectorySync": false
+  },
+  "requestLimit": 0,
   "requirements": {
-    "os": "Windows",
-    "python": "3.12",
     "astrbot": "4.29.4",
     "executionOwner": "DSH",
-    "providerId": "nianqing-deepseek-flash",
     "isolated": true,
+    "os": "Windows",
+    "providerId": "nianqing-deepseek-flash",
+    "python": "3.12",
     "zeroCallPreflight": true
   },
-  "budget": {
-    "conversationSequences": 2,
-    "turnsPerSequence": 10,
-    "replyRequests": 20,
-    "extractionRequests": 17,
-    "totalRequests": 37,
-    "outputTokensPerRequest": 400,
-    "totalOutputTokens": 14800,
-    "automaticRetry": false,
-    "probeRequests": 0,
-    "recommendedAuthorized": false
-  },
   "security": {
-    "noSecrets": true,
     "noPrivateUserData": true,
-    "noProductionDatabase": true,
     "noProductionChanges": true,
-    "noRealQQ": true
+    "noProductionDatabase": true,
+    "noRealModelCalls": true,
+    "noRealQQ": true,
+    "noSecrets": true
   },
-  "status": "AUTHORIZED_FOR_DSH_AWAITING_EXECUTION",
-  "persistence": {
-    "profile": "synthetic-windows-file-sync-v1",
-    "productionProfile": "production-strict-v1",
-    "scope": "fresh-isolated-M6-databases-only",
-    "windowsDirectorySync": false,
-    "productionWindowsWritesAllowed": false,
-    "hardwarePowerLossVerified": false
-  }
+  "sourceCommit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+  "status": "DIAGNOSTIC_ONLY_ORIGINAL_EXCEPTION_UNRESOLVED",
+  "task": "M6.1"
 }

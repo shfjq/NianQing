@@ -1,0 +1,21 @@
+{
+  "review_scope": "Proposed validated diagnostic envelope in preexisting non-authoritative model channel; no repo edits",
+  "conclusion": "ACCEPTABLE_WITH_NO_PROOF_OR_RECONCILIATION_RULE_CHANGE",
+  "metadata_model_watermark_unchanged": true,
+  "real_state_audit_watermark_changes": true,
+  "diagnostic_json_cannot_match_exact_delivery_marker": true,
+  "original_terminal_model_outcome_remains_last": true,
+  "legacy_distinct_category_not_silently_ignored": true,
+  "secret_body_not_in_envelope": true,
+  "proof_query_unchanged": "SELECT coalesce(max(id),0) FROM audit WHERE category NOT IN ('lifecycle','model','message')",
+  "model_authority_consumers_reviewed": [
+    "nianqing/memory.py:1655",
+    "nianqing/emote_send.py:64"
+  ],
+  "remaining_limits": [
+    "This SQL test is an invariant probe, not a replacement for the original real-framework reconciliation regression",
+    "Old 20e3 diagnostic-category rows remain and can conservatively block old pending proofs; no deletion, rewriting or whitelist exclusion is authorized"
+  ],
+  "actual_model_calls": 0,
+  "repository_modified": false
+}

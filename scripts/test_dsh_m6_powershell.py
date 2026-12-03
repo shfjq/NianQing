@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise Get-M6.ps1 offline with PowerShell; never run the M6 experiment.
+"""Exercise the M6.1 diagnostic delivery offline; never run package commands.
 
 This is a standalone runner, not a pytest test or a Windows qualification claim.
 Only Receive-FixedFile is replaced, using its PowerShell AST extent. All checksum,
@@ -25,13 +25,35 @@ DELIVERY = REPOSITORY / "handoff" / "dsh" / "M6"
 FILES = (
     "README.md",
     "manifest.json",
+    "package.zip",
+    "Get-M6.ps1",
     "WINDOWS-LIMITATIONS.md",
     "TEST-REPORT.md",
-    "Get-M6.ps1",
-    "package.zip",
+    "INVESTIGATION.md",
+    "OFFLINE-REPORT.md",
+    "CONTINUATION.md",
 )
-SOURCE_COMMIT = "64e8cf41a62b9e7d15931202a3f9f8830fe9365d"
-PACKAGE_ROOT = "nianqing-m6-minimum-dsh-20261203"
+SOURCE_COMMIT = "2d4bd579491f1cea2e05b1236fbc06c501d44d40"
+PARENT_DELIVERY_COMMIT = "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc"
+PACKAGE_ROOT = "nianqing-m61-diagnostic-dsh-20261203"
+REQUIRED_PACKAGE_FILES = (
+    "README.md",
+    "WINDOWS-LIMITATIONS.md",
+    "TEST-REPORT.md",
+    "INVESTIGATION.md",
+    "OFFLINE-REPORT.md",
+    "CONTINUATION.md",
+    "plan.json",
+    "source/main.py",
+    "source/nianqing/chat_diagnostics.py",
+    "source/nianqing/persistence.py",
+    "source/experiments/memory_m6/continuation.py",
+    "source/experiments/memory_m6/parent_snapshot.py",
+    "source/experiments/memory_m6/offline_replay.py",
+    "source/experiments/memory_m6/legacy-source64.zip",
+    "source/experiments/memory_m6/legacy-source-map.json",
+)
+FORBIDDEN_ROOT_FILES = ("authorization.json", "m6-minimum-authorized.json")
 FIXTURE_COMMIT = "0123456789abcdef0123456789abcdef01234567"
 SENSITIVE_MARKER = "SYNTHETIC_SENSITIVE_ERROR_DO_NOT_SERIALIZE"
 
@@ -64,7 +86,7 @@ $suffix = $source.Substring($extent.EndOffset)
 $mock = @'
 function Receive-FixedFile {
     param([string]$Name, [long]$MaximumBytes)
-    if (@('SHA256SUMS', 'README.md', 'manifest.json', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'Get-M6.ps1', 'package.zip') -cnotcontains $Name) {
+    if (@('SHA256SUMS', 'README.md', 'manifest.json', 'package.zip', 'Get-M6.ps1', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'INVESTIGATION.md', 'OFFLINE-REPORT.md', 'CONTINUATION.md') -cnotcontains $Name) {
         throw 'MOCK_UNEXPECTED_DOWNLOAD_NAME'
     }
     [System.IO.File]::AppendAllText($DownloadAudit, $Name + "`n", $utf8)
@@ -194,6 +216,23 @@ def append_zip(directory: Path, name: str, *, mode: int | None = None) -> None:
         archive.writestr(entry, b"synthetic offline fixture\n")
 
 
+def remove_zip_entry(directory: Path, name: str) -> None:
+    """Rebuild only a local fixture; leave the public archive untouched."""
+    package = directory / "package.zip"
+    rewritten = directory / "package-rebuilt.zip"
+    target = f"{PACKAGE_ROOT}/{name}"
+    with zipfile.ZipFile(package) as original:
+        entries = original.infolist()
+        if sum(entry.filename == target for entry in entries) != 1:
+            raise AssertionError("Missing-document fixture needs one original document")
+        with zipfile.ZipFile(rewritten, "x") as replacement:
+            replacement.comment = original.comment
+            for entry in entries:
+                if entry.filename != target:
+                    replacement.writestr(entry, original.read(entry))
+    rewritten.replace(package)
+
+
 def refresh_package_pin(directory: Path) -> None:
     manifest = read_manifest(directory)
     manifest["packageSha256"] = sha256(directory / "package.zip")
@@ -210,6 +249,11 @@ def snapshot(directory: Path) -> dict[str, str]:
 
 def validate_success(destination: Path) -> dict:
     bundle = destination / "extracted" / PACKAGE_ROOT
+    downloader = (destination / "Get-M6.ps1").read_text(encoding="utf-8")
+    if "$Commit + '/handoff/dsh/M6/' + $Name" not in downloader:
+        raise AssertionError("Diagnostic task must still download from the fixed M6 directory")
+    if "/handoff/dsh/M6.1/" in downloader:
+        raise AssertionError("Task identifier was incorrectly used as the delivery directory")
     # Compare every independently extracted byte with Python's read of the ZIP.
     # This inspects the archive; Python does not extract it or run package code.
     with zipfile.ZipFile(destination / "package.zip") as archive:
@@ -225,15 +269,50 @@ def validate_success(destination: Path) -> dict:
         manifest = read_manifest(destination)
         if manifest["sourceCommit"] != SOURCE_COMMIT:
             raise AssertionError("Success fixture changed the frozen source commit")
-        if not (bundle / "source" / "docs" / "memory-v2" / "M6-DSH-handoff.md").is_file():
-            raise AssertionError("Expected source handoff is missing")
-        for required in (
-            "WINDOWS-LIMITATIONS.md",
-            "TEST-REPORT.md",
-            "source/nianqing/persistence.py",
+        if manifest["parentDeliveryCommit"] != PARENT_DELIVERY_COMMIT:
+            raise AssertionError("Success fixture changed the parent delivery association")
+        if (
+            manifest["task"] != "M6.1"
+            or manifest["format"] != "nianqing-dsh-handoff/3"
+            or manifest["requestLimit"] != 0
+            or manifest["maxOutputTokens"] != 400
+            or manifest["model"] != "deepseek-flash"
+            or manifest["status"] != "DIAGNOSTIC_ONLY_ORIGINAL_EXCEPTION_UNRESOLVED"
         ):
+            raise AssertionError(
+                "Success fixture does not describe the zero-call diagnostic package"
+            )
+        expected_files = ["README.md", "manifest.json", "SHA256SUMS", *FILES[2:]]
+        if manifest["files"] != expected_files:
+            raise AssertionError("Success manifest does not list the ten fixed delivery files")
+        if manifest["budget"] != {
+            "originalCap": 37,
+            "parentSpent": 9,
+            "remaining": 28,
+            "replies": 15,
+            "extractions": 13,
+            "realRequestsInThisPackage": 0,
+            "outputTokensPerRequest": 400,
+            "automaticRetry": False,
+            "probeRequests": 0,
+        }:
+            raise AssertionError("Success fixture changed the recorded diagnostic budget")
+        if manifest["continuation"] != {
+            "originalException": "UNKNOWN",
+            "sourceFixQualified": False,
+            "paidEnabled": False,
+            "parentCalls": 9,
+            "maxRemaining": 28,
+        }:
+            raise AssertionError("Success fixture changed the unqualified continuation state")
+        if manifest["security"]["noRealModelCalls"] is not True:
+            raise AssertionError("Success fixture does not forbid real model calls")
+        for required in REQUIRED_PACKAGE_FILES:
             if not (bundle / required).is_file():
-                raise AssertionError("Expected Windows persistence delivery file is missing")
+                raise AssertionError(f"Expected diagnostic delivery file is missing: {required}")
+        for forbidden in FORBIDDEN_ROOT_FILES:
+            if (bundle / forbidden).exists():
+                raise AssertionError("Diagnostic package contains a legacy authorization file")
         return {
             "zipEntries": len(entries),
             "zipUncompressedBytes": sum(entry.file_size for entry in entries),
@@ -269,22 +348,32 @@ def exercise_case(
         expected_stage = "VALIDATE_MANIFEST"
     elif name == "manifest_budget_mismatch":
         manifest = read_manifest(fixture)
-        manifest["budget"]["totalRequests"] = 38
+        manifest["budget"]["realRequestsInThisPackage"] = 1
         replace_manifest(fixture, manifest)
         expected_stage = "VALIDATE_MANIFEST"
-    elif name == "manifest_persistence_profile_mismatch":
+    elif name == "manifest_continuation_paid_enabled":
         manifest = read_manifest(fixture)
-        manifest["persistence"]["profile"] = "production-strict-v1"
+        manifest["continuation"]["paidEnabled"] = True
         replace_manifest(fixture, manifest)
         expected_stage = "VALIDATE_MANIFEST"
-    elif name == "manifest_persistence_production_scope_mismatch":
+    elif name == "manifest_remaining_mismatch":
         manifest = read_manifest(fixture)
-        manifest["persistence"]["productionWindowsWritesAllowed"] = True
+        manifest["budget"]["remaining"] = 29
         replace_manifest(fixture, manifest)
         expected_stage = "VALIDATE_MANIFEST"
-    elif name == "manifest_persistence_power_loss_claim":
+    elif name == "manifest_parent_association_mismatch":
         manifest = read_manifest(fixture)
-        manifest["persistence"]["hardwarePowerLossVerified"] = True
+        manifest["parentDeliveryCommit"] = "f" * 40
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_old_format_v2":
+        manifest = read_manifest(fixture)
+        manifest["format"] = "nianqing-dsh-handoff/2"
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_request_cap_37":
+        manifest = read_manifest(fixture)
+        manifest["requestLimit"] = 37
         replace_manifest(fixture, manifest)
         expected_stage = "VALIDATE_MANIFEST"
     elif name in {"duplicate_sums", "missing_sums"}:
@@ -295,7 +384,7 @@ def exercise_case(
         if name == "zip_traversal":
             append_zip(fixture, "../escape.txt")
         elif name == "zip_casefold_duplicate":
-            append_zip(fixture, "source/readme.md")
+            append_zip(fixture, "source/MAIN.py")
         elif name == "zip_symlink":
             append_zip(fixture, "synthetic-link", mode=stat.S_IFLNK | 0o777)
         elif name == "zip_windows_device":
@@ -304,6 +393,8 @@ def exercise_case(
             with zipfile.ZipFile(fixture / "package.zip", "a") as archive:
                 for index in range(5001):
                     archive.writestr(f"{PACKAGE_ROOT}/synthetic-count/{index}.txt", b"")
+        elif name == "zip_missing_diagnostic_document":
+            remove_zip_entry(fixture, "INVESTIGATION.md")
         else:
             raise AssertionError("Unknown ZIP case")
         refresh_package_pin(fixture)
@@ -315,6 +406,7 @@ def exercise_case(
         expected_attempts = []
     elif name == "download_missing_fixture":
         expected_stage = "DOWNLOAD_AND_VERIFY_package.zip"
+        expected_attempts = ["SHA256SUMS", *FILES[:3]]
     elif name != "success_public_package":
         raise AssertionError("Unknown case")
 
@@ -332,7 +424,7 @@ def exercise_case(
         expected_sums = sha256(fixture / "SHA256SUMS")
     elif name == "missing_sums":
         lines = (fixture / "SHA256SUMS").read_text(encoding="ascii").splitlines()
-        (fixture / "SHA256SUMS").write_text("\n".join(lines[:3]) + "\n", encoding="ascii")
+        (fixture / "SHA256SUMS").write_text("\n".join(lines[:-1]) + "\n", encoding="ascii")
         expected_sums = sha256(fixture / "SHA256SUMS")
     elif name == "download_missing_fixture":
         (fixture / "package.zip").unlink()
@@ -414,8 +506,12 @@ def exercise_case(
                 raise AssertionError("Receipt misrecords delivery commit or zero calls")
             if receipt["sourceCommit"] != SOURCE_COMMIT:
                 raise AssertionError("Receipt records the wrong frozen source commit")
-            if receipt["executionStatus"] != "PENDING_DSH_RESULT":
-                raise AssertionError("Receipt suggests real DSH execution")
+            if receipt["parentDeliveryCommit"] != PARENT_DELIVERY_COMMIT:
+                raise AssertionError("Receipt records the wrong parent delivery association")
+            if receipt["requestLimit"] != 0:
+                raise AssertionError("Receipt permits model requests in the diagnostic package")
+            if receipt["executionStatus"] != "PENDING_DSH_ZERO_CALL_DIAGNOSTIC":
+                raise AssertionError("Receipt does not preserve the zero-call diagnostic state")
             if SENSITIVE_MARKER in receipt_path.read_text(encoding="utf-8"):
                 raise AssertionError("Synthetic sensitive exception leaked to receipt")
             for filename, expected_hash in receipt["fileHashes"].items():
@@ -542,9 +638,11 @@ def main() -> int:
         "file_hash_tamper",
         "manifest_source_mismatch",
         "manifest_budget_mismatch",
-        "manifest_persistence_profile_mismatch",
-        "manifest_persistence_production_scope_mismatch",
-        "manifest_persistence_power_loss_claim",
+        "manifest_continuation_paid_enabled",
+        "manifest_remaining_mismatch",
+        "manifest_parent_association_mismatch",
+        "manifest_old_format_v2",
+        "manifest_request_cap_37",
         "duplicate_sums",
         "missing_sums",
         "zip_traversal",
@@ -554,6 +652,7 @@ def main() -> int:
         "existing_destination",
         "download_missing_fixture",
         "zip_excessive_entries",
+        "zip_missing_diagnostic_document",
     )
     results = []
     for name in cases:
@@ -562,7 +661,7 @@ def main() -> int:
         print(f"{result['status']}: {name}", flush=True)
     failures = [result["case"] for result in results if result["status"] != "PASSED"]
     summary = {
-        "format": "nianqing-m6-powershell-offline/1",
+        "format": "nianqing-m61-powershell-offline/1",
         "status": "PASSED" if not failures else "FAILED",
         "runtime": runtime,
         "qualification": "PowerShell runtime shown above only; not Windows PowerShell 5.1 qualification",
@@ -571,8 +670,11 @@ def main() -> int:
         "sourceScriptSha256": sha256(delivery / "Get-M6.ps1"),
         "publicDeliveryHashes": snapshot(delivery),
         "expectedSourceCommit": SOURCE_COMMIT,
+        "expectedParentDeliveryCommit": PARENT_DELIVERY_COMMIT,
+        "originalException": "UNKNOWN",
+        "requestLimit": 0,
         "realModelCalls": 0,
-        "dshExecutionStatus": "PENDING_DSH_RESULT",
+        "dshExecutionStatus": "PENDING_DSH_ZERO_CALL_DIAGNOSTIC",
         "cases": len(results),
         "passed": len(results) - len(failures),
         "failedCases": failures,

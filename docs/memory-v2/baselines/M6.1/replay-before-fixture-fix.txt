@@ -1,0 +1,664 @@
+FFFF..........                                                           [100%]
+=================================== FAILURES ===================================
+_ test_actual_clone_preserves_prior_five_and_prepares_six_without_model[False] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_actual_clone_preserves_pr0')
+legacy = False
+
+    @pytest.mark.parametrize("legacy", [False, True])
+    def test_actual_clone_preserves_prior_five_and_prepares_six_without_model(tmp_path, legacy):
+>       result = isolated(
+            tmp_path,
+            r"""
+    result = await offline_replay.replay_clone(store=store, previous_turns=prior,
+        output_dir=work/'replay', attempt_id='m61-unit-six')
+    record = json.loads((work/'replay'/'replay-turn.json').read_text())
+    probes = json.loads((work/'replay'/'history-format-probes.json').read_text())
+    assert record['turns'][:5] == prior
+    assert digests(parent_path) == parent_before
+    assert harness._event is original_event and sys.gettrace() is original_trace
+    assert record['provider_calls'] == record['real_model_calls'] == 0
+    with store._connect() as conn:
+        assert conn.execute('PRAGMA user_version').fetchone()[0] == 9
+        assert conn.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+    return {'result':result, 'turn_status':record['turns'][5]['status'],
+        'calls':record['turns'][5]['calls'], 'probes':probes,
+        'messages':record['turns'][5]['input']['history_message_count']}
+    """,
+            legacy=legacy,
+        )
+
+tests/test_m61_offline_replay.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_actual_clone_preserves_pr0')
+body = "\nresult = await offline_replay.replay_clone(store=store, previous_turns=prior,\n    output_dir=work/'replay', attemp...:record['turns'][5]['calls'], 'probes':probes,\n    'messages':record['turns'][5]['input']['history_message_count']}\n"
+legacy = False
+
+    def isolated(tmp_path, body, *, legacy=False):
+        selected = ROOT
+        if legacy:
+            selected = tmp_path / "legacy"
+            selected.mkdir()
+            index = json.loads(SOURCE_MAP.read_text())
+            assert hashlib.sha256(LEGACY.read_bytes()).hexdigest() == index["archive_sha256"]
+            with zipfile.ZipFile(LEGACY) as archive:
+                assert set(archive.namelist()) == set(index["files"])
+                for name, digest in index["files"].items():
+                    data = archive.read(name)
+                    assert hashlib.sha256(data).hexdigest() == digest
+                    path = selected / name
+                    assert path.resolve().is_relative_to(selected.resolve())
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+        script = r"""
+    import asyncio, copy, contextlib, hashlib, importlib.util, json, logging, os, shutil, sqlite3, sys, tempfile
+    from dataclasses import replace
+    from pathlib import Path
+    logging.disable(10000)
+    loop = asyncio.new_event_loop() if sys.platform == 'win32' else None
+    def run(coro):
+        return asyncio.run(coro, loop_factory=lambda: loop) if loop is not None else asyncio.run(coro)
+    def deny(event, arguments):
+        if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo'}:
+            raise AssertionError('Offline replay tests must not contact a network or model')
+    sys.addaudithook(deny)
+    with tempfile.TemporaryDirectory(prefix='m61-replay-host-') as host:
+        os.environ['ASTRBOT_ROOT'] = host
+        os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+        from experiments.memory_m6 import harness
+        from astrbot.core.provider.entities import LLMResponse
+        tool = Path(sys.argv[2])
+        spec = importlib.util.spec_from_file_location('_m61_replay_tool', tool)
+        offline_replay = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = offline_replay
+        spec.loader.exec_module(offline_replay)
+        work = Path(sys.argv[1])
+        work.mkdir()
+        original_scenarios = harness.sequences
+        sequence = original_scenarios('minimum')[0]
+        def digests(directory):
+            return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in directory.iterdir() if p.is_file()}
+        async def seeded_clone():
+            async def fake(arguments):
+                return LLMResponse(role='assistant', completion_text=(
+                    '{"memories":[]}' if '[NIANQING_MEMORY_EXTRACTION]' in arguments['system_prompt']
+                    else '这是一条明确标为测试替身的合成回复，并非真实模型结果。'))
+            harness.sequences = lambda _plan='minimum': (replace(sequence, turns=sequence.turns[:5], restart_before_turn=None),)
+            try:
+                result = await harness.evaluate(output_dir=work/'parent', complete=fake,
+                    execution_kind='test_double', persistence_profile='synthetic-windows-file-sync-v1')
+            finally:
+                harness.sequences = original_scenarios
+            assert result['status'] == 'COMPLETED'
+            parent = result['records'][0]
+            assert len(parent['turns']) == 5 and parent['provider_calls'] == 9
+            source = work/'parent'/parent['dataset_path']
+            data = work/'clone'
+            data.mkdir()
+            Store = sys.modules[harness._plugin_class().__module__].Storage
+            clone = Store.for_synthetic_test(data/'nianqing.sqlite3')
+            before = digests(source.parent)
+            with sqlite3.connect(source.as_uri()+'?mode=ro', uri=True) as src:
+                with sqlite3.connect(clone.path) as dest:
+                    src.backup(dest)
+            shutil.copyfile(source.with_name(source.name+'.privacy.json'), clone.privacy_journal_path)
+            assert digests(source.parent) == before
+            return clone, copy.deepcopy(parent['turns']), source.parent, before
+        async def exercise():
+            store, prior, parent_path, parent_before = await seeded_clone()
+            original_event = harness._event
+            original_trace = sys.gettrace()
+    """
+        script += "\n".join("        " + line for line in body.splitlines())
+        script += r"""
+        with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+            evidence = run(exercise())
+    print(json.dumps(evidence, ensure_ascii=False))
+    """
+        env = os.environ.copy()
+        env.update(
+            PYTHONPATH=str(selected),
+            PYTHONUTF8="1",
+            PYTHONIOENCODING="utf-8",
+            LD_LIBRARY_PATH=str(Path(sys.base_prefix) / "lib"),
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "work"),
+                str(ROOT / "experiments/memory_m6/offline_replay.py"),
+            ],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=120,
+            check=False,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 76, in <module>
+E           File "<string>", line 8, in run
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 195, in run
+E             return runner.run(main)
+E                    ^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 118, in run
+E             return self._loop.run_until_complete(task)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+E             return future.result()
+E                    ^^^^^^^^^^^^^^^
+E           File "<string>", line 65, in exercise
+E         AssertionError
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', '\nimport asyncio, copy, contextlib, hashli...te\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "<string>", line 65, in exercise\nAssertionError\n').returncode
+
+tests/test_m61_offline_replay.py:127: AssertionError
+_ test_actual_clone_preserves_prior_five_and_prepares_six_without_model[True] __
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_actual_clone_preserves_pr1')
+legacy = True
+
+    @pytest.mark.parametrize("legacy", [False, True])
+    def test_actual_clone_preserves_prior_five_and_prepares_six_without_model(tmp_path, legacy):
+>       result = isolated(
+            tmp_path,
+            r"""
+    result = await offline_replay.replay_clone(store=store, previous_turns=prior,
+        output_dir=work/'replay', attempt_id='m61-unit-six')
+    record = json.loads((work/'replay'/'replay-turn.json').read_text())
+    probes = json.loads((work/'replay'/'history-format-probes.json').read_text())
+    assert record['turns'][:5] == prior
+    assert digests(parent_path) == parent_before
+    assert harness._event is original_event and sys.gettrace() is original_trace
+    assert record['provider_calls'] == record['real_model_calls'] == 0
+    with store._connect() as conn:
+        assert conn.execute('PRAGMA user_version').fetchone()[0] == 9
+        assert conn.execute('PRAGMA integrity_check').fetchone()[0] == 'ok'
+    return {'result':result, 'turn_status':record['turns'][5]['status'],
+        'calls':record['turns'][5]['calls'], 'probes':probes,
+        'messages':record['turns'][5]['input']['history_message_count']}
+    """,
+            legacy=legacy,
+        )
+
+tests/test_m61_offline_replay.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_actual_clone_preserves_pr1')
+body = "\nresult = await offline_replay.replay_clone(store=store, previous_turns=prior,\n    output_dir=work/'replay', attemp...:record['turns'][5]['calls'], 'probes':probes,\n    'messages':record['turns'][5]['input']['history_message_count']}\n"
+legacy = True
+
+    def isolated(tmp_path, body, *, legacy=False):
+        selected = ROOT
+        if legacy:
+            selected = tmp_path / "legacy"
+            selected.mkdir()
+            index = json.loads(SOURCE_MAP.read_text())
+            assert hashlib.sha256(LEGACY.read_bytes()).hexdigest() == index["archive_sha256"]
+            with zipfile.ZipFile(LEGACY) as archive:
+                assert set(archive.namelist()) == set(index["files"])
+                for name, digest in index["files"].items():
+                    data = archive.read(name)
+                    assert hashlib.sha256(data).hexdigest() == digest
+                    path = selected / name
+                    assert path.resolve().is_relative_to(selected.resolve())
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+        script = r"""
+    import asyncio, copy, contextlib, hashlib, importlib.util, json, logging, os, shutil, sqlite3, sys, tempfile
+    from dataclasses import replace
+    from pathlib import Path
+    logging.disable(10000)
+    loop = asyncio.new_event_loop() if sys.platform == 'win32' else None
+    def run(coro):
+        return asyncio.run(coro, loop_factory=lambda: loop) if loop is not None else asyncio.run(coro)
+    def deny(event, arguments):
+        if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo'}:
+            raise AssertionError('Offline replay tests must not contact a network or model')
+    sys.addaudithook(deny)
+    with tempfile.TemporaryDirectory(prefix='m61-replay-host-') as host:
+        os.environ['ASTRBOT_ROOT'] = host
+        os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+        from experiments.memory_m6 import harness
+        from astrbot.core.provider.entities import LLMResponse
+        tool = Path(sys.argv[2])
+        spec = importlib.util.spec_from_file_location('_m61_replay_tool', tool)
+        offline_replay = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = offline_replay
+        spec.loader.exec_module(offline_replay)
+        work = Path(sys.argv[1])
+        work.mkdir()
+        original_scenarios = harness.sequences
+        sequence = original_scenarios('minimum')[0]
+        def digests(directory):
+            return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in directory.iterdir() if p.is_file()}
+        async def seeded_clone():
+            async def fake(arguments):
+                return LLMResponse(role='assistant', completion_text=(
+                    '{"memories":[]}' if '[NIANQING_MEMORY_EXTRACTION]' in arguments['system_prompt']
+                    else '这是一条明确标为测试替身的合成回复，并非真实模型结果。'))
+            harness.sequences = lambda _plan='minimum': (replace(sequence, turns=sequence.turns[:5], restart_before_turn=None),)
+            try:
+                result = await harness.evaluate(output_dir=work/'parent', complete=fake,
+                    execution_kind='test_double', persistence_profile='synthetic-windows-file-sync-v1')
+            finally:
+                harness.sequences = original_scenarios
+            assert result['status'] == 'COMPLETED'
+            parent = result['records'][0]
+            assert len(parent['turns']) == 5 and parent['provider_calls'] == 9
+            source = work/'parent'/parent['dataset_path']
+            data = work/'clone'
+            data.mkdir()
+            Store = sys.modules[harness._plugin_class().__module__].Storage
+            clone = Store.for_synthetic_test(data/'nianqing.sqlite3')
+            before = digests(source.parent)
+            with sqlite3.connect(source.as_uri()+'?mode=ro', uri=True) as src:
+                with sqlite3.connect(clone.path) as dest:
+                    src.backup(dest)
+            shutil.copyfile(source.with_name(source.name+'.privacy.json'), clone.privacy_journal_path)
+            assert digests(source.parent) == before
+            return clone, copy.deepcopy(parent['turns']), source.parent, before
+        async def exercise():
+            store, prior, parent_path, parent_before = await seeded_clone()
+            original_event = harness._event
+            original_trace = sys.gettrace()
+    """
+        script += "\n".join("        " + line for line in body.splitlines())
+        script += r"""
+        with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+            evidence = run(exercise())
+    print(json.dumps(evidence, ensure_ascii=False))
+    """
+        env = os.environ.copy()
+        env.update(
+            PYTHONPATH=str(selected),
+            PYTHONUTF8="1",
+            PYTHONIOENCODING="utf-8",
+            LD_LIBRARY_PATH=str(Path(sys.base_prefix) / "lib"),
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "work"),
+                str(ROOT / "experiments/memory_m6/offline_replay.py"),
+            ],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=120,
+            check=False,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 76, in <module>
+E           File "<string>", line 8, in run
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 195, in run
+E             return runner.run(main)
+E                    ^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 118, in run
+E             return self._loop.run_until_complete(task)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+E             return future.result()
+E                    ^^^^^^^^^^^^^^^
+E           File "<string>", line 65, in exercise
+E         AssertionError
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', '\nimport asyncio, copy, contextlib, hashli...te\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "<string>", line 65, in exercise\nAssertionError\n').returncode
+
+tests/test_m61_offline_replay.py:127: AssertionError
+_ test_exact_service_handler_observes_injected_prompt_error_without_body[False] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_exact_service_handler_obs0')
+legacy = False
+
+    @pytest.mark.parametrize("legacy", [False, True])
+    def test_exact_service_handler_observes_injected_prompt_error_without_body(tmp_path, legacy):
+>       result = isolated(
+            tmp_path,
+            r"""
+    Base = harness._plugin_class()
+    class Faulted(Base):
+        async def initialize(self):
+            await super().initialize()
+            original = self.service.memory.prepare
+            async def prepare(*args, **kwargs):
+                context = await original(*args, **kwargs)
+                context.persona_prompt = None
+                return context
+            self.service.memory.prepare = prepare
+    harness._plugin_class = lambda: Faulted
+    try:
+        result = await offline_replay.replay_clone(store=store, previous_turns=prior,
+            output_dir=work/'replay', attempt_id='m61-injected-six')
+    finally:
+        harness._plugin_class = lambda: Base
+    record = json.loads((work/'replay'/'replay-turn.json').read_text())
+    assert record['turns'][:5] == prior
+    assert harness._event is original_event and sys.gettrace() is original_trace
+    assert digests(parent_path) == parent_before
+    return {'result':result, 'calls':len(record['turns'][5]['calls']),
+        'event_status':record['turns'][5]['event_status']}
+    """,
+            legacy=legacy,
+        )
+
+tests/test_m61_offline_replay.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_exact_service_handler_obs0')
+body = "\nBase = harness._plugin_class()\nclass Faulted(Base):\n    async def initialize(self):\n        await super().initia... {'result':result, 'calls':len(record['turns'][5]['calls']),\n    'event_status':record['turns'][5]['event_status']}\n"
+legacy = False
+
+    def isolated(tmp_path, body, *, legacy=False):
+        selected = ROOT
+        if legacy:
+            selected = tmp_path / "legacy"
+            selected.mkdir()
+            index = json.loads(SOURCE_MAP.read_text())
+            assert hashlib.sha256(LEGACY.read_bytes()).hexdigest() == index["archive_sha256"]
+            with zipfile.ZipFile(LEGACY) as archive:
+                assert set(archive.namelist()) == set(index["files"])
+                for name, digest in index["files"].items():
+                    data = archive.read(name)
+                    assert hashlib.sha256(data).hexdigest() == digest
+                    path = selected / name
+                    assert path.resolve().is_relative_to(selected.resolve())
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+        script = r"""
+    import asyncio, copy, contextlib, hashlib, importlib.util, json, logging, os, shutil, sqlite3, sys, tempfile
+    from dataclasses import replace
+    from pathlib import Path
+    logging.disable(10000)
+    loop = asyncio.new_event_loop() if sys.platform == 'win32' else None
+    def run(coro):
+        return asyncio.run(coro, loop_factory=lambda: loop) if loop is not None else asyncio.run(coro)
+    def deny(event, arguments):
+        if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo'}:
+            raise AssertionError('Offline replay tests must not contact a network or model')
+    sys.addaudithook(deny)
+    with tempfile.TemporaryDirectory(prefix='m61-replay-host-') as host:
+        os.environ['ASTRBOT_ROOT'] = host
+        os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+        from experiments.memory_m6 import harness
+        from astrbot.core.provider.entities import LLMResponse
+        tool = Path(sys.argv[2])
+        spec = importlib.util.spec_from_file_location('_m61_replay_tool', tool)
+        offline_replay = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = offline_replay
+        spec.loader.exec_module(offline_replay)
+        work = Path(sys.argv[1])
+        work.mkdir()
+        original_scenarios = harness.sequences
+        sequence = original_scenarios('minimum')[0]
+        def digests(directory):
+            return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in directory.iterdir() if p.is_file()}
+        async def seeded_clone():
+            async def fake(arguments):
+                return LLMResponse(role='assistant', completion_text=(
+                    '{"memories":[]}' if '[NIANQING_MEMORY_EXTRACTION]' in arguments['system_prompt']
+                    else '这是一条明确标为测试替身的合成回复，并非真实模型结果。'))
+            harness.sequences = lambda _plan='minimum': (replace(sequence, turns=sequence.turns[:5], restart_before_turn=None),)
+            try:
+                result = await harness.evaluate(output_dir=work/'parent', complete=fake,
+                    execution_kind='test_double', persistence_profile='synthetic-windows-file-sync-v1')
+            finally:
+                harness.sequences = original_scenarios
+            assert result['status'] == 'COMPLETED'
+            parent = result['records'][0]
+            assert len(parent['turns']) == 5 and parent['provider_calls'] == 9
+            source = work/'parent'/parent['dataset_path']
+            data = work/'clone'
+            data.mkdir()
+            Store = sys.modules[harness._plugin_class().__module__].Storage
+            clone = Store.for_synthetic_test(data/'nianqing.sqlite3')
+            before = digests(source.parent)
+            with sqlite3.connect(source.as_uri()+'?mode=ro', uri=True) as src:
+                with sqlite3.connect(clone.path) as dest:
+                    src.backup(dest)
+            shutil.copyfile(source.with_name(source.name+'.privacy.json'), clone.privacy_journal_path)
+            assert digests(source.parent) == before
+            return clone, copy.deepcopy(parent['turns']), source.parent, before
+        async def exercise():
+            store, prior, parent_path, parent_before = await seeded_clone()
+            original_event = harness._event
+            original_trace = sys.gettrace()
+    """
+        script += "\n".join("        " + line for line in body.splitlines())
+        script += r"""
+        with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+            evidence = run(exercise())
+    print(json.dumps(evidence, ensure_ascii=False))
+    """
+        env = os.environ.copy()
+        env.update(
+            PYTHONPATH=str(selected),
+            PYTHONUTF8="1",
+            PYTHONIOENCODING="utf-8",
+            LD_LIBRARY_PATH=str(Path(sys.base_prefix) / "lib"),
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "work"),
+                str(ROOT / "experiments/memory_m6/offline_replay.py"),
+            ],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=120,
+            check=False,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 84, in <module>
+E           File "<string>", line 8, in run
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 195, in run
+E             return runner.run(main)
+E                    ^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 118, in run
+E             return self._loop.run_until_complete(task)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+E             return future.result()
+E                    ^^^^^^^^^^^^^^^
+E           File "<string>", line 78, in exercise
+E         AssertionError
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', '\nimport asyncio, copy, contextlib, hashli...te\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "<string>", line 78, in exercise\nAssertionError\n').returncode
+
+tests/test_m61_offline_replay.py:127: AssertionError
+_ test_exact_service_handler_observes_injected_prompt_error_without_body[True] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_exact_service_handler_obs1')
+legacy = True
+
+    @pytest.mark.parametrize("legacy", [False, True])
+    def test_exact_service_handler_observes_injected_prompt_error_without_body(tmp_path, legacy):
+>       result = isolated(
+            tmp_path,
+            r"""
+    Base = harness._plugin_class()
+    class Faulted(Base):
+        async def initialize(self):
+            await super().initialize()
+            original = self.service.memory.prepare
+            async def prepare(*args, **kwargs):
+                context = await original(*args, **kwargs)
+                context.persona_prompt = None
+                return context
+            self.service.memory.prepare = prepare
+    harness._plugin_class = lambda: Faulted
+    try:
+        result = await offline_replay.replay_clone(store=store, previous_turns=prior,
+            output_dir=work/'replay', attempt_id='m61-injected-six')
+    finally:
+        harness._plugin_class = lambda: Base
+    record = json.loads((work/'replay'/'replay-turn.json').read_text())
+    assert record['turns'][:5] == prior
+    assert harness._event is original_event and sys.gettrace() is original_trace
+    assert digests(parent_path) == parent_before
+    return {'result':result, 'calls':len(record['turns'][5]['calls']),
+        'event_status':record['turns'][5]['event_status']}
+    """,
+            legacy=legacy,
+        )
+
+tests/test_m61_offline_replay.py:173: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-719/test_exact_service_handler_obs1')
+body = "\nBase = harness._plugin_class()\nclass Faulted(Base):\n    async def initialize(self):\n        await super().initia... {'result':result, 'calls':len(record['turns'][5]['calls']),\n    'event_status':record['turns'][5]['event_status']}\n"
+legacy = True
+
+    def isolated(tmp_path, body, *, legacy=False):
+        selected = ROOT
+        if legacy:
+            selected = tmp_path / "legacy"
+            selected.mkdir()
+            index = json.loads(SOURCE_MAP.read_text())
+            assert hashlib.sha256(LEGACY.read_bytes()).hexdigest() == index["archive_sha256"]
+            with zipfile.ZipFile(LEGACY) as archive:
+                assert set(archive.namelist()) == set(index["files"])
+                for name, digest in index["files"].items():
+                    data = archive.read(name)
+                    assert hashlib.sha256(data).hexdigest() == digest
+                    path = selected / name
+                    assert path.resolve().is_relative_to(selected.resolve())
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+        script = r"""
+    import asyncio, copy, contextlib, hashlib, importlib.util, json, logging, os, shutil, sqlite3, sys, tempfile
+    from dataclasses import replace
+    from pathlib import Path
+    logging.disable(10000)
+    loop = asyncio.new_event_loop() if sys.platform == 'win32' else None
+    def run(coro):
+        return asyncio.run(coro, loop_factory=lambda: loop) if loop is not None else asyncio.run(coro)
+    def deny(event, arguments):
+        if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo'}:
+            raise AssertionError('Offline replay tests must not contact a network or model')
+    sys.addaudithook(deny)
+    with tempfile.TemporaryDirectory(prefix='m61-replay-host-') as host:
+        os.environ['ASTRBOT_ROOT'] = host
+        os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+        from experiments.memory_m6 import harness
+        from astrbot.core.provider.entities import LLMResponse
+        tool = Path(sys.argv[2])
+        spec = importlib.util.spec_from_file_location('_m61_replay_tool', tool)
+        offline_replay = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = offline_replay
+        spec.loader.exec_module(offline_replay)
+        work = Path(sys.argv[1])
+        work.mkdir()
+        original_scenarios = harness.sequences
+        sequence = original_scenarios('minimum')[0]
+        def digests(directory):
+            return {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in directory.iterdir() if p.is_file()}
+        async def seeded_clone():
+            async def fake(arguments):
+                return LLMResponse(role='assistant', completion_text=(
+                    '{"memories":[]}' if '[NIANQING_MEMORY_EXTRACTION]' in arguments['system_prompt']
+                    else '这是一条明确标为测试替身的合成回复，并非真实模型结果。'))
+            harness.sequences = lambda _plan='minimum': (replace(sequence, turns=sequence.turns[:5], restart_before_turn=None),)
+            try:
+                result = await harness.evaluate(output_dir=work/'parent', complete=fake,
+                    execution_kind='test_double', persistence_profile='synthetic-windows-file-sync-v1')
+            finally:
+                harness.sequences = original_scenarios
+            assert result['status'] == 'COMPLETED'
+            parent = result['records'][0]
+            assert len(parent['turns']) == 5 and parent['provider_calls'] == 9
+            source = work/'parent'/parent['dataset_path']
+            data = work/'clone'
+            data.mkdir()
+            Store = sys.modules[harness._plugin_class().__module__].Storage
+            clone = Store.for_synthetic_test(data/'nianqing.sqlite3')
+            before = digests(source.parent)
+            with sqlite3.connect(source.as_uri()+'?mode=ro', uri=True) as src:
+                with sqlite3.connect(clone.path) as dest:
+                    src.backup(dest)
+            shutil.copyfile(source.with_name(source.name+'.privacy.json'), clone.privacy_journal_path)
+            assert digests(source.parent) == before
+            return clone, copy.deepcopy(parent['turns']), source.parent, before
+        async def exercise():
+            store, prior, parent_path, parent_before = await seeded_clone()
+            original_event = harness._event
+            original_trace = sys.gettrace()
+    """
+        script += "\n".join("        " + line for line in body.splitlines())
+        script += r"""
+        with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+            evidence = run(exercise())
+    print(json.dumps(evidence, ensure_ascii=False))
+    """
+        env = os.environ.copy()
+        env.update(
+            PYTHONPATH=str(selected),
+            PYTHONUTF8="1",
+            PYTHONIOENCODING="utf-8",
+            LD_LIBRARY_PATH=str(Path(sys.base_prefix) / "lib"),
+        )
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "work"),
+                str(ROOT / "experiments/memory_m6/offline_replay.py"),
+            ],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=120,
+            check=False,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 84, in <module>
+E           File "<string>", line 8, in run
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 195, in run
+E             return runner.run(main)
+E                    ^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 118, in run
+E             return self._loop.run_until_complete(task)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+E             return future.result()
+E                    ^^^^^^^^^^^^^^^
+E           File "<string>", line 78, in exercise
+E         AssertionError
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', '\nimport asyncio, copy, contextlib, hashli...te\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File "<string>", line 78, in exercise\nAssertionError\n').returncode
+
+tests/test_m61_offline_replay.py:127: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m61_offline_replay.py::test_actual_clone_preserves_prior_five_and_prepares_six_without_model[False]
+FAILED tests/test_m61_offline_replay.py::test_actual_clone_preserves_prior_five_and_prepares_six_without_model[True]
+FAILED tests/test_m61_offline_replay.py::test_exact_service_handler_observes_injected_prompt_error_without_body[False]
+FAILED tests/test_m61_offline_replay.py::test_exact_service_handler_observes_injected_prompt_error_without_body[True]
+4 failed, 10 passed in 26.28s

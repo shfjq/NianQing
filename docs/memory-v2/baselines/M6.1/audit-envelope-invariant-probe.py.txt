@@ -1,0 +1,38 @@
+import hashlib,json,sqlite3,sys
+from pathlib import Path
+sys.path.insert(0,'/workspace/NianQing')
+from nianqing.chat_diagnostics import TurnDiagnostics,validate_snapshot
+c=sqlite3.connect(':memory:')
+c.executescript('CREATE TABLE audit(id INTEGER PRIMARY KEY,at TEXT,category TEXT,event_id TEXT,outcome TEXT); CREATE TABLE events(id TEXT PRIMARY KEY,status TEXT);')
+c.execute("INSERT INTO audit(at,category,event_id,outcome) VALUES('t','memory_change','source','retained')")
+c.execute("INSERT INTO events VALUES('failed-request','failed')")
+query="SELECT coalesce(max(id),0) FROM audit WHERE category NOT IN ('lifecycle','model','message')"
+watermark=lambda:c.execute(query).fetchone()[0]
+before=watermark()
+d=TurnDiagnostics(request_counter=lambda:0);d.stage('prompt');d.record_failure(RuntimeError('SYNTHETIC_PRIVATE_BODY_NOT_TO_SERIALIZE'))
+safe=validate_snapshot(d.snapshot());envelope=json.dumps({'chat_failure_diagnostics_v1':safe},sort_keys=True,separators=(',',':'))
+c.execute("INSERT INTO audit(at,category,event_id,outcome) VALUES('t','model','failed-request',?)",(envelope,))
+c.execute("INSERT INTO audit(at,category,event_id,outcome) VALUES('t','model','failed-request','invalid_or_failed_response')")
+after_metadata=watermark();assert after_metadata==before
+assert not c.execute("SELECT 1 FROM audit WHERE event_id='failed-request' AND category='model' AND outcome='text_generated_delivery_unconfirmed'").fetchone()
+assert c.execute("SELECT outcome FROM audit ORDER BY id DESC LIMIT 1").fetchone()[0]=='invalid_or_failed_response'
+assert 'SYNTHETIC_PRIVATE_BODY' not in envelope
+c.execute("INSERT INTO audit(at,category,event_id,outcome) VALUES('t','source_authority_changed','source','changed')")
+after_authority=watermark();assert after_authority!=before
+# The old category remains authoritative; do not silently exempt/erase it.
+c.execute("INSERT INTO audit(at,category,event_id,outcome) VALUES('t','chat_failure_diagnostics','old',?)",(json.dumps(safe),))
+assert watermark()>after_authority
+v={'review_scope':'Proposed validated diagnostic envelope in preexisting non-authoritative model channel; no repo edits',
+   'conclusion':'ACCEPTABLE_WITH_NO_PROOF_OR_RECONCILIATION_RULE_CHANGE',
+   'metadata_model_watermark_unchanged':before==after_metadata,
+   'real_state_audit_watermark_changes':after_authority!=before,
+   'diagnostic_json_cannot_match_exact_delivery_marker':True,
+   'original_terminal_model_outcome_remains_last':True,
+   'legacy_distinct_category_not_silently_ignored':True,
+   'secret_body_not_in_envelope':True,
+   'proof_query_unchanged':query,
+   'model_authority_consumers_reviewed':['nianqing/memory.py:1655','nianqing/emote_send.py:64'],
+   'remaining_limits':['This SQL test is an invariant probe, not a replacement for the original real-framework reconciliation regression','Old 20e3 diagnostic-category rows remain and can conservatively block old pending proofs; no deletion, rewriting or whitelist exclusion is authorized'],
+   'actual_model_calls':0,'repository_modified':False}
+Path('/tmp/m61-audit-envelope-review.json').write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps(v,ensure_ascii=False,indent=2))

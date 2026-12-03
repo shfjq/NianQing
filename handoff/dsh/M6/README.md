@@ -1,85 +1,90 @@
-# M6：Windows 持久化修复与 DSH 零调用预检
+# M6.1：原现场离线诊断检查点
 
-**本次交付只进行 Windows 零模型调用预检，完成后停止并直接反馈原始记录。不要启动真实对话、`run` 或 `dsh_once`。** Codex 真实模型请求为 0；DSH 实机预检及真实对话结果均保持 `PENDING_DSH_RESULT`，直到收到相应实际记录。
+**本次只做零 API 调用的原现场诊断，停止点是 DSH 返回完整离线记录。M6.1 尚未完成，原故障修复及恢复继续执行均未验收；不要启动真实对话。** Codex 本轮真实模型请求 0，DSH 本次诊断结果为 `PENDING_DSH_EXACT_PARENT_RECORD`。
 
-本目录是固定仓库交付入口，DSH 自动获取，用户不需要下载、解压或转交文件。生产保持 v0.6.0a41 / Schema 9，复用现有 AstrBot 4.29.4 环境。先阅读 [Windows 能力边界](WINDOWS-LIMITATIONS.md) 和[实际测试记录](TEST-REPORT.md)；旧包中立即启动真实对话的步骤不适用于本次阶段。
+M6 原运行完成 5/20 轮，第 1 组第 6 轮中断，第 2 组未启动。用户最新授权仍有效：原总量 **37 请求，已用 9＝5 聊天＋4 抽取，剩余最多 28＝15 聊天＋13 抽取**，每次最多 400 输出 Token，仅 `nianqing-deepseek-flash` / `deepseek-flash`，无重试、探针、pro 或 91 次方案。本次交付不消耗该余量，不重跑前五轮，不重置旧授权。旧报告的“30 次余量”和重跑完整 20 轮建议不采纳，原报告保持原字节，见 [CONTINUATION](CONTINUATION.md)。
 
-## 固定版本、文件与授权
+## 版本和交付内容
 
-- 固定源码 Commit：`64e8cf41a62b9e7d15931202a3f9f8830fe9365d`。最终发布须核对 `manifest.json.sourceCommit`、下载器固定值及包内 `package-manifest.json.source_commit` 一致，不能拼接不同版本。
-- 交付 Commit：使用最终可信交接指令提供的完整 40 位 SHA，它固定 `handoff/dsh/M6/` 全部交付文件，与包内源码 Commit 分别记录；不使用漂移的 main 链接。
-- `manifest.json` 为 `nianqing-dsh-handoff/2`，单列持久化能力；`SHA256SUMS` 校验 README、manifest、两份说明、下载器及 ZIP，不自包含。
-- `Get-M6.ps1` 只下载、校验、安全解压和生成回执，不启动任何测试。`package.zip` 是本次运行所需源码及测试的明确子集，逐文件保持源 Commit 原字节，附合成参考、非秘密授权、报告材料；不是整仓库导出。
+- 最终新源码 Commit：`2d4bd579491f1cea2e05b1236fbc06c501d44d40`（C2），已冻结并推送；本地完整回归 **3318 passed、0 failed、0 errors、0 skipped，844.19 秒**，320 份 Python 源码前后逐字节摘要完全一致。首次检查点 `20e3e9c19b5fb178c9945b8cf94dd1c0cee6b770` 的观测兼容问题已作最小源码修复；正式包不采用该中间源码。
+- 原运行源码：`64e8cf41a62b9e7d15931202a3f9f8830fe9365d`；原交付：`227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc`，仅作为 parent 身份，不是 M6.1 交付 Commit。
+- 交付 Commit：使用调用方最终可信指令提供并固定的完整 SHA；它固定本目录全部交付文件，与包内源码 Commit 分别记录。本文件不写自身交付提交值，也不使用漂移 main 链接。
+- 外层共 10 份文件：本页、`WINDOWS-LIMITATIONS.md`、`TEST-REPORT.md`、`INVESTIGATION.md`、`OFFLINE-REPORT.md`、`CONTINUATION.md`、`Get-M6.ps1`、`manifest.json`、`SHA256SUMS`、`package.zip`。manifest 为 format 3，诊断包根名固定 `nianqing-m61-diagnostic-dsh-20261203`。
 
-既有授权 `USER-M6-MINIMUM-DSH-20261203` 仍只允许 DSH 的 minimum 2×10 轮：20 次聊天＋17 次抽取，**总计最多 37 请求，每次最多 400 输出 Token，最大输出参数总量 14,800 Token**。仅 `nianqing-deepseek-flash` / `deepseek-flash`，无额外探针、自动重试、pro 或 91 次方案。此次修复、重新发布及下载都不增加或重置额度。任何旧目录已有真实请求或结果未知时，停止并先对账，不从新目录重跑。
+`package.zip` 包含明确必需的源文件、诊断工具、可独立运行且依赖完整的合成测试，以及审计过的旧版 124 文件源码参考 ZIP，其 SHA-256 为 `b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf`。缺少配套 helper/fixtures 的仓库集成测试不装入运行包；完整框架集成/业务回归在完整仓库及 CI 验证，不能声称包内支持整仓库测试。包不附旧 37 请求授权文件或付费 Profile。
 
-授权 Profile 的 `allow_calls=true` / `allow_cloud=true` 保留既有授权记录，新增显式 `persistence_profile=synthetic-windows-file-sync-v1`；**这些字段不意味着本次预检完成后自动进入付费执行**。真实阶段须先审阅本次完整预检记录，再由项目明确安排，本文不提供启动命令。
+旧 ZIP 仅是独立源码参考，不含原运行库、模型结果或私人检索/上下文，也不自动执行。源码及交付 Commit 分别核对；校验清单不自包含，最终交接另给独立摘要。实际解压源码为 125 文件子集，其测试、最终脚本复核及摘要在仓库 baselines 单列记录；不把完整仓库测试数当作包内文件数。能力边界、已测范围和调查结论分别见其余五份文档。
 
-旧 `f348c82f6eead1a18642adb731cf279371a51334` 交付及其失败目录全部保留，不删除、不迁移、不重置、不重绑孤立 journal。为新交付使用全新目录；换目录只隔离新预检，不恢复模型额度。
+20e3 的原生 CI [run 47123297392（#9）](https://github.com/shfjq/NianQing/actions/runs/47123297392) 曾在 Windows/Linux 各 248 项通过，但其首次完整本地回归实际为 **3315 passed、1 failed、0 skipped，914.99 秒**；同源 Plugin CI #81 实际为 3314 passed、1 failed、0 errors、1 skipped，共 3316 项，两者分别保留。唯一失败来自新增诊断 audit 类别推进隐私证明 watermark，不能用专项通过掩盖。最小修复使用既有 `model` 类别和固定 `chat_failure_diagnostics_v1` 单键封装，不修改 privacy_proof、reconciliation 或 journal 校验。
+
+C2 最新联合专项 **12 passed、0 failed、0 errors、0 skipped，45.53 秒**，包含原两项隐私对账、8 项框架诊断及两项新 proof 测试。C2 原生 CI [run 47128886263（#10）](https://github.com/shfjq/NianQing/actions/runs/47128886263) 已实际 SUCCESS：Windows Python 3.12.10 / Linux Python 3.12.16 各 **249 tests、0 failed、0 errors、0 skipped**，模型 0。[Plugin CI #82](https://github.com/shfjq/NianQing/actions/runs/47128885963) 也已 SUCCESS：总 3318 项，**3317 passed、0 failed、0 errors、1 skipped**，与本地 3318 全通过分别记录，见 [TEST-REPORT](TEST-REPORT.md)。这是本轮观测兼容修复，**不是原 M6 根因修复**，不解锁剩余请求。
+
+下载器草案在 Linux PowerShell 7.7 的离线夹具中实际 20/20 通过，模型 0；不代表 Windows PowerShell 5.1 资格。文档封存后的最终下载器复核、包内子集测试及 checksum 以仓库 baselines 的独立记录为准，不在本文件写入自身递归摘要。
 
 ## DSH 自动获取
 
-使用最终可信交接指令中的下载器引导命令。执行下载器前先用该指令提供的独立 SHA-256 核验脚本，再传入独立提供的清单摘要：
+DSH 使用最终可信交接中的固定 SHA 指令自动下载并核验 `Get-M6.ps1`，再执行：
 
 ```powershell
 & $Bootstrap -Commit $Commit -Destination $Destination -ExpectedSumsSha256 $SumsSha256
 ```
 
-`$Commit`、下载器摘要和 `$SumsSha256` 必须来自可信交接指令；不能从新下载的文件反向建立信任。`$Destination` 必须是尚不存在的绝对路径。下载器支持 Windows PowerShell 5.1+，只访问固定 GitHub HTTPS 地址；失败不自动重试、不覆盖目录、不删除现场。下载流量不是 DeepSeek 请求。
+脚本摘要及 `$SumsSha256` 来自独立可信交接，不从新下载的文件倒推信任。`$Destination` 使用全新绝对路径；下载器只下载、校验、解压并留回执，不自动运行诊断或模型。源码、manifest、摘要任一不符就停止；不覆盖旧目录。用户不需要搬运文件。
 
-成功应为 `VERIFIED_EXTRACTED_NOT_RUN`。保留 `$Destination/delivery-receipt.json`，确认交付与源码 SHA、每份文件摘要和结果。包位于 `$Destination/extracted/nianqing-m6-minimum-dsh-20261203/`。下载器及源码任一校验不符就停止；不手工拼补、不覆盖旧目标。
+## 先检查运行环境，再执行两项零调用命令
 
-## 原生 Windows 零调用预检
-
-使用现有 AstrBot 的 Python 3.12 完整路径及 AstrBot 4.29.4，不要求 DSH 更换其已有 Python 补丁版本。API 配置继续留原安全路径；Key 不写进 Profile、Git、命令参数或回传材料。随包 JSON 为 UTF-8 无 BOM，直接使用，不经记事本或 PowerShell 重写。
-
-下列命令在同一个原生 Windows PowerShell 终端执行。仅替换两个已有非秘密路径，`$Destination` 沿用下载步骤。`staging/` 与 `preflight/` 均须尚不存在。
+使用 DSH 现有 AstrBot 4.29.4 环境的 Python 3.12 完整路径，在原生 Windows 执行。原运行应已退出，整个原交付、`results/`、`control/` 和回执保持原位。`$ParentRun` 由 DSH 根据本机已有原报告填入原 `results/m6-minimum-20261203` 的真实完整路径；不要用报告节选、新造 fixture 或仅复制数据库替代，不让用户查找路径或搬运资料。下列本机路径占位符不上传公开仓库。
 
 ```powershell
-$Bundle = Join-Path $Destination 'extracted\nianqing-m6-minimum-dsh-20261203'
+$Bundle = Join-Path $Destination 'extracted\nianqing-m61-diagnostic-dsh-20261203'
 $Py = 'C:\现有AstrBot环境\Scripts\python.exe'
-$AstrBotConfig = 'C:\现有AstrBot安全目录\cmd_config.json'
+$ParentRun = '<原M6结果目录的完整路径>'
+$Output = '<源码及原M6整包之外、尚不存在的M61诊断目录>'
 Set-Location (Join-Path $Bundle 'source')
 $Stage = Join-Path $Bundle 'staging'
-if ((Test-Path -LiteralPath $Stage) -or (Test-Path -LiteralPath (Join-Path $Bundle 'preflight'))) {
-    throw '已有预检现场，停止审阅；不要覆盖或重跑'
-}
+if (Test-Path -LiteralPath $Stage) { throw '已有私有预检记录，停止审阅，不覆盖' }
 New-Item -Path $Stage -ItemType Directory | Out-Null
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
-function Invoke-M6Stage([string]$Name, [string[]]$Arguments, [string]$Expected) {
-    $Raw = & $Py -m experiments.memory_m6 @Arguments
-    $Code = $LASTEXITCODE
-    $Text = $Raw -join "`n"
-    [IO.File]::WriteAllText((Join-Path $Stage ($Name + '.json')), $Text, $Utf8)
-    [IO.File]::WriteAllText((Join-Path $Stage ($Name + '.exit.txt')), [string]$Code, $Utf8)
-    if ($Code -ne 0) { throw ($Name + '失败，停止并保留现场') }
-    $Result = $Text | ConvertFrom-Json
-    if ($Result.status -ne $Expected -or $Result.real_model_calls -ne 0) {
-        throw ($Name + '状态或零调用计数不符，停止并保留现场')
-    }
-}
-Invoke-M6Stage 'plan' @('plan', '--plan', 'minimum') 'PLANNED_NOT_AUTHORIZED'
-Invoke-M6Stage 'prepare' @('prepare', '--plan', 'minimum', '--persistence-profile', 'synthetic-windows-file-sync-v1', '--output', (Join-Path $Bundle 'preflight')) 'PREPARED_ONLY'
-Invoke-M6Stage 'check' @('check', '--profile', (Join-Path $Bundle 'm6-minimum-authorized.json'), '--astrbot-config', $AstrBotConfig) 'CONFIGURATION_CHECKED_NOT_TESTED'
-Invoke-M6Stage 'startup-check' @('startup-check', '--profile', (Join-Path $Bundle 'm6-minimum-authorized.json'), '--astrbot-config', $AstrBotConfig) 'NATIVE_BINDING_CHECKED_NO_REQUEST'
+$RuntimeScript = @'
+import sys, json
+result = {"os": None, "python": ".".join(map(str, sys.version_info[:3])),
+          "astrbot": None, "sqlite": None, "ok": False}
+try:
+    import platform, sqlite3, importlib.metadata
+    result.update(os=platform.system(), astrbot=importlib.metadata.version("astrbot"),
+                  sqlite=sqlite3.sqlite_version)
+    result["ok"] = sys.version_info[:2] == (3, 12) and result["astrbot"] == "4.29.4"
+except BaseException:
+    pass
+print(json.dumps(result, sort_keys=True))
+sys.exit(0 if result["ok"] else 2)
+'@
+$RuntimeRaw = $RuntimeScript | & $Py -
+$RuntimeExit = $LASTEXITCODE
+$RuntimeText = $RuntimeRaw -join "`n"
+[IO.File]::WriteAllText((Join-Path $Stage 'runtime.json'), $RuntimeText, $Utf8)
+[IO.File]::WriteAllText((Join-Path $Stage 'runtime.exit.txt'), [string]$RuntimeExit, $Utf8)
+if ($RuntimeExit -ne 0) { throw 'Python/AstrBot版本检查失败，停止诊断' }
+$Runtime = $RuntimeText | ConvertFrom-Json
+if (-not $Runtime.ok -or $Runtime.os -ne 'Windows') { throw '非指定原生Windows环境，停止诊断' }
+
+& $Py -m experiments.memory_m6.continuation plan
+if ($LASTEXITCODE -ne 0) { throw 'plan失败，停止并保留记录' }
+& $Py -m experiments.memory_m6.continuation diagnose --parent-run $ParentRun --output $Output
 ```
 
-逐条执行；任一步失败、状态不符或结果未知就停止后续命令。`plan` 不读取授权 Profile，其历史状态名称不是撤销授权。`prepare` 明确选择合成策略，初始化真实 journal/数据库生命周期，只捕获两条序列首轮输入，助手回复为空，后续为 `NOT_EXECUTED_AWAITING_PRIOR_REAL_REPLY`。普通命令仍默认 strict；不省略策略参数后临时放宽失败断言。
+runtime 脚本仅使用标准库，只输出系统/Python/AstrBot/SQLite 版本和布尔状态 JSON；错误版本以退出码 2 停止，不使用可能被优化移除的 assert，不输出异常栈或配置。它是执行手册的前置检查：诊断 CLI 本身尚未强制 Python/AstrBot 版本，不能把不匹配环境的重放异常归因于原 M6。付费 `run` 的硬拒绝不受此区别影响。
 
-原生绑定检查不发送请求，也不证明账户余额或模型可达性。现有配置须启用准确 Provider / model、官方根地址 `https://api.deepseek.com` 和单凭据；不改模型别名、额外 body/headers 或代理试错，不追加探针。
+逐条记录最终 JSON 和退出码；失败即停止。`plan` 应显示原 37／已 9／余 28、`paid_calls_enabled=false`。`diagnose` 成功预期 `OFFLINE_RECORDED_NOT_QUALIFIED`、`real_model_calls=0`、`parent_unchanged=true`、`paid_continuation_enabled=false`；这表示诊断已记录，**不是根因修复或续跑资格通过**。任何失败/未知保留现存输出，不自动重试、换目录补跑或修改原文件。
 
-预检完成后读取 `preflight/manifest.json`、`summary.json` 及 `prepared/sequence-*.json`：须为 `PREPARED_ONLY`、0 模型请求，两个初始化均完成，Schema 9、WAL、journal 绑定及所选策略检查分别通过。保存 `persistence_reports` 的能力声明和每项 attempted/succeeded。Windows 的 `directory_sync=false` / `directory_durability=unavailable` 是明确边界，不能改成“目录完全持久化”。有 `primary_failure` 时先保留其 stage/reason，不把 Schema 0 或缺文件单独解释成迁移故障。**到此停止，不启动真实对话。**
+诊断不接受、不读取 AstrBot API 配置，不需要凭据、模型连通性探针、安装 Web 服务或私钥。默认使用包内冻结旧版 ZIP；`--legacy-source` 仅在有完整旧源码并能逐文件匹配 124 项审计清单时选用，不必 Git/gh，也不能填任意旧目录绕过校验。原现场缺失、活跃/非空 WAL、pending 或其他不完整证据均拒绝；不手工 checkpoint 原库以制造合格状态。
 
-## 保存完整记录并直接反馈
+## 原样保存并直接反馈
 
-保留整个私有现场，通过已有项目直接通道向 Codex 反馈；用户不需要搬运文件。未配置接收通道时，报告待接收并保留目录，不提交运行材料到公开仓库。至少提供：
+诊断对 legacy / candidate 各建独立、私有的新快照，保留五轮真实 parent 记录及旧失败事件；新第六轮尝试使用新 event ID。旧 failed 第六轮和原一次性标记不清除、不重置、不重绑。当前 D2 已合法裁掉的历史不强行补入。
 
-- `delivery-receipt.json`、交付/源码 SHA、文件摘要、Windows/Python/AstrBot/SQLite 版本、本地文件系统类别、开始/结束时间。
-- `staging/` 全部 JSON 和退出码，`preflight/` 全部现存材料，包括 manifest、summary、planning-analysis、逐序列记录、两个合成数据库及各自 privacy journal。
-- 简短报告：执行过哪些步骤、首个失败 stage/reason、能力声明与操作计数、缺失项，确认真实请求数 0；未执行项如实标明。
+保留新输出的 `control/`、`parent-verification.json`、`source-verification.json`、`summary.json`、`legacy/` 与 `candidate/` 全部文件，包括各自 `snapshot-verification.json`、`state/` 主库/journal、`replay/` 逐轮记录、五字段元数据、输入对照及窗口格式探针。失败时保留已存在部分、临时文件及副文件，列明缺失；不只交截图或成功摘要。
 
-初始化失败时不做完整封存或补造摘要；保留临时文件及现存 WAL/SHM，不删除孤立 journal、手工重绑、跳过 fsync、修改生产代码或用 WSL 结果替代原生 Windows。成功封存也只排除清单明确列出的已 checkpoint 临时 sidecar；主库与 journal 仍校验。不得仅返回截图或结论，遗漏原始记录应标明原因。
+通过已有项目直接通道返回原始诊断材料及交付回执、源码/交付 SHA、私有 `staging/runtime.json` 及退出码、执行时间和其他退出码。尚无接收通道时报告“待接收”，保留私有目录；不让用户下载转交，不公开原数据库、完整五轮回复、检索/上下文、私人路径或运行资料。公开可提供经核验的非秘密元数据，API Key、配置、headers、异常消息和堆栈文本始终不回传。
 
-不回传 AstrBot 原始配置、Key、headers、环境变量全集、真实角色库、私人聊天或隐藏推理。若旧目录存在模型执行，另保留原 `control/`、`results/`、wire 记录和逐轮材料并先对账；不删除一次性标记或借新包补跑。后续模型质量仍按事实与记忆、人格连续性、自然度、记忆更新四维人工审阅，当前均未评；结构化事件图缺口与短期污染也须单列，不能以预检或 `COMPLETED` 代替。
-
-原生 CI [run 47102810847](https://github.com/shfjq/NianQing/actions/runs/47102810847) 已 `SUCCESS`：Windows Python 3.12.10（检查 `144240675600`）与 Linux Python 3.12.16（检查 `144240675362`）各 **35 passed、0 failed、0 skipped**。早次 Windows 5 项失败已证实为测试审计 hook 在 Proactor 自管道创建前启用；修复仅提前创建原生 loop，hook 后连接与 DNS 仍明确拒绝，生产网络权限未改。完整本地回归仍在运行，继续保留 `PENDING`；详见 [TEST-REPORT.md](TEST-REPORT.md)。这些结果不宣称 DSH Windows 实机、生产 Windows、ACL 或 SSD 断电资格通过。
+到此停止。summary 的 `original_exception_reproduced` 仅由旧源码重放出现 generic 异常而置 true，不证明历史已丢失类型的原异常或同一根因；新 type/stage 也不反签旧 trace。`root_cause_confirmed`、`source_fix_qualified`、`paid_continuation_enabled` 保持 false，无复现、输入缺口或比较未知均不能解锁剩余 28 请求。付费入口当前在读取任何配置前硬拒绝，详见 [CONTINUATION](CONTINUATION.md)。

@@ -1,0 +1,22 @@
+{
+  "format": "nianqing-m61-readonly-security-review/1",
+  "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+  "conclusion": "NO_BLOCKING_SAFETY_FINDINGS_WITHIN_DECLARED_DIAGNOSTIC_ONLY_SCOPE",
+  "checks": {
+    "legacy_source_archive_hash_and_all_124_bytes": true,
+    "legacy_no_compiled_cache_or_runtime_db": true,
+    "run_refuses_before_sdk_import": true,
+    "sensitive_exception_type_message_and_repr_not_exposed": true,
+    "parent_inspector_keeps_all_observed_file_bytes": true,
+    "synthetic_parent_not_promoted_to_real": true
+  },
+  "nonblocking_notes": [
+    "legacy same-input generic exception is a replay observation, not proof of identical original root cause; root_cause_confirmed/source_fix_qualified must stay false until source review",
+    "harness._turn post-state observation failures may fall back to a primary reason with exception_type null; service generic failure target is directly covered",
+    "filesystem hostile path races, owner-only Windows ACL, physical power loss and cross-rollback freshness are explicitly outside current proof scope",
+    "paid continuation deliberately unimplemented/refused; this review is not a qualification for 28 real requests"
+  ],
+  "review_modified_repository": false,
+  "real_model_calls": 0,
+  "qq_operations": 0
+}

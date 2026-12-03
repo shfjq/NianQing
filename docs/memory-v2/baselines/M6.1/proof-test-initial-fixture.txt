@@ -1,0 +1,59 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_diagnostic_audit_does_not_change_authoritative_privacy_proof _______
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-729/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f8245b00590>)
+
+    async def test_diagnostic_audit_does_not_change_authoritative_privacy_proof(loaded_plugin):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "m61-diagnostic-proof"})
+        _, owner, scope, tea = await introduce(runtime, plugin, "m61-diagnostic-proof")
+        event_id = "m61-failure-metadata-only"
+        assert await plugin.store.claim(event_id, scope, owner, plugin.service.run_id)
+        before = privacy_proof(plugin, tea, owner)
+>       assert before is not None
+E       assert None is not None
+
+tests/integration/test_m61_audit_compatibility_astrbot.py:27: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+[14:26:35.550] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[14:26:35.908] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a41) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[14:26:35.909] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[14:26:35.939] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:210]: NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[14:26:36.145] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[14:26:36.150] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:748]: NianQing stopped.
+[14:26:36.150] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[14:26:36.150] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[14:26:36.155] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[14:26:36.373] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a41) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[14:26:36.373] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[14:26:36.395] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:210]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:748 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a41) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:210 NianQing initialized with scoped dialogue and authorized multimodal state.
+--------------------------- Captured stdout teardown ---------------------------
+[14:26:37.550] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[14:26:37.556] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:748]: NianQing stopped.
+[14:26:37.556] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[14:26:37.556] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+---------------------------- Captured log teardown -----------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:748 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+=============================== warnings summary ===============================
+tests/integration/test_m61_audit_compatibility_astrbot.py::test_diagnostic_audit_does_not_change_authoritative_privacy_proof
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_m61_audit_compatibility_astrbot.py::test_diagnostic_audit_does_not_change_authoritative_privacy_proof
+1 failed, 1 warning in 5.71s

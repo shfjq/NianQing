@@ -1,0 +1,15 @@
+{
+  "files": {
+    "nianqing/chat_diagnostics.py": "35441a70e0e9226abc3ac49b1826e485caf534d7b2106c2f73dddf11692d1ac0",
+    "tests/test_chat_diagnostics.py": "3ae675c19f55ff519bef51a75523b14430b4d316371b39decb0cd44f05628be0",
+    "experiments/memory_m6/offline_replay.py": "09a54fe8a27b48a4b0454db40ace35b4f1a74d9dfaed734b692bdcf8a859de3d",
+    "tests/test_m61_offline_replay.py": "cc90161b7027cacc84d1a7dfc80be6abd881d60e0a3089bd4f5de3a3fc8acfe4"
+  },
+  "passed_by_module": {
+    "tests.test_chat_diagnostics": 93,
+    "tests.test_m61_offline_replay": 32
+  },
+  "test_xml": "/tmp/m61-diagnostics-replay-final.xml",
+  "real_model_requests": 0,
+  "real_qq_operations": 0
+}

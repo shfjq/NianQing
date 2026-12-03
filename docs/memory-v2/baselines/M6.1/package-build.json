@@ -1,0 +1,30 @@
+{
+  "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+  "zip_sha256": "fa5082a1ea6dde50129c0b96812509b65d84d89a6fad1e8e2a0562a611e3ffb4",
+  "zip_bytes": 1578919,
+  "payload_file_count": 133,
+  "source_file_count": 125,
+  "total_uncompressed_bytes": 3469742,
+  "legacy_archive": {
+    "archive_sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+    "archive_bytes": 771752,
+    "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+    "file_count": 124,
+    "every_file_hash_verified": true,
+    "sqlite_runtime_files_found": 0,
+    "purpose": "Immutable old source reference only, never a runtime database or a new paid-call grant; old handoff source text is retained only inside this reference.",
+    "automatically_executed_as_legacy_campaign": false
+  },
+  "paid_calls_enabled": false,
+  "maximum_current_package_requests": 0,
+  "remaining_original_authorization": 28,
+  "real_model_calls_by_codex": 0,
+  "stage": "DRAFT_UNTIL_FINAL_FULL_REPORT_AND_DELIVERY_VERIFICATION",
+  "content_check": "Verified filenames, nested source ZIP full checksums, no SQLite header. Not a real model or DSH test."
+}
+{
+  "outer_file_count": 10,
+  "checksum_count": 9,
+  "sums_sha256": "33ec240417fa34499a42e1031320b07cf50e488382b6d8781b19344f6fea1ad1",
+  "get_m6_sha256": "348a9253f0afb65fc73a95670f8e1c5444fbd64f18ca1e9271f9c0a041ed82fa"
+}

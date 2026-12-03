@@ -1,0 +1,185 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+...F.................................................................... [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_native_source_pending_reconciliation_does_not_replay_provider_or_qq[False] _
+
+loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-728/astrbot-runtime25'), nam...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=<data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f802810c8f0>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8028980c50>
+committed = False
+
+    @pytest.mark.parametrize("committed", [False, True])
+    async def test_native_source_pending_reconciliation_does_not_replay_provider_or_qq(
+        loaded_plugin, monkeypatch, committed
+    ):
+        runtime = loaded_plugin.runtime
+        assert runtime.version == "4.29.4"
+        plugin = await runtime.load({"data_path": f"online-pending-{committed}"})
+        provider, owner, scope, tea = await introduce(runtime, plugin, "pending-source")
+        provider_calls = len(provider.calls)
+        with monkeypatch.context() as patch:
+            if committed:
+    
+                def fail(*args):
+                    raise OSError("synthetic completion interruption")
+    
+                patch.setattr(type(plugin.store.privacy_journal), "complete", fail)
+                response = await runtime.dispatch(
+                    runtime.event(f"念晴 记忆 删除 {tea['id']}", message_id="pending-delete-request")
+                )
+                assert "已删除" in str(response)
+            else:
+    
+                def fail(*args):
+                    raise RuntimeError("synthetic before-commit interruption")
+    
+                patch.setattr(type(plugin.service.memory), "_purge", staticmethod(fail))
+                response = await runtime.dispatch(
+                    runtime.event(f"念晴 记忆 删除 {tea['id']}", message_id="pending-delete-request")
+                )
+                assert "未完成" in str(response)
+        record = next(r for r in plugin.store.privacy_journal.load() if r["kind"] == "intent")
+        assert "online_v1" in record["details"]
+        epoch = rows(plugin, "memory_epochs")
+>       report = await plugin.store.reconcile_privacy(
+            record["event_id"], trusted_checkpoint=plugin.store.privacy_journal.checkpoint()
+        )
+
+tests/integration/test_privacy_reconciliation_astrbot.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/pytest-of-agent/pytest-728/astrbot-runtime25/data/plugins/astrbot_plugin_nianqing/nianqing/storage.py:91: in reconcile_privacy
+    return await PendingIntentReconciler(self).reconcile(
+/tmp/pytest-of-agent/pytest-728/astrbot-runtime25/data/plugins/astrbot_plugin_nianqing/nianqing/privacy_reconciliation.py:284: in reconcile
+    return await asyncio.to_thread(self._reconcile, identifier, trusted_checkpoint)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/threads.py:25: in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.nianqing-python/3.12.16-actions/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/pytest-of-agent/pytest-728/astrbot-runtime25/data/plugins/astrbot_plugin_nianqing/nianqing/privacy_reconciliation.py:258: in _reconcile
+    state = self._prepare(identifier, checkpoint)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <data.plugins.astrbot_plugin_nianqing.nianqing.privacy_reconciliation.PendingIntentReconciler object at 0x7f80447cd9d0>
+identifier = '21e8360bdbdb408f96fd8853a7a0655f'
+checkpoint = {'ledger_id': 'b3177c510fd9489d821e39974fd69108', 'sequence': 1, 'head': '0f7a7e2698859ddecbda69002a02d3404cce3bcf2921ab6e79dc7f7502369333'}
+
+    def _prepare(self, identifier, checkpoint):
+        conn = self._connection()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            _authority(self.store, conn, checkpoint)
+            with self.store.privacy_journal.checked_checkpoint(checkpoint) as records:
+                record, proof, completed = _record(records, identifier)
+                if database_instance(conn) != proof.database_instance:
+                    raise ReconciliationError("online_authority_instance_mismatch")
+                if _applied(conn, record, checkpoint["ledger_id"]):
+                    _postcondition(conn, record, proof)
+                    conn.commit()
+                    return "already_completed" if completed else "committed_pending_completion"
+                if completed:
+                    raise ReconciliationError("online_completed_without_commit")
+                for other in records:
+                    if (
+                        other["kind"] == "intent"
+                        and other["event_id"] != identifier
+                        and not conn.execute(
+                            "SELECT 1 FROM audit WHERE category='privacy_applied' AND event_id=?",
+                            (other["event_id"],),
+                        ).fetchone()
+                    ):
+                        raise ReconciliationError("online_other_unapplied_intent")
+                ids = [t["memory_id"] for t in record["targets"]]
+                if capture(conn, ids, record["owner"], record["action"]) != proof.model_dump(
+                    mode="json"
+                ):
+>                   raise ReconciliationError("online_uncommitted_state_unverified")
+E                   data.plugins.astrbot_plugin_nianqing.nianqing.privacy_reconciliation.ReconciliationError: online_uncommitted_state_unverified
+
+/tmp/pytest-of-agent/pytest-728/astrbot-runtime25/data/plugins/astrbot_plugin_nianqing/nianqing/privacy_reconciliation.py:197: ReconciliationError
+---------------------------- Captured stdout setup -----------------------------
+[14:13:51.445] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[14:13:51.878] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a41) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[14:13:51.878] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[14:13:51.909] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:210]: NianQing initialized with scoped dialogue and authorized multimodal state.
+------------------------------ Captured log setup ------------------------------
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a41) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:210 NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stdout call -----------------------------
+[14:13:52.239] [Core] [INFO] [star.star_manager:1934]: Terminating plugin astrbot_plugin_nianqing ...
+[14:13:52.247] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:748]: NianQing stopped.
+[14:13:52.247] [Core] [INFO] [star.star_manager:1817]: Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+[14:13:52.247] [Core] [INFO] [star.star_manager:1817]: Removed handler chat from plugin astrbot_plugin_nianqing (1)
+[14:13:52.254] [Core] [INFO] [star.star_manager:1131]: Loading plugin astrbot_plugin_nianqing ...
+[14:13:52.459] [Core] [INFO] [star.star_manager:1215]: Plugin astrbot_plugin_nianqing (v0.6.0a41) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+[14:13:52.459] [Core] [INFO] [star.base:44]: Plugin astrbot_plugin_nianqing log level: INFO.
+[14:13:52.487] [astrbot_plugin_nianqing] [INFO] [astrbot_plugin_nianqing.main:210]: NianQing initialized with scoped dialogue and authorized multimodal state.
+----------------------------- Captured stderr call -----------------------------
+privacy_reconciliation_refused
+------------------------------ Captured log call -------------------------------
+INFO     astrbot:star_manager.py:1934 Terminating plugin astrbot_plugin_nianqing ...
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:748 NianQing stopped.
+INFO     astrbot:star_manager.py:1817 Removed handler qq_input from plugin astrbot_plugin_nianqing (2)
+INFO     astrbot:star_manager.py:1817 Removed handler chat from plugin astrbot_plugin_nianqing (1)
+INFO     astrbot:star_manager.py:1131 Loading plugin astrbot_plugin_nianqing ...
+INFO     astrbot:star_manager.py:1215 Plugin astrbot_plugin_nianqing (v0.6.0a41) by shfjq: 念晴角色系统，受信上下文选择、可逆压缩与精确来源账本。
+INFO     astrbot:base.py:44 Plugin astrbot_plugin_nianqing log level: INFO.
+INFO     astrbot.plugin.astrbot_plugin_nianqing:main.py:210 NianQing initialized with scoped dialogue and authorized multimodal state.
+=============================== warnings summary ===============================
+tests/integration/test_astrbot.py::test_p61_native_gateway_preserves_official_tool_permission[member]
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/integration/test_privacy_reconciliation_astrbot.py::test_native_source_pending_reconciliation_does_not_replay_provider_or_qq[False]
+1 failed, 3315 passed, 1 warning in 914.99s (0:15:14)

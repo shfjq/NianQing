@@ -1,0 +1,50 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/shfjq/NianQing/blob/20e3e9c19b5fb178c9945b8cf94dd1c0cee6b770/.github",
+    "start_line": 2,
+    "start_column": null,
+    "end_line": 2,
+    "end_column": null,
+    "annotation_level": "warning",
+    "title": "",
+    "message": "Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/shfjq/NianQing/blob/20e3e9c19b5fb178c9945b8cf94dd1c0cee6b770/.github",
+    "start_line": 45,
+    "start_column": null,
+    "end_line": 45,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "Plugin failure 1",
+    "message": "tests.integration.test_privacy_reconciliation_astrbot.test_native_source_pending_reconciliation_does_not_replay_provider_or_qq[False]\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py:59: in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/tmp/pytest-of-runner/pytest-0/astrbot-runtime25/data/plugins/astrbot_plugin_nianqing/nianqing/privacy_reconciliation.py:258: in _reconcile\n    state = self._prepare(identifier, checkpoint)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <data.plugins.astrbot_plugin_nianqing.nianqing.privacy_reconciliation.PendingIntentReconciler object at 0x74f23a3aa6f0>\nidentifier = '40f6bfca451640c1b798ad73c6a46d12'\ncheckpoint = {'ledger_id': 'c228274935fb4be6b8382924662f6ef1', 'sequence': 1, 'head': '732d5d2077ab6eb4ff7ba41a88098ab55bb74d9e3884a0c47fb0c5292bdaf4f2'}\n\n    def _prepare(self, identifier, checkpoint):\n        conn = self._connection()\n        try:\n            conn.execute(\"BEGIN IMMEDIATE\")\n            _authority(self.store, conn, checkpoint)\n            with self.store.privacy_journal.checked_checkpoint(checkpoint) as records:\n                record, proof, completed = _record(records, identifier)\n                if database_instance(conn) != proof.database_instance:\n                    raise ReconciliationError(\"online_authority_instance_mismatch\")\n                if _applied(conn, record, checkpoint[\"ledger_id\"]):\n                    _postcondition(conn, record, proof)\n                    conn.commit()\n                    return \"already_completed\" if completed else \"committed_pending_completion\"\n                if completed:\n                    raise ReconciliationError(\"online_completed_without_commit\")\n                for other in records:\n                    if (\n                        other[\"kind\"] == \"intent\"\n                        and other[\"event_id\"] != identifier\n                        and not conn.execute(\n                            \"SELECT 1 FROM audit WHERE category='privacy_applied' AND event_id=?\",\n                            (other[\"event_id\"],),\n                        ).fetchone()\n                    ):\n                        raise ReconciliationError(\"online_other_unapplied_intent\")\n                ids = [t[\"memory_id\"] for t in record[\"targets\"]]\n                if capture(conn, ids, record[\"owner\"], record[\"action\"]) != proof.model_dump(\n                    mode=\"json\"\n                ):\n>                   raise ReconciliationError(\"online_uncommitted_state_unverified\")\nE                   data.plugins.astrbot_plugin_nianqing.nianqing.privacy_reconciliation.ReconciliationError: online_uncommitted_state_unverified\n\n/tmp/pytest-of-runner/pytest-0/astrbot-runtime25/data/plugins/astrbot_plugin_nianqing/nianqing/privacy_reconciliation.py:197: ReconciliationError",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/shfjq/NianQing/blob/20e3e9c19b5fb178c9945b8cf94dd1c0cee6b770/.github",
+    "start_line": 44,
+    "start_column": null,
+    "end_line": 44,
+    "end_column": null,
+    "annotation_level": "notice",
+    "title": "Plugin check evidence",
+    "message": "Linux Python 3.12.16; tests=3316, failures=1, errors=0, skipped=1",
+    "raw_details": ""
+  },
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/shfjq/NianQing/blob/20e3e9c19b5fb178c9945b8cf94dd1c0cee6b770/.github",
+    "start_line": 211,
+    "start_column": null,
+    "end_line": 211,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "raw_details": ""
+  }
+]

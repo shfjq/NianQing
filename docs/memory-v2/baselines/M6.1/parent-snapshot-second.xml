@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="29" time="6.076" timestamp="2026-12-03T13:42:46.479588+00:00" hostname="7d4573ea2da1"><testcase classname="tests.test_m61_parent_snapshot" name="test_explicit_double_parent_is_diagnostic_not_paid_authority" time="5.267"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_explicit_double_parent_is0/parent-bundle/results/m6-minimum-20261203')
+
+    def test_explicit_double_parent_is_diagnostic_not_paid_authority(parent_run):
+        before = tree_hashes(parent_run.parent.parent)
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_backup_keeps_real_schema_ids_receipts_and_journal_bytes" time="0.015"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_backup_keeps_real_schema_0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_backup_keeps_real_schema_0')
+
+    def test_backup_keeps_real_schema_ids_receipts_and_journal_bytes(parent_run, tmp_path):
+        snapshot = module()
+&gt;       evidence = snapshot.inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_corrupted_frozen_parent_is_rejected_without_repairs[manifest]" time="0.006" /><testcase classname="tests.test_m61_parent_snapshot" name="test_corrupted_frozen_parent_is_rejected_without_repairs[sequence]" time="0.008" /><testcase classname="tests.test_m61_parent_snapshot" name="test_corrupted_frozen_parent_is_rejected_without_repairs[wire]" time="0.008" /><testcase classname="tests.test_m61_parent_snapshot" name="test_corrupted_frozen_parent_is_rejected_without_repairs[database]" time="0.009" /><testcase classname="tests.test_m61_parent_snapshot" name="test_corrupted_frozen_parent_is_rejected_without_repairs[journal]" time="0.007" /><testcase classname="tests.test_m61_parent_snapshot" name="test_unknown_request_or_unproven_read_is_not_reconstructed[unknown_sixth_call]" time="0.021" /><testcase classname="tests.test_m61_parent_snapshot" name="test_unknown_request_or_unproven_read_is_not_reconstructed[duplicate_wire]" time="0.016" /><testcase classname="tests.test_m61_parent_snapshot" name="test_unknown_request_or_unproven_read_is_not_reconstructed[different_model]" time="0.015" /><testcase classname="tests.test_m61_parent_snapshot" name="test_unknown_request_or_unproven_read_is_not_reconstructed[missing_receipt]" time="0.021" /><testcase classname="tests.test_m61_parent_snapshot" name="test_nonempty_wal_is_rejected_instead_of_ignored_by_immutable_reader" time="0.012" /><testcase classname="tests.test_m61_parent_snapshot" name="test_schema_change_is_not_silently_migrated" time="0.025" /><testcase classname="tests.test_m61_parent_snapshot" name="test_parent_link_is_rejected_before_snapshot" time="0.004" /><testcase classname="tests.test_m61_parent_snapshot" name="test_target_scope_must_be_fresh_and_never_cleaned_to_force_reuse[existing_database]" time="0.015"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_target_scope_must_be_fres0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_target_scope_must_be_fres0')
+obstruction = 'existing_database'
+
+    @pytest.mark.parametrize(
+        "obstruction", ["existing_database", "unrelated_file", "missing_directory"]
+    )
+    def test_target_scope_must_be_fresh_and_never_cleaned_to_force_reuse(
+        parent_run, tmp_path, obstruction
+    ):
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_target_scope_must_be_fresh_and_never_cleaned_to_force_reuse[unrelated_file]" time="0.015"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_target_scope_must_be_fres1/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_target_scope_must_be_fres1')
+obstruction = 'unrelated_file'
+
+    @pytest.mark.parametrize(
+        "obstruction", ["existing_database", "unrelated_file", "missing_directory"]
+    )
+    def test_target_scope_must_be_fresh_and_never_cleaned_to_force_reuse(
+        parent_run, tmp_path, obstruction
+    ):
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_target_scope_must_be_fresh_and_never_cleaned_to_force_reuse[missing_directory]" time="0.015"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_target_scope_must_be_fres2/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_target_scope_must_be_fres2')
+obstruction = 'missing_directory'
+
+    @pytest.mark.parametrize(
+        "obstruction", ["existing_database", "unrelated_file", "missing_directory"]
+    )
+    def test_target_scope_must_be_fresh_and_never_cleaned_to_force_reuse(
+        parent_run, tmp_path, obstruction
+    ):
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:299: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_changed_parent_after_inspection_is_refused" time="0.015"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_changed_parent_after_insp0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_changed_parent_after_insp0')
+
+    def test_changed_parent_after_inspection_is_refused(parent_run, tmp_path):
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:314: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_clone_failure_preserves_source_and_sanitizes_error" time="0.016"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_clone_failure_preserves_s0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_clone_failure_preserves_s0')
+
+    def test_clone_failure_preserves_source_and_sanitizes_error(parent_run, tmp_path):
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_clone_cannot_ignore_source_changed_during_its_work" time="0.023"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_clone_cannot_ignore_sourc0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_clone_cannot_ignore_sourc0')
+
+    def test_clone_cannot_ignore_source_changed_during_its_work(parent_run, tmp_path):
+        from nianqing.storage import Storage
+    
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:343: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_partial_clone_cannot_be_used_as_a_new_fresh_target" time="0.035"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_partial_clone_cannot_be_u0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_partial_clone_cannot_be_u0')
+
+    def test_partial_clone_cannot_be_used_as_a_new_fresh_target(parent_run, tmp_path):
+        snapshot = module()
+&gt;       evidence = snapshot.inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:360: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_inconsistent_database_provenance_is_refused_even_with_matching_hashes[journal_binding]" time="0.023" /><testcase classname="tests.test_m61_parent_snapshot" name="test_inconsistent_database_provenance_is_refused_even_with_matching_hashes[revision_source]" time="0.023" /><testcase classname="tests.test_m61_parent_snapshot" name="test_inconsistent_database_provenance_is_refused_even_with_matching_hashes[unsealed_manifest]" time="0.008" /><testcase classname="tests.test_m61_parent_snapshot" name="test_pending_privacy_intent_is_not_replayed_or_marked_complete" time="0.021" /><testcase classname="tests.test_m61_parent_snapshot" name="test_evidence_accessors_do_not_mutate_frozen_private_payload" time="0.016"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_evidence_accessors_do_not0/parent-bundle/results/m6-minimum-20261203')
+
+    def test_evidence_accessors_do_not_mutate_frozen_private_payload(parent_run):
+&gt;       evidence = module().inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_malformed_metadata_never_echoes_private_text" time="0.005" /><testcase classname="tests.test_m61_parent_snapshot" name="test_failed_file_flush_leaves_quarantined_new_files_without_touching_parent" time="0.016"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_failed_file_flush_leaves_0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_failed_file_flush_leaves_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f8fc67aaff0&gt;
+
+    def test_failed_file_flush_leaves_quarantined_new_files_without_touching_parent(
+        parent_run, tmp_path, monkeypatch
+    ):
+        snapshot = module()
+&gt;       evidence = snapshot.inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:462: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase><testcase classname="tests.test_m61_parent_snapshot" name="test_concurrent_snapshots_never_overwrite_one_anothers_target" time="0.018"><failure message="experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID">parent_run = PosixPath('/tmp/pytest-of-agent/pytest-712/test_concurrent_snapshots_neve0/parent-bundle/results/m6-minimum-20261203')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-712/test_concurrent_snapshots_neve0')
+
+    def test_concurrent_snapshots_never_overwrite_one_anothers_target(parent_run, tmp_path):
+        from concurrent.futures import ThreadPoolExecutor
+    
+        snapshot = module()
+&gt;       evidence = snapshot.inspect_parent(parent_run)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m61_parent_snapshot.py:488: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/parent_snapshot.py:698: in inspect_parent
+    return _inspect(parent_run)
+           ^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:645: in _inspect
+    database_report = _database(_relative(root, DATABASE), journal, completed, failed)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+experiments/memory_m6/parent_snapshot.py:374: in _database
+    _fail("M61_PARENT_RECEIPTS_INVALID")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+code = 'M61_PARENT_RECEIPTS_INVALID'
+
+    def _fail(code):
+&gt;       raise ParentSnapshotError(code)
+E       experiments.memory_m6.parent_snapshot.ParentSnapshotError: M61_PARENT_RECEIPTS_INVALID
+
+experiments/memory_m6/parent_snapshot.py:97: ParentSnapshotError</failure></testcase></testsuite></testsuites>

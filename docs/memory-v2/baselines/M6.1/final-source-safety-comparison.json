@@ -1,0 +1,125 @@
+{
+  "format": "nianqing-m61-final-source-safety-comparison/1",
+  "baseline_commit": "09bf8105eb565f03c6c4d6047cedd66f4b471f23",
+  "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+  "protected_files": {
+    "_conf_schema.json": {
+      "unchanged": true,
+      "sha256": "5d6ab0df4ec2274b21e977a7c37e826eadf78fc6a03c657cb676bcf5c7b55c02"
+    },
+    "metadata.yaml": {
+      "unchanged": true,
+      "sha256": "58f47b591c4e17b2e7f7256afbdc1a9f80cfd437dc1b52ab3b170218f5fb8fc3"
+    },
+    "nianqing/config.py": {
+      "unchanged": true,
+      "sha256": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516"
+    },
+    "nianqing/privacy_proof.py": {
+      "unchanged": true,
+      "sha256": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7"
+    },
+    "nianqing/privacy_reconciliation.py": {
+      "unchanged": true,
+      "sha256": "5e6fdee2e12a49bbf7fad084df263d7789c681529fa2d73d33fca6f1a4758b93"
+    },
+    "nianqing/privacy_registry.py": {
+      "unchanged": true,
+      "sha256": "c01d152ae0e133c851269a4d7a3a7418b18cc5227c46826152c1e98e86c777d5"
+    },
+    "nianqing/privacy_journal.py": {
+      "unchanged": true,
+      "sha256": "0a3ae5f710833a1b5ddf60083eb5c2f146a23734d9504f654bae79ed10f6e0ed"
+    },
+    "nianqing/persistence.py": {
+      "unchanged": true,
+      "sha256": "3b15de04a3c9383f9619370b82d2953f6e755842bf5353a46a840013e488ecfa"
+    },
+    "nianqing/recovery.py": {
+      "unchanged": true,
+      "sha256": "34406a146557883efc619742f82661417c0ddd7f60f314b62e681c6ad208a9fb"
+    },
+    "nianqing/recovery_privacy.py": {
+      "unchanged": true,
+      "sha256": "8428ba9a71c197c1a62052f6b71c26e9524a35974470311d6aa846dde4a08c22"
+    },
+    "nianqing/recovery_preflight.py": {
+      "unchanged": true,
+      "sha256": "44bd6df46ea1d3acd5395f58badd2f4968e61b9bbbbdf0a0f846757cee88e0d5"
+    },
+    "nianqing/history_validation.py": {
+      "unchanged": true,
+      "sha256": "5b21a576e0f7233ebc5ba0074ed6a0c2f7fc07c08b8135606c83556e3208017d"
+    },
+    "nianqing/queued_reads.py": {
+      "unchanged": true,
+      "sha256": "652f7519836e25f3327bf0e69ead62eb0a7bdfe8248928c126ff501554e8d3df"
+    },
+    "nianqing/memory.py": {
+      "unchanged": true,
+      "sha256": "bf738643ceff03dcc5f586f2ee36a3efb05a308279b78a99f8a08e5a8e25a043"
+    },
+    "nianqing/memory_invalidation.py": {
+      "unchanged": true,
+      "sha256": "ec3e592ecfb91249677fa4653779388b7e6d992d449fb68ab76742f36bc2786a"
+    },
+    "nianqing/persona.py": {
+      "unchanged": true,
+      "sha256": "d6b5cf165ccfe0d0150c0c8c70a1fa0513ee4504b984c6be3e74d7ef630b56c5"
+    },
+    "nianqing/social.py": {
+      "unchanged": true,
+      "sha256": "42cbbfed147c6897f5ea63378fe8bf38db7431ad96cfc15c82772d58bd532bbd"
+    },
+    "nianqing/goals.py": {
+      "unchanged": true,
+      "sha256": "41f5c56066aa1c512a12dc5519382c1a6439b6574c1433e1646932d29f51554d"
+    },
+    "nianqing/activity.py": {
+      "unchanged": true,
+      "sha256": "0bad7a9044c85c4efa4f180ec3f713403bbd0b78b566d0cdc35eb1159ebed88e"
+    },
+    "nianqing/qq_adapter.py": {
+      "unchanged": true,
+      "sha256": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96"
+    },
+    "nianqing/host_bridge.py": {
+      "unchanged": true,
+      "sha256": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d"
+    }
+  },
+  "intended_production_diagnostic_changes": [
+    "main.py",
+    "nianqing/service.py",
+    "nianqing/storage.py",
+    "nianqing/chat_diagnostics.py"
+  ],
+  "changed_files": [
+    ".github/workflows/native-persistence.yml",
+    "experiments/memory_m6/continuation.py",
+    "experiments/memory_m6/harness.py",
+    "experiments/memory_m6/legacy-source-map.json",
+    "experiments/memory_m6/legacy-source64.zip",
+    "experiments/memory_m6/offline_replay.py",
+    "experiments/memory_m6/parent_snapshot.py",
+    "main.py",
+    "nianqing/chat_diagnostics.py",
+    "nianqing/service.py",
+    "nianqing/storage.py",
+    "tests/integration/test_m61_audit_compatibility_astrbot.py",
+    "tests/integration/test_m61_diagnostics_astrbot.py",
+    "tests/test_chat_diagnostics.py",
+    "tests/test_m61_audit_proof.py",
+    "tests/test_m61_continuation.py",
+    "tests/test_m61_offline_replay.py",
+    "tests/test_m61_parent_snapshot.py"
+  ],
+  "schema": 9,
+  "business_version": "v0.6.0a41",
+  "migrations_changed": false,
+  "full_c2_regression": "PENDING_NOT_COPIED_WHILE_RUNNING",
+  "original_m6_exception": "UNDETERMINED",
+  "paid_continuation_enabled": false,
+  "new_model_calls": 0,
+  "scope": "Read-only source and completed synthetic evidence; no DSH private original database or replay body copied"
+}

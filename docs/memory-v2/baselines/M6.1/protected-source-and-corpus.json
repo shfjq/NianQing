@@ -1,0 +1,60 @@
+{
+  "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+  "comparison_commit": "09bf8105eb565f03c6c4d6047cedd66f4b471f23",
+  "real_model_calls": 0,
+  "schema": 9,
+  "files": {
+    "nianqing/privacy_proof.py": {
+      "sha256": "2c0e7ea4d46742bcdcd6f24ddc24c2ece4d519534059351fffafdeab7a0dfeb7",
+      "unchanged": true
+    },
+    "nianqing/privacy_reconciliation.py": {
+      "sha256": "5e6fdee2e12a49bbf7fad084df263d7789c681529fa2d73d33fca6f1a4758b93",
+      "unchanged": true
+    },
+    "nianqing/privacy_journal.py": {
+      "sha256": "0a3ae5f710833a1b5ddf60083eb5c2f146a23734d9504f654bae79ed10f6e0ed",
+      "unchanged": true
+    },
+    "nianqing/recovery.py": {
+      "sha256": "34406a146557883efc619742f82661417c0ddd7f60f314b62e681c6ad208a9fb",
+      "unchanged": true
+    },
+    "nianqing/config.py": {
+      "sha256": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516",
+      "unchanged": true
+    },
+    "_conf_schema.json": {
+      "sha256": "5d6ab0df4ec2274b21e977a7c37e826eadf78fc6a03c657cb676bcf5c7b55c02",
+      "unchanged": true
+    },
+    "nianqing/qq_adapter.py": {
+      "sha256": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96",
+      "unchanged": true
+    },
+    "nianqing/communication.py": {
+      "sha256": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5",
+      "unchanged": true
+    },
+    "nianqing/host_bridge.py": {
+      "sha256": "deeedb4281d832450817f6305571ee116d86b4fdda8bb995df0eca386a942d2d",
+      "unchanged": true
+    },
+    "experiments/memory_m6/scenarios.py": {
+      "sha256": "05e064cfaad878f955d746f9d38cf8c442c2f1a80c8b19e24dba33e49f7ac298",
+      "unchanged": true
+    },
+    "experiments/memory_m6/config.py": {
+      "sha256": "af4c0f9cb416a0ca53b1808a37cb249ec374bd260c732d8aeb3f7362894bb509",
+      "unchanged": true
+    },
+    "experiments/memory_m6/handoff/authorization.json": {
+      "sha256": "c26232c527186a5d47616288690c62035674131c904e9dc60e9a4c8de22c01f0",
+      "unchanged": true
+    },
+    "experiments/memory_m6/handoff/m6-minimum-authorized.json": {
+      "sha256": "22b5f341450abcd701d9adb0a68ee77d4707a9c2a2af954aa5d9894c61c31081",
+      "unchanged": true
+    }
+  }
+}

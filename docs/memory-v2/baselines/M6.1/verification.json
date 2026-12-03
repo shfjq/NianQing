@@ -1,0 +1,81 @@
+{
+  "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "full": {
+    "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+    "python_file_count": 320,
+    "all_python_bytes_unchanged": true,
+    "counts": {
+      "tests": 3318,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "real_framework_integration_test_count": 361,
+    "real_model_calls": 0,
+    "qq_operations": 0,
+    "wall_seconds": 844.19,
+    "scope": "Complete local regression at corrected source checkpoint; targeted publication tests follow separately."
+  },
+  "source_plugin_ci": {
+    "run": 47128885963,
+    "number": 82,
+    "head_sha": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+    "status": "success",
+    "tests": 3318,
+    "passed": 3317,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "scope": "public check annotations and metadata, signed artifact body not fetched"
+  },
+  "native_ci": {
+    "run": 47128886263,
+    "number": 10,
+    "windows": {
+      "python": "3.12.10",
+      "passed": 249,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "linux": {
+      "python": "3.12.16",
+      "passed": 249,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "publication_python_changes_after_full": [
+    "scripts/test_dsh_m6_powershell.py",
+    "tests/test_dsh_m6_delivery.py"
+  ],
+  "delivery_checks": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "actual_extracted_source_tests": {
+    "passed": 302,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 170.31,
+    "source_files": 125
+  },
+  "powershell_offline": {
+    "passed": 20,
+    "failed": 0,
+    "runtime": "PowerShell 7.7 Linux",
+    "physical_windows_5_1_verified": false
+  },
+  "real_model_calls_by_codex": 0,
+  "qq_operations": 0,
+  "original_root_cause": "UNKNOWN",
+  "m61_complete": false,
+  "dsh_exact_parent": "PENDING",
+  "remaining_authorized_requests": 28,
+  "current_package_real_request_limit": 0,
+  "private_runtime_data_included": false
+}

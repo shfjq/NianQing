@@ -1,5 +1,8 @@
 # 需求追踪与阶段路线图
 
+2026-12-03 M6.1 当前停止点：**原故障根因未知，恢复未完成**。[脱敏诊断与只读双源码重放](memory-v2/M6.1-fault-diagnosis.md)及[固定DSH目录](../handoff/dsh/M6/README.md)只允许原现场零调用取证；源码2d4bd579491f1cea2e05b1236fbc06c501d44d40。首次全量诊断审计兼容失败及修复证据保留，隐私证明/对账安全规则不改。Hosted Windows/Linux专项各249通过，不能代替DSH原数据；全量及交付实际结果见[本次证据](memory-v2/baselines/M6.1/README.md)。原37已用9、余28有效但技术硬门关闭，不重跑原五轮，不把报告节选或替身当原真实对话。等待DSH原现场的安全类型/阶段/输入对照，再决定对应最小修复与继承预算的续跑包，不直接执行真实模型。生产开关、Schema9和所有后续计划不变。以下旧条目保留其历史时点含义。
+
+
 2026-12-03最新Windows修复：正式[分层持久化契约](memory-v2/M6-windows-persistence.md)保留Schema9和POSIX严格行为，Windows生产缺目录屏障仍拒绝；仅全新精确绑定的M6隔离合成库可显式测试。固定交付227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc位于[handoff/dsh/M6](../handoff/dsh/M6/README.md)，本轮仅DSH零调用预检，完成后停止，37次授权不重置。源码64e8cf：本地3103通过；Hosted Windows/Linux各35通过；独立完整CI #78失败原记录保留，后续状态如实单列。[证据索引](memory-v2/baselines/M6-windows/README.md)区分模拟、HostedCI、实机、目录/ACL/SSD掉电和真实模型，未做项不补签。以下各时点原计划和交付历史原样保留；不推进其它阶段或生产开关。
 
 

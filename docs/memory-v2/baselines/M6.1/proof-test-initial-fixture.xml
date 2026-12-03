@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.693" timestamp="2026-12-03T14:26:31.869044+00:00" hostname="7d4573ea2da1"><testcase classname="tests.integration.test_m61_audit_compatibility_astrbot" name="test_diagnostic_audit_does_not_change_authoritative_privacy_proof" time="5.491"><failure message="assert None is not None">loaded_plugin = namespace(runtime=namespace(version='4.29.4', root=PosixPath('/tmp/pytest-of-agent/pytest-729/astrbot-runtime0'), name...色系统，受信上下文选择、可逆压缩与精确来源账本。}), plugin=&lt;data.plugins.astrbot_plugin_nianqing.main.NianQingPlugin object at 0x7f8245b00590&gt;)
+
+    async def test_diagnostic_audit_does_not_change_authoritative_privacy_proof(loaded_plugin):
+        runtime = loaded_plugin.runtime
+        plugin = await runtime.load({"data_path": "m61-diagnostic-proof"})
+        _, owner, scope, tea = await introduce(runtime, plugin, "m61-diagnostic-proof")
+        event_id = "m61-failure-metadata-only"
+        assert await plugin.store.claim(event_id, scope, owner, plugin.service.run_id)
+        before = privacy_proof(plugin, tea, owner)
+&gt;       assert before is not None
+E       assert None is not None
+
+tests/integration/test_m61_audit_compatibility_astrbot.py:27: AssertionError</failure></testcase></testsuite></testsuites>

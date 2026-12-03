@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-Downloads and independently extracts the fixed M6 DSH delivery. Makes no model calls.
+Downloads and independently extracts the fixed M6.1 diagnostic delivery. Makes no model calls.
 .DESCRIPTION
 ExpectedSumsSha256 must come from the final trusted handoff instruction, independently
 of the downloaded SHA256SUMS. A checksum file from the same server alone is not a
@@ -27,11 +27,13 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Commit = $Commit.ToLowerInvariant()
 $ExpectedSumsSha256 = $ExpectedSumsSha256.ToLowerInvariant()
-$sourceCommit = '64e8cf41a62b9e7d15931202a3f9f8830fe9365d'
-$packageRoot = 'nianqing-m6-minimum-dsh-20261203'
+$sourceCommit = '2d4bd579491f1cea2e05b1236fbc06c501d44d40'
+$parentDeliveryCommit = '227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc'
+$packageRoot = 'nianqing-m61-diagnostic-dsh-20261203'
 $expectedFiles = @(
-    'README.md', 'manifest.json', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md',
-    'Get-M6.ps1', 'package.zip')
+    'README.md', 'manifest.json', 'package.zip', 'Get-M6.ps1',
+    'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'INVESTIGATION.md',
+    'OFFLINE-REPORT.md', 'CONTINUATION.md')
 $maxEntries = 5000
 $maxExpandedBytes = [long](150 * 1024 * 1024)
 $startedUtc = [DateTime]::UtcNow.ToString('o')
@@ -89,7 +91,7 @@ function Receive-FixedFile {
     $request.PreAuthenticate = $false
     $request.KeepAlive = $false
     $request.AutomaticDecompression = [System.Net.DecompressionMethods]::None
-    $request.UserAgent = 'NianQing-M6-DSH-Delivery/1'
+    $request.UserAgent = 'NianQing-M61-DSH-Diagnostic-Delivery/1'
     $response = $null
     $inputStream = $null
     $outputStream = $null
@@ -189,9 +191,10 @@ function Assert-DeliveryManifest {
     Assert-ObjectShape $manifest @(
         'task', 'sourceCommit', 'packageSha256', 'packageRoot', 'model',
         'requestLimit', 'maxOutputTokens', 'format', 'files', 'requirements',
-        'budget', 'security', 'status', 'persistence')
-    Assert-StringValue $manifest.task 'M6'
+        'budget', 'security', 'status', 'persistence', 'parentDeliveryCommit', 'continuation')
+    Assert-StringValue $manifest.task 'M6.1'
     Assert-StringValue $manifest.sourceCommit $sourceCommit
+    Assert-StringValue $manifest.parentDeliveryCommit $parentDeliveryCommit
     if (-not ($manifest.packageSha256 -is [string]) -or
         $manifest.packageSha256 -cnotmatch '\A[0-9a-f]{64}\z') {
         throw 'MANIFEST_PACKAGE_HASH_REFUSED'
@@ -199,13 +202,14 @@ function Assert-DeliveryManifest {
     Assert-StringValue $manifest.packageSha256 $sums['package.zip']
     Assert-StringValue $manifest.packageRoot $packageRoot
     Assert-StringValue $manifest.model 'deepseek-flash'
-    Assert-IntegerValue $manifest.requestLimit 37
+    Assert-IntegerValue $manifest.requestLimit 0
     Assert-IntegerValue $manifest.maxOutputTokens 400
-    Assert-StringValue $manifest.format 'nianqing-dsh-handoff/2'
-    Assert-StringValue $manifest.status 'AUTHORIZED_FOR_DSH_AWAITING_EXECUTION'
+    Assert-StringValue $manifest.format 'nianqing-dsh-handoff/3'
+    Assert-StringValue $manifest.status 'DIAGNOSTIC_ONLY_ORIGINAL_EXCEPTION_UNRESOLVED'
     $manifestFiles = @(
-        'README.md', 'manifest.json', 'SHA256SUMS', 'WINDOWS-LIMITATIONS.md',
-        'TEST-REPORT.md', 'Get-M6.ps1', 'package.zip')
+        'README.md', 'manifest.json', 'SHA256SUMS', 'package.zip', 'Get-M6.ps1',
+        'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'INVESTIGATION.md',
+        'OFFLINE-REPORT.md', 'CONTINUATION.md')
     if (-not ($manifest.files -is [array]) -or
         $manifest.files.Count -ne $manifestFiles.Count) { throw 'MANIFEST_FILES_REFUSED' }
     for ($i = 0; $i -lt $manifestFiles.Count; $i++) {
@@ -221,19 +225,24 @@ function Assert-DeliveryManifest {
     Assert-BooleanValue $manifest.requirements.isolated $true
     Assert-BooleanValue $manifest.requirements.zeroCallPreflight $true
     Assert-ObjectShape $manifest.budget @(
-        'conversationSequences', 'turnsPerSequence', 'replyRequests', 'extractionRequests',
-        'totalRequests', 'outputTokensPerRequest', 'totalOutputTokens', 'automaticRetry',
-        'probeRequests', 'recommendedAuthorized')
-    Assert-IntegerValue $manifest.budget.conversationSequences 2
-    Assert-IntegerValue $manifest.budget.turnsPerSequence 10
-    Assert-IntegerValue $manifest.budget.replyRequests 20
-    Assert-IntegerValue $manifest.budget.extractionRequests 17
-    Assert-IntegerValue $manifest.budget.totalRequests 37
+        'originalCap', 'parentSpent', 'remaining', 'replies', 'extractions',
+        'realRequestsInThisPackage', 'outputTokensPerRequest', 'automaticRetry', 'probeRequests')
+    Assert-IntegerValue $manifest.budget.originalCap 37
+    Assert-IntegerValue $manifest.budget.parentSpent 9
+    Assert-IntegerValue $manifest.budget.remaining 28
+    Assert-IntegerValue $manifest.budget.replies 15
+    Assert-IntegerValue $manifest.budget.extractions 13
+    Assert-IntegerValue $manifest.budget.realRequestsInThisPackage 0
     Assert-IntegerValue $manifest.budget.outputTokensPerRequest 400
-    Assert-IntegerValue $manifest.budget.totalOutputTokens 14800
     Assert-BooleanValue $manifest.budget.automaticRetry $false
     Assert-IntegerValue $manifest.budget.probeRequests 0
-    Assert-BooleanValue $manifest.budget.recommendedAuthorized $false
+    Assert-ObjectShape $manifest.continuation @(
+        'originalException', 'sourceFixQualified', 'paidEnabled', 'parentCalls', 'maxRemaining')
+    Assert-StringValue $manifest.continuation.originalException 'UNKNOWN'
+    Assert-BooleanValue $manifest.continuation.sourceFixQualified $false
+    Assert-BooleanValue $manifest.continuation.paidEnabled $false
+    Assert-IntegerValue $manifest.continuation.parentCalls 9
+    Assert-IntegerValue $manifest.continuation.maxRemaining 28
     Assert-ObjectShape $manifest.persistence @(
         'profile', 'productionProfile', 'scope', 'windowsDirectorySync',
         'productionWindowsWritesAllowed', 'hardwarePowerLossVerified')
@@ -244,9 +253,10 @@ function Assert-DeliveryManifest {
     Assert-BooleanValue $manifest.persistence.productionWindowsWritesAllowed $false
     Assert-BooleanValue $manifest.persistence.hardwarePowerLossVerified $false
     Assert-ObjectShape $manifest.security @(
-        'noSecrets', 'noPrivateUserData', 'noProductionDatabase', 'noProductionChanges', 'noRealQQ')
+        'noSecrets', 'noPrivateUserData', 'noProductionDatabase', 'noProductionChanges',
+        'noRealQQ', 'noRealModelCalls')
     foreach ($name in @('noSecrets', 'noPrivateUserData', 'noProductionDatabase',
-            'noProductionChanges', 'noRealQQ')) {
+            'noProductionChanges', 'noRealQQ', 'noRealModelCalls')) {
         Assert-BooleanValue $manifest.security.$name $true
     }
 }
@@ -315,9 +325,21 @@ function Expand-ValidatedPackage {
         foreach ($directory in $directories) {
             if ($files.Contains($directory)) { throw 'ZIP_FILE_DIRECTORY_CONFLICT' }
         }
-        foreach ($required in @('source/README.md', 'source/docs/memory-v2/M6-DSH-handoff.md',
-                'source/nianqing/persistence.py', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md',
-                'authorization.json', 'm6-minimum-authorized.json', 'package-manifest.json')) {
+        foreach ($forbidden in @('authorization.json', 'm6-minimum-authorized.json')) {
+            if ($files.Contains($packageRoot + '/' + $forbidden) -or
+                $directories.Contains($packageRoot + '/' + $forbidden)) {
+                throw 'ZIP_OLD_ROOT_GRANT_REFUSED'
+            }
+        }
+        foreach ($required in @(
+                'README.md', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'INVESTIGATION.md',
+                'OFFLINE-REPORT.md', 'CONTINUATION.md', 'plan.json', 'source/main.py',
+                'source/nianqing/chat_diagnostics.py', 'source/nianqing/persistence.py',
+                'source/experiments/memory_m6/continuation.py',
+                'source/experiments/memory_m6/parent_snapshot.py',
+                'source/experiments/memory_m6/offline_replay.py',
+                'source/experiments/memory_m6/legacy-source64.zip',
+                'source/experiments/memory_m6/legacy-source-map.json')) {
             if (-not $files.Contains($packageRoot + '/' + $required)) {
                 throw 'ZIP_REQUIRED_FILE_MISSING'
             }
@@ -403,7 +425,7 @@ try {
         [System.StringComparer]::Ordinal)
     foreach ($line in $lines) {
         # GNU text/binary marker; only exact, flat allowlisted names are accepted.
-        $match = [regex]::Match($line, '\A(?<hash>[0-9a-fA-F]{64}) [ *](?<name>README\.md|manifest\.json|WINDOWS-LIMITATIONS\.md|TEST-REPORT\.md|Get-M6\.ps1|package\.zip)\r?\z')
+        $match = [regex]::Match($line, '\A(?<hash>[0-9a-fA-F]{64}) [ *](?<name>README\.md|manifest\.json|package\.zip|Get-M6\.ps1|WINDOWS-LIMITATIONS\.md|TEST-REPORT\.md|INVESTIGATION\.md|OFFLINE-REPORT\.md|CONTINUATION\.md)\r?\z')
         if (-not $match.Success) { throw 'SUMS_LINE_REFUSED' }
         $name = $match.Groups['name'].Value
         if ($sums.ContainsKey($name)) { throw 'SUMS_DUPLICATE_NAME' }
@@ -436,12 +458,14 @@ catch {
 finally {
     if ($createdDestination) {
         $receipt = [ordered]@{
-            format = 'nianqing-m6-delivery-receipt/1'
+            format = 'nianqing-m61-delivery-receipt/1'
             status = $status
             stage = $stage
             errorCode = $errorCode
             deliveryCommit = $Commit
             sourceCommit = $sourceCommit
+            parentDeliveryCommit = $parentDeliveryCommit
+            requestLimit = 0
             expectedSumsSha256 = $ExpectedSumsSha256
             fileHashes = $fileHashes
             verifiedFiles = $verifiedFiles
@@ -450,7 +474,7 @@ finally {
             startedUtc = $startedUtc
             finishedUtc = [DateTime]::UtcNow.ToString('o')
             realModelCalls = 0
-            executionStatus = 'PENDING_DSH_RESULT'
+            executionStatus = 'PENDING_DSH_ZERO_CALL_DIAGNOSTIC'
         }
         $receiptStream = $null
         try {
@@ -479,4 +503,4 @@ if ($null -ne $errorCode) {
 $bundle = Join-Path (Join-Path $fullDestination 'extracted') $packageRoot
 Write-Output ('Source: ' + (Join-Path $bundle 'source'))
 Write-Output ('README: ' + (Join-Path $fullDestination 'README.md'))
-Write-Output ('Next: Read README.md and source/docs/memory-v2/M6-DSH-handoff.md; DSH performs the zero-call preflight before any separately authorized real execution.')
+Write-Output ('Next: Read README.md and OFFLINE-REPORT.md. DSH runs only the documented zero-call diagnostics and then stops; paid continuation remains disabled.')

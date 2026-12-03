@@ -1,5 +1,16 @@
 # 念晴开发进度
 
+## 2026-12-03 · M6.1 原现场诊断检查点，恢复尚未完成
+
+原 M6 第六轮的异常类型仍无法由两份 Markdown 唯一确定。已审查固定旧源码、实际服务链路及六消息/三问答结构，增加五字段脱敏诊断、首要失败保留、真实请求计数与逻辑回调分离；只读原 parent 核验、SQLite Backup API 双快照及固定旧/新源码零网络重放均已实现。不会用替身回复或报告节选补成原五轮真实历史。原失败事件、标记及已有版本不重置。完整[调查与边界](docs/memory-v2/M6.1-fault-diagnosis.md)和[DSH交接](handoff/dsh/M6/README.md)提供进一步取证路径。
+
+修正源码固定 **2d4bd579491f1cea2e05b1236fbc06c501d44d40**，业务仍 **v0.6.0a41 / Schema9**。首次中间源20e3全量实际3315通过、1失败，暴露新增观测类别推进隐私证明水位；已改为既有model审计的固定五字段envelope，原终态同事务最后写入，原proof/reconciliation/journal规则不改，也不删改旧日志。完整本地3318通过/0失败/0跳过（844.19秒），361框架测试，320Python前后哈希一致；源CI#82为3317通过/1跳过/0失败，两平台原生各249通过。实际解包子集302通过、容器11通过、PowerShell7.7/Linux最终20/20。两份后续Python改动只限交付脚本/测试，单独重核，不重复累加。完整回归及最终交付校验以[证据](docs/memory-v2/baselines/M6.1/README.md)实际记录为准。
+
+本次包为 **diagnostic-only / 0 API请求**。剩余28请求授权继续有效（37已用9，15聊天＋13抽取），技术资格未满足，付费run在配置/Provider加载前硬拒绝，没有force；不重跑前五轮、不重新计算人格/关系/情绪，不自动续跑。Codex真实请求0。须DSH使用固定交付Commit直接获取，运行本地原现场离线诊断后停止。当前 **PENDING_DSH_EXACT_PARENT_RECORD / ROOT_NOT_QUALIFIED**，不能宣称原根因已修复、M6.1完成或真实连续20轮验收通过。
+
+生产strict、来源/历史安全门、QQ容器边界、fusion/rank/compact/正式恢复关闭状态及Trusted Checkpoint协议不变；Windows目录持久化、ACL、物理掉电和SSD真实验收继续保留。所有其它计划保留，不启动下一阶段。
+
+
 ## 2026-12-03 · M6 Windows 原生持久化契约与固定零调用交付
 
 针对f348交付Windows父目录open/fsync失败，正式新增不可变JournalPersistence能力/策略契约，区分文件fsync、独占创建、不覆盖初次发布、完整原子替换与目录持久化。POSIX原link/replace+目录fsync保留、错误不降级；Windows用原生rename/replace，**目录屏障缺失明确记录，生产默认strict在SQL/文件副作用前拒绝**。仅全新空目录的一份精确合成库/default journal可显式绑定测试策略，非Settings/环境/全局生产开关，不把0o600当Windows ACL证明。旧失败现场和未绑定journal不自动清除或重绑。
