@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="16" time="58.335" timestamp="2026-12-03T09:15:58.694402+00:00" hostname="7d4573ea2da1"><testcase classname="tests.test_m6_harness" name="test_formal_plans_keep_synthetic_user_turns_and_separate_review_criteria" time="0.002" /><testcase classname="tests.test_m6_harness" name="test_zero_call_preparation_only_observes_first_turn_and_retains_isolated_databases" time="4.662" /><testcase classname="tests.test_m6_harness" name="test_committed_double_replies_reach_next_real_plugin_input_and_survive_restart[None]" time="4.069" /><testcase classname="tests.test_m6_harness" name="test_committed_double_replies_reach_next_real_plugin_input_and_survive_restart[2]" time="4.224" /><testcase classname="tests.test_m6_harness" name="test_correction_keeps_current_version_and_d2_may_filter_prior_real_text" time="4.237" /><testcase classname="tests.test_m6_harness" name="test_extraction_failure_stops_continuation_even_if_rules_commit_reply[exception]" time="4.132" /><testcase classname="tests.test_m6_harness" name="test_extraction_failure_stops_continuation_even_if_rules_commit_reply[invalid_json]" time="4.125" /><testcase classname="tests.test_m6_harness" name="test_invalid_assistant_response_never_becomes_a_successful_turn[invalid_role]" time="4.137" /><testcase classname="tests.test_m6_harness" name="test_invalid_assistant_response_never_becomes_a_successful_turn[tool_call]" time="4.027" /><testcase classname="tests.test_m6_harness" name="test_cancellation_preserves_observed_input_but_does_not_continue_or_claim_success" time="4.106" /><testcase classname="tests.test_m6_harness" name="test_scripted_callback_cannot_be_labeled_as_a_real_native_run" time="0.158" /><testcase classname="tests.test_m6_harness" name="test_existing_artifacts_are_never_overwritten" time="3.141" /><testcase classname="tests.test_m6_harness" name="test_prepare_rejection_does_not_fabricate_a_prepared_first_model_input" time="3.415"><failure message="AssertionError: Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 38, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py&quot;, line 195, in run&#10;      return runner.run(main)&#10;             ^^^^^^^^^^^^^^^^&#10;    File &quot;/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py&quot;, line 118, in run&#10;      return self._loop.run_until_complete(task)&#10;             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^&#10;[+11 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-678/test_prepare_rejection_does_no0')
+
+    def test_prepare_rejection_does_not_fabricate_a_prepared_first_model_input(tmp_path):
+&gt;       result = isolated(
+            tmp_path,
+            """
+    from nianqing.memory import MemoryContextChanged
+    short(('你好。', '再接着聊一句好吗？'))
+    actual_class = harness._plugin_class()
+    def factory(*args, **kwargs):
+        plugin = actual_class(*args, **kwargs)
+        async def unavailable(*_args, **_kwargs):
+            raise MemoryContextChanged
+        plugin.service.memory.prepare = unavailable
+        return plugin
+    harness._plugin_class = lambda: factory
+    result = asyncio.run(harness.evaluate(output_dir=output))
+    evidence = result
+    """,
+        )
+
+tests/test_m6_harness.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-678/test_prepare_rejection_does_no0')
+body = "\nfrom nianqing.memory import MemoryContextChanged\nshort(('你好。', '再接着聊一句好吗？'))\nactual_class = harness._plugin_class...arness._plugin_class = lambda: factory\nresult = asyncio.run(harness.evaluate(output_dir=output))\nevidence = result\n"
+
+    def isolated(tmp_path, body):
+        script = """
+    import asyncio, contextlib, json, logging, os, sys, tempfile
+    from dataclasses import replace
+    from pathlib import Path
+    logging.disable(10000)
+    def deny(event, arguments):
+        if event in {'socket.connect', 'socket.connect_ex', 'socket.getaddrinfo'}:
+            raise AssertionError('M6 unit tests must never contact a model or network')
+    sys.addaudithook(deny)
+    with tempfile.TemporaryDirectory(prefix='m6-unit-host-') as host:
+        os.environ['ASTRBOT_ROOT'] = host
+        os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+        from experiments.memory_m6 import harness
+        from astrbot.core.provider.entities import LLMResponse
+        output = Path(sys.argv[1])
+        original = harness.sequences('minimum')[0]
+        def short(statements, restart=None):
+            turns = tuple(replace(original.turns[0], statement=s, purpose='UNIT_ONLY',
+                expected_behavior=('HUMAN_REVIEW_ONLY_DO_NOT_SEND',), failure_criteria=(),
+                source_turns=(), long_term_probe=False, memory_key=None,
+                evidence_fragments=()) for s in statements)
+            case = replace(original, identifier='unit-continuous', turns=turns,
+                restart_before_turn=restart)
+            harness.sequences = lambda _plan='minimum': (case,)
+            return case
+        with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+    """
+        script += "\n".join("        " + line for line in body.splitlines())
+        script += "\nprint(json.dumps(evidence, ensure_ascii=False))\n"
+        result = subprocess.run(
+            [sys.executable, "-c", script, str(tmp_path / "artifacts")],
+            cwd=tmp_path,
+            env={
+                "PYTHONPATH": str(ROOT),
+                "PYTHONIOENCODING": "utf-8",
+                "LD_LIBRARY_PATH": str(Path(sys.base_prefix) / "lib"),
+            },
+            capture_output=True,
+            text=True,
+            timeout=90,
+            check=False,
+        )
+&gt;       assert result.returncode == 0, result.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "&lt;string&gt;", line 38, in &lt;module&gt;
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 195, in run
+E             return runner.run(main)
+E                    ^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py", line 118, in run
+E             return self._loop.run_until_complete(task)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+E             return future.result()
+E                    ^^^^^^^^^^^^^^^
+E           File "/workspace/NianQing/experiments/memory_m6/harness.py", line 444, in evaluate
+E             plugin = plugin_class(_context(), _settings(provider_id, data_path))
+E                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "&lt;string&gt;", line 35, in factory
+E         AttributeError: 'NoneType' object has no attribute 'memory'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, json, loggin...^^^^^^^^^^\n  File "&lt;string&gt;", line 35, in factory\nAttributeError: \'NoneType\' object has no attribute \'memory\'\n').returncode
+
+tests/test_m6_harness.py:64: AssertionError</failure></testcase><testcase classname="tests.test_m6_harness" name="test_post_handoff_replacement_is_not_accepted_as_a_committed_model_reply" time="4.162" /><testcase classname="tests.test_m6_harness" name="test_out_of_window_probe_distinguishes_long_term_reads_from_recent_answer_echoes[False]" time="4.718"><failure message="AssertionError: assert 'LONG_TERM_EV..._HISTORY_LEAK' == 'LONG_TERM_EV...RECENT_ANSWER'&#10;  &#10;  - LONG_TERM_EVIDENCE_PRESENT_WITHOUT_RECENT_ANSWER&#10;  + LONG_TERM_EVIDENCE_PRESENT_NO_LITERAL_HISTORY_LEAK">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-678/test_out_of_window_probe_disti0')
+contamination = False
+
+    @pytest.mark.parametrize("contamination", [False, True])
+    def test_out_of_window_probe_distinguishes_long_term_reads_from_recent_answer_echoes(
+        tmp_path, contamination
+    ):
+        result = isolated(
+            tmp_path,
+            f"""
+    case = short(('我喜欢喝乌龙茶。', '窗边的风小了。', '桌上只剩一本书。',
+        '今晚先慢慢看两页。', '我把灯调暗了一点。', '听见楼下的人在打招呼。',
+        '现在可以聊一句吗？', '我现在喜欢哪种饮品？'), restart=7)
+    probe = replace(case.turns[-1], source_turns=(1,), long_term_probe=True,
+        memory_key='preference:饮品', evidence_fragments=('乌龙茶',))
+    case = replace(case, turns=case.turns[:-1]+(probe,))
+    harness.sequences = lambda _plan='minimum': (case,)
+    n = 0
+    async def complete(arguments):
+        global n
+        if '[NIANQING_MEMORY_EXTRACTION]' in arguments.get('system_prompt', ''):
+            return LLMResponse(role='assistant', completion_text='{{"memories":[]}}')
+        n += 1
+        text = '近期助手重述了乌龙茶。' if {contamination!r} and n == 5 else f'本地替身轮次{{n}}。'
+        return LLMResponse(role='assistant', completion_text=text)
+    result = asyncio.run(harness.evaluate(output_dir=output, complete=complete, execution_kind='test_double'))
+    evidence = result
+    """,
+        )
+        assert result["status"] == "COMPLETED" and result["completed_turns"] == 8
+        assert result["real_model_calls"] == 0
+        record = result["records"][0]
+        assert record["restarts"][0]["same_dataset"] is True
+        first, last = record["turns"][0], record["turns"][-1]
+        assert first["event_id"] not in last["input"]["chain"]["used_prior_event_ids"]
+        assert last["input"]["long_term_probe"]["actually_supplied_versions"]
+        assert last["input"]["long_term_probe"]["model_recall_accuracy"] == "NOT_REVIEWED"
+        if contamination:
+            assert last["input"]["long_term_probe"]["status"] == "SHORT_TERM_CONTAMINATION"
+            assert last["input"]["long_term_probe"]["recent_answer_fragments"] == ["乌龙茶"]
+        else:
+&gt;           assert last["input"]["long_term_probe"]["status"] == (
+                "LONG_TERM_EVIDENCE_PRESENT_WITHOUT_RECENT_ANSWER"
+            )
+E           AssertionError: assert 'LONG_TERM_EV..._HISTORY_LEAK' == 'LONG_TERM_EV...RECENT_ANSWER'
+E             
+E             - LONG_TERM_EVIDENCE_PRESENT_WITHOUT_RECENT_ANSWER
+E             + LONG_TERM_EVIDENCE_PRESENT_NO_LITERAL_HISTORY_LEAK
+
+tests/test_m6_harness.py:444: AssertionError</failure></testcase><testcase classname="tests.test_m6_harness" name="test_out_of_window_probe_distinguishes_long_term_reads_from_recent_answer_echoes[True]" time="4.870" /></testsuite></testsuites>

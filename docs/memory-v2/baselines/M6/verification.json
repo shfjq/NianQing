@@ -1,0 +1,125 @@
+{
+  "status": "PREPARATION_LOCAL_VERIFIED_REAL_M6_NOT_RUN",
+  "base_commit": "fdc84e4a158e2ddb35e5ad1019ab7e0cdfedfbf3",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "m5_completed_8_requests": "USER_REPORTED_NOT_INDEPENDENTLY_REGRADED",
+  "m6_real_model_calls": 0,
+  "special": {
+    "passed": 56,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 68.65,
+    "junit": "special-final.xml"
+  },
+  "plans": [
+    {
+      "plan": "minimum",
+      "status": "PREPARED_ONLY",
+      "requests": 37,
+      "maximum_output_tokens": 14800,
+      "input_tokens": {
+        "low": 24404,
+        "point": 52143,
+        "high": 128091,
+        "actual": null,
+        "interval_is_verified_bound": false,
+        "tokenizer_verified": false
+      },
+      "campaign_sha256": "2c337ffa829594798b54d2c7b7fd9f8b65e2f48ac79531b9e3bf08a8b1cb1b8a",
+      "database_count": 2,
+      "all_manifest_files_verified_after_process_exit": true,
+      "actual_model_calls": 0
+    },
+    {
+      "plan": "recommended",
+      "status": "PREPARED_ONLY",
+      "requests": 91,
+      "maximum_output_tokens": 36400,
+      "input_tokens": {
+        "low": 60895,
+        "point": 130661,
+        "high": 321161,
+        "actual": null,
+        "interval_is_verified_bound": false,
+        "tokenizer_verified": false
+      },
+      "campaign_sha256": "ef6834fae23dd0ac810f605761d11fc64f99b8d77917270419556de8fc81249c",
+      "database_count": 4,
+      "all_manifest_files_verified_after_process_exit": true,
+      "actual_model_calls": 0
+    }
+  ],
+  "new_python_files_frozen": 301,
+  "protected_originals": 98,
+  "production_changed": false,
+  "database_migration": false,
+  "new_model_service": false,
+  "new_hardware": false,
+  "archive": {
+    "filename": "nianqing-m6-preparation-20261203.zip",
+    "sha256": "a30c85f13f01742fa24156673abd2dcd844df2b15cde754b5a000abf5cdfc734",
+    "bytes": 105673
+  },
+  "git_excludes_synthetic_database_and_journal_secrets": true,
+  "baseline_json_is_not_a_complete_database_package": true,
+  "code_checkpoint": "0e4b582",
+  "full": {
+    "passed": 3002,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 675.49,
+    "junit_seconds": 675.425,
+    "framework_integration_directory_cases": 352,
+    "new_m6_tests_included": 56,
+    "junit": "full-final.xml",
+    "log": "full-final.txt"
+  },
+  "ruff": {
+    "check": "PASS",
+    "formatted_python_files": 301
+  },
+  "not_verified": [
+    "M6 real-model facts, persona continuity, naturalness and memory updates",
+    "semantic absence of history contamination",
+    "general automatic C3 event graphs from natural dialogue",
+    "Windows/SSD, power loss and cross-device restore",
+    "actual M6 token usage and billing"
+  ],
+  "source_freeze_after_full_verified": true,
+  "github_after_push": "TO_BE_OBSERVED",
+  "files": {
+    "README.md": "df98b7f85704c834f6d0b7a6cb812776d1a3a639f6edc2741b4318e36b31dfc8",
+    "sealing-entry-final.txt": "e19a27d1e4bb20b0b1bb041afb464dc581088b6e4353ef2377aac14f1de64248",
+    "minimum-unsealed-manifest.json": "53191328f2301f0d496156c23fa34c9136732ae354dbb8e5b2df297a41e65222",
+    "harness-before.xml": "305860862b7dfcbf5e8eaead73bb516ed5fa741e3dc58b1a4a8340913d6eb705",
+    "manifest-issue-before.json": "c4d726345bc0bd3208b65ec3dde303fa788d75310033bb8702ca9be78f4624b3",
+    "entry-before.xml": "0638f755467b1a86fbec4387debdbbe99933f48770066e1b3a20483d16914ee5",
+    "protected-originals.json": "1336582cc3f761e7c78d3b41979d672b9a37f9442f5f5c4f170a8ba47b91e340",
+    "recommended-unsealed-manifest.json": "45b9162ba2f9eca7c2835404328422c99e9b2e6cc18590412519659367c276b3",
+    "harness-intermediate.xml": "ae765133857714a76a89987ad25251c4a9781c525267e8d5b8404371cf47b3cf",
+    "sealing-entry-final.xml": "07e57a0e6e817a996b999e9392f138f38483125b670d7af9b740ae0a3f180947",
+    "harness-before.txt": "87883d2dee1eaa3142ab9b9a4aed3537e8314243364fc95aa1c11eb11ab01e90",
+    "special-final.txt": "8666544cce6d147316bee3e19953aae0111b360cadaef6908867902eb69d78f0",
+    "tested-code.json": "f40b3e5445067c37383e88566b7221f193ef6cf4b57b91120f6521f1630823ae",
+    "full-runtime-diagnostics.json": "f6d6e1b5919ea58bcca10edd7d05a24018816bf528994be485d8a1c140c0d9a7",
+    "full-final.xml": "b52f11824c93c982a4329cf10248897c898e2dd103bf1557c4ca1433751b0fa9",
+    "special-final.xml": "15f9dbeef70e36986f6980e6e607da2067a4036753f080ab4340e61bfd54581b",
+    "full-final.txt": "7561bf4e9e8b138a152f3b68e86ad3049115cd4ab11ab3d2dedd2be075b5a4d3",
+    "entry-before.txt": "4c27567bf64d6236cc5f8bad468d8df0c8f06ee06ef540e3d7826f26f1339576",
+    "harness-intermediate.txt": "f825c3fcfca606cfb957a83c37fec6faee524222721c24059df150a229c40da0",
+    "prepared-recommended/planning-analysis.json": "8a1e49106dbc5da81199e9fab6a235ad0ddbb98e773a0c872efb0c26eda80a28",
+    "prepared-recommended/manifest.json": "f059f789803099211186cb4a3cb9f8686065dd91efbc3f674c61b6733d5f0596",
+    "prepared-recommended/summary.json": "daeb71e1992564d47fc1e3fa5889b9ebd9962b94bde889d2ae35a5ba463e30e6",
+    "prepared-minimum/planning-analysis.json": "421d0748c7b329ce29e40bc221b0a0b62d41bc56699c90602441d00dd31599e5",
+    "prepared-minimum/manifest.json": "447aea0e414c01d9363a54798fca49b099e36c09b35201860f89718f308ecaf8",
+    "prepared-minimum/summary.json": "312d053624a85804ca4863e74c42752a81ea6b07a47e804e93ea52eefe17aed6",
+    "prepared-recommended/prepared/sequence-event-link-after-window.json": "35f8b1a82d32744c038d6bb38232fb6a91b8d355ca0b2f602be17e795c4006d2",
+    "prepared-recommended/prepared/sequence-preference-correction-recall.json": "c5713ed1aeb6560d5facb42b23787527a011cbcb443cf7e6a3d00e26edb05025",
+    "prepared-recommended/prepared/sequence-relationship-events-continuity.json": "5dcad21ab01a84065457439365f5500c9aba58d3f0db0a124e9178b2a6fbb212",
+    "prepared-recommended/prepared/sequence-opinion-trust-emotion.json": "125022009437ddad5118a04d50258a20b7a985b2ad7ebbb33075b8ca01610da1",
+    "prepared-minimum/prepared/sequence-preference-correction-recall.json": "0e5730319d95c360f7698508a1e88134cc4bcc4b3e09468cfa9e3e4b1c69307c",
+    "prepared-minimum/prepared/sequence-relationship-events-continuity.json": "f0ab5dd8752aa77ddee417b91bd1b2b11eb66bad4f3b12efe1e9cd945bbc69ac"
+  }
+}

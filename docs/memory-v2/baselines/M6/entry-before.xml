@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="23" time="1.360" timestamp="2026-12-03T09:08:33.731757+00:00" hostname="7d4573ea2da1"><testcase classname="tests.test_m6_entry" name="test_request_budget_counts_every_native_extraction_without_fixture_substitution[minimum-20-40]" time="0.001" /><testcase classname="tests.test_m6_entry" name="test_request_budget_counts_every_native_extraction_without_fixture_substitution[recommended-48-96]" time="0.001" /><testcase classname="tests.test_m6_entry" name="test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results[minimum]" time="0.002"><failure message="AssertionError: assert {'facts_and_m...y_continuity'} == {'facts_and_m...a_continuity'}&#10;  &#10;  Extra items in the left set:&#10;  'personality_continuity'&#10;  Extra items in the right set:&#10;  'persona_continuity'&#10;  Use -v to get more diff">name = 'minimum'
+
+    @pytest.mark.parametrize("name", ["minimum", "recommended"])
+    def test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results(name):
+        result = plan(name)
+        assert result["status"] == "PLANNED_NOT_AUTHORIZED"
+        assert result["campaign"] == "M6" and result["context_turns"] == 6
+        assert result["automatic_extraction"] is True
+        assert result["fixture_model_replies"] is False
+        assert result["future_contexts"] == "NOT_EXECUTED_AWAITING_PRIOR_REAL_REPLY"
+        assert result["real_model_calls"] == 0
+        assert result["actual_cost"] is result["input_tokens"] is None
+        assert result["corpus_sha256"] == campaign_sha256(name)
+        assert result["scenario_sha256"] == corpus_sha256(name)
+&gt;       assert set(result["review_dimensions"]) == set(REVIEW_DIMENSIONS)
+E       AssertionError: assert {'facts_and_m...y_continuity'} == {'facts_and_m...a_continuity'}
+E         
+E         Extra items in the left set:
+E         'personality_continuity'
+E         Extra items in the right set:
+E         'persona_continuity'
+E         Use -v to get more diff
+
+tests/test_m6_entry.py:100: AssertionError</failure></testcase><testcase classname="tests.test_m6_entry" name="test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results[recommended]" time="0.003"><failure message="AssertionError: assert {'facts_and_m...y_continuity'} == {'facts_and_m...a_continuity'}&#10;  &#10;  Extra items in the left set:&#10;  'personality_continuity'&#10;  Extra items in the right set:&#10;  'persona_continuity'&#10;  Use -v to get more diff">name = 'recommended'
+
+    @pytest.mark.parametrize("name", ["minimum", "recommended"])
+    def test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results(name):
+        result = plan(name)
+        assert result["status"] == "PLANNED_NOT_AUTHORIZED"
+        assert result["campaign"] == "M6" and result["context_turns"] == 6
+        assert result["automatic_extraction"] is True
+        assert result["fixture_model_replies"] is False
+        assert result["future_contexts"] == "NOT_EXECUTED_AWAITING_PRIOR_REAL_REPLY"
+        assert result["real_model_calls"] == 0
+        assert result["actual_cost"] is result["input_tokens"] is None
+        assert result["corpus_sha256"] == campaign_sha256(name)
+        assert result["scenario_sha256"] == corpus_sha256(name)
+&gt;       assert set(result["review_dimensions"]) == set(REVIEW_DIMENSIONS)
+E       AssertionError: assert {'facts_and_m...y_continuity'} == {'facts_and_m...a_continuity'}
+E         
+E         Extra items in the left set:
+E         'personality_continuity'
+E         Extra items in the right set:
+E         'persona_continuity'
+E         Use -v to get more diff
+
+tests/test_m6_entry.py:100: AssertionError</failure></testcase><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change0]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change1]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change2]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change3]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change4]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change5]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change6]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change7]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change8]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change9]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change10]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_m6_profile_cannot_change_approved_model_destination_or_protocol[change11]" time="0.000" /><testcase classname="tests.test_m6_entry" name="test_authorization_is_for_the_exact_m6_plan_and_includes_extraction[minimum]" time="0.013" /><testcase classname="tests.test_m6_entry" name="test_authorization_is_for_the_exact_m6_plan_and_includes_extraction[recommended]" time="0.020" /><testcase classname="tests.test_m6_entry" name="test_native_wire_budget_reserves_unknown_attempts_and_forbids_extra_requests" time="0.005" /><testcase classname="tests.test_m6_entry" name="test_default_cli_and_plan_do_not_initialize_sdk_create_state_or_use_network" time="0.571" /><testcase classname="tests.test_m6_entry" name="test_unauthorized_run_refuses_before_credentials_sdk_or_output" time="0.221" /><testcase classname="tests.test_m6_entry" name="test_nonsecret_check_uses_explicit_provider_without_initializing_native_client" time="0.169" /><testcase classname="tests.test_m6_entry" name="test_malformed_profile_error_never_echoes_supplied_secret" time="0.002" /></testsuite></testsuites>

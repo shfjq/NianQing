@@ -1,0 +1,380 @@
+{
+  "plan_name": "recommended",
+  "sequence_count": 4,
+  "conversation_turns": 48,
+  "reply_requests": 48,
+  "eligible_extraction_requests": 43,
+  "maximum_requests": 91,
+  "protocol_hard_ceiling_requests": 96,
+  "max_output_tokens_per_request": 400,
+  "maximum_output_tokens": 36400,
+  "automatic_retry": false,
+  "connectivity_probe_requests": 0,
+  "social_analysis_requests": 0,
+  "request_count_semantics": "Pre-send reservations and valid responses are recorded separately; a callback is not billing proof.",
+  "sequence_request_schedule": [
+    {
+      "sequence_id": "preference-correction-recall",
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        }
+      ]
+    },
+    {
+      "sequence_id": "relationship-events-continuity",
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        }
+      ]
+    },
+    {
+      "sequence_id": "event-link-after-window",
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0
+        }
+      ]
+    },
+    {
+      "sequence_id": "opinion-trust-emotion",
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0
+        }
+      ]
+    }
+  ],
+  "status": "PREPARED_ONLY",
+  "campaign": "M6",
+  "corpus_sha256": "ef6834fae23dd0ac810f605761d11fc64f99b8d77917270419556de8fc81249c",
+  "scenario_sha256": "0f99e5a19c6a47d68280cc09e81d28093ed4d7774d6afbc3dee3818723e539a1",
+  "provider_id": "nianqing-deepseek-flash",
+  "model": "deepseek-flash",
+  "context_turns": 6,
+  "automatic_extraction": true,
+  "real_model_calls": 0,
+  "input_tokens": null,
+  "actual_cost": null,
+  "future_contexts": "NOT_EXECUTED_AWAITING_PRIOR_REAL_REPLY",
+  "fixture_model_replies": false,
+  "review_dimensions": {
+    "facts_and_memory": "NOT_REVIEWED",
+    "persona_continuity": "NOT_REVIEWED",
+    "naturalness": "NOT_REVIEWED",
+    "memory_updates": "NOT_REVIEWED"
+  },
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "synthetic_only": true,
+  "real_model_status": "NOT_RUN",
+  "real_qq_delivery": "NOT_TESTED",
+  "persistent_database_semantics": "Only independently created synthetic per-sequence SQLite files under this new output; no production database is opened.",
+  "wire_request_attempts": 0,
+  "responses_received": 0,
+  "database_sealing": {
+    "status": "CHECKPOINTED_AND_VERIFIED",
+    "databases": [
+      {
+        "path": "prepared/state/event-link-after-window/nianqing.sqlite3",
+        "schema": 9,
+        "journal_mode": "wal",
+        "checkpoint": {
+          "busy": 0,
+          "log_frames": 0,
+          "checkpointed_frames": 0
+        },
+        "integrity_check": "ok"
+      },
+      {
+        "path": "prepared/state/opinion-trust-emotion/nianqing.sqlite3",
+        "schema": 9,
+        "journal_mode": "wal",
+        "checkpoint": {
+          "busy": 0,
+          "log_frames": 0,
+          "checkpointed_frames": 0
+        },
+        "integrity_check": "ok"
+      },
+      {
+        "path": "prepared/state/preference-correction-recall/nianqing.sqlite3",
+        "schema": 9,
+        "journal_mode": "wal",
+        "checkpoint": {
+          "busy": 0,
+          "log_frames": 0,
+          "checkpointed_frames": 0
+        },
+        "integrity_check": "ok"
+      },
+      {
+        "path": "prepared/state/relationship-events-continuity/nianqing.sqlite3",
+        "schema": 9,
+        "journal_mode": "wal",
+        "checkpoint": {
+          "busy": 0,
+          "log_frames": 0,
+          "checkpointed_frames": 0
+        },
+        "integrity_check": "ok"
+      }
+    ],
+    "transient_exclusions": [
+      "prepared/state/event-link-after-window/nianqing.sqlite3-shm",
+      "prepared/state/event-link-after-window/nianqing.sqlite3-wal",
+      "prepared/state/opinion-trust-emotion/nianqing.sqlite3-shm",
+      "prepared/state/opinion-trust-emotion/nianqing.sqlite3-wal",
+      "prepared/state/preference-correction-recall/nianqing.sqlite3-shm",
+      "prepared/state/preference-correction-recall/nianqing.sqlite3-wal",
+      "prepared/state/relationship-events-continuity/nianqing.sqlite3-shm",
+      "prepared/state/relationship-events-continuity/nianqing.sqlite3-wal"
+    ],
+    "exclusion_semantics": "Only the exact -wal/-shm files of the listed, successfully TRUNCATE-checkpointed Schema 9 state databases; main databases and every other material remain hashed."
+  },
+  "files": {
+    "planning-analysis.json": "8a1e49106dbc5da81199e9fab6a235ad0ddbb98e773a0c872efb0c26eda80a28",
+    "prepared/sequence-event-link-after-window.json": "35f8b1a82d32744c038d6bb38232fb6a91b8d355ca0b2f602be17e795c4006d2",
+    "prepared/sequence-opinion-trust-emotion.json": "125022009437ddad5118a04d50258a20b7a985b2ad7ebbb33075b8ca01610da1",
+    "prepared/sequence-preference-correction-recall.json": "c5713ed1aeb6560d5facb42b23787527a011cbcb443cf7e6a3d00e26edb05025",
+    "prepared/sequence-relationship-events-continuity.json": "5dcad21ab01a84065457439365f5500c9aba58d3f0db0a124e9178b2a6fbb212",
+    "prepared/state/event-link-after-window/nianqing.sqlite3": "6dff1585066b4da1736a14f6b322f53d84eca23afcd1203b096fd5602662f549",
+    "prepared/state/event-link-after-window/nianqing.sqlite3.privacy.json": "204bc9332e1c5f5d5fd8b1ff7c3ca18d9b50a0858f03941b1ef469d9ed1fe4f7",
+    "prepared/state/opinion-trust-emotion/nianqing.sqlite3": "3b299987ee45b441c5ede5ba213682b68b185680e7955436a1afdbd099f4ed82",
+    "prepared/state/opinion-trust-emotion/nianqing.sqlite3.privacy.json": "7a927e0bf0d111af00bb3fb3c6be57c7484f9fc24b94c017ba626e994cdc1a69",
+    "prepared/state/preference-correction-recall/nianqing.sqlite3": "9cec5d806b4aada40d1dc0c6899972b62ae47856dd1e16db12b1632c2bd487da",
+    "prepared/state/preference-correction-recall/nianqing.sqlite3.privacy.json": "26605c99d95021901e16c5403cd7278007a6d755a7b2e7745436561387e5193b",
+    "prepared/state/relationship-events-continuity/nianqing.sqlite3": "86e933adb7e68011476633d8f950088db6ceaad19afd8f33a20403466b5cd3a9",
+    "prepared/state/relationship-events-continuity/nianqing.sqlite3.privacy.json": "fb769c8f562e7deb30a600a80457be5133c93c48b19a0aa7c81a8b5d6e4d8379",
+    "summary.json": "daeb71e1992564d47fc1e3fa5889b9ebd9962b94bde889d2ae35a5ba463e30e6"
+  }
+}

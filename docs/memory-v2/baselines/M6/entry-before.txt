@@ -1,0 +1,58 @@
+..FF...................                                                  [100%]
+=================================== FAILURES ===================================
+_ test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results[minimum] _
+
+name = 'minimum'
+
+    @pytest.mark.parametrize("name", ["minimum", "recommended"])
+    def test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results(name):
+        result = plan(name)
+        assert result["status"] == "PLANNED_NOT_AUTHORIZED"
+        assert result["campaign"] == "M6" and result["context_turns"] == 6
+        assert result["automatic_extraction"] is True
+        assert result["fixture_model_replies"] is False
+        assert result["future_contexts"] == "NOT_EXECUTED_AWAITING_PRIOR_REAL_REPLY"
+        assert result["real_model_calls"] == 0
+        assert result["actual_cost"] is result["input_tokens"] is None
+        assert result["corpus_sha256"] == campaign_sha256(name)
+        assert result["scenario_sha256"] == corpus_sha256(name)
+>       assert set(result["review_dimensions"]) == set(REVIEW_DIMENSIONS)
+E       AssertionError: assert {'facts_and_m...y_continuity'} == {'facts_and_m...a_continuity'}
+E         
+E         Extra items in the left set:
+E         'personality_continuity'
+E         Extra items in the right set:
+E         'persona_continuity'
+E         Use -v to get more diff
+
+tests/test_m6_entry.py:100: AssertionError
+_ test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results[recommended] _
+
+name = 'recommended'
+
+    @pytest.mark.parametrize("name", ["minimum", "recommended"])
+    def test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results(name):
+        result = plan(name)
+        assert result["status"] == "PLANNED_NOT_AUTHORIZED"
+        assert result["campaign"] == "M6" and result["context_turns"] == 6
+        assert result["automatic_extraction"] is True
+        assert result["fixture_model_replies"] is False
+        assert result["future_contexts"] == "NOT_EXECUTED_AWAITING_PRIOR_REAL_REPLY"
+        assert result["real_model_calls"] == 0
+        assert result["actual_cost"] is result["input_tokens"] is None
+        assert result["corpus_sha256"] == campaign_sha256(name)
+        assert result["scenario_sha256"] == corpus_sha256(name)
+>       assert set(result["review_dimensions"]) == set(REVIEW_DIMENSIONS)
+E       AssertionError: assert {'facts_and_m...y_continuity'} == {'facts_and_m...a_continuity'}
+E         
+E         Extra items in the left set:
+E         'personality_continuity'
+E         Extra items in the right set:
+E         'persona_continuity'
+E         Use -v to get more diff
+
+tests/test_m6_entry.py:100: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m6_entry.py::test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results[minimum]
+FAILED tests/test_m6_entry.py::test_plan_preserves_four_unreviewed_dimensions_and_has_no_model_results[recommended]
+2 failed, 21 passed in 1.36s

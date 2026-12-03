@@ -1,5 +1,19 @@
 # 念晴开发进度
 
+## 2026-12-03 · M6 真实连续对话与长期记忆验收准备
+
+起始本地/远端`fdc84e4`及Actions#69成功已核验，工作区原干净。业务保持**v0.6.0a41 / Schema9 / AstrBot4.29.4**。用户报告M5八次真实末轮均COMPLETED；本轮不重评其答卷，也不把fixture前置算作真实连续对话。**M6真实模型请求0，调用尚未授权。**
+
+新增独立`experiments.memory_m6`，复用真实main/ChatService/MemoryStore、AstrBot原生Provider与D2门，不改生产。最小2×10=20聊天轮，另17次可触发真实记忆抽取，共37请求；推荐4×12=48轮+43抽取，共91请求。每次最大输出400，合计14800/36400。不能把20/48聊天轮误作总请求数；抽取也必须真实，不能以固定空JSON省请求。两档有独立语料与授权指纹，旧M5授权不可复用，默认禁调用、无probe/pro/自动重试。
+
+真实运行时同一序列使用同一独立数据路径，计划重启后重开同库；保留每轮实际模型参数、先前真实且仍获准的回复、准确读取版本、写入/更正版本、来源和人格/社会投影。提交后的最终文本再次用原delivery证明验证，安全撤回不当COMPLETED。每轮失败、抽取异常或未知后停止，不把规则fallback提交冒充模型抽取成功。事实/人格连续/自然度/记忆更新四维分开，全部未评。默认自然聊天不保证自动建立C3事件图，空图如实记未观察；关闭自主活动不验人格成长。
+
+零调用准备只到各序列首轮实际Provider提交边界，未来行均未执行、没有虚构助手回复。最终2/4个隔离Schema9库在进程退出后完整性和逐文件hash通过；首版误hash临时WAL/SHM问题已留原包并修复：writer停止后严格TRUNCATE(0,0,0)/integrity，只有匹配临时文件排除，主DB/journal仍封存；不当作生产恢复或断电保证。实际准备校准后输入规划：最小24404/52143/128091、推荐60895/130661/321161 Token（低/点/高是假设，非实测或硬界），没有即时费用结论，不需要新服务/硬件。
+
+检查点`0e4b582`保存；统一专项**56 passed、0 failed/0 skipped（68.65秒）**，包含29入口/封存、16真实框架配明确替身、11预算检查；旧黄金答案没有改动。301份Python已冻结、98份生产及既有Provider/M5输入逐字节保持，Ruff/格式通过。最终完整回归**3002 passed、0 failed、0 skipped（675.49秒）**，其中352项在真实AstrBot框架集成目录；新增56项已包含，不与专项重复相加。完整前后301份源码、98份受保护输入一致，只有原audioop弃用警告。原始JUnit与范围见[机器记录](docs/memory-v2/baselines/M6/verification.json)，推送后另核验真实CI，不以本地通过代替远端。中间测试对齐错误和首版封存问题均保留。
+
+[完整M6方案与预算](docs/memory-v2/M6-preparation.md)、[执行入口](experiments/memory_m6/README.md)和[准备证据](docs/memory-v2/baselines/M6/README.md)提供具体场景及准入边界。普通历史可能被D2合法过滤，不强补；脱窗需区分实际长期写入/读取、近期逐字或语义污染，结构状态不能自动计模型质量通过。生产人格/数据/QQ、Schema和fusion/rank/compact/正式恢复均不改；本轮交付后停止等待计划选择及明确真实调用授权，所有后续规划保留。
+
 ## 2026-12-03 · M5 CI #67 原始证据分析与恢复测试夹具隔离
 
 用户提供的原`python31216-test-evidence.zip`已读取，SHA-256与GitHub摘要完全相同。#67真实结果为**2937 passed、1 failed、1 skipped**；唯一失败在`failed_activity_with_extra_goal_basis`的第14次合成聊天（index12），尚未调用backup/restore。后续9项历史专项全部通过，但不是原节点重测；216次接受、14次预期拒绝均属于其故障注入，不能据此给原失败定因。原ZIP/XML/诊断均不改写，见[调查报告](docs/memory-v2/M5-CI67-investigation.md)和[原证据校验](docs/memory-v2/baselines/M5-ci67/evidence-verification.json)。旧14条Windows清单已在前轮核对，无需重发。

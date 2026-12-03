@@ -1,5 +1,7 @@
 # 念晴架构与边界
 
+M6独立评估入口见[准备设计](memory-v2/M6-preparation.md)：复用当前main→ChatService→MemoryStore/D2→AstrBot原生Provider，按回复/抽取分别记录真实请求。同序列同Schema9库支持计划内插件重启，最终交付证明、来源/版本和脱窗污染分开核验；不增加生产记忆库、HTTP客户端、QQ驱动或人格引擎。本轮真实调用0，未来上下文未执行。
+
 ## 2026-12-03 · M5隔离多轮评估
 
 `experiments.memory_m5`只组合原main/ChatService/MemoryStore、D2回执、社会投影及受信事件操作，独立合成库记录fixture多轮与一次末轮请求；不接入生产数据、QQ或自主任务。原Provider薄适配新增可选evaluation指纹，M4默认合同保持；M5专用Profile锁定既定Provider/model、六轮和8×400边界，不建立DeepSeek HTTP客户端。[设计与范围](memory-v2/M5-preparation.md)

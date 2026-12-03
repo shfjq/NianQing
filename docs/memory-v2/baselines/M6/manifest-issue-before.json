@@ -1,0 +1,21 @@
+[
+  {
+    "plan": "minimum",
+    "observed_status_before_verification": "PREPARED_ONLY",
+    "real_model_calls": 0,
+    "missing_after_process_exit": [
+      "prepared/state/relationship-events-continuity/nianqing.sqlite3-shm",
+      "prepared/state/relationship-events-continuity/nianqing.sqlite3-wal"
+    ],
+    "changed_after_process_exit": [],
+    "final_delivery_accepted": false
+  },
+  {
+    "plan": "recommended",
+    "observed_status_before_verification": "PREPARED_ONLY",
+    "real_model_calls": 0,
+    "missing_after_process_exit": [],
+    "changed_after_process_exit": [],
+    "final_delivery_accepted": false
+  }
+]

@@ -1,0 +1,1344 @@
+{
+  "status": "UNVERIFIED_PLANNING_NOT_BILLING",
+  "plan_name": "recommended",
+  "request_plan": {
+    "plan_name": "recommended",
+    "sequence_count": 4,
+    "conversation_turns": 48,
+    "reply_requests": 48,
+    "eligible_extraction_requests": 43,
+    "maximum_requests": 91,
+    "protocol_hard_ceiling_requests": 96,
+    "max_output_tokens_per_request": 400,
+    "maximum_output_tokens": 36400,
+    "automatic_retry": false,
+    "connectivity_probe_requests": 0,
+    "social_analysis_requests": 0,
+    "request_count_semantics": "Pre-send reservations and valid responses are recorded separately; a callback is not billing proof.",
+    "sequence_request_schedule": [
+      {
+        "sequence_id": "preference-correction-recall",
+        "turns": [
+          {
+            "turn": 1,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 2,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 3,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 4,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 0
+          },
+          {
+            "turn": 5,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 6,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 7,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 8,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 9,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 10,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 11,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 12,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          }
+        ]
+      },
+      {
+        "sequence_id": "relationship-events-continuity",
+        "turns": [
+          {
+            "turn": 1,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 2,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 3,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 0
+          },
+          {
+            "turn": 4,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 5,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 6,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 7,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 8,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 9,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 10,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 11,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 0
+          },
+          {
+            "turn": 12,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          }
+        ]
+      },
+      {
+        "sequence_id": "event-link-after-window",
+        "turns": [
+          {
+            "turn": 1,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 2,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 3,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 4,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 5,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 6,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 7,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 8,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 9,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 10,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 11,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 12,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 0
+          }
+        ]
+      },
+      {
+        "sequence_id": "opinion-trust-emotion",
+        "turns": [
+          {
+            "turn": 1,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 2,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 3,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 4,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 5,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 6,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 7,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 8,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 9,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 10,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 11,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 1
+          },
+          {
+            "turn": 12,
+            "reply_requests": 1,
+            "eligible_extraction_requests": 0
+          }
+        ]
+      }
+    ]
+  },
+  "input_tokens": {
+    "low": 60895,
+    "point": 130661,
+    "high": 321161,
+    "actual": null,
+    "interval_is_verified_bound": false,
+    "tokenizer_verified": false
+  },
+  "output_tokens": {
+    "maximum_per_request": 400,
+    "maximum_total": 36400,
+    "actual": null
+  },
+  "by_purpose": {
+    "reply": {
+      "requests": 48,
+      "input_tokens": {
+        "low": 38803,
+        "point": 86651,
+        "high": 215960
+      }
+    },
+    "memory_extraction": {
+      "requests": 43,
+      "input_tokens": {
+        "low": 22092,
+        "point": 44010,
+        "high": 105201
+      }
+    }
+  },
+  "assumptions": {
+    "method": "SCRIPTED_USER_TEXT_PLUS_EXPLICIT_UNKNOWN_FUTURE_CONTEXT_REFERENCES_V1",
+    "known_text_method": "M5_UNVERIFIED_CHARACTER_PLANNING_HEURISTIC_V1",
+    "tokenizer": "NONE_NO_AUTOMATIC_DOWNLOAD",
+    "history_turn_ceiling": 6,
+    "future_visible_assistant_tokens_per_retained_turn_reference": {
+      "low": 60,
+      "point": 160,
+      "high": 400
+    },
+    "system_reference_when_first_prefix_not_observed": {
+      "low": 600,
+      "point": 1000,
+      "high": 2200
+    },
+    "future_memory_persona_social_background_reserve_per_reply": {
+      "low": 200,
+      "point": 600,
+      "high": 1800
+    },
+    "extraction_system_and_known_memories_reserve_per_request": {
+      "low": 500,
+      "point": 1000,
+      "high": 2400
+    },
+    "message_framing_reference": {
+      "low": 3,
+      "point": 6,
+      "high": 12
+    },
+    "d2_may_filter_actual_history": true,
+    "future_assistant_text_fabricated": false,
+    "future_actual_llm_kwargs_fabricated": false,
+    "warning": "All low/point/high input values are planning scenarios, not DeepSeek tokenizer measurements, proven bounds, billing records or a spending ceiling. Future real replies, memory payloads and safe history filtering are unknown."
+  },
+  "prefix_observations": [
+    {
+      "sequence_id": "preference-correction-recall",
+      "status": "OBSERVED_FIRST_PLUGIN_INPUT_CHARACTER_REFERENCE",
+      "source_kind": "not_run",
+      "actual_llm_kwargs_sha256": "465f8efcb634e77b66adb3b4d6851f037bb2f127e3b8f2f1565a1984eca89e6e",
+      "visible_characters": 729,
+      "visible_utf8_bytes": 1759,
+      "message_count": 2,
+      "input_tokens_reference": {
+        "low": 301,
+        "point": 456,
+        "high": 911
+      },
+      "actual_input_tokens": null,
+      "tokenizer_verified": false,
+      "actual_model_reply_used": false
+    },
+    {
+      "sequence_id": "relationship-events-continuity",
+      "status": "OBSERVED_FIRST_PLUGIN_INPUT_CHARACTER_REFERENCE",
+      "source_kind": "not_run",
+      "actual_llm_kwargs_sha256": "951670c601f392d31b8a488f545205ef40d40f5900a86b8e33a2f0aeabde4897",
+      "visible_characters": 752,
+      "visible_utf8_bytes": 1828,
+      "message_count": 2,
+      "input_tokens_reference": {
+        "low": 310,
+        "point": 470,
+        "high": 939
+      },
+      "actual_input_tokens": null,
+      "tokenizer_verified": false,
+      "actual_model_reply_used": false
+    },
+    {
+      "sequence_id": "event-link-after-window",
+      "status": "OBSERVED_FIRST_PLUGIN_INPUT_CHARACTER_REFERENCE",
+      "source_kind": "not_run",
+      "actual_llm_kwargs_sha256": "0677f2d8034c63ecf7134cdf4007241ab44cc494eeeeeeec8cc40048c719d4d6",
+      "visible_characters": 746,
+      "visible_utf8_bytes": 1810,
+      "message_count": 2,
+      "input_tokens_reference": {
+        "low": 308,
+        "point": 466,
+        "high": 932
+      },
+      "actual_input_tokens": null,
+      "tokenizer_verified": false,
+      "actual_model_reply_used": false
+    },
+    {
+      "sequence_id": "opinion-trust-emotion",
+      "status": "OBSERVED_FIRST_PLUGIN_INPUT_CHARACTER_REFERENCE",
+      "source_kind": "not_run",
+      "actual_llm_kwargs_sha256": "6b5553fb5612295d0b012103aac0948a74c71f48f79543df00e46e960325dbc2",
+      "visible_characters": 737,
+      "visible_utf8_bytes": 1783,
+      "message_count": 2,
+      "input_tokens_reference": {
+        "low": 304,
+        "point": 461,
+        "high": 921
+      },
+      "actual_input_tokens": null,
+      "tokenizer_verified": false,
+      "actual_model_reply_used": false
+    }
+  ],
+  "per_sequence": [
+    {
+      "id": "preference-correction-recall",
+      "turn_count": 12,
+      "input_tokens_reference": {
+        "low": 15331,
+        "point": 32892,
+        "high": 80842
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 0,
+          "reply_input_tokens_reference": {
+            "low": 301,
+            "point": 456,
+            "high": 911
+          },
+          "extraction_input_tokens_reference": {
+            "low": 511,
+            "point": 1020,
+            "high": 2439
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 1,
+          "reply_input_tokens_reference": {
+            "low": 580,
+            "point": 1251,
+            "high": 3181
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1023,
+            "high": 2445
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 2,
+          "reply_input_tokens_reference": {
+            "low": 654,
+            "point": 1434,
+            "high": 3627
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1023,
+            "high": 2445
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0,
+          "available_prior_turn_slots_for_planning": 3,
+          "reply_input_tokens_reference": {
+            "low": 730,
+            "point": 1621,
+            "high": 4081
+          },
+          "extraction_input_tokens_reference": {
+            "low": 0,
+            "point": 0,
+            "high": 0
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 4,
+          "reply_input_tokens_reference": {
+            "low": 804,
+            "point": 1805,
+            "high": 4529
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2447
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 5,
+          "reply_input_tokens_reference": {
+            "low": 879,
+            "point": 1992,
+            "high": 4982
+          },
+          "extraction_input_tokens_reference": {
+            "low": 516,
+            "point": 1026,
+            "high": 2452
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 955,
+            "point": 2178,
+            "high": 5435
+          },
+          "extraction_input_tokens_reference": {
+            "low": 516,
+            "point": 1026,
+            "high": 2452
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 957,
+            "point": 2181,
+            "high": 5441
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1023,
+            "high": 2445
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 956,
+            "point": 2180,
+            "high": 5439
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1022,
+            "high": 2444
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 957,
+            "point": 2182,
+            "high": 5442
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2447
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 954,
+            "point": 2177,
+            "high": 5433
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1023,
+            "high": 2445
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 954,
+            "point": 2177,
+            "high": 5433
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2447
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        }
+      ]
+    },
+    {
+      "id": "relationship-events-continuity",
+      "turn_count": 12,
+      "input_tokens_reference": {
+        "low": 14970,
+        "point": 32092,
+        "high": 78841
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 0,
+          "reply_input_tokens_reference": {
+            "low": 310,
+            "point": 470,
+            "high": 939
+          },
+          "extraction_input_tokens_reference": {
+            "low": 518,
+            "point": 1029,
+            "high": 2458
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 1,
+          "reply_input_tokens_reference": {
+            "low": 592,
+            "point": 1269,
+            "high": 3216
+          },
+          "extraction_input_tokens_reference": {
+            "low": 516,
+            "point": 1026,
+            "high": 2452
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0,
+          "available_prior_turn_slots_for_planning": 2,
+          "reply_input_tokens_reference": {
+            "low": 663,
+            "point": 1448,
+            "high": 3654
+          },
+          "extraction_input_tokens_reference": {
+            "low": 0,
+            "point": 0,
+            "high": 0
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 3,
+          "reply_input_tokens_reference": {
+            "low": 736,
+            "point": 1631,
+            "high": 4100
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1023,
+            "high": 2445
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 4,
+          "reply_input_tokens_reference": {
+            "low": 814,
+            "point": 1821,
+            "high": 4560
+          },
+          "extraction_input_tokens_reference": {
+            "low": 518,
+            "point": 1030,
+            "high": 2459
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 5,
+          "reply_input_tokens_reference": {
+            "low": 891,
+            "point": 2008,
+            "high": 5015
+          },
+          "extraction_input_tokens_reference": {
+            "low": 516,
+            "point": 1027,
+            "high": 2454
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 970,
+            "point": 2200,
+            "high": 5479
+          },
+          "extraction_input_tokens_reference": {
+            "low": 519,
+            "point": 1032,
+            "high": 2463
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 967,
+            "point": 2195,
+            "high": 5469
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2448
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 965,
+            "point": 2193,
+            "high": 5464
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2447
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 968,
+            "point": 2198,
+            "high": 5474
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2447
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 972,
+            "point": 2203,
+            "high": 5485
+          },
+          "extraction_input_tokens_reference": {
+            "low": 0,
+            "point": 0,
+            "high": 0
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 967,
+            "point": 2195,
+            "high": 5469
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1022,
+            "high": 2444
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        }
+      ]
+    },
+    {
+      "id": "event-link-after-window",
+      "turn_count": 12,
+      "input_tokens_reference": {
+        "low": 15252,
+        "point": 32769,
+        "high": 80601
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 0,
+          "reply_input_tokens_reference": {
+            "low": 308,
+            "point": 466,
+            "high": 932
+          },
+          "extraction_input_tokens_reference": {
+            "low": 518,
+            "point": 1030,
+            "high": 2459
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 1,
+          "reply_input_tokens_reference": {
+            "low": 588,
+            "point": 1262,
+            "high": 3203
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1023,
+            "high": 2446
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 2,
+          "reply_input_tokens_reference": {
+            "low": 662,
+            "point": 1447,
+            "high": 3653
+          },
+          "extraction_input_tokens_reference": {
+            "low": 515,
+            "point": 1025,
+            "high": 2450
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 3,
+          "reply_input_tokens_reference": {
+            "low": 735,
+            "point": 1629,
+            "high": 4097
+          },
+          "extraction_input_tokens_reference": {
+            "low": 512,
+            "point": 1021,
+            "high": 2442
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 4,
+          "reply_input_tokens_reference": {
+            "low": 809,
+            "point": 1814,
+            "high": 4546
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2448
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 5,
+          "reply_input_tokens_reference": {
+            "low": 880,
+            "point": 1993,
+            "high": 4984
+          },
+          "extraction_input_tokens_reference": {
+            "low": 511,
+            "point": 1019,
+            "high": 2438
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 950,
+            "point": 2170,
+            "high": 5419
+          },
+          "extraction_input_tokens_reference": {
+            "low": 510,
+            "point": 1017,
+            "high": 2434
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 942,
+            "point": 2159,
+            "high": 5396
+          },
+          "extraction_input_tokens_reference": {
+            "low": 510,
+            "point": 1018,
+            "high": 2436
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 938,
+            "point": 2153,
+            "high": 5385
+          },
+          "extraction_input_tokens_reference": {
+            "low": 510,
+            "point": 1018,
+            "high": 2435
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 936,
+            "point": 2149,
+            "high": 5377
+          },
+          "extraction_input_tokens_reference": {
+            "low": 512,
+            "point": 1021,
+            "high": 2441
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 934,
+            "point": 2146,
+            "high": 5371
+          },
+          "extraction_input_tokens_reference": {
+            "low": 510,
+            "point": 1018,
+            "high": 2436
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 934,
+            "point": 2147,
+            "high": 5373
+          },
+          "extraction_input_tokens_reference": {
+            "low": 0,
+            "point": 0,
+            "high": 0
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        }
+      ]
+    },
+    {
+      "id": "opinion-trust-emotion",
+      "turn_count": 12,
+      "input_tokens_reference": {
+        "low": 15342,
+        "point": 32908,
+        "high": 80877
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 0,
+          "reply_input_tokens_reference": {
+            "low": 304,
+            "point": 461,
+            "high": 921
+          },
+          "extraction_input_tokens_reference": {
+            "low": 514,
+            "point": 1024,
+            "high": 2448
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 2,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 1,
+          "reply_input_tokens_reference": {
+            "low": 589,
+            "point": 1265,
+            "high": 3208
+          },
+          "extraction_input_tokens_reference": {
+            "low": 519,
+            "point": 1031,
+            "high": 2462
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 3,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 2,
+          "reply_input_tokens_reference": {
+            "low": 665,
+            "point": 1451,
+            "high": 3661
+          },
+          "extraction_input_tokens_reference": {
+            "low": 516,
+            "point": 1026,
+            "high": 2452
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 4,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 3,
+          "reply_input_tokens_reference": {
+            "low": 736,
+            "point": 1631,
+            "high": 4101
+          },
+          "extraction_input_tokens_reference": {
+            "low": 512,
+            "point": 1020,
+            "high": 2440
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 5,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 4,
+          "reply_input_tokens_reference": {
+            "low": 812,
+            "point": 1818,
+            "high": 4555
+          },
+          "extraction_input_tokens_reference": {
+            "low": 516,
+            "point": 1027,
+            "high": 2453
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 6,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 5,
+          "reply_input_tokens_reference": {
+            "low": 885,
+            "point": 2000,
+            "high": 4999
+          },
+          "extraction_input_tokens_reference": {
+            "low": 512,
+            "point": 1021,
+            "high": 2442
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 7,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 957,
+            "point": 2182,
+            "high": 5442
+          },
+          "extraction_input_tokens_reference": {
+            "low": 512,
+            "point": 1021,
+            "high": 2442
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 8,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 954,
+            "point": 2176,
+            "high": 5431
+          },
+          "extraction_input_tokens_reference": {
+            "low": 511,
+            "point": 1019,
+            "high": 2438
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 9,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 951,
+            "point": 2173,
+            "high": 5424
+          },
+          "extraction_input_tokens_reference": {
+            "low": 516,
+            "point": 1027,
+            "high": 2454
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 10,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 946,
+            "point": 2164,
+            "high": 5407
+          },
+          "extraction_input_tokens_reference": {
+            "low": 510,
+            "point": 1018,
+            "high": 2435
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 11,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 1,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 947,
+            "point": 2167,
+            "high": 5412
+          },
+          "extraction_input_tokens_reference": {
+            "low": 513,
+            "point": 1023,
+            "high": 2445
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        },
+        {
+          "turn": 12,
+          "reply_requests": 1,
+          "eligible_extraction_requests": 0,
+          "available_prior_turn_slots_for_planning": 6,
+          "reply_input_tokens_reference": {
+            "low": 945,
+            "point": 2163,
+            "high": 5405
+          },
+          "extraction_input_tokens_reference": {
+            "low": 0,
+            "point": 0,
+            "high": 0
+          },
+          "actual_model_context": "NOT_PREDICTED",
+          "actual_reply": "NOT_GENERATED_BY_THIS_ANALYSIS"
+        }
+      ]
+    }
+  ],
+  "fees": {
+    "status": "NOT_ESTIMATED_NO_CURRENT_PRICE_QUOTE",
+    "current_pricing_verified": false,
+    "estimated_cost": null,
+    "actual_cost": null,
+    "formula": "(actual uncached input * current uncached rate + actual cached input * current cached rate + actual output * current output rate) / 1000000",
+    "cache_hit_assumption": "NONE_FOR_BILLING"
+  },
+  "real_model_calls_by_this_analysis": 0,
+  "requires_new_model_service": false,
+  "requires_new_hardware": false,
+  "actual_quality": {
+    "facts_and_memory": "NOT_REVIEWED",
+    "persona_continuity": "NOT_REVIEWED",
+    "naturalness": "NOT_REVIEWED",
+    "memory_updates": "NOT_REVIEWED"
+  }
+}
