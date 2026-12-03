@@ -1,0 +1,19 @@
+{
+  "synthetic_only": true,
+  "context_turns": 6,
+  "corpus_sha256": "965ae9f89451f939e8a1290657911763b53138600a8c933bb7db8c6e52ebfb6f",
+  "prompt_variant": "baseline",
+  "execution_kind": "not_run",
+  "real_model_status": "NOT_RUN",
+  "provider_calls": 0,
+  "real_model_calls": 0,
+  "input_gate": "READY_FOR_AUTHORIZATION",
+  "readiness": {
+    "status": "READY",
+    "gaps": []
+  },
+  "fully_real_multiturn": "NOT_TESTED_REQUIRES_DIFFERENT_BUDGET",
+  "facts": "NOT_REVIEWED",
+  "naturalness": "NOT_REVIEWED",
+  "actual_cost": null
+}

@@ -1,0 +1,37 @@
+{
+  "format": "m5-m4-external-evidence-audit/1",
+  "originals_modified": false,
+  "originals_committed": false,
+  "sources": {
+    "report_sha256": "e016a146d7a3887b7cfff343329aa1bf86e5bb6a0de62c530c2e6c7f9624cf77",
+    "csv_sha256": "8ca23ea1c32444e11c9ae0fc85c7dcc0bcc39a74c6fa8ed821727f089cbbc896"
+  },
+  "csv_verified": {
+    "rows": 12,
+    "unique_case_ids": 12,
+    "all_completed": true,
+    "all_failure_empty": true,
+    "raw_final_equal": true,
+    "summed_usage": {
+      "input_other": 5618,
+      "input_cached": 1920,
+      "output": 1742,
+      "provider_calls": 12
+    }
+  },
+  "report_claims_not_independently_regraded": {
+    "facts": "12/12 no substantive errors, with one phrasing presupposition",
+    "prior_diagnostic_calls": 2,
+    "windows_failures": 145,
+    "windows_unknown_subset": 14
+  },
+  "not_supplied": [
+    "full per-case original contexts and revision records",
+    "native-wire-requests.json",
+    "Windows failure-records.json",
+    "failure-classification-final.json",
+    "provider billing records"
+  ],
+  "m5_real_model_calls_this_stage": 0,
+  "independent_human_quality_acceptance": false
+}

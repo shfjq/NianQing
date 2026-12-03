@@ -1,0 +1,522 @@
+{
+  "source": "User-provided DSH report: 真实模型测试报告-12场景.md, section 6",
+  "evidence_level": "USER_REVIEW_PLUS_SOURCE_AND_CONTROLLED_LINUX_EVIDENCE_NOT_REAL_WINDOWS_RETEST",
+  "reported_failed": 132,
+  "reported_errors": 13,
+  "reported_passed_in_selected_files": 589,
+  "reported_classification": {
+    "platform_limitations": 101,
+    "environment": 30,
+    "confirmed_logic_defects": 0,
+    "temporary_compatibility_patch_introduced": 0,
+    "unclassified": 14
+  },
+  "original_records_supplied": false,
+  "reported_families": [
+    "emote/image secure local loading",
+    "history validation clock budget",
+    "review-package platform formatting",
+    "recovery quarantine and history rejection",
+    "voice secure local loading"
+  ],
+  "slots": [
+    {
+      "review_index": 1,
+      "original_nodeid": "tests/test_emote_send.py::test_same_event_concurrency_never_submits_twice",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "96f5b8a76cff02658790596b413f2a720b75cac4d90984f0bc712c5aab5d9092",
+      "error_summary": "四路并发的 returned 计数为0，预期1。",
+      "classification": "CONTROLLED_MEDIA_PLATFORM_GATE_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_linux_capability_removal",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "缺少dir_fd/O_NOFOLLOW的安全门可产生所报断言表象；受控反例不是原Windows状态证明。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.117,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.111,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 2,
+      "original_nodeid": "tests/test_emotes.py::test_authorization_revocation_is_visible_without_restart",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "e53037c8b26ebd195a47c5c318538aeb3c714279f84d8c246bbe09837ed413a3",
+      "error_summary": "命中列表为空：assert []。",
+      "classification": "CONTROLLED_MEDIA_PLATFORM_GATE_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_linux_capability_removal",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "缺少dir_fd/O_NOFOLLOW的安全门可产生所报断言表象；受控反例不是原Windows状态证明。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.003,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.003,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 3,
+      "original_nodeid": "tests/test_history_validation.py::test_dependency_validation_budget_exhaustion_does_not_deliver_partial_history[MAX_SECONDS-0]",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "a3c3ddf7c4dc9d35916732c58ab7db186c4f318bfd1dd4ae746549fb935316fa",
+      "error_summary": "MAX_SECONDS=0 时 validate 仍返回非空64位指纹。",
+      "classification": "CONFIRMED_BUDGET_BOUNDARY_DEFECT_FIXED",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_sqlite_clock_reproduction",
+        "before_after_regression",
+        "actual_windows_tick_not_verified"
+      ],
+      "conclusion": "零预算与恰到上限时的严格>边界缺陷已受控复现并改为>=；未提高预算，不据此归因第13项。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.037,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.042,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": true
+    },
+    {
+      "review_index": 4,
+      "original_nodeid": "tests/test_image_port.py::test_image_budget_and_same_event_concurrency_do_not_bypass_shared_ledger",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "b2f732a32d5d6423edb2b28d77c239610c8bc5769f71003d025c9fdeb52772c9",
+      "error_summary": "图片四路并发成功计数为0，预期1。",
+      "classification": "CONTROLLED_MEDIA_PLATFORM_GATE_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_linux_capability_removal",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "缺少dir_fd/O_NOFOLLOW的安全门可产生所报断言表象；受控反例不是原Windows状态证明。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.152,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.152,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 5,
+      "original_nodeid": "tests/test_m4b4_focused_review.py::test_trial_is_deterministic_and_keeps_answer_intent_out_of_zip",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "925e050ac3403f7173ad35dd5a9796a3f95541b3edf99945f21f3c930fd9e957",
+      "error_summary": "试用包ZIP哈希 ee49a0... 与 dc8b5c... 不同，其他manifest字段相同。",
+      "classification": "CONTROLLED_FORMAT_PLATFORM_DETERMINISM_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_exact_hash_or_byte_match",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "平台构建格式差异可精确匹配所报哈希或字节，旧builder与封存仍未修改，Windows重测待办。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.005,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.003,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 6,
+      "original_nodeid": "tests/test_m4b4_natural_review.py::test_deterministic_rebuild_and_committed_release_current",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "09be39f93d6590e60dc90b6ec920d68238d5245519050f05430f4be2c0f8d973",
+      "error_summary": "自然中文重建index.html哈希：committed左0e553...，generated右182042...。",
+      "classification": "CONTROLLED_FORMAT_PLATFORM_DETERMINISM_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_exact_hash_or_byte_match",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "平台构建格式差异可精确匹配所报哈希或字节，旧builder与封存仍未修改，Windows重测待办。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.013,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.014,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 7,
+      "original_nodeid": "tests/test_m4b4_portable.py::test_portable_synthetic_case[managed_quarantine]",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "334820b51b99dd63beaadb3f5720fe84f8a6dfa5c453eaaf4453463aa7e171c7",
+      "error_summary": "managed_quarantine报RecoveryError，异常链含OSError errno9。",
+      "classification": "RECOVERY_ERRNO9_LOCATION_UNRESOLVED",
+      "evidence_levels": [
+        "reported_excerpt",
+        "linux_pass",
+        "full_windows_stack_missing"
+      ],
+      "conclusion": "errno9发生点缺完整Windows异常栈，不能定位到文件或目录fsync。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.067,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.076,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 8,
+      "original_nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[development]",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "cf424fbb46cbdbc394193eab4df8535a6e5b812322117b8094c818104c192bf3",
+      "error_summary": "development HTML哈希314e4a...与b69815...不同。",
+      "classification": "CONTROLLED_FORMAT_PLATFORM_DETERMINISM_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_exact_hash_or_byte_match",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "平台构建格式差异可精确匹配所报哈希或字节，旧builder与封存仍未修改，Windows重测待办。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.022,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.021,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 9,
+      "original_nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[validation]",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "5ca933794ef392e0564276bd06a4b820a6ff8e6b512f02935395d287b85c8f4e",
+      "error_summary": "validation HTML哈希a16b05...与0b9e53...不同。",
+      "classification": "CONTROLLED_FORMAT_PLATFORM_DETERMINISM_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_exact_hash_or_byte_match",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "平台构建格式差异可精确匹配所报哈希或字节，旧builder与封存仍未修改，Windows重测待办。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.002,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.002,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 10,
+      "original_nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[holdout]",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "60e17e259949a48c4930a045f6a2dc561792228d227382cfde0ea60ea5a42426",
+      "error_summary": "holdout HTML哈希8e21e4...与b923ef...不同。",
+      "classification": "CONTROLLED_FORMAT_PLATFORM_DETERMINISM_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_exact_hash_or_byte_match",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "平台构建格式差异可精确匹配所报哈希或字节，旧builder与封存仍未修改，Windows重测待办。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.002,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.002,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 11,
+      "original_nodeid": "tests/test_m4b4_reviewer_ui.py::test_rebuild_is_reproducible_and_committed_release_current",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "50e87e69e15e52a75b63288307d2021911c91fe1afd5b2f36746de31855357d6",
+      "error_summary": "重建manifest的development/index.html哈希b69815...与314e4a...不同。",
+      "classification": "CONTROLLED_FORMAT_PLATFORM_DETERMINISM_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_exact_hash_or_byte_match",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "平台构建格式差异可精确匹配所报哈希或字节，旧builder与封存仍未修改，Windows重测待办。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.024,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.023,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 12,
+      "original_nodeid": "tests/test_m4b4_scenario_review.py::test_format_blindness_and_reproducibility",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "74ba1f9d49f5f025f52f59dd9d8af377edb9a12a3c2032516cc7a14a4691f485",
+      "error_summary": "ZIP首个差异位于29738，字节0与3不同。",
+      "classification": "CONTROLLED_FORMAT_PLATFORM_DETERMINISM_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_exact_hash_or_byte_match",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "平台构建格式差异可精确匹配所报哈希或字节，旧builder与封存仍未修改，Windows重测待办。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.002,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.002,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 13,
+      "original_nodeid": "tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "413fc3d7d083d3d46330d34829d37e690ed0455893ed0f18841f72e865509d0a",
+      "error_summary": "预期正常回复被记忆权限或内容变化的安全撤回提示替换。",
+      "classification": "CROSS_PLATFORM_INTERMITTENT_REFUSAL_ROOT_CAUSE_OPEN",
+      "evidence_levels": [
+        "reported_excerpt",
+        "same_node_failed_in_first_linux_full",
+        "later_linux_pass",
+        "precise_refusal_branch_unknown"
+      ],
+      "conclusion": "同一nodeid在Linux首次全量也出现相同安全拒绝表象；后续通过不消除首轮事实，不能定为Windows独有或已修。",
+      "linux_results": {
+        "first_full": {
+          "status": "FAIL",
+          "seconds": 0.717,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 4.46,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    },
+    {
+      "review_index": 14,
+      "original_nodeid": "tests/test_voice_port.py::test_final_wav_validation_await_cannot_hide_withdrawn_voice_authorization",
+      "phase": "call",
+      "original_classification_reported": "unknown",
+      "original_error_sha256_reported": "f64b7862a7186b365ed2428a312bc685b1800de7cb09ec16b82d74d730a6ed9f",
+      "error_summary": "布尔断言为False；摘要未给具体状态列表。",
+      "classification": "CONTROLLED_MEDIA_PLATFORM_GATE_COUNTEREXAMPLE",
+      "evidence_levels": [
+        "source_confirmed",
+        "controlled_linux_capability_removal",
+        "actual_windows_not_verified"
+      ],
+      "conclusion": "缺少dir_fd/O_NOFOLLOW的安全门可产生所报断言表象；受控反例不是原Windows状态证明。",
+      "linux_results": {
+        "first_full": {
+          "status": "PASS",
+          "seconds": 0.09,
+          "source_junit": "nianqing-m5-full-20261203.xml",
+          "source_sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98"
+        },
+        "diagnostic_full": {
+          "status": "PASS",
+          "seconds": 0.092,
+          "source_junit": "nianqing-m5-full-diagnostic-20261203.xml",
+          "source_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+        }
+      },
+      "actual_windows_retested": false,
+      "old_builder_modified": false,
+      "complete_windows_trace_available": false,
+      "fixed_in_current_code": false
+    }
+  ],
+  "claims_not_independently_verified": [
+    "15 evalhost failures attributed to missing docs/baselines",
+    "15 child-process WinError 10106",
+    "42 backup_envelope_failed attributed to directory fsync",
+    "0 confirmed code defects in that report is not proof of no code defects"
+  ],
+  "real_windows_execution_this_round": false,
+  "source_review": {
+    "attachment_sha256": "a247a451d065784dccd8bf0c8f946ecbc359bfc94eea55c29aa23ff3166f6f7e",
+    "duplicate_uploads_same_sha256": true,
+    "nodeids_and_reported_error_digests": 14,
+    "scope": "User supplied redacted review excerpt, not the entire 145-record original or full Windows stacks"
+  },
+  "exact_unknown_nodeids_supplied": true,
+  "complete_windows_trace_available": false,
+  "linux_junit_sources": {
+    "first_full": {
+      "name": "nianqing-m5-full-20261203.xml",
+      "sha256": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98",
+      "tests": 2929,
+      "failures": 1
+    },
+    "diagnostic_full": {
+      "name": "nianqing-m5-full-diagnostic-20261203.xml",
+      "sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c",
+      "tests": 2931,
+      "failures": 0
+    }
+  },
+  "reported_14_failures_mapped": 14,
+  "reported_14_failures_verified_fixed_on_windows": 0,
+  "review_excerpt_supplied": true,
+  "complete_145_original_records_supplied": false,
+  "original_records_scope": "Exact 14 nodeids, redacted excerpts and reported error hashes supplied; full 145-record files and complete Windows traces absent."
+}

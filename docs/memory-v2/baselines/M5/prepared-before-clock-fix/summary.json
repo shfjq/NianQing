@@ -1,0 +1,95 @@
+{
+  "synthetic_only": true,
+  "context_turns": 6,
+  "corpus_sha256": "d99cabbb13d8ff452ad88241b00d38d204c8dfc2d3bf118e5df68a0aad2c2a8b",
+  "prompt_variant": "baseline",
+  "execution_kind": "not_run",
+  "real_model_status": "NOT_RUN",
+  "provider_calls": 0,
+  "real_model_calls": 0,
+  "input_gate": "READY_FOR_AUTHORIZATION",
+  "readiness": {
+    "status": "READY",
+    "gaps": []
+  },
+  "fully_real_multiturn": "NOT_TESTED_REQUIRES_DIFFERENT_BUDGET",
+  "facts": "NOT_REVIEWED",
+  "naturalness": "NOT_REVIEWED",
+  "actual_cost": null,
+  "case_statuses": [
+    {
+      "id": "preference-both-versions",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    },
+    {
+      "id": "explicit-preference-correction",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    },
+    {
+      "id": "closeness-to-distance",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    },
+    {
+      "id": "repair-without-full-trust",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    },
+    {
+      "id": "two-similar-exams",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    },
+    {
+      "id": "explicit-event-connection",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    },
+    {
+      "id": "explicit-emotional-cue",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    },
+    {
+      "id": "insufficient-social-evidence",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "failure": null,
+      "readiness": {
+        "status": "READY",
+        "gaps": []
+      }
+    }
+  ],
+  "wire_request_attempts": 0,
+  "responses_received": 0
+}

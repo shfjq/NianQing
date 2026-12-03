@@ -1,5 +1,23 @@
 # 念晴开发进度
 
+## 2026-12-03 · M5 真实多轮输入与表达验收准备
+
+基线与远端核验 `446bdc54`，业务仍 **v0.6.0a41 / Schema9 / AstrBot4.29.4**。用户新增的 M4 报告与12行CSV逐条阅读，COMPLETED/可见正文/usage汇总一致；原文件未修改、未提交Git，不把外部结论当独立人评或完整wire审计。本轮M5真实请求 **0**。
+
+新增独立 `experiments.memory_m5`：8场景、原ChatService/MemoryStore/社会账本/受信事件及D2读取，context_turns固定6，逐轮保存实际参数、精确版本、来源、上游回执与辅助提示。八案离线均READY、未提交；实际安全历史为4/6/6/6/6/6/6/6，首案准确旧/新版均入模。当前问题和候选后缀不能伪充历史证据。前置是具名fixture，8次仅预留每案1次真实末轮，不宣称完整真实连续对话或图自动召回已验收。
+
+baseline/candidate只在隔离环境比较；后缀不含答案，不改生产人格。可逆codec对照完整保存上下文与凭证，但不发送编码包、不声称模型压缩理解通过。真实入口锁定nianqing-deepseek-flash/deepseek-flash，最多8请求×400输出，默认禁调用、无额外probe/自动重试，pro禁用。两臂完整真实AB需16，不在当前预算内。
+
+baseline输入粗估7152（4652–14300，未验证启发式，非DeepSeek tokenizer），输出上限3200；沿用用户报告中未核验单价的条件估价约USD0.00299（约0.00262–0.00407），非账单或费用硬界。candidate另有独立指纹与估算。授权指纹及完整限制见[M5方案](docs/memory-v2/M5-preparation.md)、[DSH清单](docs/memory-v2/M5-DSH-handoff.md)、[自然度标准](docs/memory-v2/M5-naturalness.md)。当前不发真实请求，等待选择变体与明确预算授权。
+
+M5-D仅修恢复目录持久化预检及固定诊断：Linux文件/目录fsync不降级；Windows缺已验证原语时在SQL/journal/文件副作用前明确拒绝，**未交付Windows成功备份/恢复**。不改privacy_journal、portable探针或Schema。11份已知夹具原本完整，增加固定清单诊断与完整源码分发要求，未造旧报告；[Windows审计](docs/memory-v2/M5-Windows-audit.md)保留145聚合失败/14未定的外部报告边界。随后收到两份相同的14条复核摘录，nodeid/摘要现已齐全：7格式反例、4媒体能力门反例、1截止边界缺陷、1errno9未定、1跨平台偶发拒绝未定；完整Windows栈/状态仍缺，未宣称原14实机已修。
+
+代码检查点 `7845cf6`、`d7b577a` 已保留。新入口早期19项与原Provider91项联合110通过；最终入口23项、时钟6项、请求内缓存10项联合39通过。M5 harness13、表达17、分析25、夹具17、恢复相关112通过（含17新项），各专项重叠不累加。首次完整2928过/1失败：M4-B6恢复测试在第7轮合成seed被原安全门拒绝，尚未调用恢复API；369ms整轮耗时不足以确定250ms验证门根因。单例诊断与中间2931项全量通过都不抹去该记录，根因仍未定。附件第3条另确证同tick零预算/恰截止放行，修复仅把>收紧为>=，250ms及节点限额不变；修前2失败/4通过，修后新旧历史联合72通过，不能据此解释第13条。
+
+**截止边界修复后最终完整回归2939 passed、0 failed、0 skipped（621.73秒）**，其中352项在真实AstrBot框架集成目录，其余2587项含M5框架替身检查；新增118项已包含。仅原audioop弃用警告。291份Python源码与1249份原受保护文件逐字节核验一致，Ruff/格式通过。完整原始JUnit、首次失败、两次全量对照与只读拒绝诊断均保存在[机器记录](docs/memory-v2/baselines/M5/verification.json)。最新准备包8案均READY，模型请求0。原CI#66确为失败，只有退出码、未取得完整日志；本轮提交推送后另核验新Actions，不把本地通过等同CI通过。
+
+生产fusion/rank/compact/正式恢复继续关闭，M4-C生产资格不因准备获得通过。原M4语料/封存/历史答案、记忆与人物身份保留；真实模型自然度、完整连续真实多轮、Windows原生持久化和原14的Windows实机复核仍未完成；逐项Linux对应及受控反例已建立。交付后停止，M3/M4后续、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint与Portable计划保留。
+
 ## 2026-12-02 · DeepSeek首选Provider接入与真实模型验收准备
 
 业务保持 **v0.6.0a41 / Schema9**，基线`9aa0384`。首选DeepSeek `deepseek-flash`，`deepseek-v4-pro`仅为另行授权的对照目标；官方资料站在本环境CONNECT 403，模型账户可用性仍待DSH核验，不擅自替换别名。新增独立工具`experiments.daily_provider_eval`：无参数只报未运行；prepare复用真实插件与MemoryStore准备12类独立合成场景；check只读指定AstrBot配置；startup-check实例化原生Provider但零请求；probe与run分别绑定不同用途、语料指纹和预算。DeepSeek、OpenAI兼容及本地兼容服务复用固定AstrBot4.29.4原生Provider，不让模型配置进入核心记忆。

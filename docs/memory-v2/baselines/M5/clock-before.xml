@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="6" time="1.066" timestamp="2026-12-03T06:57:37.050043+00:00" hostname="7d4573ea2da1"><testcase classname="tests.test_m5_history_clock" name="test_same_tick_zero_time_budget_rejects_a_real_recorded_dependency" time="0.775"><failure message="AssertionError: assert '61a8eb14af89ffc7b8f6f17a6355694a4f0e5c322470fbe87c090b0d1db8f302' is None&#10; +  where '61a8eb14af89ffc7b8f6f17a6355694a4f0e5c322470fbe87c090b0d1db8f302' = validate(&lt;test_memory_versions.Repository object at 0x7fd2374bddc0&gt;, 'reply-b')">repository = &lt;test_memory_versions.Repository object at 0x7fd2374bddc0&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fd2374bdd00&gt;
+
+    async def test_same_tick_zero_time_budget_rejects_a_real_recorded_dependency(
+        repository, monkeypatch
+    ):
+        await quoted(repository)
+        before = repository.rows("dialogue"), repository.rows("dialogue_read_receipts")
+        monkeypatch.setattr(history_validation, "monotonic", lambda: 100.0)
+        monkeypatch.setattr(history_validation, "MAX_SECONDS", 0)
+    
+&gt;       assert validate(repository, "reply-b") is None
+E       AssertionError: assert '61a8eb14af89ffc7b8f6f17a6355694a4f0e5c322470fbe87c090b0d1db8f302' is None
+E        +  where '61a8eb14af89ffc7b8f6f17a6355694a4f0e5c322470fbe87c090b0d1db8f302' = validate(&lt;test_memory_versions.Repository object at 0x7fd2374bddc0&gt;, 'reply-b')
+
+tests/test_m5_history_clock.py:25: AssertionError</failure></testcase><testcase classname="tests.test_m5_history_clock" name="test_deadline_boundary_is_closed_without_increasing_the_time_limit[0.0-False]" time="0.000" /><testcase classname="tests.test_m5_history_clock" name="test_deadline_boundary_is_closed_without_increasing_the_time_limit[0.249-False]" time="0.000" /><testcase classname="tests.test_m5_history_clock" name="test_deadline_boundary_is_closed_without_increasing_the_time_limit[0.25-True]" time="0.000"><failure message="Failed: DID NOT RAISE RejectedHistory">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fd2374e4e00&gt;
+elapsed = 0.25, rejected = True
+
+    @pytest.mark.parametrize(
+        ("elapsed", "rejected"),
+        [(0.0, False), (0.249, False), (0.25, True), (0.251, True)],
+    )
+    def test_deadline_boundary_is_closed_without_increasing_the_time_limit(
+        monkeypatch, elapsed, rejected
+    ):
+        clock = [100.0]
+        monkeypatch.setattr(history_validation, "monotonic", lambda: clock[0])
+        reader = history_validation.HistoryValidator(
+            SimpleNamespace(conn=None, owner="synthetic", scope="synthetic")
+        )
+        clock[0] += elapsed
+        if rejected:
+&gt;           with pytest.raises(history_validation.RejectedHistory):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE RejectedHistory
+
+tests/test_m5_history_clock.py:45: Failed</failure></testcase><testcase classname="tests.test_m5_history_clock" name="test_deadline_boundary_is_closed_without_increasing_the_time_limit[0.251-True]" time="0.000" /><testcase classname="tests.test_m5_history_clock" name="test_valid_history_inside_positive_budget_remains_usable" time="0.040" /></testsuite></testsuites>

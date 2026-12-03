@@ -1,5 +1,13 @@
 # 需求追踪与阶段路线图
 
+## 2026-12-03 · M5：先准备，等待真实调用授权
+
+[8场景与证据方案](memory-v2/M5-preparation.md)、[DSH交接](memory-v2/M5-DSH-handoff.md)、[独立自然度准则](memory-v2/M5-naturalness.md)与[Windows/夹具审计](memory-v2/M5-Windows-audit.md)交付独立准备工具。context_turns=6，记录每轮实际输入、准确版本与上游来源；8次预算仅覆盖8个合成历史的末轮真实请求，前置fixture不冒充真实模型。baseline/candidate授权指纹分开，默认禁调用，400输出×8、无probe/自动重试/pro。
+
+当前M5真实调用0；用户M4报告与CSV核对不等于独立人评或全部wire验证。Linux恢复安全拒绝改进不等于Windows原生持久化已支持，新提供的14条摘录已逐项关联Linux结果与受控反例，其中截止边界缺陷已最小修复；完整Windows栈/状态和原平台复核仍缺。当前仓库11份已知夹具完整，不生成新答案覆盖旧文件。完整业务回归以[进度](../PROGRESS.md)和原始机器证据为准。
+
+下一步仅由用户选择一个变体、核对输入估算/现价并明确授权8次以内请求与Token预算；不自动执行。若要完整真实连续多轮或成对16次对照，另行调整预算与测试定义。M4-C、M3质量门、Windows/SSD、全writer治理、QQ可替换架构、Trusted Checkpoint及其它既定计划继续保留，四个生产开关不变。下列为各历史阶段记录。
+
 ## 2026-12-02 · DeepSeek首选Provider接入准备
 
 已交付[独立Provider方案及入口](memory-v2/Daily-provider-entry.md)和[DSH交接清单](memory-v2/DeepSeek-DSH-handoff.md)，业务仍v0.6.0a41/Schema9。首选deepseek-flash、对照deepseek-v4-pro按用户决定记录，官方账户可用性待核验。plan/prepare零调用，check只读配置，startup-check零请求核对原生绑定，probe/run分别绑定用途、模型、目的地、语料和预算。真实模型未测试，不以SDK/框架替身冒充结果，不自动授权13次或对照模型。

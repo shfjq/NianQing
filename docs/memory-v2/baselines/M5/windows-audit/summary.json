@@ -1,0 +1,721 @@
+{
+  "base_commit": "446bdc54f14e947c5a5d480009072e516bb38f71",
+  "code_copy": "Clean git archive; no untracked files or current production edits included",
+  "known_immutable_fixture_files": 11,
+  "all_files_match_in_current_tree": true,
+  "all_files_match_in_clean_archive": true,
+  "groups": [
+    {
+      "junit": "fixture-audit-tests.xml",
+      "tests": 17,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.11,
+      "test_cases": [
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_existing_inputs_match_the_old_sealed_snapshot_without_relabelling"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_complete_offline_copy_needs_no_git_repository_and_is_read_only"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_missing_historical_baseline_is_reported_not_synthesized[docs/memory-v2/baselines/M4-B2-quality.json]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_missing_historical_baseline_is_reported_not_synthesized[docs/memory-v2/baselines/M4-B3-m3-quality.json]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_changed_gold_or_migration_fixture_cannot_satisfy_inventory[tests/fixtures/memory_candidates_gold.json]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_changed_gold_or_migration_fixture_cannot_satisfy_inventory[tests/fixtures/memory_ranking_gold.json]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_changed_gold_or_migration_fixture_cannot_satisfy_inventory[tests/fixtures/memory_context_gold.json]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_changed_gold_or_migration_fixture_cannot_satisfy_inventory[tests/fixtures/storage_schema6.py]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_directory_in_place_of_file_is_not_accepted"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_link_is_rejected_without_needing_windows_symlink_privileges"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_inventory_never_selects_unrelated_files[../secret]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_inventory_never_selects_unrelated_files[/etc/passwd]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_inventory_never_selects_unrelated_files[C:/secret]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_inventory_never_selects_unrelated_files[tests\\\\secret]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_inventory_never_selects_unrelated_files[x/../y]"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_windows_case_collision_does_not_count_as_two_different_inputs"
+        },
+        {
+          "classname": "tests.test_m5_fixture_audit",
+          "name": "test_cli_has_nonzero_exit_for_incomplete_copy_and_no_false_windows_claim"
+        }
+      ]
+    },
+    {
+      "junit": "linux-fixture-controls.xml",
+      "tests": 81,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 5.008,
+      "test_cases": [
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_committed_package_and_original_gold_reports_remain_frozen"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_deterministic_package_and_split_domains"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_reviewer_archives_are_independent_and_have_no_key_or_filled_answers"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_tamper_added_file_and_wrong_pinned_seal_refused"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_split_and_evidence_integrity_reject_leakage[entity]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_split_and_evidence_integrity_reject_leakage[source_text]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_split_and_evidence_integrity_reject_leakage[citation]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_split_and_evidence_integrity_reject_leakage[span]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_split_and_evidence_integrity_reject_leakage[source_hash]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_permission_and_zero_denominators_are_separate"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_blank_reviews_rejected_and_test_identity_cannot_count_as_human"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_agent_identity_unsigned_content_and_spoofed_names_rejected"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_score_rejects_incomplete_denominators_or_untraceable_reviews[missing_counts]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_score_rejects_incomplete_denominators_or_untraceable_reviews[unknown_evidence]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_score_rejects_incomplete_denominators_or_untraceable_reviews[missing_grade]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_score_rejects_incomplete_denominators_or_untraceable_reviews[split]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_score_rejects_incomplete_denominators_or_untraceable_reviews[partial]"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_human_scorer_does_not_read_fixture_answers"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_iaa_requires_independent_people_and_reports_degenerate_kappa"
+        },
+        {
+          "classname": "tests.test_m4b4_quality",
+          "name": "test_real_old_api_synthetic_only_trace_permissions_and_read_only"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[negation]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[uncertainty]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[change]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[identity]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[time]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[cause]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[conflict]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[source]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[outcome]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[privacy]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[promise]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_three_arms_freeze_facts_sources_versions_time_and_scope[duplicate]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_source_or_gold_mutations_cannot_be_exported"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_default_disabled_and_test_double_never_counts_as_understanding_or_real_tokens"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_failure_is_explicit_unmeasured_and_never_exports_raw_error[exception]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_failure_is_explicit_unmeasured_and_never_exports_raw_error[self_score]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override0]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override1]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override2]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override3]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override4]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override5]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override6]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override7]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_provider_authorization_binds_corpus_identity_destination_and_budget[override8]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_external_provider_is_outside_local_interface"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[```json\\n{\"status\":\"unknown\",\"claims\":[]}\\n```]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[{\"status\":\"unknown\",\"status\":\"supported\",\"claims\":[]}]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[{\"status\":[],\"claims\":[]}]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[{\"status\":\"unknown\",\"claims\":[],\"score\":1}]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[{\"status\":\"unknown\",\"claims\":[{\"value\":\"x\",\"sources\":[],\"self_score\":1}]}]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[{\"status\":\"supported\",\"claims\":[{\"value\":\"x\",\"sources\":[]}]}]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[{\"status\":\"unknown\",\"claims\":[{\"value\":NaN,\"sources\":[]}]}]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_native_json_is_strict_and_never_accepts_model_self_grading[{\"status\":\"unknown\",\"claims\":[]} trailing]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_wrong_source_revision_and_valid_but_wrong_person_citation_are_not_success"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_token_measurements_require_provider_usage_or_matching_actual_tokenizer"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_budget_requires_user_supplied_quote_and_remains_an_estimate"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_real_m3c_receipt_uses_evidence_closure_not_only_selected_fact"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_legal_history_binds_old_version_and_current_head_without_upgrading_the_old_value"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_real_m3c_rechecks_revoke_change_and_exact_manifest_before_binding[permission]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_real_m3c_rechecks_revoke_change_and_exact_manifest_before_binding[revision]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_real_m3c_rechecks_revoke_change_and_exact_manifest_before_binding[source]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_real_m3c_rechecks_revoke_change_and_exact_manifest_before_binding[manifest]"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_scope_and_actor_boundaries_then_privacy_delete_remove_reply_and_receipts"
+        },
+        {
+          "classname": "tests.test_m4b4_model_eval",
+          "name": "test_offline_result_keeps_legacy_roundtrip_and_real_model_unaccepted"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[directory_fsync]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[sqlite_platform_basics]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[unicode_schema9]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[concurrent_schema9]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[delete_lock]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[wal_lock]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[uncommitted_process_exit]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[committed_process_exit]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[wal_backup]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[managed_quarantine]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[readonly_uri]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[corrupt_copy]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[sqlite_full]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_portable_synthetic_case[journal_enospc]"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_unknown_physical_platform_and_device_evidence_is_never_success"
+        },
+        {
+          "classname": "tests.test_m4b4_portable",
+          "name": "test_probe_failure_is_recorded_without_exception_payload_or_path"
+        }
+      ]
+    },
+    {
+      "junit": "linux-representative-controls.xml",
+      "tests": 64,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 21.766,
+      "test_cases": [
+        {
+          "classname": "tests.test_activity",
+          "name": "test_timer_without_chat_performs_real_internal_review"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_real_interest_autonomously_forms_four_level_goals_and_survives_restart"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_model_planner_receives_actual_persona_memory_emotion_relationship_history_and_time"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_reobserving_one_real_chat_does_not_duplicate_interest_or_social_effects"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_chosen_rest_has_an_audit_record_without_claiming_an_experience"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_model_cannot_execute_unknown_or_unavailable_tools_and_denial_is_audited[web_search]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_model_cannot_execute_unknown_or_unavailable_tools_and_denial_is_audited[send_message]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_model_cannot_execute_unknown_or_unavailable_tools_and_denial_is_audited[delete_friend]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_planner_errors_consume_persisted_budget_and_preserve_existing_data"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_planner_timeout_is_bounded_and_does_not_damage_sources"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_frequency_and_daily_action_limits_apply_before_new_model_calls"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_repeated_distinct_real_experiences_can_slowly_form_a_stable_interest"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_verified_goal_completion_affects_emotion_once_without_inventing_contact_affection"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_enqueued_future_activity_is_deduplicated_then_runs_only_when_due"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_days_offline_preserve_goals_and_expire_old_tasks_without_catchup"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_cancel_and_emergency_stop_prevent_future_execution_and_halt_survives_restart"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_halt_during_planning_blocks_proposal_before_any_activity_is_committed"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_idle_days_do_not_recursively_summarize_activity_receipts_as_new_learning"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_planner_context_bounds_social_history_without_truncating_authoritative_ledger"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_closing_during_planning_does_not_commit_late_activity"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_cancel_running_review_does_not_create_false_completed_experience"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_stop_during_interest_execution_cannot_commit_late_persona_or_goals[cancel]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_stop_during_interest_execution_cannot_commit_late_persona_or_goals[halt]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_stop_during_interest_execution_cannot_commit_late_persona_or_goals[close]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_deleting_real_source_removes_goals_activity_summaries_and_decision_shadows"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_deletion_while_planner_waits_cannot_recreate_source_or_decision_shadow"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_planner_omitting_citations_cannot_leave_derived_activity_after_forgetting[completed]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_planner_omitting_citations_cannot_leave_derived_activity_after_forgetting[planning]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_explicit_shared_source_can_drive_group_goal_and_revocation_removes_it"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_private_state_cannot_enter_another_person_or_group_activity_context"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_serious_relationship_experience_changes_autonomous_activity_selection"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_overdue_goal_can_be_explicitly_replanned_after_restart_without_faking_progress"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_model_cannot_turn_unrelated_evidence_into_an_invented_interest"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_goal_prompt_reaches_actual_chat_generation_with_existing_p2_p3_context"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_model_cannot_choose_a_goal_from_another_contact_or_scope"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_no_message_loop_eventually_rests_instead_of_repeating_meaningless_work"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_chosen_rest_consumes_only_selected_trigger_so_other_contact_is_not_starved"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_paused_goal_does_not_starve_another_contacts_active_goal"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_fiction_quotation_and_questions_do_not_become_autonomous_interest_evidence[\\u5047\\u8bbe\\u6211\\u5bf9\\u5929\\u6587\\u5b66\\u611f\\u5174\\u8da3]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_fiction_quotation_and_questions_do_not_become_autonomous_interest_evidence[\\u4ed6\\u8bf4\\u6211\\u5bf9\\u5929\\u6587\\u5b66\\u611f\\u5174\\u8da3]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_fiction_quotation_and_questions_do_not_become_autonomous_interest_evidence[\\u6211\\u5bf9\\u5929\\u6587\\u5b66\\u611f\\u5174\\u8da3\\uff1f]"
+        },
+        {
+          "classname": "tests.test_activity",
+          "name": "test_sqlite_enqueue_failure_preserves_prior_memory_persona_and_social_data"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_uses_clean_bytes_and_records_submission_not_verified_delivery"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[vision]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[send]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[tools]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[effects]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[qq]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[private]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[scope]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[dnd]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_emote_send_requires_all_independent_permissions[halt]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_same_event_concurrency_never_submits_twice"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_resource_withdrawal_or_damage_blocks_dispatch[withdraw]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_resource_withdrawal_or_damage_blocks_dispatch[corrupt]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_resource_withdrawal_or_damage_blocks_dispatch[missing]"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_sender_failure_is_unknown_and_never_retried"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_new_events_still_obey_persistent_send_interval"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_automatic_choice_reads_actual_personality_and_mood"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_core_preference_can_choose_not_to_send"
+        },
+        {
+          "classname": "tests.test_emote_send",
+          "name": "test_permission_revoked_during_final_resource_read_prevents_send"
+        },
+        {
+          "classname": "tests.test_m4b6_recovery",
+          "name": "test_private_replay_cleans_consent_and_origins_in_old_isolated_backup"
+        },
+        {
+          "classname": "tests.test_m4b6_recovery",
+          "name": "test_normal_backup_preserves_proofs_but_never_grants_restore_activation"
+        },
+        {
+          "classname": "tests.test_m4b6_recovery",
+          "name": "test_failed_accepted_effect_is_erased_from_old_quarantined_backup"
+        }
+      ]
+    }
+  ],
+  "reported_14_failures_mapped": 14,
+  "reported_14_failures_fixed": 0,
+  "real_windows_verified": false,
+  "real_model_calls": 0,
+  "production_data_touched": false,
+  "schema_changed": false,
+  "reported_14_failures_verified_fixed_on_windows": 0,
+  "clarification": "One definite budget-boundary code defect fixed; this is not 14 Windows passes or complete attribution of every original failure.",
+  "exact_linux_mapping": {
+    "first_full": {
+      "passed": 13,
+      "failed": 1,
+      "skipped": 0
+    },
+    "diagnostic_full": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0
+    },
+    "item13_failure_preserved": true,
+    "source_sha256": {
+      "first_full": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98",
+      "diagnostic_full": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+    }
+  },
+  "evidence_categories": {
+    "controlled_media_platform_gate": 4,
+    "controlled_format_platform_difference": 7,
+    "confirmed_budget_boundary_fixed": 1,
+    "recovery_errno9_unresolved": 1,
+    "cross_platform_intermittent_refusal_unresolved": 1
+  },
+  "source_review_attachment_sha256": "a247a451d065784dccd8bf0c8f946ecbc359bfc94eea55c29aa23ff3166f6f7e",
+  "confirmed_related_code_defects_fixed": 1
+}

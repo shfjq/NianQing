@@ -1,0 +1,78 @@
+{
+  "format": 1,
+  "inventory_source_commit": "446bdc54f14e947c5a5d480009072e516bb38f71",
+  "status": "COMPLETE",
+  "files_checked": 11,
+  "files": [
+    {
+      "path": "docs/memory-v2/baselines/M4-B2-quality.json",
+      "expected_sha256": "43a5a249cb37248958b73b6b1e9f219e9e4d10362898d4a34be4e1f6f17c9ea5",
+      "observed_sha256": "43a5a249cb37248958b73b6b1e9f219e9e4d10362898d4a34be4e1f6f17c9ea5",
+      "status": "MATCH"
+    },
+    {
+      "path": "docs/memory-v2/baselines/M4-B3-m3-quality.json",
+      "expected_sha256": "845b87dde7471fa410810fc0955044dd5d5b50b2be6f1cee0ee82bdec0b1bc2e",
+      "observed_sha256": "845b87dde7471fa410810fc0955044dd5d5b50b2be6f1cee0ee82bdec0b1bc2e",
+      "status": "MATCH"
+    },
+    {
+      "path": "experiments/memory_m4b2/quality_gold.json",
+      "expected_sha256": "0038c5196fa1f9b18716e45a78b066091b80fa04fab3402d0f6c6ce86dd5eaaa",
+      "observed_sha256": "0038c5196fa1f9b18716e45a78b066091b80fa04fab3402d0f6c6ce86dd5eaaa",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/memory_candidates_gold.json",
+      "expected_sha256": "ece49f01c71e308536832e12912fd6a68797aa91338e6603b148243446959aff",
+      "observed_sha256": "ece49f01c71e308536832e12912fd6a68797aa91338e6603b148243446959aff",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/memory_context_gold.json",
+      "expected_sha256": "929d7784c7f5cd3de08dcb6b823ad120b823627f5b18361ad8cfec6c0bb63974",
+      "observed_sha256": "929d7784c7f5cd3de08dcb6b823ad120b823627f5b18361ad8cfec6c0bb63974",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/memory_context_spec.json",
+      "expected_sha256": "d3efc4575cbf03ca76ecb2ef942ce861f55b95f9093af20bf7593938267fe891",
+      "observed_sha256": "d3efc4575cbf03ca76ecb2ef942ce861f55b95f9093af20bf7593938267fe891",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/memory_fusion_gold.json",
+      "expected_sha256": "be02ae9eb306cd286c025069b334f2801b3c052c31a9e44595a2fb305119d3c4",
+      "observed_sha256": "be02ae9eb306cd286c025069b334f2801b3c052c31a9e44595a2fb305119d3c4",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/memory_fusion_observation.json",
+      "expected_sha256": "56b5492ac05ca4d68a8fe65208db642c55d6a4dd1af6a5720a1424309f28b1e0",
+      "observed_sha256": "56b5492ac05ca4d68a8fe65208db642c55d6a4dd1af6a5720a1424309f28b1e0",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/memory_ranking_gold.json",
+      "expected_sha256": "04bebf1c38ac391153331a7202b4dbfc0ebf6ad879c139d5dddbe962cad24daf",
+      "observed_sha256": "04bebf1c38ac391153331a7202b4dbfc0ebf6ad879c139d5dddbe962cad24daf",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/storage_schema6.py",
+      "expected_sha256": "32d08d20c041b3541d02b751fb18c0b9d9e7029409bc3c29f282ed4bfd82e2a5",
+      "observed_sha256": "32d08d20c041b3541d02b751fb18c0b9d9e7029409bc3c29f282ed4bfd82e2a5",
+      "status": "MATCH"
+    },
+    {
+      "path": "tests/fixtures/writers_before_m4b5.py",
+      "expected_sha256": "54f5599d309c50cdc0f70345a45087e932769a6d5148b603686515e868541fc5",
+      "observed_sha256": "54f5599d309c50cdc0f70345a45087e932769a6d5148b603686515e868541fc5",
+      "status": "MATCH"
+    }
+  ],
+  "scope": "Only these known immutable test inputs; not every dynamic test dependency",
+  "production_qualification": false,
+  "real_windows_verified": false,
+  "repairs_performed": 0
+}

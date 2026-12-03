@@ -1,0 +1,69 @@
+{
+  "scope": "CONTROLLED_LINUX_CAPABILITY_REMOVAL_NOT_REAL_WINDOWS",
+  "production_changes": false,
+  "security_relaxed": false,
+  "real_external_calls": 0,
+  "injection": "os.supports_dir_fd=set() only inside contexts after valid setup",
+  "direct_failure_code": "local_image_platform_unsupported",
+  "item_1": {
+    "statuses": [
+      "denied",
+      "denied",
+      "denied",
+      "denied"
+    ],
+    "reasons": [
+      "duplicate_no_replay",
+      "no_authorized_match",
+      "duplicate_no_replay",
+      "duplicate_no_replay"
+    ],
+    "returned": 0,
+    "capture_calls": 0,
+    "capture_entered": null,
+    "ledger_rows": 0
+  },
+  "item_2": {
+    "baseline_hits": 1,
+    "unsupported_hits": 0
+  },
+  "item_4": {
+    "statuses": [
+      "denied",
+      "denied",
+      "denied",
+      "denied"
+    ],
+    "reasons": [
+      "no_authorized_match",
+      "duplicate_no_replay",
+      "duplicate_no_replay",
+      "duplicate_no_replay"
+    ],
+    "returned": 0,
+    "capture_calls": 0,
+    "capture_entered": 0,
+    "ledger_rows": 0
+  },
+  "item_14": {
+    "status": "denied",
+    "reason": "voice_withdrawn_before_dispatch",
+    "withdrawn": false,
+    "port_entered": 0,
+    "capture_calls": 0,
+    "files_cleaned": true,
+    "ledger_statuses": [
+      "cancelled"
+    ]
+  },
+  "exploratory_first_attempt": {
+    "status": "ASSERTION_FAILED_IN_EXPERIMENT_SCRIPT",
+    "incorrect_assumption": "voice driver would be entered once before the secure read failed",
+    "actual_source_control_flow": "VoiceSendService invokes before_dispatch before entering driver; observed port_entered is 0",
+    "formal_test_expectations_changed": false,
+    "production_code_changed": false,
+    "recorded_again_with_actual_state": true,
+    "original_probe_log_sha256": "fad09fe48a8ed700f67236488b4526f1f0bcb121cd8bfa182cd57a766e6b083c",
+    "assertion_excerpt": "assert not report['item_14']['withdrawn'] and report['item_14']['port_entered']==1 -> AssertionError"
+  }
+}

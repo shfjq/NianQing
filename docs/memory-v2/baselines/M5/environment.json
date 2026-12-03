@@ -1,0 +1,18 @@
+{
+  "platform": "Linux",
+  "python": "3.12.16",
+  "sqlite": "3.46.1",
+  "packages": {
+    "astrbot": "4.29.4",
+    "openai": "3.45.0",
+    "pydantic": "2.14.2",
+    "pytest": "9.2.0",
+    "ruff": "0.15.22"
+  },
+  "real_qq_tests": false,
+  "real_m5_model_calls": 0,
+  "full_command": "pytest -q -p tests.m5_runtime_diagnostics --m5-runtime-diagnostics=/tmp/nianqing-m5-final-runtime-diagnostics.json --junitxml=/tmp/nianqing-m5-full-final-20261203.xml",
+  "observer_default_enabled": false,
+  "business_version": "v0.6.0a41",
+  "schema": 9
+}

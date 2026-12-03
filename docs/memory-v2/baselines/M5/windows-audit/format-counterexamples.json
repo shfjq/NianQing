@@ -1,0 +1,1423 @@
+{
+  "format": "m5-format-counterexamples/1",
+  "synthetic_controlled_experiment_only": true,
+  "real_windows_run": false,
+  "models_called": 0,
+  "python": "3.12.16",
+  "original_files_unchanged_count": 86,
+  "original_builders_modified": false,
+  "scenarios_modified": false,
+  "records": {
+    "focused": {
+      "baseline_manifest_matches_committed": true,
+      "variants": {
+        "zip_system_0": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "念晴评审可用性试用-v3.zip",
+              "simulated_sha256": "ee49a0aa07a7e5081ae681515211c0f73b025166011b9feb423d7846fec79a02",
+              "linux_sha256": "dc8b5c325b48a032474912bde2f3eeb0d2263ad5423b4912be35ed2195ca3048",
+              "first_difference": {
+                "offset": 10713,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        },
+        "crlf_text_writes": {
+          "manifest_equal": true,
+          "changes": []
+        },
+        "combined": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "念晴评审可用性试用-v3.zip",
+              "simulated_sha256": "ee49a0aa07a7e5081ae681515211c0f73b025166011b9feb423d7846fec79a02",
+              "linux_sha256": "dc8b5c325b48a032474912bde2f3eeb0d2263ad5423b4912be35ed2195ca3048",
+              "first_difference": {
+                "offset": 10713,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "scenario": {
+      "baseline_manifest_matches_committed": true,
+      "variants": {
+        "zip_system_0": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "念晴情境评审-开发组-v2.zip",
+              "simulated_sha256": "d74bce0f7817378e0d7ac8846390cfdd2743b040b1b3e9d96e794bd6fe0f27f5",
+              "linux_sha256": "ecde52a536a1bd178abf23bc2037c3294c3259fb13b011ba116d90436a0c3df9",
+              "first_difference": {
+                "offset": 29738,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "试用反馈表.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        },
+        "crlf_text_writes": {
+          "manifest_equal": true,
+          "changes": []
+        },
+        "combined": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "念晴情境评审-开发组-v2.zip",
+              "simulated_sha256": "d74bce0f7817378e0d7ac8846390cfdd2743b040b1b3e9d96e794bd6fe0f27f5",
+              "linux_sha256": "ecde52a536a1bd178abf23bc2037c3294c3259fb13b011ba116d90436a0c3df9",
+              "first_difference": {
+                "offset": 29738,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "试用反馈表.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "reviewer": {
+      "baseline_manifest_matches_committed": true,
+      "variants": {
+        "zip_system_0": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "中文评审-development.zip",
+              "simulated_sha256": "3e7f64a115634d7e71bffd09d9b57e145cd375b7f79531b0b924881bb995443f",
+              "linux_sha256": "b774641007b40001adbc05931b7ce3346749cef24ebdb49245d94c72e1765dd5",
+              "first_difference": {
+                "offset": 33971,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            },
+            {
+              "path": "中文评审-holdout.zip",
+              "simulated_sha256": "235759d572b9a37eba4b3f882b52384aefeff27d385e9cd1735c2a2e28c2a119",
+              "linux_sha256": "52221c29c30102839b6071e3b7ca888d27f7b7212e39e4695cd1604dd9b39911",
+              "first_difference": {
+                "offset": 33962,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            },
+            {
+              "path": "中文评审-validation.zip",
+              "simulated_sha256": "a2d6848579e6c6c6a9f3f91ad35b71eebb7fd5deb4a27441833d5872f368755f",
+              "linux_sha256": "89bdd107484abbe77c865f8c9df6ec2c404f7e28c1c20ed110c557591feac960",
+              "first_difference": {
+                "offset": 33944,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        },
+        "crlf_text_writes": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "development/index.html",
+              "simulated_sha256": "314e4ac019a446155a9be8068993d93c5be99c2c16ba0598ccbdb4bbf9d6f69d",
+              "linux_sha256": "b698152538e798953aa422d2688e33ea22c64e2902adccc9fcc81ebeefb8df37",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "b698152538e798953aa422d2688e33ea22c64e2902adccc9fcc81ebeefb8df37",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 224,
+              "lf_count": 224
+            },
+            {
+              "path": "holdout/index.html",
+              "simulated_sha256": "8e21e44f94a668883774bd4a6eb0a0a6a29db44d8439611dbbf91a47f0ba5d05",
+              "linux_sha256": "b923ef939da69561e3da21549869f3c07b8171e5be786c622800622d17d0fb4f",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "b923ef939da69561e3da21549869f3c07b8171e5be786c622800622d17d0fb4f",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 224,
+              "lf_count": 224
+            },
+            {
+              "path": "validation/index.html",
+              "simulated_sha256": "a16b054523945574776cb245f11ba187631dc8b9b830eab8e5857eaffb1f0b00",
+              "linux_sha256": "0b9e53b1609b323061dd7512a04b00b15cb26220a75b51828394c4e273f8bdbd",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "0b9e53b1609b323061dd7512a04b00b15cb26220a75b51828394c4e273f8bdbd",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 224,
+              "lf_count": 224
+            },
+            {
+              "path": "中文评审-development.zip",
+              "simulated_sha256": "57b120402a71b90b47219ce5fecc5720cbae8c71e19e241da416a17b827945aa",
+              "linux_sha256": "b774641007b40001adbc05931b7ce3346749cef24ebdb49245d94c72e1765dd5",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 150,
+                "right_byte": 48
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            },
+            {
+              "path": "中文评审-holdout.zip",
+              "simulated_sha256": "48cf9c0bddcb0772d120959b19eb85f939c958d90a4c512f39d6a2f33d15d72c",
+              "linux_sha256": "52221c29c30102839b6071e3b7ca888d27f7b7212e39e4695cd1604dd9b39911",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 3,
+                "right_byte": 140
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            },
+            {
+              "path": "中文评审-validation.zip",
+              "simulated_sha256": "5653ded55e443ac949cfd0df6f0008fe16328053bf2a3f65e742e8c1ff03868a",
+              "linux_sha256": "89bdd107484abbe77c865f8c9df6ec2c404f7e28c1c20ed110c557591feac960",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 101,
+                "right_byte": 181
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "development/index.html",
+              "simulated_sha256": "314e4ac019a446155a9be8068993d93c5be99c2c16ba0598ccbdb4bbf9d6f69d",
+              "linux_sha256": "b698152538e798953aa422d2688e33ea22c64e2902adccc9fcc81ebeefb8df37",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "b698152538e798953aa422d2688e33ea22c64e2902adccc9fcc81ebeefb8df37",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 224,
+              "lf_count": 224
+            },
+            {
+              "path": "holdout/index.html",
+              "simulated_sha256": "8e21e44f94a668883774bd4a6eb0a0a6a29db44d8439611dbbf91a47f0ba5d05",
+              "linux_sha256": "b923ef939da69561e3da21549869f3c07b8171e5be786c622800622d17d0fb4f",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "b923ef939da69561e3da21549869f3c07b8171e5be786c622800622d17d0fb4f",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 224,
+              "lf_count": 224
+            },
+            {
+              "path": "validation/index.html",
+              "simulated_sha256": "a16b054523945574776cb245f11ba187631dc8b9b830eab8e5857eaffb1f0b00",
+              "linux_sha256": "0b9e53b1609b323061dd7512a04b00b15cb26220a75b51828394c4e273f8bdbd",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "0b9e53b1609b323061dd7512a04b00b15cb26220a75b51828394c4e273f8bdbd",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 224,
+              "lf_count": 224
+            },
+            {
+              "path": "中文评审-development.zip",
+              "simulated_sha256": "6c70bd84a0661c68f3a8b808adb9af36f48ead77bc07fcb325c701872ad5ff24",
+              "linux_sha256": "b774641007b40001adbc05931b7ce3346749cef24ebdb49245d94c72e1765dd5",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 150,
+                "right_byte": 48
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            },
+            {
+              "path": "中文评审-holdout.zip",
+              "simulated_sha256": "9c7dd24cc2bb20929e389bcecaf14a836717a11c031146b15c568de98ce13bf3",
+              "linux_sha256": "52221c29c30102839b6071e3b7ca888d27f7b7212e39e4695cd1604dd9b39911",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 3,
+                "right_byte": 140
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            },
+            {
+              "path": "中文评审-validation.zip",
+              "simulated_sha256": "90efddf21682d877ac66abb1ac7f44dc9e9bac9ab4a79ab8f1fa30e6ff11da75",
+              "linux_sha256": "89bdd107484abbe77c865f8c9df6ec2c404f7e28c1c20ed110c557591feac960",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 101,
+                "right_byte": 181
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "natural": {
+      "baseline_manifest_matches_committed": true,
+      "variants": {
+        "zip_system_0": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "念晴自然中文评审-开发组.zip",
+              "simulated_sha256": "25ec93381e88ad19623ecaf82d42232024fb51b914bf030aba4c3a1cbe5df7ce",
+              "linux_sha256": "3a508ae219e8fd302e5a85040b73afb70e878dbfcfde09137ba1e88aeacab6e9",
+              "first_difference": {
+                "offset": 43336,
+                "left_byte": 0,
+                "right_byte": 3
+              },
+              "members_equal": true,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        },
+        "crlf_text_writes": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "development/index.html",
+              "simulated_sha256": "18204251053eceddae31fbdd6f7c8e9e0d9012bb95e53d767c2481fc333589a4",
+              "linux_sha256": "0e553e7268b86cb8a7c811e21ebe8c782e815480ffbb3298525ca81d30d9674c",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "0e553e7268b86cb8a7c811e21ebe8c782e815480ffbb3298525ca81d30d9674c",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 225,
+              "lf_count": 225
+            },
+            {
+              "path": "念晴自然中文评审-开发组.zip",
+              "simulated_sha256": "b38ecc904bc149f7cdea54d0b64497ca97985399c896ccb572ad8a051294e0ce",
+              "linux_sha256": "3a508ae219e8fd302e5a85040b73afb70e878dbfcfde09137ba1e88aeacab6e9",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 196,
+                "right_byte": 29
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 3,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        },
+        "combined": {
+          "manifest_equal": false,
+          "changes": [
+            {
+              "path": "development/index.html",
+              "simulated_sha256": "18204251053eceddae31fbdd6f7c8e9e0d9012bb95e53d767c2481fc333589a4",
+              "linux_sha256": "0e553e7268b86cb8a7c811e21ebe8c782e815480ffbb3298525ca81d30d9674c",
+              "first_difference": {
+                "offset": 15,
+                "left_byte": 13,
+                "right_byte": 10
+              },
+              "normalized_utf8_sha256": "0e553e7268b86cb8a7c811e21ebe8c782e815480ffbb3298525ca81d30d9674c",
+              "normalized_bytes_equal_linux": true,
+              "crlf_count": 225,
+              "lf_count": 225
+            },
+            {
+              "path": "念晴自然中文评审-开发组.zip",
+              "simulated_sha256": "d37148fca8be4be043ab241c18c98f4380db13b568c884178fc602b827c616f0",
+              "linux_sha256": "3a508ae219e8fd302e5a85040b73afb70e878dbfcfde09137ba1e88aeacab6e9",
+              "first_difference": {
+                "offset": 14,
+                "left_byte": 196,
+                "right_byte": 29
+              },
+              "members_equal": false,
+              "members": [
+                {
+                  "name": "index.html",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": false,
+                  "compressed_size_equal": false
+                },
+                {
+                  "name": "使用说明.md",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/annotations.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/candidates.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/cases.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/evidence.jsonl",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                },
+                {
+                  "name": "原始材料（请勿修改）/query_reviews.csv",
+                  "simulated_create_system": 0,
+                  "linux_create_system": 3,
+                  "timestamp_equal": true,
+                  "external_attr_equal": true,
+                  "crc_equal": true,
+                  "compressed_size_equal": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "experiment_scope": {
+    "host": "Linux",
+    "runtime": "CPython 3.12.16",
+    "input": "Existing repository builders and their unchanged committed inputs",
+    "method": "Run each original builder into an independent temporary directory. Compare Linux baseline to committed release manifest, then perturb only temporary Path.write_text newline translation and/or ZipInfo.create_system. No sys.platform replacement, no locale simulation.",
+    "build_count": 16,
+    "baseline_build_count": 4,
+    "variant_build_count": 12,
+    "variants": {
+      "zip_system_0": "ZipInfo.__init__ calls original, then create_system=0; body/timestamp/attributes unchanged.",
+      "crlf_text_writes": "Only temporary Path.write_text calls with unspecified newline are redirected to newline=CRLF; original default encoding remains unchanged.",
+      "combined": "Apply both controlled perturbations."
+    },
+    "input_body_copied_to_report": false,
+    "default_encoding_risk_tested": false,
+    "actual_windows_outputs_available": false,
+    "windows_retest_required": true
+  },
+  "reproduction_python_source": "from pathlib import Path\nimport hashlib, json, tempfile, zipfile, sys\nfrom contextlib import ExitStack\nfrom unittest.mock import patch\nfrom experiments.memory_m4b4.focused_review_v3 import build as focused\nfrom experiments.memory_m4b4.scenario_review_v2 import build as scenario\nfrom experiments.memory_m4b4.reviewer_ui_v1 import build as reviewer\nfrom experiments.memory_m4b4.natural_review_v1 import build as natural\n\nsha=lambda data:hashlib.sha256(data).hexdigest()\n\ndef firstdiff(a,b):\n    for i,(x,y) in enumerate(zip(a,b)):\n        if x!=y:return {'offset':i,'left_byte':x,'right_byte':y}\n    return None if len(a)==len(b) else {'offset':min(len(a),len(b)),'left_size':len(a),'right_size':len(b)}\n\nROOT=Path('/workspace/NianQing')\nprotected=[]\nfor d in (focused.HERE,scenario.HERE,reviewer.HERE,natural.HERE):\n    protected.extend(p for p in d.rglob('*') if p.is_file() and '__pycache__' not in p.parts)\nbefore={str(p):sha(p.read_bytes()) for p in protected}\noriginal_write=Path.write_text\noriginal_zip=zipfile.ZipInfo.__init__\nrecords={}\nwith tempfile.TemporaryDirectory(prefix='m5-format-counterexamples-') as work:\n    root=Path(work)\n    def win_write(p,data,*args,**kwargs):\n        if p.resolve().is_relative_to(root) and kwargs.get('newline') is None:\n            kwargs['newline']='\\r\\n'\n        return original_write(p,data,*args,**kwargs)\n    def win_zip(self,*args,**kwargs):\n        original_zip(self,*args,**kwargs)\n        self.create_system=0\n    def run(name,fn,out):\n        if name=='natural':return fn.build(root/(out+'-package'), root/out)\n        return fn.build(root/out)\n    for name,fn in [('focused',focused),('scenario',scenario),('reviewer',reviewer),('natural',natural)]:\n        out=name+'-linux';base=run(name,fn,out)\n        variants={}\n        for mode in ('zip_system_0','crlf_text_writes','combined'):\n            with ExitStack() as stack:\n                if mode in ('zip_system_0','combined'):stack.enter_context(patch.object(zipfile.ZipInfo,'__init__',win_zip))\n                if mode in ('crlf_text_writes','combined'):stack.enter_context(patch.object(Path,'write_text',win_write))\n                key=name+'-'+mode;manifest=run(name,fn,key)\n            changes=[]\n            basefolder=root/out;newfolder=root/key\n            for rel,digest in base['files'].items():\n                left=(newfolder/rel).read_bytes();right=(basefolder/rel).read_bytes()\n                if left!=right:\n                    entry={'path':rel,'simulated_sha256':sha(left),'linux_sha256':sha(right),'first_difference':firstdiff(left,right)}\n                    if rel.endswith('index.html'):\n                        norm=(newfolder/rel).read_text(encoding='utf-8').encode('utf-8')\n                        entry.update(normalized_utf8_sha256=sha(norm),normalized_bytes_equal_linux=norm==right,crlf_count=left.count(b'\\r\\n'),lf_count=right.count(b'\\n'))\n                    if rel.endswith('.zip'):\n                        with zipfile.ZipFile(newfolder/rel) as a,zipfile.ZipFile(basefolder/rel) as b:\n                            entry['members_equal']=a.namelist()==b.namelist() and all(a.read(n)==b.read(n) for n in a.namelist())\n                            entry['members']=[{'name':x.filename,'simulated_create_system':x.create_system,'linux_create_system':y.create_system,'timestamp_equal':x.date_time==y.date_time,'external_attr_equal':x.external_attr==y.external_attr,'crc_equal':x.CRC==y.CRC,'compressed_size_equal':x.compress_size==y.compress_size} for x,y in zip(a.infolist(),b.infolist())]\n                    changes.append(entry)\n            variants[mode]={'manifest_equal':manifest==base,'changes':changes}\n        committed=fn.HERE/('trial' if name=='focused' else 'release')/('manifest.json' if name in ('focused','scenario') else 'release_manifest.json')\n        records[name]={'baseline_manifest_matches_committed':base==json.loads(committed.read_text(encoding='utf-8')),'variants':variants}\nassert all(sha(Path(p).read_bytes())==v for p,v in before.items())\nresult={'format':'m5-format-counterexamples/1','synthetic_controlled_experiment_only':True,'real_windows_run':False,'models_called':0,'python':sys.version.split()[0],'original_files_unchanged_count':len(before),'original_builders_modified':False,'scenarios_modified':False,'records':records}\nPath('/tmp/nianqing-m5-format-counterexamples.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\\n')\nprint(json.dumps({'baselines':{k:v['baseline_manifest_matches_committed'] for k,v in records.items()},'original_files_unchanged_count':len(before),'report':'/tmp/nianqing-m5-format-counterexamples.json'}))\n",
+  "user_failure_review": {
+    "source": "User-supplied redacted 14-failure review; original attachment is not committed.",
+    "redacted_document_sha256": "e72ec31d5567c54cc5ab1328a80d21cf730ae8c9601e441d45d314c47b01406c",
+    "selected_items": [
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "failure_matches": [
+    {
+      "review_item": 5,
+      "nodeid": "tests/test_m4b4_focused_review.py::test_trial_is_deterministic_and_keeps_answer_intent_out_of_zip",
+      "builder": "focused",
+      "controlled_variant": "zip_system_0",
+      "artifact": "念晴评审可用性试用-v3.zip",
+      "classification": "FORMAT_PLATFORM_DETERMINISM",
+      "actual_windows_retest": "PENDING",
+      "linux_synthetic_counterexample": "CONFIRMED",
+      "reported_generated_sha256": "ee49a0aa07a7e5081ae681515211c0f73b025166011b9feb423d7846fec79a02",
+      "reported_control_or_normalized_sha256": "dc8b5c325b48a032474912bde2f3eeb0d2263ad5423b4912be35ed2195ca3048",
+      "reported_hash_pair_matches": true
+    },
+    {
+      "review_item": 6,
+      "nodeid": "tests/test_m4b4_natural_review.py::test_deterministic_rebuild_and_committed_release_current",
+      "builder": "natural",
+      "controlled_variant": "crlf_text_writes",
+      "artifact": "development/index.html",
+      "classification": "FORMAT_PLATFORM_DETERMINISM",
+      "actual_windows_retest": "PENDING",
+      "linux_synthetic_counterexample": "CONFIRMED",
+      "reported_generated_sha256": "18204251053eceddae31fbdd6f7c8e9e0d9012bb95e53d767c2481fc333589a4",
+      "reported_control_or_normalized_sha256": "0e553e7268b86cb8a7c811e21ebe8c782e815480ffbb3298525ca81d30d9674c",
+      "reported_hash_pair_matches": true
+    },
+    {
+      "review_item": 8,
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[development]",
+      "builder": "reviewer",
+      "controlled_variant": "crlf_text_writes",
+      "artifact": "development/index.html",
+      "classification": "FORMAT_PLATFORM_DETERMINISM",
+      "actual_windows_retest": "PENDING",
+      "linux_synthetic_counterexample": "CONFIRMED",
+      "reported_generated_sha256": "314e4ac019a446155a9be8068993d93c5be99c2c16ba0598ccbdb4bbf9d6f69d",
+      "reported_control_or_normalized_sha256": "b698152538e798953aa422d2688e33ea22c64e2902adccc9fcc81ebeefb8df37",
+      "reported_hash_pair_matches": true
+    },
+    {
+      "review_item": 9,
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[validation]",
+      "builder": "reviewer",
+      "controlled_variant": "crlf_text_writes",
+      "artifact": "validation/index.html",
+      "classification": "FORMAT_PLATFORM_DETERMINISM",
+      "actual_windows_retest": "PENDING",
+      "linux_synthetic_counterexample": "CONFIRMED",
+      "reported_generated_sha256": "a16b054523945574776cb245f11ba187631dc8b9b830eab8e5857eaffb1f0b00",
+      "reported_control_or_normalized_sha256": "0b9e53b1609b323061dd7512a04b00b15cb26220a75b51828394c4e273f8bdbd",
+      "reported_hash_pair_matches": true
+    },
+    {
+      "review_item": 10,
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[holdout]",
+      "builder": "reviewer",
+      "controlled_variant": "crlf_text_writes",
+      "artifact": "holdout/index.html",
+      "classification": "FORMAT_PLATFORM_DETERMINISM",
+      "actual_windows_retest": "PENDING",
+      "linux_synthetic_counterexample": "CONFIRMED",
+      "reported_generated_sha256": "8e21e44f94a668883774bd4a6eb0a0a6a29db44d8439611dbbf91a47f0ba5d05",
+      "reported_control_or_normalized_sha256": "b923ef939da69561e3da21549869f3c07b8171e5be786c622800622d17d0fb4f",
+      "reported_hash_pair_matches": true
+    },
+    {
+      "review_item": 11,
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_rebuild_is_reproducible_and_committed_release_current",
+      "builder": "reviewer",
+      "controlled_variant": "crlf_text_writes",
+      "artifact": "development/index.html",
+      "classification": "FORMAT_PLATFORM_DETERMINISM",
+      "actual_windows_retest": "PENDING",
+      "linux_synthetic_counterexample": "CONFIRMED",
+      "reported_generated_sha256": "314e4ac019a446155a9be8068993d93c5be99c2c16ba0598ccbdb4bbf9d6f69d",
+      "reported_control_or_normalized_sha256": "b698152538e798953aa422d2688e33ea22c64e2902adccc9fcc81ebeefb8df37",
+      "reported_hash_pair_matches": true
+    },
+    {
+      "review_item": 12,
+      "nodeid": "tests/test_m4b4_scenario_review.py::test_format_blindness_and_reproducibility",
+      "builder": "scenario",
+      "controlled_variant": "zip_system_0",
+      "artifact": "念晴情境评审-开发组-v2.zip",
+      "classification": "FORMAT_PLATFORM_DETERMINISM",
+      "actual_windows_retest": "PENDING",
+      "linux_synthetic_counterexample": "CONFIRMED",
+      "reported_first_difference_matches": true,
+      "reported_first_difference": {
+        "offset": 29738,
+        "left_byte": 0,
+        "right_byte": 3
+      },
+      "full_windows_artifact_hash_available": false
+    }
+  ],
+  "linux_control_test_results": [
+    {
+      "nodeid": "tests/test_m4b4_focused_review.py::test_trial_is_deterministic_and_keeps_answer_intent_out_of_zip",
+      "outcome": "passed",
+      "duration_seconds": 0.003
+    },
+    {
+      "nodeid": "tests/test_m4b4_natural_review.py::test_deterministic_rebuild_and_committed_release_current",
+      "outcome": "passed",
+      "duration_seconds": 0.014
+    },
+    {
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[development]",
+      "outcome": "passed",
+      "duration_seconds": 0.021
+    },
+    {
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[validation]",
+      "outcome": "passed",
+      "duration_seconds": 0.002
+    },
+    {
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_standalone_pages_preserve_exact_original_fields_and_bytes[holdout]",
+      "outcome": "passed",
+      "duration_seconds": 0.002
+    },
+    {
+      "nodeid": "tests/test_m4b4_reviewer_ui.py::test_rebuild_is_reproducible_and_committed_release_current",
+      "outcome": "passed",
+      "duration_seconds": 0.023
+    },
+    {
+      "nodeid": "tests/test_m4b4_scenario_review.py::test_format_blindness_and_reproducibility",
+      "outcome": "passed",
+      "duration_seconds": 0.002
+    }
+  ],
+  "linux_control_report_sha256": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c"
+}

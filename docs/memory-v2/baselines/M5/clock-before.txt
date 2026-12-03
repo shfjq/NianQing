@@ -1,0 +1,48 @@
+F..F..                                                                   [100%]
+=================================== FAILURES ===================================
+______ test_same_tick_zero_time_budget_rejects_a_real_recorded_dependency ______
+
+repository = <test_memory_versions.Repository object at 0x7fd2374bddc0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd2374bdd00>
+
+    async def test_same_tick_zero_time_budget_rejects_a_real_recorded_dependency(
+        repository, monkeypatch
+    ):
+        await quoted(repository)
+        before = repository.rows("dialogue"), repository.rows("dialogue_read_receipts")
+        monkeypatch.setattr(history_validation, "monotonic", lambda: 100.0)
+        monkeypatch.setattr(history_validation, "MAX_SECONDS", 0)
+    
+>       assert validate(repository, "reply-b") is None
+E       AssertionError: assert '61a8eb14af89ffc7b8f6f17a6355694a4f0e5c322470fbe87c090b0d1db8f302' is None
+E        +  where '61a8eb14af89ffc7b8f6f17a6355694a4f0e5c322470fbe87c090b0d1db8f302' = validate(<test_memory_versions.Repository object at 0x7fd2374bddc0>, 'reply-b')
+
+tests/test_m5_history_clock.py:25: AssertionError
+_ test_deadline_boundary_is_closed_without_increasing_the_time_limit[0.25-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fd2374e4e00>
+elapsed = 0.25, rejected = True
+
+    @pytest.mark.parametrize(
+        ("elapsed", "rejected"),
+        [(0.0, False), (0.249, False), (0.25, True), (0.251, True)],
+    )
+    def test_deadline_boundary_is_closed_without_increasing_the_time_limit(
+        monkeypatch, elapsed, rejected
+    ):
+        clock = [100.0]
+        monkeypatch.setattr(history_validation, "monotonic", lambda: clock[0])
+        reader = history_validation.HistoryValidator(
+            SimpleNamespace(conn=None, owner="synthetic", scope="synthetic")
+        )
+        clock[0] += elapsed
+        if rejected:
+>           with pytest.raises(history_validation.RejectedHistory):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE RejectedHistory
+
+tests/test_m5_history_clock.py:45: Failed
+=========================== short test summary info ============================
+FAILED tests/test_m5_history_clock.py::test_same_tick_zero_time_budget_rejects_a_real_recorded_dependency
+FAILED tests/test_m5_history_clock.py::test_deadline_boundary_is_closed_without_increasing_the_time_limit[0.25-True]
+2 failed, 4 passed in 1.07s

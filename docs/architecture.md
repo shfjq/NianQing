@@ -1,5 +1,13 @@
 # 念晴架构与边界
 
+## 2026-12-03 · M5隔离多轮评估
+
+`experiments.memory_m5`只组合原main/ChatService/MemoryStore、D2回执、社会投影及受信事件操作，独立合成库记录fixture多轮与一次末轮请求；不接入生产数据、QQ或自主任务。原Provider薄适配新增可选evaluation指纹，M4默认合同保持；M5专用Profile锁定既定Provider/model、六轮和8×400边界，不建立DeepSeek HTTP客户端。[设计与范围](memory-v2/M5-preparation.md)
+
+原main参数、隔离候选表达变换后的参数、可见原始回复与最终Plain分别记录；候选只追加通用表达，不改人格/事实/权限。问题和style文字不能当历史证据。压缩仅复用原codec做离线完整对象往返，不启用compact或自动摘要。读账本、当前权限、来源版本与最终提交安全门继续由原系统掌管。
+
+历史验证截止由>收紧为>=，同tick零预算及恰截止不再放行，250ms/节点/读数/深度与权限规则不变；纯测试观察器同步分类。恢复新增目录持久化预检与固定公开错误：已知不支持平台在副作用前拒绝，Linux原barrier保留；不提供Windows成功持久化或正式恢复保证，不改Schema9/journal。新只读夹具审计帮助发现副本缺文件，不修改旧gold。真实模型/Windows/人工表达结论不能由准备工具授予。后续路线与既有关闭边界不变。
+
 ## 2026-12-02 · 独立Provider评测边界
 
 `experiments.daily_provider_eval`不被生产导入。非秘密Profile与只读宿主配置选择负责模型绑定；隔离的AstrBot原生Provider负责实际推理；薄宿主调用原main.py和ChatService准备/提交及交付验证，MemoryStore继续掌管权限、来源、版本和D2读取。更换模型无需改核心记忆或迁移Schema9。

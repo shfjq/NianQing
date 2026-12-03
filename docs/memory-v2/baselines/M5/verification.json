@@ -1,0 +1,286 @@
+{
+  "status": "PREPARATION_VERIFIED_REAL_M5_NOT_RUN",
+  "base_commit": "446bdc54f14e947c5a5d480009072e516bb38f71",
+  "code_checkpoint": "7845cf6",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "m5_real_model_calls": 0,
+  "prepared_cases": 8,
+  "prepared_case_statuses": [
+    {
+      "id": "closeness-to-distance",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 6
+    },
+    {
+      "id": "explicit-emotional-cue",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 6
+    },
+    {
+      "id": "explicit-event-connection",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 6
+    },
+    {
+      "id": "explicit-preference-correction",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 6
+    },
+    {
+      "id": "insufficient-social-evidence",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 6
+    },
+    {
+      "id": "preference-both-versions",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 4
+    },
+    {
+      "id": "repair-without-full-trust",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 6
+    },
+    {
+      "id": "two-similar-exams",
+      "status": "PREPARED_NOT_SUBMITTED",
+      "readiness": "READY",
+      "history_turn_count": 6
+    }
+  ],
+  "baseline_campaign_sha256": "d99cabbb13d8ff452ad88241b00d38d204c8dfc2d3bf118e5df68a0aad2c2a8b",
+  "candidate_campaign_sha256": "d86caa876dcd0ecd241940e0886d53e4ed5c7fa5681aa00268ca48b173064d74",
+  "baseline_input_reference": {
+    "point_tokens": 7152,
+    "low_tokens": 4652,
+    "high_tokens": 14300,
+    "visible_characters": 10756,
+    "visible_utf8_bytes": 21950,
+    "message_count": 108
+  },
+  "candidate_input_reference": {
+    "point_tokens": 8560,
+    "low_tokens": 5592,
+    "high_tokens": 17116,
+    "visible_characters": 13100,
+    "visible_utf8_bytes": 28870,
+    "message_count": 108
+  },
+  "maximum_output_tokens": 3200,
+  "cost": {
+    "status": "CONDITIONAL_PLANNING_ESTIMATE_NOT_BILL_OR_CEILING",
+    "actual_cost": null,
+    "currency": "USD",
+    "point_amount": "0.00299280",
+    "low_input_amount_at_max_output": "0.00261780",
+    "high_input_amount_at_max_output": "0.00406500",
+    "cache_assumption": "ALL_INPUT_UNCACHED",
+    "output_assumption": "EVERY_PLANNED_REPLY_USES_FULL_OUTPUT_BUDGET",
+    "formula": "input_reference_tokens / 1000000 * uncached_input_rate + planned_output_max / 1000000 * output_rate",
+    "is_bill_or_verified_ceiling": false,
+    "quote": {
+      "source": "User-provided M4 DeepSeek test report; not independently verified",
+      "currency": "USD",
+      "source_sha256": "e016a146d7a3887b7cfff343329aa1bf86e5bb6a0de62c530c2e6c7f9624cf77",
+      "verification": "USER_REPORTED_NOT_INDEPENDENTLY_VERIFIED",
+      "as_of": "2026-12-03",
+      "output_per_million": "0.60",
+      "input_uncached_per_million": "0.15",
+      "input_cached_per_million": "0.003"
+    },
+    "quote_independently_verified": false
+  },
+  "tokenizer_verified": false,
+  "actual_cost": null,
+  "test_records": {
+    "provider_compatibility_including_new_entry": {
+      "passed": 110,
+      "seconds": 35.92,
+      "file": "provider-targeted.xml"
+    },
+    "harness": {
+      "passed": 13,
+      "seconds": 34.52,
+      "file": "harness-targeted.xml"
+    },
+    "prompts": {
+      "passed": 17,
+      "file": "prompts-targeted.xml"
+    },
+    "analysis": {
+      "passed": 25,
+      "file": "analysis-targeted.xml"
+    },
+    "recovery_compatibility_including_17_new": {
+      "passed": 112,
+      "seconds": 10.11,
+      "file": "recovery-compatibility.xml"
+    },
+    "fixture_audit": {
+      "passed": 17,
+      "file": "windows-audit/fixture-audit-tests.xml"
+    },
+    "m5_entry_final": {
+      "passed": 21,
+      "seconds": 5.79,
+      "file": "entry-final.xml"
+    },
+    "clock_entry_final": {
+      "passed": 39,
+      "failed": 0,
+      "skipped": 0,
+      "file": "clock-entry-final.xml",
+      "includes": {
+        "m5_entry": 23,
+        "m5_clock": 6,
+        "existing_request_cache": 10
+      }
+    }
+  },
+  "new_source_files_frozen": 291,
+  "original_protected_files_unchanged": 1249,
+  "not_verified": [
+    "M5 real model facts and naturalness",
+    "fully real multi-turn histories",
+    "paired real AB comparison",
+    "model semantic understanding of compaction",
+    "Windows native successful durability and physical power loss",
+    "Full Windows stacks and actual platform revalidation of 14 classified failures",
+    "live official token prices and actual M5 billing",
+    "real QQ delivery"
+  ],
+  "old_m4_real_model_evidence": "Externally supplied report and 12-row CSV; see m4-evidence-audit.json; not overwritten",
+  "first_full": {
+    "passed": 2928,
+    "failed": 1,
+    "skipped": 0,
+    "seconds": 622.81,
+    "failed_test": "tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup",
+    "stage": "Runtime.seed before RecoveryManager operations",
+    "root_cause": "UNDETERMINED",
+    "junit": "full-first.xml",
+    "log": "full-first.txt"
+  },
+  "targeted_refusal_diagnostic": {
+    "passed": 1,
+    "seconds": 5.62,
+    "rejected_validations": 0,
+    "accepted_validations": 768,
+    "max_gc_ms": 1.2173829995845153,
+    "root_cause_of_first_run": "UNDETERMINED_NOT_A_FIX_CLAIM"
+  },
+  "final_code_checkpoint": "d7b577a",
+  "provided_failure14_reviews": {
+    "count": 2,
+    "identical": true,
+    "sha256": "a247a451d065784dccd8bf0c8f946ecbc359bfc94eea55c29aa23ff3166f6f7e",
+    "exact_nodes_and_summaries_available": true,
+    "complete_windows_stacks_available": false
+  },
+  "before_clock_fix_full": {
+    "passed": 2931,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 632.12,
+    "junit": "full-before-clock-fix.xml",
+    "first_refusal_root_cause_still_undetermined": true
+  },
+  "clock_boundary_fix": {
+    "before": {
+      "failed": 2,
+      "passed": 4,
+      "file": "clock-before.xml"
+    },
+    "after_related": {
+      "passed": 72,
+      "failed": 0,
+      "skipped": 0,
+      "file": "clock-after.xml"
+    },
+    "limits_relaxed": false,
+    "comparison": "elapsed > limit became elapsed >= limit",
+    "default_seconds": 0.25,
+    "original_windows_mechanism_verified": false,
+    "explains_case13": false
+  },
+  "previous_archive": {
+    "filename": "nianqing-m5-preparation-20261203.zip",
+    "sha256": "ec6e358140d72e50eb04eb0ce8edb5c6b53d327828a037c41cd369032530d20e"
+  },
+  "archive": {
+    "filename": "nianqing-m5-preparation-final-20261203.zip",
+    "sha256": "2256c27696ddd022822a433d30f423d55e6488625939b88e8fd0d9439a4ca2c8",
+    "bytes": 174994,
+    "manifest_entries": 13
+  },
+  "final_full": {
+    "passed": 2939,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "seconds": 621.73,
+    "junit_seconds": 621.657,
+    "framework_integration_directory_cases": 352,
+    "other_local_cases": 2587,
+    "new_m5_cases_included": 118,
+    "junit": "full-final.xml",
+    "log": "full-final.txt",
+    "runtime_observer": "runtime-final.json",
+    "first_refusal_root_cause_still_undetermined": true
+  },
+  "source_freeze_verified_after_final_run": true,
+  "protected_originals_verified_after_final_run": true,
+  "ruff": {
+    "check": "PASS",
+    "format_files": 291
+  },
+  "github_at_recording": {
+    "main_before_push": "446bdc54f14e947c5a5d480009072e516bb38f71",
+    "old_ci_run_number": 66,
+    "old_ci_conclusion": "failure",
+    "old_ci_detailed_failure_cause": "UNKNOWN_LOG_DOWNLOAD_BLOCKED",
+    "new_delivery_ci": "TO_BE_OBSERVED_AFTER_PUSH",
+    "followup_results_in_delivery_message": true
+  },
+  "artifacts": {
+    "provider-targeted.txt": "523727da53168460bcc079d866a164f38189c25f4b8e7fe7dc096f5f5e8dd3d4",
+    "clock-before.txt": "9bf90870dcc608d0b06e8a8cc1a3efa52989277619a088b7d25845243861100c",
+    "m4-evidence-audit.json": "5bb8bcd0223b418e44c0b2b294f98f0e9255ec0724fa217612391c32651c4774",
+    "full-before-clock-fix.xml": "2e4e415930fd93bdfadbab26650dca14042bd94691dd20bd2b51ca366d20877c",
+    "refusal-targeted-diagnostic.txt": "40f52b242c41152bae1f619ef3b8226b20e70922437de26770daf30d7921b9c2",
+    "refusal-targeted-diagnostic.xml": "19806cdf328143f268c7545aa9464b760207765dc54c85bb2a70d12ce25f967a",
+    "tested-code-first.json": "5a6394d77cb21ba0a303bd2fa18a8355f72e2facaa99ffe3c55be356729f4830",
+    "refusal-targeted-diagnostic.json": "8958032e12845edbbf37f8c9a6efa64ab30458f54f291d745d5c13e6556fb229",
+    "clock-before.xml": "4f62420317c1f31df0967ab9f6bef19b409d1250d09319e6874f4c40e396ad76",
+    "full-before-clock-fix.txt": "3067cc2530fee317fb69d79a7480c256b67dcd415c804022834df06401a41f03",
+    "prompts-targeted.xml": "62e588e9ac546a55120c4aa72ad6cdfff504914b9956924ad8bde46e683f938b",
+    "full-first.txt": "6b523f0fcc75eb140785792463a4301c72d5ca108868e56c2aba415cf37ede64",
+    "environment.json": "84e48d3662e3171f4fcbf66eb726519015357b5ca417174539727ea930092188",
+    "protected-baseline.json": "db89251d022426234f45ac8f85a29051fdc16df7cc8ae44c5869e6b3bfbdec95",
+    "tested-code-before-clock-fix.json": "f95fc16693c2985152d9379d33170adf8b065289f37128d64e31618da96e4874",
+    "provider-targeted.xml": "9fb95c3bfa6a68065d1f5b09b17fd104aa99b1032d24711acd6b4faa1f17cdc2",
+    "runtime-final.json": "ff1e81b97ae18a9e68d88aa9c50f0cfe23586ac4959d6b4241561a88e5534a79",
+    "full-first.xml": "72202f9bebda8cb874c96ebf246e0d6382428f6600da83453951bf68c83bdf98",
+    "tested-code.json": "79f6bccc5b26612e14c60ebe7bbf7f18180e866bebdc40ee4d4633d7eb2a08df",
+    "harness-targeted.xml": "2726aa58e02063d79d54d14b5b3aab5938b23fb13a5ead02710e66708a9ed40b",
+    "runtime-before-clock-fix.json": "247b6cf6976aa49c23e654eeb651c4d2945feed8fd35205a62e11ccf354535f9",
+    "entry-final.xml": "1f4ba1f25b2c9adf73d1c366bb16895072d0cea906665296577d4fb7c4d90091",
+    "full-final.xml": "adb105093d9d79b5290644e4c4d4a31470a2abbaa507e9fc9c40c60a406e4d12",
+    "clock-after.xml": "b3e9095c165a9899f53029b54a3d341dd1821ae43422a5ddf88d18d456f08691",
+    "harness-targeted.txt": "318d208acf806e6ddf502601f078ff19b47fe37ff974c0b8760773db654fd5d0",
+    "recovery-compatibility.xml": "dbdb7939a7a2222acd400eca2aa331be4bbee0393fd33f864ff80a9c7fae0aa7",
+    "full-final.txt": "4b0e5a663082c4675b514138e790132b62b0af4f12c95c9630076e2f6da87b61",
+    "clock-entry-final.xml": "0d336b52d1ab89cb274b79fdf1f5c96c6c0fdf06f7ee8ada2732d0d135643977",
+    "clock-after.txt": "a1c9da571b7c96d92005ed3534bfb2be84cf1a11965985f1f95d1c1a45d4ac41",
+    "analysis-targeted.xml": "918986444d1ea9e7ba36f38b7d6d69c68ff68b58acb4b5c097db442b57e2f036",
+    "protected-before-clock-fix.json": "99709406f42f1ef3748bb1d4f4cd6f6b491a96c567988d300a069367359e0f92"
+  }
+}
