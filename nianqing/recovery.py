@@ -7,6 +7,7 @@ The trusted latest checkpoint must be retained outside the rollback domain.
 from __future__ import annotations
 
 import asyncio
+import errno
 import hashlib
 import json
 import os
@@ -26,18 +27,49 @@ class RecoveryError(RuntimeError):
     """Fixed diagnostic; no private payload or sensitive filesystem path."""
 
 
+def _directory_fsync_supported() -> bool:
+    # Python's directory-fd fsync protocol is not a verified Windows durability
+    # primitive. Do not silently ignore its failure or grant a weaker success.
+    return os.name != "nt"
+
+
+def _sync_directory(path: Path) -> None:
+    if not _directory_fsync_supported():
+        raise RecoveryError("directory_durability_unavailable")
+    descriptor = None
+    try:
+        descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+        os.fsync(descriptor)
+    except OSError as exc:
+        if exc.errno in {errno.EINVAL, errno.ENOSYS, errno.ENOTSUP}:
+            raise RecoveryError("directory_durability_unavailable") from None
+        # Permission, I/O and media failures are not capability downgrades.
+        raise
+    finally:
+        if descriptor is not None:
+            os.close(descriptor)
+
+
+def _prepare_output_directory(path: Path) -> None:
+    # Check an existing ancestor without creating files, opening SQL or changing
+    # the independent journal. Probe the actual directory again after mkdir;
+    # every later publication still requires its own post-write fsync barrier.
+    ancestor = path
+    while not ancestor.exists() and ancestor.parent != ancestor:
+        ancestor = ancestor.parent
+    _sync_directory(ancestor)
+    path.mkdir(parents=True, exist_ok=True, mode=0o700)
+    _sync_directory(path)
+
+
 def _json_file(path: Path, data) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    _prepare_output_directory(path.parent)
     descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
         json.dump(data, stream, ensure_ascii=False, sort_keys=True)
         stream.flush()
         os.fsync(stream.fileno())
-    directory = os.open(path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
-    try:
-        os.fsync(directory)
-    finally:
-        os.close(directory)
+    _sync_directory(path.parent)
 
 
 def _digest(path: Path) -> str:
@@ -116,6 +148,10 @@ class RecoveryManager:
             self.store.privacy_journal_path.resolve(),
         }:
             raise RecoveryError("backup_destination_conflict")
+        try:
+            _prepare_output_directory(destination.parent)
+        except OSError:
+            raise RecoveryError("backup_envelope_failed") from None
         conn = self._current()
         try:
             conn.execute("BEGIN IMMEDIATE")
@@ -136,8 +172,10 @@ class RecoveryManager:
             _json_file(manifest_path, manifest)
             conn.commit()
             return manifest
-        except (OSError, sqlite3.Error, JournalError, ValueError) as exc:
+        except (OSError, sqlite3.Error, JournalError, ValueError, RecoveryError) as exc:
             conn.rollback()
+            if isinstance(exc, RecoveryError):
+                raise
             raise RecoveryError("backup_envelope_failed") from exc
         finally:
             conn.close()
@@ -198,6 +236,10 @@ class RecoveryManager:
         }
         if destination.resolve() in protected or marker.resolve() in protected:
             raise RecoveryError("restore_destination_conflict")
+        try:
+            _prepare_output_directory(destination.parent)
+        except OSError:
+            raise RecoveryError("restore_rejected") from None
         current = self._current()
         try:
             # Serialize privacy operations through the original database writer
@@ -324,11 +366,7 @@ class RecoveryManager:
                 try:
                     _json_file(temporary, {"state": "quarantined", "prepared": True, **seal})
                     os.replace(temporary, marker)
-                    directory = os.open(marker.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
-                    try:
-                        os.fsync(directory)
-                    finally:
-                        os.close(directory)
+                    _sync_directory(marker.parent)
                     current.commit()
                 finally:
                     temporary.unlink(missing_ok=True)
