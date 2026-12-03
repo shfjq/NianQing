@@ -301,9 +301,7 @@ class PrivacyJournal:
                     os.replace(temporary, self.path)
             if not self.persistence.is_windows:
                 with self._observations.operation("directory_sync"):
-                    parent = os.open(
-                        self.path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0)
-                    )
+                    parent = os.open(self.path.parent, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
                     try:
                         os.fsync(parent)
                     finally:

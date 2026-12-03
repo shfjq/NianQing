@@ -144,7 +144,10 @@ class JournalPersistence:
             raise JournalError("synthetic_persistence_scope_mismatch")
         try:
             info = expected.parent.lstat()
-            if not stat.S_ISDIR(info.st_mode) or (info.st_dev, info.st_ino) != self._directory_identity:
+            if (
+                not stat.S_ISDIR(info.st_mode)
+                or (info.st_dev, info.st_ino) != self._directory_identity
+            ):
                 raise JournalError("synthetic_persistence_scope_mismatch")
         except OSError:
             raise JournalError("synthetic_persistence_scope_mismatch") from None
