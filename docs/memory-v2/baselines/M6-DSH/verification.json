@@ -1,5 +1,5 @@
 {
-  "status": "AUTHORIZED_FOR_DSH_PENDING_LOCAL_FULL_REGRESSION",
+  "status": "DSH_HANDOFF_LOCAL_VERIFIED_REAL_M6_PENDING",
   "business_version": "v0.6.0a41",
   "schema": 9,
   "base_commit": "10b308368cee93808d59462753bbf1ee5fb8ca87",
@@ -34,11 +34,39 @@
     }
   },
   "new_tests": 59,
-  "full": null,
+  "full": {
+    "passed": 3061,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 706.75,
+    "new_tests_included": 59,
+    "framework_integration_directory_cases": 352,
+    "junit": "full-final.xml",
+    "log": "full-final.txt"
+  },
   "production_changed": false,
   "schema_migration": false,
   "windows_tested": false,
   "new_model_service": false,
   "new_hardware": false,
-  "qualification": "M6_REAL_RESULTS_NOT_RUN_BY_CODEX"
+  "qualification": "M6_REAL_RESULTS_NOT_RUN_BY_CODEX",
+  "code_checkpoint": "8fe7e7c",
+  "source_freeze_after_full_verified": true,
+  "python_files_verified": 304,
+  "ruff": {
+    "check": "PASS",
+    "formatted_files": 304
+  },
+  "files": {
+    "README.md": "9c688dba71b28d8730940a433f44b929c766ec9a32e4d611e3d88e4eecaae8a0",
+    "full-final.txt": "f428d1644765134fb9927b12eb3c4be7af0450f7348c739e03111e7f604709c9",
+    "full-final.xml": "b944d103fd53b81b8b0d5646129811dc3ada5f1a21a884b35c2c439876d22b49",
+    "full-runtime-diagnostics.json": "d4f6c7f504888765a16b39de07dfcb6894d9f3a790f3d3931c91b68412ec9356",
+    "native-compatibility.json": "21f89d25a36a40cba2d3add9efe33a6cab41b0a5c5bbbf6340e024cea2c1b694",
+    "native-sandbox-attempts.json": "3b5d53670a5c131b4d3916c27f79a7844a52dce8dcc2b794519f49955c60c529",
+    "once-final.xml": "e71d192b0b1d366f6d381cd877c6fea73ee628284a883cbc921f4f10b4f78288",
+    "protected-inputs.json": "0aa68af1c0a330d558fb69dd8ccaf68268fdeba1a8d32a470ba609c542839cdd",
+    "tested-code.json": "4f9e7b97ba3f8f3b7181d5829271112c747af04d69a39c04c4b87d3f361ee022"
+  }
 }

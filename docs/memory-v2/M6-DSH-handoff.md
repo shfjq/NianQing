@@ -154,3 +154,11 @@ launcher：开始/结束时间、退出码、永久标记及固定结果路径�
 ```
 
 本文只供转交；Codex 不通过工具向 DSH 发送消息。本次交付完成后冻结计划、指纹和授权参数，等待 DSH 实测材料，不在等待期间生成“实际结果”。
+
+## 7. 本次云端软件检查，不能代替实机与模型验收
+
+执行代码检查点为 `8fe7e7c`，最终交付提交在包的 `package-manifest.json.source_commit`。一次性入口54项、原生SDK/Provider与M6入口兼容125项通过；最终完整回归 **3061 passed、0 failed、0 skipped（706.75秒）**，新增59项已包含，不能与专项重复相加。304份Python源码在完整回归前后逐字节一致，生产/Schema/默认开关不变，只有独立评估Backend显式核验SDK不重试，Ruff/格式通过；仅原audioop弃用警告。
+
+原准备提交的真实Actions[#70](https://github.com/shfjq/NianQing/actions/runs/47080573117)已通过。本次交接提交的CI独立按实际GitHub结果读取，不以旧CI或本地通过预填成功。原始软件记录见[验证清单](baselines/M6-DSH/verification.json)，其中包括首次sandbox线程超时及最终成功范围。
+
+上述3061项是合成软件/框架配测试替身检查，**Codex真实模型请求0，DSH实机与四维质量仍PENDING_DSH_RESULT**。只有收到DSH本次完整原始结果后，才编写真实连续对话测试报告、失败归因和下一阶段改进建议。

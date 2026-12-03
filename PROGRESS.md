@@ -8,7 +8,7 @@
 
 原生4.29.4本来已设置SDK重试0；本轮只在隔离实例显式设定并核验该契约，增加保留原SDK与HTTPX对象的离线传输反例，不声称此前发生了重复发送。Windows预检必须先零调用`prepare`达到PREPARED_ONLY；现有privacy_journal目录open/fsync兼容仍未实机验证、未在本轮改造，拒绝时不得绕过持久化或发模型探针。准备参考与真实run分目录，新建两个空白合成库，不导入原首轮快照。
 
-一次性入口专项54项通过；原生传输/Provider与M6入口兼容联合125项通过（含5项新增），均是测试替身/无网络检查。完整回归结果待本次实际结束后登记；不能以先前3002或上述专项代替。早期sandbox线程超时及后续诊断保留，不当作模型失败或Windows通过。M6真实四维质量、usage、费用与Windows运行仍待DSH回传单个完整ZIP后审查。包与实测边界见[本次机器记录](docs/memory-v2/baselines/M6-DSH/verification.json)。完成本次交接后停止，不代DSH执行或扩大91次方案；所有后续阶段保留。
+一次性入口专项54项通过；原生传输/Provider与M6入口兼容联合125项通过（含5项新增），均是测试替身/无网络检查。最终完整回归**3061 passed、0 failed、0 skipped（706.75秒）**，新增59项已包含，不与专项重复相加；352项位于真实AstrBot框架集成目录。304份Python前后冻结一致，原97份受保护输入不变，唯一独立Backend改动已单列；Ruff/格式通过，仅原audioop警告。早期sandbox线程超时及后续诊断保留，不当作模型失败或Windows通过。M6真实四维质量、usage、费用与Windows运行仍待DSH回传单个完整ZIP后审查。包与实测边界见[本次机器记录](docs/memory-v2/baselines/M6-DSH/verification.json)。完成本次交接后停止，不代DSH执行或扩大91次方案；所有后续阶段保留。
 
 ## 2026-12-03 · M6 真实连续对话与长期记忆验收准备
 
