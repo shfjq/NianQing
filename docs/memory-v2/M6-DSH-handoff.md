@@ -1,5 +1,7 @@
 # M6：DSH Windows 一次性真实连续对话交接
 
+> 当前公开交付已统一到 [handoff/dsh/M6/README.md](../../handoff/dsh/M6/README.md)，含README、manifest、SHA256SUMS、package.zip及自动下载器。该页是现行分发/直接反馈入口，本页及旧包中关于临时下载和由用户转交文件的说明只保留历史，不再执行。37次授权和所有模型/版本/隐私安全边界不变；源码与交付Commit分别记录。
+
 2026-12-03。用户现已授权 **DSH 在 Windows / Python 3.12 / AstrBot 4.29.4 上执行一次 minimum：2 条独立会话，各 10 轮真实连续对话**。仅使用现有原生 Provider `nianqing-deepseek-flash`、模型 `deepseek-flash`。上限为 **37 次请求＝20 次聊天＋17 次记忆抽取，每次最多 400 输出 Token，合计最大输出参数 14,800 Token**。这个上限覆盖本授权下的全部执行尝试；不是每个进程、每份解压副本或每个目录各有 37 次。
 
 Codex 本轮真实模型调用 **0**，不代 DSH 运行。实测报告状态为 **`PENDING_DSH_RESULT`**；本文是可直接转交的操作指南，没有预填模型答卷、usage、费用、Windows 实机成功或四维质量结论。生产继续保持 **v0.6.0a41 / Schema 9**，不覆盖生产源码、人格、记忆库或 QQ 接入。

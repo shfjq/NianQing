@@ -1,5 +1,7 @@
 # 需求追踪与阶段路线图
 
+2026-12-03交付规范正式更新：后续实机材料统一 [handoff/dsh](../handoff/dsh/README.md)，M6现行入口 [handoff/dsh/M6](../handoff/dsh/M6/README.md)，含必需4文件与固定Commit自动获取/校验/解压脚本；用户不再手动转交文件。规范在根AGENTS中长期保存。M6仍仅授权DSH的37次最小方案，Codex真实调用0；分发完成、Linux模拟、CI均不代表真实质量通过。原源码a17df3e不改，当前只等DSH预检和实测记录。参见[公开交付审查](memory-v2/M6-public-handoff.md)，后续阶段/开关/安全边界不变，不自动推进。
+
 2026-12-03后续授权：**仅DSH在隔离Windows执行M6 minimum 2×10轮，最多37总请求、单次400输出Token、flash、无重试/探针**。[一次性执行交接](memory-v2/M6-DSH-handoff.md)提供固定非秘密授权、永久本地启动标记、零调用Windows预检和单结果ZIP回传。先前准备及Actions#70已通过不等于真实M6通过，Codex不运行模型，真实四维/usage/Windows结果保持PENDING_DSH_RESULT。91次方案没有授权；失败或未知先冻结审查，不自动补跑。Windows journal目录持久化兼容仍待预检，不能放宽安全门。交接后等待DSH回传再审查，不自动进入下一阶段；原生产关闭状态及其它规划不变。
 
 2026-12-03：[M6真实连续对话准备](memory-v2/M6-preparation.md)提供37/91请求两档、原生Provider和独立持久库。先等待用户选择与真实调用授权；每轮必须真实生成，后续实际上下文不由fixture补写。四维质量未评，不自动进入执行或其它阶段。

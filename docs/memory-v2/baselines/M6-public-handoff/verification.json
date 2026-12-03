@@ -1,0 +1,75 @@
+{
+  "status": "LOCAL_DELIVERY_VERIFIED_PUBLIC_PUSH_CHECK_TO_FOLLOW",
+  "task": "M6",
+  "public_repository": "shfjq/NianQing",
+  "public_repository_verified": true,
+  "source_commit": "a17df3eedabaf4130f8bd4c2000b11137729f05f",
+  "source_ci": {
+    "number": 71,
+    "run_id": 47086923357,
+    "conclusion": "success"
+  },
+  "delivery_commit": "RESOLVED_BY_GIT_FINAL_HANDOFF_MESSAGE",
+  "package_sha256": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d",
+  "package_bytes": 1060261,
+  "download_script_sha256": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+  "checksum_index_sha256": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+  "source_files": 162,
+  "archive_files": 172,
+  "all_preserved_source_bytes_match_source_commit": true,
+  "tests": {
+    "container": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "unpacked_source_compatibility": {
+      "tests": 206,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 121.25
+    },
+    "powershell_offline": {
+      "passed": 14,
+      "failed": 0,
+      "runtime": {
+        "version": "7.7.0",
+        "platform": "Unix",
+        "os": "Debian GNU/Linux 13 (trixie)"
+      },
+      "windows_qualification": false
+    }
+  },
+  "business_full_regression_this_turn": "NOT_RERUN_DELIVERY_ONLY",
+  "business_full_regression_previous_source": {
+    "passed": 3061,
+    "failed": 0,
+    "skipped": 0
+  },
+  "real_model_calls_by_codex": 0,
+  "real_qq_calls": 0,
+  "dsh_result": "PENDING_DSH_RESULT",
+  "maximum_requests_same_authorization": 37,
+  "maximum_output_per_request": 400,
+  "model": "deepseek-flash",
+  "retry": false,
+  "new_91_request_authority": false,
+  "production_changed": false,
+  "schema": 9,
+  "schema_migration": false,
+  "existing_materials_overwritten": false,
+  "independent_public_audit": "NO_BLOCKER_FOUND_SYNTHETIC_SOURCE_ONLY",
+  "public_network_verification": "AFTER_PUSH_SEE_FINAL_DELIVERY_MESSAGE",
+  "files": {
+    "powershell-harness-intermediate.json": "b4041eb4c7db59746a04aa116fc46602f5829ab8c5f3fde26e20927f8bcac3ac",
+    "powershell-final.json": "55cadb497e2c0decd50b8ef3ea2fe8c915a4f93ff675685eb6b4f76feb5bf046",
+    "source-compatibility.xml": "58031bbbc36f1c49c54085aa3c518ce9bd49fecd7b15c8fb380407cd13458fa3",
+    "powershell-before.json": "d7a4d99d561f3b08c1d7040d3b8c34f3148136993b0d9b2094be2105e7206108",
+    "container-final.xml": "143b8b91867fa1899d0fd93453b15db3c0f3326cddf3c4ceb195c4a703a5dcb3",
+    "source-compatibility.txt": "75c332ff2801e488e1ab49bfe6ffa886ed75c6dbd4eb688af2804a722bb7ad32",
+    "package-build.json": "114e3ef5ab2dd21af12623f19694d275a00431d4dea2972182d9266ec3e400ec",
+    "powershell-harness-before.json": "634cf7b38575e61bb801d10d2c3ac8d1b9eead60ca4a49407ca55c76b022928a"
+  }
+}

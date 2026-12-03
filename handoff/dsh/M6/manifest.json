@@ -1,0 +1,46 @@
+{
+  "task": "M6",
+  "sourceCommit": "a17df3eedabaf4130f8bd4c2000b11137729f05f",
+  "packageSha256": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d",
+  "packageRoot": "nianqing-m6-minimum-dsh-20261203",
+  "model": "deepseek-flash",
+  "requestLimit": 37,
+  "maxOutputTokens": 400,
+  "format": "nianqing-dsh-handoff/1",
+  "files": [
+    "README.md",
+    "manifest.json",
+    "SHA256SUMS",
+    "Get-M6.ps1",
+    "package.zip"
+  ],
+  "requirements": {
+    "os": "Windows",
+    "python": "3.12",
+    "astrbot": "4.29.4",
+    "executionOwner": "DSH",
+    "providerId": "nianqing-deepseek-flash",
+    "isolated": true,
+    "zeroCallPreflight": true
+  },
+  "budget": {
+    "conversationSequences": 2,
+    "turnsPerSequence": 10,
+    "replyRequests": 20,
+    "extractionRequests": 17,
+    "totalRequests": 37,
+    "outputTokensPerRequest": 400,
+    "totalOutputTokens": 14800,
+    "automaticRetry": false,
+    "probeRequests": 0,
+    "recommendedAuthorized": false
+  },
+  "security": {
+    "noSecrets": true,
+    "noPrivateUserData": true,
+    "noProductionDatabase": true,
+    "noProductionChanges": true,
+    "noRealQQ": true
+  },
+  "status": "AUTHORIZED_FOR_DSH_AWAITING_EXECUTION"
+}

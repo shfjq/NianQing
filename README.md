@@ -1,6 +1,6 @@
 # 念晴（NianQing）
 
-当前[M6真实连续对话与长期记忆准备](docs/memory-v2/M6-preparation.md)：最小20轮/37请求，推荐48轮/91请求（包含真实记忆抽取）。用户已授权**仅由DSH执行最小方案**，见[Windows交接清单](docs/memory-v2/M6-DSH-handoff.md)；91次没有授权，Codex真实调用0，真实结果待交回。默认模板及生产开关仍关闭，业务仍v0.6.0a41/Schema9，生产人格和数据不变。
+当前[M6真实连续对话与长期记忆准备](docs/memory-v2/M6-preparation.md)：用户已授权**仅由DSH执行最小20轮/37请求**，固定公开交付入口为 [handoff/dsh/M6](handoff/dsh/M6/README.md)，按交付Commit自动下载/校验/解压，不经用户搬运。91次没有授权，Codex真实调用0，结果待DSH。默认模板及生产开关仍关闭，业务仍v0.6.0a41/Schema9，生产人格和数据不变。以后各阶段遵守根目录 [AGENTS.md](AGENTS.md) 的统一交付规范。
 
 当前 **M5 准备交付**：[8个六轮合成场景、预算及覆盖限制](docs/memory-v2/M5-preparation.md)、[DSH实机清单](docs/memory-v2/M5-DSH-handoff.md)、[隔离工具](experiments/memory_m5/README.md)。M5真实请求0，默认禁调用；M4外部12场景报告另行核对，不混为本轮结果。业务仍v0.6.0a41/Schema9，生产人格/记忆/QQ/四个开关不变。Windows恢复仍缺合格原语，安全拒绝不是平台验收通过。以下保留此前各时点的状态。
 

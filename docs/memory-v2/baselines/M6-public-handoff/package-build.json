@@ -1,0 +1,9 @@
+{
+  "package_sha256": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d",
+  "bytes": 1060261,
+  "source_commit": "a17df3eedabaf4130f8bd4c2000b11137729f05f",
+  "source_files": 162,
+  "payload_files": 172,
+  "real_model_calls": 0,
+  "old_package_preserved": true
+}

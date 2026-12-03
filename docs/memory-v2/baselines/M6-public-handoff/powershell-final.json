@@ -1,0 +1,330 @@
+{
+  "format": "nianqing-m6-powershell-offline/1",
+  "status": "PASSED",
+  "runtime": {
+    "version": "7.7.0",
+    "platform": "Unix",
+    "os": "Debian GNU/Linux 13 (trixie)"
+  },
+  "qualification": "PowerShell runtime shown above only; not Windows PowerShell 5.1 qualification",
+  "scope": "Original checksum/manifest/.NET ZIP/extraction/receipt code; local download fixtures only",
+  "networkGuard": "Rejecting HTTP/HTTPS WebRequest creators; denied loopback proxy; no external downloads",
+  "sourceScriptSha256": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+  "publicDeliveryHashes": {
+    "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+    "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+    "SHA256SUMS": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+    "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd",
+    "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+  },
+  "realModelCalls": 0,
+  "dshExecutionStatus": "PENDING_DSH_RESULT",
+  "cases": 14,
+  "passed": 14,
+  "failedCases": [],
+  "results": [
+    {
+      "case": "success_public_package",
+      "expectedStage": "COMPLETE",
+      "expectedStatus": "VERIFIED_EXTRACTED_NOT_RUN",
+      "expectedSumsSha256": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+        "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 0,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ],
+      "zipEntries": 172,
+      "zipUncompressedBytes": 4091210,
+      "independentlyMatchedExtractedFiles": 172
+    },
+    {
+      "case": "wrong_expected_sums",
+      "expectedStage": "DOWNLOAD_PINNED_SUMS",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+        "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "case": "file_hash_tamper",
+      "expectedStage": "DOWNLOAD_AND_VERIFY_README.md",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "ed79338d1be9263507269784106a12612ea5f9914d8561aa75b1cc9c9afb9191",
+        "SHA256SUMS": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+        "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md"
+      ]
+    },
+    {
+      "case": "manifest_source_mismatch",
+      "expectedStage": "VALIDATE_MANIFEST",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "d536a26d8f1cc5d4cb925c67b05f85439d6ae4d2947d0db120b05e1b6eaa87c9",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "d536a26d8f1cc5d4cb925c67b05f85439d6ae4d2947d0db120b05e1b6eaa87c9",
+        "manifest.json": "810e28ef37e6bd83a0aede9c5481c3edea0c9fdaa04afbc523e56ffdd4056b9a",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    },
+    {
+      "case": "manifest_budget_mismatch",
+      "expectedStage": "VALIDATE_MANIFEST",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "6c7b691dc26cabdc18cbc73f1de665448c40b5142a97bc12f7e3663e01b92c44",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "6c7b691dc26cabdc18cbc73f1de665448c40b5142a97bc12f7e3663e01b92c44",
+        "manifest.json": "b061e6f233b610b124fc7af6ed8fcc2c9dd9e28affeff3711ef62f41d89241ce",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    },
+    {
+      "case": "duplicate_sums",
+      "expectedStage": "PARSE_PINNED_SUMS",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "adfb18bacc9919a4c17a9778a2ccb1619174066b1b94ffd6653ca969aa74b498",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "adfb18bacc9919a4c17a9778a2ccb1619174066b1b94ffd6653ca969aa74b498",
+        "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "case": "missing_sums",
+      "expectedStage": "PARSE_PINNED_SUMS",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "0b6ca68b556cb2173f59d55f26a6c6e6cab6a133882e8eb20aa34c6973c8c9db",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "0b6ca68b556cb2173f59d55f26a6c6e6cab6a133882e8eb20aa34c6973c8c9db",
+        "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS"
+      ]
+    },
+    {
+      "case": "zip_traversal",
+      "expectedStage": "VALIDATE_AND_EXTRACT_ZIP",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "cca05d47afbc34cb8ff866b11240a5bba8cd0f8c84e2578cb71519f0ec3eaca8",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "cca05d47afbc34cb8ff866b11240a5bba8cd0f8c84e2578cb71519f0ec3eaca8",
+        "manifest.json": "ae0b695fd0f6544dad7b5b9416ff5d362e9f561cf1c9310938c33ab655933eec",
+        "package.zip": "61fc35a7e54d0a18837ed19e8fd08141eff6a3ef1fb2e953b082d2ece51360d5"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    },
+    {
+      "case": "zip_casefold_duplicate",
+      "expectedStage": "VALIDATE_AND_EXTRACT_ZIP",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "36646fd6791863a8d49179bbfef4d7ed660e4881d5a953398023c49bcc4cf762",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "36646fd6791863a8d49179bbfef4d7ed660e4881d5a953398023c49bcc4cf762",
+        "manifest.json": "dcd97ab50eb2c8ce5ceab0532ecc98494401310f8fe089756eb98f9fb6fdc406",
+        "package.zip": "19589809e1bc51db4cde1f482d2638fb68be940095a230ae8bf1c651243b4224"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    },
+    {
+      "case": "zip_symlink",
+      "expectedStage": "VALIDATE_AND_EXTRACT_ZIP",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "996ce1ab2b61ccf525be63f8cff88f099fd0a4902d63bb51c20d97ab54dc73e9",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "996ce1ab2b61ccf525be63f8cff88f099fd0a4902d63bb51c20d97ab54dc73e9",
+        "manifest.json": "6042174368f2ddbc3f0f82ff5f910cceb4a1a33243d2cd57aca196f61a9722df",
+        "package.zip": "2a9aa2707a10bbb72d8d1b80ace84bf54a144f6776fa2a18fd8e2ce165377a66"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    },
+    {
+      "case": "zip_windows_device",
+      "expectedStage": "VALIDATE_AND_EXTRACT_ZIP",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "89e0fe2d0e0f8c2d954375e7ece499a13f6a627b4e09ce8ea4d303e88b533575",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "89e0fe2d0e0f8c2d954375e7ece499a13f6a627b4e09ce8ea4d303e88b533575",
+        "manifest.json": "a67f903330a795d8a25778f629ab1cbefb88352b8e93468ef908fad4eadc30f1",
+        "package.zip": "dc0c5a2476e941550aa3dceca2c356c9d69c8d8bf129bc9148caabe14cd0e03b"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    },
+    {
+      "case": "existing_destination",
+      "expectedStage": "VALIDATE_DESTINATION",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+        "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd",
+        "package.zip": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": []
+    },
+    {
+      "case": "download_missing_fixture",
+      "expectedStage": "DOWNLOAD_AND_VERIFY_package.zip",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "d14046b595225a5f9b0ab4c0368a03a8785cf2beea116ce3f61af63455aefb92",
+        "manifest.json": "b1c9ea8168835a7228176ecdfb4657c4e641952ffc80761f66d4d6ea460c30bd"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    },
+    {
+      "case": "zip_excessive_entries",
+      "expectedStage": "VALIDATE_AND_EXTRACT_ZIP",
+      "expectedStatus": "FAILED_NO_RETRY",
+      "expectedSumsSha256": "179fdb14b696e42caf493b3ba2b5688f9e6bd8bdb9b8daa73fd3414cd30f260a",
+      "fixtureHashes": {
+        "Get-M6.ps1": "22dd202c0efd0f38aec0c20535c56c4addc2ae0a16a1a6636862ed3467aa2573",
+        "README.md": "7d5864f8a0ac26724829d8a7b0d5b335173eac7aac4dbe5b95df2975076ce477",
+        "SHA256SUMS": "179fdb14b696e42caf493b3ba2b5688f9e6bd8bdb9b8daa73fd3414cd30f260a",
+        "manifest.json": "155bb052b2262bd90ce14d9016450bc1a2c49c5d1a6332db8ef56bbe4fabad99",
+        "package.zip": "7f388d2f0a498423368ddb7828cd9050badf87647698c499d0faff29d8368e04"
+      },
+      "realModelCalls": 0,
+      "status": "PASSED",
+      "exitCode": 1,
+      "downloadAttempts": [
+        "SHA256SUMS",
+        "README.md",
+        "manifest.json",
+        "Get-M6.ps1",
+        "package.zip"
+      ]
+    }
+  ]
+}

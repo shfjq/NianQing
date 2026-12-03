@@ -1,5 +1,13 @@
 # 念晴开发进度
 
+## 2026-12-03 · DSH 交付规范固定入库，M6 公开自动获取
+
+用户正式要求所有实机交付统一 `handoff/dsh/<任务编号>/`，已写入根AGENTS及[统一入口](handoff/dsh/README.md)，以后沿用。M6已整理README、manifest、SHA256SUMS、package.zip和Get-M6.ps1，源码Commit固定`a17df3eedabaf4130f8bd4c2000b11137729f05f`，交付Commit按实际推送另外提供。下载器按完整Commit自动获取、先独立核验清单再核验所有文件，安全解压到新目录并保存回执；不使用漂移main链接、临时沙盒作为唯一入口、未经校验的远程执行或用户搬运文件。
+
+新公开容器1,060,261字节，172文件/162源文件，源字节逐一匹配原Commit，去掉无关M4盲评答案/holdout/APK/旧压缩包；原9MB临时包与原封存/历史保留。没有重写旧答案或宣称既有公开历史恢复为未公开。公开检查未发现真实凭据、私人数据、生产数据库或运行journal。必要子集不是整仓库，实际解包后的M6/Provider专项**206 passed、0 failed、0 skipped（121.25秒）**，容器专项7通过，PowerShell7.7/Linux模拟下载+真实.NET提取14/14通过；初版BOM比较缺陷及测试作用域问题的记录均保留。不是Windows5.1或真实模型验收，本轮未重跑全量；原源码3061及Actions#71通过按历史范围记录。
+
+37次授权仍仅DSH：20聊天+17抽取、单次400、flash、无重试/probe/91次。重新下载不重置额度，Codex真实请求0。先过Windows零调用预检，journal目录持久化失败停止不放宽；真实四维仍PENDING_DSH_RESULT。生产代码/人格/数据库/Schema/QQ/关闭开关均未改。DSH直接执行和返回记录，不让用户充当搬运工，运行记录不自动提交公开仓库。完整[交付报告](docs/memory-v2/M6-public-handoff.md)及[固定目录](handoff/dsh/M6/README.md)提供执行与停止规则。推送后按固定Commit核验公开下载和CI真实状态；完成即停止，所有后续阶段保留。
+
 ## 2026-12-03 · M6 最小方案获授权，交接 DSH Windows 一次性执行
 
 用户明确授权**仅由DSH执行2×10轮、最多37次总请求（20聊天+17真实记忆抽取）、单次最大400输出Token、仅deepseek-flash、无重试/额外probe**。Codex负责云端代码及结果审查，本轮真实模型/QQ请求0；真实结果为`PENDING_DSH_RESULT`，不预填事实、人格连续、自然度或记忆更新评分。先前准备提交`10b3083`与远端main一致、Actions[#70](https://github.com/shfjq/NianQing/actions/runs/47080573117)实际成功已核验。业务仍v0.6.0a41/Schema9，生产人格、数据库、QQ与开关均未改。
