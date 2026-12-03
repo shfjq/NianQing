@@ -1,0 +1,11 @@
+.........................
+=============================== warnings summary ===============================
+tests/integration/test_astrbot.py::test_p61_native_gateway_preserves_official_tool_permission[member]
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/workspace/.nianqing-python/3.12.16-actions/lib/python3.12/asyncio/runners.py:123: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+25 passed, 1 warning in 35.12s

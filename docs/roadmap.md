@@ -1,5 +1,8 @@
 # 需求追踪与阶段路线图
 
+2026-12-03最新Windows修复：正式[分层持久化契约](memory-v2/M6-windows-persistence.md)保留Schema9和POSIX严格行为，Windows生产缺目录屏障仍拒绝；仅全新精确绑定的M6隔离合成库可显式测试。固定交付227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc位于[handoff/dsh/M6](../handoff/dsh/M6/README.md)，本轮仅DSH零调用预检，完成后停止，37次授权不重置。源码64e8cf：本地3103通过；Hosted Windows/Linux各35通过；独立完整CI #78失败原记录保留，后续状态如实单列。[证据索引](memory-v2/baselines/M6-windows/README.md)区分模拟、HostedCI、实机、目录/ACL/SSD掉电和真实模型，未做项不补签。以下各时点原计划和交付历史原样保留；不推进其它阶段或生产开关。
+
+
 2026-12-03交付规范正式更新：后续实机材料统一 [handoff/dsh](../handoff/dsh/README.md)，M6现行入口 [handoff/dsh/M6](../handoff/dsh/M6/README.md)，含必需4文件与固定Commit自动获取/校验/解压脚本；用户不再手动转交文件。规范在根AGENTS中长期保存。M6仍仅授权DSH的37次最小方案，Codex真实调用0；分发完成、Linux模拟、CI均不代表真实质量通过。原源码a17df3e不改，当前只等DSH预检和实测记录。参见[公开交付审查](memory-v2/M6-public-handoff.md)，后续阶段/开关/安全边界不变，不自动推进。
 
 2026-12-03后续授权：**仅DSH在隔离Windows执行M6 minimum 2×10轮，最多37总请求、单次400输出Token、flash、无重试/探针**。[一次性执行交接](memory-v2/M6-DSH-handoff.md)提供固定非秘密授权、永久本地启动标记、零调用Windows预检和单结果ZIP回传。先前准备及Actions#70已通过不等于真实M6通过，Codex不运行模型，真实四维/usage/Windows结果保持PENDING_DSH_RESULT。91次方案没有授权；失败或未知先冻结审查，不自动补跑。Windows journal目录持久化兼容仍待预检，不能放宽安全门。交接后等待DSH回传再审查，不自动进入下一阶段；原生产关闭状态及其它规划不变。

@@ -42,8 +42,10 @@ python -m experiments.memory_m6 prepare --plan minimum --persistence-profile syn
 
 ## 自动化验收与剩余边界
 
-新增23项原生文件/数据库契约与12项M6诊断测试，Linux联合35项通过；含真实子进程在发布前/后退出、读取完整旧/新文档以及保留未完成临时状态，不把进程退出测试当作物理断电。原隐私/恢复/版本/迁移162项通过。完整业务回归和真正Windows CI结果按后续原始记录报告，不提前填绿。
+新增23项原生文件/数据库契约与12项M6诊断测试，Linux联合35项通过；含真实子进程在发布前/后退出、读取完整旧/新文档以及保留未完成临时状态，不把进程退出测试当作物理断电。原隐私/恢复/版本/迁移162项通过。固定源码64e8cf的最终本地完整回归3103 passed、0 failed、0 skipped（750.67秒），309份Python前后冻结；Hosted原生run47102810847 Windows3.12.10/Linux3.12.16各35通过、0失败/跳过。独立完整CI #78失败仅有exit1，仍保留并新增只读JUnit诊断，不宣称其根因或修复。[全部原始记录](baselines/M6-windows/README.md)分开说明。
 
 原生CI独立运行Windows和Linux，不跳过既有失败测试或放宽断言。官方Actions版本清单当前3.12.16仅提供Linux/rhel，Windows原生使用可用3.12.10；不要求DSH降级其已有Python。记录实际Python、SQLite和临时卷文件系统，Windows Hosted CI成功不等于DSH Win10/11、Portable、ACL或SSD掉电认证。
 
-代码检查点冻结后再更新 `handoff/dsh/M6/` 的固定源Commit、README、平台限制、测试报告、manifest、全部摘要及ZIP。旧公开提交和失败材料保留；不自动运行真实请求、正式恢复或后续阶段。
+固定源码64e8cf、固定交付227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc已更新 `handoff/dsh/M6/` 的固定源Commit、README、平台限制、测试报告、manifest、全部摘要及ZIP。旧公开提交和失败材料保留；不自动运行真实请求、正式恢复或后续阶段。
+
+DSH固定自动获取与零调用停止规则见[完整指令](M6-windows-DSH-command.md)。

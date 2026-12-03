@@ -1,0 +1,12 @@
+{
+  "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+  "python_files": 309,
+  "unchanged": true,
+  "tests": 3103,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 750.67,
+  "command": "env LD_LIBRARY_PATH=/workspace/.nianqing-python/3.12.16-actions/lib PYTHONPATH=. /workspace/.nianqing-m4b3-31216/bin/pytest -q -p tests.m5_runtime_diagnostics --m5-runtime-diagnostics=/tmp/m6-windows-full-diagnostics.json --junitxml=/tmp/m6-windows-full.xml",
+  "exit_code": 0
+}

@@ -1,0 +1,10 @@
+{
+  "workflow": ".github/workflows/tests.yml",
+  "only_one_diagnostic_step_added": true,
+  "original_settings_commands_thresholds_unchanged": true,
+  "synthetic_junit_failures": 12,
+  "emitted_failures": 10,
+  "maximum_decoded_message_utf8_bytes": 3000,
+  "terminal_failure_text_retained": true,
+  "missing_junit_is_nonblocking_warning": true
+}

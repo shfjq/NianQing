@@ -1,0 +1,120 @@
+{
+  "format": "nianqing-windows-persistence-readonly-review/1",
+  "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+  "review_scope": "Fixed source implementation, selected test assertions, workflow, and actual native CI metadata; no repository edits or test reruns",
+  "conclusion": "NO_BLOCKING_FINDINGS",
+  "blocking_findings": [],
+  "ci_run_id": 47102810847,
+  "ci_run_url": "https://github.com/shfjq/NianQing/actions/runs/47102810847",
+  "ci_jobs": [
+    {
+      "platform": "linux",
+      "job_and_check_id": 144240675362,
+      "annotation_path": "/tmp/m6-native-linux-47102810847-annotations.json",
+      "result": "Linux Python 3.12.16; tests=35, failures=0, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+    },
+    {
+      "platform": "windows",
+      "job_and_check_id": 144240675600,
+      "annotation_path": "/tmp/m6-native-windows-47102810847-annotations.json",
+      "result": "Windows Python 3.12.10; tests=35, failures=0, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+    }
+  ],
+  "verified_static_contracts": [
+    {
+      "claim": "Production defaults remain strict; Windows database/journal writes refuse before file creation or SQLite open",
+      "references": [
+        "nianqing/storage.py:34",
+        "nianqing/storage.py:94",
+        "nianqing/storage.py:105",
+        "nianqing/persistence.py:151",
+        "main.py:96"
+      ]
+    },
+    {
+      "claim": "Synthetic policy is explicit, frozen, restricted to one new empty-directory dataset and default journal; same dataset may be reopened",
+      "references": [
+        "nianqing/persistence.py:97",
+        "nianqing/persistence.py:109",
+        "nianqing/persistence.py:139",
+        "experiments/memory_m6/harness.py:73"
+      ]
+    },
+    {
+      "claim": "File fsync precedes native no-replace publication/update; POSIX directory flush errors still fail; synthetic Windows directory flush is unavailable",
+      "references": [
+        "nianqing/privacy_journal.py:260",
+        "nianqing/privacy_journal.py:284",
+        "nianqing/privacy_journal.py:289",
+        "nianqing/privacy_journal.py:302"
+      ]
+    },
+    {
+      "claim": "Capability declarations and successful-operation counters remain distinct; directory capability, physical power loss and Windows ACL are not promoted by CI success",
+      "references": [
+        "nianqing/persistence.py:171",
+        "tests/test_m6_persistence.py:197",
+        "docs/memory-v2/M6-windows-persistence.md:21",
+        "docs/memory-v2/M6-windows-persistence.md:29"
+      ]
+    },
+    {
+      "claim": "Recovery directory barrier refusal and recovery quarantine activation refusal remain",
+      "references": [
+        "nianqing/recovery.py:30",
+        "nianqing/storage.py:108"
+      ]
+    },
+    {
+      "claim": "No skip/xfail introduced; strict Windows test branch asserts refusal rather than skipping; pytest failures propagate and workflow asserts zero skipped",
+      "references": [
+        "tests/test_m6_persistence.py:171",
+        ".github/workflows/native-persistence.yml:120"
+      ]
+    },
+    {
+      "claim": "Final test-only Windows event-loop bootstrap precedes plugin import; audit guard rejects both connect and DNS probes and verifies no later attempt was swallowed",
+      "references": [
+        "tests/test_m6_persistence.py:45",
+        "tests/test_m6_persistence.py:54",
+        "tests/test_m6_persistence.py:77",
+        "tests/test_m6_persistence.py:114"
+      ]
+    },
+    {
+      "claim": "Process-exit tests concern complete old/new file visibility only, not physical power loss",
+      "references": [
+        "tests/test_m6_persistence.py:283",
+        "tests/test_m6_persistence.py:287"
+      ]
+    }
+  ],
+  "evidence_limits": [
+    "Hosted Windows/Linux synthetic CI success only; physical DSH Windows 10/11 execution remains separate",
+    "Windows parent-directory fsync is unavailable; 35 passing tests do not establish directory crash durability",
+    "Physical portable SSD, physical power loss, Windows owner-only ACL and hostile-path race resistance are unverified",
+    "No inference to UNC/SMB, FAT/exFAT, all SSDs or untested filesystems",
+    "Filesystem metadata step succeeded, but the exact volume filesystem value was not independently read from its artifact in this review",
+    "Full business regression is running elsewhere and is not certified by this focused review"
+  ],
+  "python_actions_availability": {
+    "evidence_path": "/tmp/nq-python-actions-manifest.json",
+    "snapshot_sha256": "036beb1ca605c3cbc208ef44b9867cff68a9cdc07c9dd711b080ef31a258f363",
+    "snapshot_bytes": 841422,
+    "platforms": {
+      "3.12.16": [
+        "linux",
+        "rhel"
+      ],
+      "3.12.10": [
+        "darwin",
+        "linux",
+        "win32"
+      ]
+    },
+    "windows_31216_available_in_snapshot": false,
+    "windows_31210_x64_available_in_snapshot": true
+  },
+  "repository_modified_by_review": false,
+  "tests_rerun_by_review": false
+}

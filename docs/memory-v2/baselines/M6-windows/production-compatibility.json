@@ -1,0 +1,64 @@
+{
+  "base_delivery_commit": "f348c82f6eead1a18642adb731cf279371a51334",
+  "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+  "changed_files": [
+    ".github/workflows/native-persistence.yml",
+    "docs/memory-v2/M6-windows-persistence.md",
+    "experiments/memory_m6/__main__.py",
+    "experiments/memory_m6/config.py",
+    "experiments/memory_m6/dsh_once.py",
+    "experiments/memory_m6/handoff/README.md",
+    "experiments/memory_m6/handoff/authorization.json",
+    "experiments/memory_m6/handoff/m6-minimum-authorized.json",
+    "experiments/memory_m6/harness.py",
+    "main.py",
+    "nianqing/persistence.py",
+    "nianqing/privacy_journal.py",
+    "nianqing/storage.py",
+    "tests/test_m6_persistence.py",
+    "tests/test_native_persistence.py"
+  ],
+  "protected_production_inputs": {
+    "_conf_schema.json": {
+      "unchanged": true,
+      "sha256": "5d6ab0df4ec2274b21e977a7c37e826eadf78fc6a03c657cb676bcf5c7b55c02"
+    },
+    "nianqing/config.py": {
+      "unchanged": true,
+      "sha256": "4c3aaf1be81abee28ae538ecc22199f5e75f44e91d882469b5e9e058596cc516"
+    },
+    "nianqing/recovery.py": {
+      "unchanged": true,
+      "sha256": "34406a146557883efc619742f82661417c0ddd7f60f314b62e681c6ad208a9fb"
+    },
+    "nianqing/memory.py": {
+      "unchanged": true,
+      "sha256": "bf738643ceff03dcc5f586f2ee36a3efb05a308279b78a99f8a08e5a8e25a043"
+    },
+    "nianqing/qq_adapter.py": {
+      "unchanged": true,
+      "sha256": "e459b948e5c2575be5475a807c50502c9c17320a5008bc93e7fa8c8c87aa4d96"
+    },
+    "nianqing/communication.py": {
+      "unchanged": true,
+      "sha256": "e122c035b73602752c007110813de4eebf7cda0eb0ae8cfa2b2fa49a7c2c19e5"
+    },
+    "nianqing/queued_reads.py": {
+      "unchanged": true,
+      "sha256": "652f7519836e25f3327bf0e69ead62eb0a7bdfe8248928c126ff501554e8d3df"
+    },
+    "nianqing/history_validation.py": {
+      "unchanged": true,
+      "sha256": "5b21a576e0f7233ebc5ba0074ed6a0c2f7fc07c08b8135606c83556e3208017d"
+    }
+  },
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "schema_migration_changed": false,
+  "real_model_requests_by_codex": 0,
+  "real_qq_operations": 0,
+  "production_windows_write_policy": "refused_before_side_effects",
+  "synthetic_profile": "synthetic-windows-file-sync-v1",
+  "scope": "fresh_exact_M6_synthetic_dataset_only",
+  "source_frozen_during_full_regression": true
+}

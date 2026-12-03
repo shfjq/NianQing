@@ -1,0 +1,172 @@
+{
+  "format": "nianqing-m6-windows-verification/1",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+  "delivery_commit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
+  "local_full": {
+    "tests": 3103,
+    "passed": 3103,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 750.67,
+    "python": "3.12.16",
+    "frozen_python_files": 309,
+    "before_after_same": true
+  },
+  "post_full_python_changes": {
+    "files": [
+      "scripts/test_dsh_m6_powershell.py",
+      "tests/test_dsh_m6_delivery.py"
+    ],
+    "scope": "Delivery integrity tests and offline downloader runner only; runtime/source payload unchanged",
+    "targeted_container_tests": 7,
+    "powershell_cases": 17
+  },
+  "native_ci": {
+    "run_id": 47102810847,
+    "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+    "windows": {
+      "python": "3.12.10",
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    "linux": {
+      "python": "3.12.16",
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0
+    },
+    "artifact_contents_independently_downloaded": false,
+    "raw_evidence": "GitHub job and JUnit-derived check annotations read; signed artifact host inaccessible in this environment"
+  },
+  "other_ci_failure": {
+    "run_id": 47102810840,
+    "run_number": 78,
+    "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+    "conclusion": "failure",
+    "known_detail": "pytest exit 1; initial annotations had no failing nodeid or traceback",
+    "root_cause": "UNDETERMINED",
+    "followup": "Bounded local JUnit diagnostic step added; no test or budget weakened; later actual CI evidence recorded separately"
+  },
+  "packaged_source": {
+    "tests": 241,
+    "passed": 241,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 152.09,
+    "code_bytes_unchanged_after_report_finalization": true
+  },
+  "delivery_static": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "powershell_offline": {
+    "passed": 17,
+    "failed": 0,
+    "runtime": "PowerShell 7.7.0/Linux; not Windows PowerShell 5.1 acceptance"
+  },
+  "delivery_hashes": {
+    "Get-M6.ps1": "1c58ebd58ff862001f3e5dc5ccfe83c93fc92b3f90c98e4b00ca0a2adf1ba027",
+    "README.md": "8666d34b4305ab4c335335f365b9469b2ac51ccf2a9af6b21b8334eeb027b168",
+    "SHA256SUMS": "4c6640c63edd5a8bee02da9e78da7fece74580fbc2085c6a30fda4a985fd9bf3",
+    "TEST-REPORT.md": "3e9b3da6cb14dae3d2c7d2184ae7887caf91dfa8e2f0a9a7a1db9fd1a34e653d",
+    "WINDOWS-LIMITATIONS.md": "f003ee8c6a0bb4715b6de76c3e1d3feada24bdf17f479eb69968357368abf760",
+    "manifest.json": "3dde8575fa4880374a9ea7b9515922bdb377d64ecf82b998dfcbcd9b5beeb8da",
+    "package.zip": "4f968378f678792959125042ed55074a84f6f72ff6e38f8d0d23f723715fa424"
+  },
+  "package_security": {
+    "source_bytes_match_fixed_git_commit": true,
+    "source_files": 124,
+    "all_zip_files": 132,
+    "unrelated_sealed_blind_review_answers_included": false,
+    "runtime_database_or_journal_included": false,
+    "known_secret_patterns_found": false,
+    "no_private_user_data_added": true
+  },
+  "model_calls_by_codex": 0,
+  "qq_operations": 0,
+  "dsh_preflight": "PENDING_DSH_RESULT",
+  "production_windows_qualified": false,
+  "hardware_power_loss_verified": false,
+  "windows_acl_verified": false,
+  "evidence_sha256": {
+    "delivery-static.txt": "caf56757b18b52a7c892a24609a6f4ec6e8900c554da434531b573fc2a87250b",
+    "delivery-static.xml": "0e625bb5264fa2c6c373502283d3ae42dc15cb5fe030435773f048d6f5d6d972",
+    "full-before-windows-fixture.txt": "c91d240a62b7c524caf5d97d73dc303c077c3718dca6956358b4464d2b237870",
+    "full-before-windows-fixture.xml": "62f621f20e5471ae2811831a08c6b43de8895d1343d64ad8fb185f483ad4334f",
+    "full-final.txt": "a1a31f0619157b0d10fa8cd5029438b96014dd2985f2e1cc82654999d0efbb37",
+    "full-final.xml": "a5c23653068c8c3239e106207d3e89203d8adb0a9c2ee9299d9518a61f300f43",
+    "full-format-interrupted.txt": "84ea31121340bf6b2018c17cdb12430acbf6573af67f3153c05a1e328c2d2d91",
+    "full-format-interrupted.xml": "282d813c74b5ce7683722cffeb95fdda8cce492367f00aa4268ba7415e9e62b3",
+    "full-runtime-diagnostics.json": "1db4d859f5494c42af90793dbcff65f9b960d43ae9bee0c1a919d35210a31249",
+    "full-tested-python.json": "ee7bd703c74c94e383456619a8e4fe58fcdfd641c24a07e5fe7bb708a7f1b4b1",
+    "full-verification.json": "60a05843d112c35f9af828781025a7cd9a1fde1d7211fb6c898d618add20192d",
+    "independent-code-review.json": "3652e20fa90143eedb6e917149a33b716d76e4cebdd6ccbc9b38454efdc795a3",
+    "junit-diagnostic-check.json": "b7436d5d85e7ef823f4940db4d930b26176e168760a5e69ec48ad31f3bbbea00",
+    "native-final-artifacts.json": "8c7b54215a872b941fe61505e7de71f87a12f5a8464f59ad37d4425609d7eb6e",
+    "native-final-jobs.json": "d485b43e883a1a133b8dde0761f1662389a62fb5c496883435a45d84b3b0bbec",
+    "native-final-run.json": "d62da7bfc6a0f9ec847ed30fa0452931ce32477409eb1b0362526bb748bde5d0",
+    "native-initial-jobs.json": "6c84a89b0222ec252da14b22a7af9a872e5e35ea9d3c918b3f77536828a67a13",
+    "native-linux-final-annotations.json": "5a849f2e6cd857ea29f409ae55235c717c3ffc70ed5a419133bcb7fb9aeb3883",
+    "native-windows-failure-annotations.json": "77e1aff7420d1606767208d0172b2f7d221c690ce34bf89d956767f0bd9b5365",
+    "native-windows-final-annotations.json": "1a0952808061734f56b930a96d9d2a94f9b53153108c3594043980f74187b8d7",
+    "native-windows-initial-annotations.json": "60655ab5a254baaa0f62e745300ee38dfc18177f3e2211d32678a099e540bdc2",
+    "native-windows-truncated-annotations.json": "4aeca0f0ef1d26d4673cf07501f93b4b925b4f147cdfb8d635a9e5097d226a36",
+    "package-build.json": "bbcd0f1d69e9d370a39d19efdb28ee3553dc32996abdd8bbb45cbb2d44c08647",
+    "package-source.txt": "12d43ee5aefce450949681a31f5fd8585b213f98437c9baead6b7c2b8eafe713",
+    "package-source.xml": "3e2b20a24b7bcf5b4e5f9dbbf536c5de529c457c810a0333dd890efe1e6a81ce",
+    "plugin-source-failed-annotations.json": "7cc48549f4f4eb677826fc28612d54fbb110c905859766ae6d235c1b39e594bb",
+    "plugin-source-failed-jobs.json": "b40a2452ae4f962751e093a97bd2bdb3401d97ec4cb640fa579a2ad5c4ff1835",
+    "powershell-draft.json": "6d89b52f28b00bafbdb9485947062630361fdabded9f2d389f09de88645c07df",
+    "powershell-final.json": "cb24e2359bfb5e91383bc89d967720ccefd90c970c0a80f2eae868e0deace667",
+    "production-compatibility.json": "6d1cfdc9e78bbc1104fe982510bde2f7ef58b78ebb9d8335ba9ce5748b8903d3",
+    "python-actions-availability.json": "f551b48eb20b498a7d294d5fe9d8ce97679218544cc2ff2af3612d1f81905f2d",
+    "special-final.txt": "205585b54ceda443b12925c98813afb670ba275de889e5ca0a2b596bb41e865d",
+    "special-final.xml": "edbc05e325ee02f765aa8617a541adfd3bb6f24274544184308c401403106511",
+    "public-download-receipt.json": "3ba43245b7368bfdb7ee4f8427a79ee26ddfd9fb0cc05c21a19d4fceaf2ff848",
+    "delivery-ci-native-artifacts.json": "666ed341ee5a0068057a7c9fb5bbfdb3cdc50e62f93868e6acc9d1da4c2aee5a",
+    "delivery-ci-summary.json": "414c25fc612d8537c8edb2c9ab5c29f9b33b30f5d21ecb7cfe8a210604919d25",
+    "delivery-ci-plugin-annotations.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "delivery-ci-plugin-jobs.json": "190fbae7bb4b777b907c9d13e7894378a58a8b8fd8b728aa31f39ead6fb0d454",
+    "delivery-ci-native-windows-annotations.json": "8a512c3c6b0adfe173a7be5eaceb7d1704f56408e36b122a91679e39e5d503b5",
+    "delivery-ci-native-jobs.json": "7006ef9d77d83ff5ecd65a22c7524d25040bac4d15b19f1ad6a0483aa103dc4f",
+    "delivery-ci-native-linux-annotations.json": "cd18e1ddc4ce3715e56f6d8c2c267133603de99840490bf797a1be2233013ac2"
+  },
+  "public_https_download": {
+    "status": "VERIFIED_EXTRACTED_NOT_RUN",
+    "runtime": "PowerShell 7.7/Linux",
+    "delivery_commit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
+    "independently_pinned_script_sha256": "1c58ebd58ff862001f3e5dc5ccfe83c93fc92b3f90c98e4b00ca0a2adf1ba027",
+    "independently_pinned_sums_sha256": "4c6640c63edd5a8bee02da9e78da7fece74580fbc2085c6a30fda4a985fd9bf3",
+    "exit_code": 0,
+    "tests_executed_by_downloader": 0,
+    "model_calls": 0
+  },
+  "followup_ci": {
+    "delivery_commit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
+    "plugin_run_id": 47105296660,
+    "plugin_run_number": 79,
+    "native_run_id": 47105296703,
+    "status_when_index_written": "in_progress",
+    "conclusions_must_be_queried_from_actual_runs": true,
+    "native_conclusion": "success",
+    "native_counts": {
+      "windows": {
+        "passed": 35,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "linux": {
+        "passed": 35,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  }
+}

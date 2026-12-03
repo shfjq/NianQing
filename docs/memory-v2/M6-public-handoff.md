@@ -1,5 +1,12 @@
 # M6 固定公开仓库交付
 
+## Windows修复后的当前交付（2026-12-03）
+
+固定源码64e8cf41a62b9e7d15931202a3f9f8830fe9365d，固定交付227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc，七文件format2见[当前README](../../handoff/dsh/M6/README.md)、[平台限制](../../handoff/dsh/M6/WINDOWS-LIMITATIONS.md)、[报告](../../handoff/dsh/M6/TEST-REPORT.md)和[新证据](baselines/M6-windows/README.md)。下载器SHA256为`1c58ebd58ff862001f3e5dc5ccfe83c93fc92b3f90c98e4b00ca0a2adf1ba027`，SHA256SUMS独立摘要`4c6640c63edd5a8bee02da9e78da7fece74580fbc2085c6a30fda4a985fd9bf3`，ZIP摘要`4f968378f678792959125042ed55074a84f6f72ff6e38f8d0d23f723715fa424`。
+
+本次正式源码分层持久化修复，不是DSH副本补丁；仅受控合成策略可在Windows缺目录屏障时测试。生产strict、Schema9、恢复门和关闭开关不变。Hosted Windows/Linux各35、本地全量3103、实际解包241、最终容器7、PowerShell离线17及公开固定HTTPS获取/校验/提取均按真实范围记录；完整CI #78独立失败仍保留，不先认定根因。DSH只做新README的零调用预检后停止。下面是此前f348公开交付的原始历史，不代表当前Windows或真实模型验收。
+
+
 2026-12-03（Asia/Shanghai）。根据用户新规范，所有DSH任务长期固定在 `handoff/dsh/<任务编号>/`，已写入根目录[AGENTS.md](../../AGENTS.md)与[统一入口](../../handoff/dsh/README.md)。本次入口为[M6](../../handoff/dsh/M6/README.md)，含README、manifest、SHA256SUMS、package.zip和自动下载器。不再只给临时工作区链接，也不让用户搬运执行文件。
 
 ## 固定版本与完整性

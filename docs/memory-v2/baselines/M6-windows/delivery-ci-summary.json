@@ -1,0 +1,42 @@
+{
+  "delivery_commit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
+  "native_run_id": 47105296703,
+  "native": [
+    {
+      "platform": "linux",
+      "check_id": 144249390815,
+      "result": "Linux Python 3.12.16; tests=35, failures=0, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified",
+      "path": "/tmp/m6-final-delivery-ci-native-linux-annotations.json"
+    },
+    {
+      "platform": "windows",
+      "check_id": 144249391297,
+      "result": "Windows Python 3.12.10; tests=35, failures=0, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified",
+      "path": "/tmp/m6-final-delivery-ci-native-windows-annotations.json"
+    }
+  ],
+  "plugin_run_id": 47105296660,
+  "plugin_status": "in_progress",
+  "plugin_conclusion": null,
+  "plugin_check_id": 144249389990,
+  "plugin_available_annotations": [],
+  "native_artifacts": {
+    "artifacts": [
+      {
+        "digest": "sha256:2722f8aa0e0dd536b0e354a006cdf64a581d2a244aa4a307bb41e81d4ed71290",
+        "expired": false,
+        "id": 15719685371,
+        "name": "native-persistence-windows-latest",
+        "size_in_bytes": 1899
+      },
+      {
+        "digest": "sha256:d51bca49ed4cdfbdfaf9e4f10aae909c30056b3cc87eda15edd98046c93c7e35",
+        "expired": false,
+        "id": 15718481286,
+        "name": "native-persistence-ubuntu-latest",
+        "size_in_bytes": 1609
+      }
+    ],
+    "total_count": 2
+  }
+}

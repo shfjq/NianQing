@@ -1,0 +1,18 @@
+{
+  "evidence_path": "/tmp/nq-python-actions-manifest.json",
+  "snapshot_sha256": "036beb1ca605c3cbc208ef44b9867cff68a9cdc07c9dd711b080ef31a258f363",
+  "snapshot_bytes": 841422,
+  "platforms": {
+    "3.12.16": [
+      "linux",
+      "rhel"
+    ],
+    "3.12.10": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  },
+  "windows_31216_available_in_snapshot": false,
+  "windows_31210_x64_available_in_snapshot": true
+}

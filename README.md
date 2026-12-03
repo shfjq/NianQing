@@ -1,5 +1,8 @@
 # 念晴（NianQing）
 
+当前Windows修复：[持久化能力契约](docs/memory-v2/M6-windows-persistence.md)明确文件刷新/发布与目录持久化的区别；生产Windows缺目录屏障仍严格拒绝，**只在新建隔离M6合成库显式允许声明过的测试等级**。固定交付227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc的[DSH目录](handoff/dsh/M6/README.md)本轮只做零调用预检并停止。Hosted Windows/Linux各35项、本地全量3103项已通过；独立完整CI失败和全部未验边界见[原始证据](docs/memory-v2/baselines/M6-windows/README.md)，不等于实机/SSD掉电或生产资格。
+
+
 当前[M6真实连续对话与长期记忆准备](docs/memory-v2/M6-preparation.md)：用户已授权**仅由DSH执行最小20轮/37请求**，固定公开交付入口为 [handoff/dsh/M6](handoff/dsh/M6/README.md)，按交付Commit自动下载/校验/解压，不经用户搬运。91次没有授权，Codex真实调用0，结果待DSH。默认模板及生产开关仍关闭，业务仍v0.6.0a41/Schema9，生产人格和数据不变。以后各阶段遵守根目录 [AGENTS.md](AGENTS.md) 的统一交付规范。
 
 当前 **M5 准备交付**：[8个六轮合成场景、预算及覆盖限制](docs/memory-v2/M5-preparation.md)、[DSH实机清单](docs/memory-v2/M5-DSH-handoff.md)、[隔离工具](experiments/memory_m5/README.md)。M5真实请求0，默认禁调用；M4外部12场景报告另行核对，不混为本轮结果。业务仍v0.6.0a41/Schema9，生产人格/记忆/QQ/四个开关不变。Windows恢复仍缺合格原语，安全拒绝不是平台验收通过。以下保留此前各时点的状态。

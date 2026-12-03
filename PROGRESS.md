@@ -1,5 +1,17 @@
 # 念晴开发进度
 
+## 2026-12-03 · M6 Windows 原生持久化契约与固定零调用交付
+
+针对f348交付Windows父目录open/fsync失败，正式新增不可变JournalPersistence能力/策略契约，区分文件fsync、独占创建、不覆盖初次发布、完整原子替换与目录持久化。POSIX原link/replace+目录fsync保留、错误不降级；Windows用原生rename/replace，**目录屏障缺失明确记录，生产默认strict在SQL/文件副作用前拒绝**。仅全新空目录的一份精确合成库/default journal可显式绑定测试策略，非Settings/环境/全局生产开关，不把0o600当Windows ACL证明。旧失败现场和未绑定journal不自动清除或重绑。
+
+M6按Schema9、WAL、journal绑定、平台策略和初始化分项诊断；失败只读检查、不完整封存、不覆盖primary_failure，不再把目录能力问题统称Schema不兼容。原生产_make_storage只是依赖入口；memory/人格/QQ/Schema迁移/恢复及fusion/rank/compact不改。隔离测试沿用本机宿主Storage类型，计划内重启复用精确token。对话语料和37/400授权不改，环境合同另记指纹。
+
+固定运行源码**64e8cf41a62b9e7d15931202a3f9f8830fe9365d**；最终本地完整回归**3103 passed、0 failed、0 skipped（750.67秒）**，309份Python前后摘要一致。真实Hosted原生CI run47102810847 Windows3.12.10/Linux3.12.16各**35 passed、0 failed/skip**；其中Windows默认strict验证拒绝，显式合成初始化通过，不等于生产可用。Windows5个夹具失败及原始栈保留，原生loop在审计前创建后仍严格拒绝connect/DNS；没有放宽业务安全门。完整Plugin checks #78源64独立失败仅知exit1，保留原记录并补有界JUnit诊断；后续实际状态单列，不能抹去失败或先猜根因。
+
+DSH固定交付**227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc**：[handoff/dsh/M6](handoff/dsh/M6/README.md)，format2清单+平台限制+测试报告+ZIP+下载器+全摘要。124源文件原字节、132包文件、805610字节，不含无关盲评答案/保留集/数据库/凭据；实际解包241专项通过，容器7、PowerShell7.7/Linux离线17/17及真实公开HTTPS获取/校验/提取通过，均无模型。随后Python只改两个交付测试文件并各自重核。完整[契约](docs/memory-v2/M6-windows-persistence.md)与[原始证据](docs/memory-v2/baselines/M6-windows/README.md)保留范围和未验项。
+
+**本次只交DSH零调用Windows预检，完成后停止**。旧37次授权不因下载/新目录重置，Codex真实调用0；不启动dsh_once/run，不把HostedCI/进程退出当作实机/目录持久化/物理掉电/ACL通过。继续等待DSH完整原始记录，Windows/SSD及所有后续计划保留。
+
 ## 2026-12-03 · DSH 交付规范固定入库，M6 公开自动获取
 
 用户正式要求所有实机交付统一 `handoff/dsh/<任务编号>/`，已写入根AGENTS及[统一入口](handoff/dsh/README.md)，以后沿用。M6已整理README、manifest、SHA256SUMS、package.zip和Get-M6.ps1，源码Commit固定`a17df3eedabaf4130f8bd4c2000b11137729f05f`，交付Commit按实际推送另外提供。下载器按完整Commit自动获取、先独立核验清单再核验所有文件，安全解压到新目录并保存回执；不使用漂移main链接、临时沙盒作为唯一入口、未经校验的远程执行或用户搬运文件。

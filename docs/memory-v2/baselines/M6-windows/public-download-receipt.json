@@ -1,0 +1,33 @@
+{
+  "format": "nianqing-m6-delivery-receipt/1",
+  "status": "VERIFIED_EXTRACTED_NOT_RUN",
+  "stage": "COMPLETE",
+  "errorCode": null,
+  "deliveryCommit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
+  "sourceCommit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+  "expectedSumsSha256": "4c6640c63edd5a8bee02da9e78da7fece74580fbc2085c6a30fda4a985fd9bf3",
+  "fileHashes": {
+    "SHA256SUMS": "4c6640c63edd5a8bee02da9e78da7fece74580fbc2085c6a30fda4a985fd9bf3",
+    "README.md": "8666d34b4305ab4c335335f365b9469b2ac51ccf2a9af6b21b8334eeb027b168",
+    "manifest.json": "3dde8575fa4880374a9ea7b9515922bdb377d64ecf82b998dfcbcd9b5beeb8da",
+    "WINDOWS-LIMITATIONS.md": "f003ee8c6a0bb4715b6de76c3e1d3feada24bdf17f479eb69968357368abf760",
+    "TEST-REPORT.md": "3e9b3da6cb14dae3d2c7d2184ae7887caf91dfa8e2f0a9a7a1db9fd1a34e653d",
+    "Get-M6.ps1": "1c58ebd58ff862001f3e5dc5ccfe83c93fc92b3f90c98e4b00ca0a2adf1ba027",
+    "package.zip": "4f968378f678792959125042ed55074a84f6f72ff6e38f8d0d23f723715fa424"
+  },
+  "verifiedFiles": [
+    "SHA256SUMS",
+    "README.md",
+    "manifest.json",
+    "WINDOWS-LIMITATIONS.md",
+    "TEST-REPORT.md",
+    "Get-M6.ps1",
+    "package.zip"
+  ],
+  "zipEntryCount": 132,
+  "zipUncompressedBytes": 2645322,
+  "startedUtc": "2026-12-03T12:25:38.0030592Z",
+  "finishedUtc": "2026-12-03T12:25:45.4127785Z",
+  "realModelCalls": 0,
+  "executionStatus": "PENDING_DSH_RESULT"
+}
