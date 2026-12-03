@@ -96,6 +96,25 @@ jobs:
                     f'Python {platform.python_version()}; ' +
                     ', '.join(f'{key}={value}' for key, value in counts.items()) +
                     '; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified')
+              # Publish bounded, synthetic-only failure evidence directly from
+              # local JUnit; do not require manual artifact transport to debug.
+              def escape(value):
+                  return value.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              emitted = 0
+              for case in ET.parse(path).getroot().iter('testcase'):
+                  for tag in ('failure', 'error'):
+                      problem = case.find(tag)
+                      if problem is None:
+                          continue
+                      emitted += 1
+                      if emitted > 10:
+                          break
+                      title = (case.get('classname', '') + '.' + case.get('name', ''))[:220]
+                      body = (problem.get('message', '') + '\n' + (problem.text or ''))
+                      if len(body) > 6500:
+                          body = body[:1500] + '\n[bounded excerpt]\n' + body[-5000:]
+                      print('::error title=Native failure ' + str(emitted) + '::' +
+                            escape(title + '\n' + body))
               assert counts['tests'] > 0 and counts['skipped'] == 0, counts
           else:
               print('::warning title=Native persistence evidence::No JUnit result was produced')
