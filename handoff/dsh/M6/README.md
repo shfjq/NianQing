@@ -1,51 +1,39 @@
-# M6：DSH 固定仓库交付与 Windows 实测说明
+# M6：Windows 持久化修复与 DSH 零调用预检
 
-本目录是当前交付入口，取代聊天中的临时下载及用户手工搬运流程。**DSH直接自动获取，用户不需要下载、解压或转交文件。** 根目录[Agent规范](../../../AGENTS.md)要求以后所有阶段采用相同结构。
+**本次交付只进行 Windows 零模型调用预检，完成后停止并直接反馈原始记录。不要启动真实对话、`run` 或 `dsh_once`。** Codex 真实模型请求为 0；DSH 实机预检及真实对话结果均保持 `PENDING_DSH_RESULT`，直到收到相应实际记录。
 
-## 1. 固定版本和授权
+本目录是固定仓库交付入口，DSH 自动获取，用户不需要下载、解压或转交文件。生产保持 v0.6.0a41 / Schema 9，复用现有 AstrBot 4.29.4 环境。先阅读 [Windows 能力边界](WINDOWS-LIMITATIONS.md) 和[实际测试记录](TEST-REPORT.md)；旧包中立即启动真实对话的步骤不适用于本次阶段。
 
-- 任务：M6 minimum，DSH负责Windows实机，Codex负责源码和结果审查。
-- **源码Commit**：`a17df3eedabaf4130f8bd4c2000b11137729f05f`，v0.6.0a41 / Schema9 / AstrBot4.29.4。
-- **交付Commit**：使用Agent最终交接消息中的完整40位SHA传给 `Get-M6.ps1 -Commit`。它固定本目录，和包内源码Commit分开；不使用漂移的main链接。
-- 授权 `USER-M6-MINIMUM-DSH-20261203`：2组×10轮、20次聊天+17次真实记忆提取，**总计最多37次请求，单次最多400输出Token**。最大输出参数总量14,800 Token。
-- Provider：`nianqing-deepseek-flash`，模型仅 `deepseek-flash`。无额外probe、自动重试、pro或91次方案。
-- **本次重新发布不是新额度。** 任何旧包/旧目录已经发起的请求仍计入同一37次授权；存在旧实测或结果未知时，先停止对账，不能从新解压目录重跑。
+## 固定版本、文件与授权
 
-Codex真实模型调用0；真实结果 `PENDING_DSH_RESULT`。下载、解压、零调用预检或COMPLETED均不等于模型质量通过。生产人格、数据库、QQ、Schema及fusion/rank/compact/正式恢复开关保持原状。
+- 固定源码 Commit：`64e8cf41a62b9e7d15931202a3f9f8830fe9365d`。最终发布须核对 `manifest.json.sourceCommit`、下载器固定值及包内 `package-manifest.json.source_commit` 一致，不能拼接不同版本。
+- 交付 Commit：使用最终可信交接指令提供的完整 40 位 SHA，它固定 `handoff/dsh/M6/` 全部交付文件，与包内源码 Commit 分别记录；不使用漂移的 main 链接。
+- `manifest.json` 为 `nianqing-dsh-handoff/2`，单列持久化能力；`SHA256SUMS` 校验 README、manifest、两份说明、下载器及 ZIP，不自包含。
+- `Get-M6.ps1` 只下载、校验、安全解压和生成回执，不启动任何测试。`package.zip` 是本次运行所需源码及测试的明确子集，逐文件保持源 Commit 原字节，附合成参考、非秘密授权、报告材料；不是整仓库导出。
 
-## 2. 文件与校验规则
+既有授权 `USER-M6-MINIMUM-DSH-20261203` 仍只允许 DSH 的 minimum 2×10 轮：20 次聊天＋17 次抽取，**总计最多 37 请求，每次最多 400 输出 Token，最大输出参数总量 14,800 Token**。仅 `nianqing-deepseek-flash` / `deepseek-flash`，无额外探针、自动重试、pro 或 91 次方案。此次修复、重新发布及下载都不增加或重置额度。任何旧目录已有真实请求或结果未知时，停止并先对账，不从新目录重跑。
 
-| 文件 | 内容 |
-| --- | --- |
-| `README.md` | 本操作说明，执行和结果记录以本页为准 |
-| `manifest.json` | 任务、确切源码Commit、文件列表、执行要求及37次预算 |
-| `SHA256SUMS` | README、manifest、下载器、ZIP的SHA-256 |
-| `Get-M6.ps1` | 固定交付Commit自动下载、校验和安全解压；不会执行模型测试 |
-| `package.zip` | M6必需源码、专项测试、合成语料/参考、非秘密授权及空白报告模板 |
+授权 Profile 的 `allow_calls=true` / `allow_cloud=true` 保留既有授权记录，新增显式 `persistence_profile=synthetic-windows-file-sync-v1`；**这些字段不意味着本次预检完成后自动进入付费执行**。真实阶段须先审阅本次完整预检记录，再由项目明确安排，本文不提供启动命令。
 
-`SHA256SUMS`不递归包含自身，避免自哈希循环；其独立SHA-256和下载器SHA由最终可信交接指令提供。只从同一服务器下载哈希和文件，不能独立证明真实性。先核验下载器再执行，下载器先核验清单摘要再核验所有文件。
+旧 `f348c82f6eead1a18642adb731cf279371a51334` 交付及其失败目录全部保留，不删除、不迁移、不重置、不重绑孤立 journal。为新交付使用全新目录；换目录只隔离新预检，不恢复模型额度。
 
-包内源文件是上述源码Commit的**明确必要子集**，逐文件保持原字节；不是整仓库导出。不附带无关M4人工盲评答案、validation/holdout、APK、历史压缩包、生产数据库或凭据。M6运行代码、语料、版本和授权未改变。原完整临时包及原封存材料保留未覆盖，包内 `package-manifest.json` 记录新旧容器关系和源文件摘要。源码中历史说明关于“完整仓库”和“用户转交”的描述不适用于当前容器/交接方式，以本页为准。
+## DSH 自动获取
 
-## 3. DSH 自动获取
-
-由DSH执行最终交接消息中的固定命令：它通过HTTPS下载并核验 `Get-M6.ps1`，再调用：
+使用最终可信交接指令中的下载器引导命令。执行下载器前先用该指令提供的独立 SHA-256 核验脚本，再传入独立提供的清单摘要：
 
 ```powershell
 & $Bootstrap -Commit $Commit -Destination $Destination -ExpectedSumsSha256 $SumsSha256
 ```
 
-三个值由最终可信指令固定或自动生成，不从main或新下载的清单中反向推导信任。Windows PowerShell5.1+可用；下载器不需要Python或Provider凭据。
+`$Commit`、下载器摘要和 `$SumsSha256` 必须来自可信交接指令；不能从新下载的文件反向建立信任。`$Destination` 必须是尚不存在的绝对路径。下载器支持 Windows PowerShell 5.1+，只访问固定 GitHub HTTPS 地址；失败不自动重试、不覆盖目录、不删除现场。下载流量不是 DeepSeek 请求。
 
-下载器只访问固定GitHub静态地址，拒绝跳转/重试/错误响应、未知清单条目、哈希不符、已有目录、链接、危险ZIP路径和异常解压规模；失败保留现场，不覆盖或清空。下载网络请求不属于DeepSeek模型请求。
+成功应为 `VERIFIED_EXTRACTED_NOT_RUN`。保留 `$Destination/delivery-receipt.json`，确认交付与源码 SHA、每份文件摘要和结果。包位于 `$Destination/extracted/nianqing-m6-minimum-dsh-20261203/`。下载器及源码任一校验不符就停止；不手工拼补、不覆盖旧目标。
 
-成功状态为 `VERIFIED_EXTRACTED_NOT_RUN`。`$Destination` 保存5份交付文件、`delivery-receipt.json`和 `extracted/nianqing-m6-minimum-dsh-20261203/`。回执记录交付/源码Commit、实际SHA、时间、阶段和结果；不会保存API配置或自动启动测试。
+## 原生 Windows 零调用预检
 
-已有目标目录时不要删除或强行覆盖。静态下载失败可由DSH审阅下载阶段后处理；任何可能的真实模型执行失败/未知，仍遵循本授权不得补跑的规定。重新下载不恢复额度。
+使用现有 AstrBot 的 Python 3.12 完整路径及 AstrBot 4.29.4，不要求 DSH 更换其已有 Python 补丁版本。API 配置继续留原安全路径；Key 不写进 Profile、Git、命令参数或回传材料。随包 JSON 为 UTF-8 无 BOM，直接使用，不经记事本或 PowerShell 重写。
 
-## 4. Windows 零调用预检
-
-使用现有AstrBot的Python3.12完整路径；现有AstrBot须为4.29.4。配置只读原安全路径，Key不放到本目录、Profile、Git、命令参数或聊天。只配置下列两个**非秘密路径**；`$Destination`沿用自动获取指令中的值：
+下列命令在同一个原生 Windows PowerShell 终端执行。仅替换两个已有非秘密路径，`$Destination` 沿用下载步骤。`staging/` 与 `preflight/` 均须尚不存在。
 
 ```powershell
 $Bundle = Join-Path $Destination 'extracted\nianqing-m6-minimum-dsh-20261203'
@@ -53,7 +41,9 @@ $Py = 'C:\现有AstrBot环境\Scripts\python.exe'
 $AstrBotConfig = 'C:\现有AstrBot安全目录\cmd_config.json'
 Set-Location (Join-Path $Bundle 'source')
 $Stage = Join-Path $Bundle 'staging'
-if (Test-Path -LiteralPath $Stage) { throw '已有预检记录，先审阅；不要覆盖' }
+if ((Test-Path -LiteralPath $Stage) -or (Test-Path -LiteralPath (Join-Path $Bundle 'preflight'))) {
+    throw '已有预检现场，停止审阅；不要覆盖或重跑'
+}
 New-Item -Path $Stage -ItemType Directory | Out-Null
 $Utf8 = New-Object System.Text.UTF8Encoding($false)
 function Invoke-M6Stage([string]$Name, [string[]]$Arguments, [string]$Expected) {
@@ -62,46 +52,34 @@ function Invoke-M6Stage([string]$Name, [string[]]$Arguments, [string]$Expected) 
     $Text = $Raw -join "`n"
     [IO.File]::WriteAllText((Join-Path $Stage ($Name + '.json')), $Text, $Utf8)
     [IO.File]::WriteAllText((Join-Path $Stage ($Name + '.exit.txt')), [string]$Code, $Utf8)
-    if ($Code -ne 0) { throw ($Name + '失败，停止并保留记录') }
+    if ($Code -ne 0) { throw ($Name + '失败，停止并保留现场') }
     $Result = $Text | ConvertFrom-Json
-    if ($Result.status -ne $Expected) { throw ($Name + '状态不符，停止') }
+    if ($Result.status -ne $Expected -or $Result.real_model_calls -ne 0) {
+        throw ($Name + '状态或零调用计数不符，停止并保留现场')
+    }
 }
 Invoke-M6Stage 'plan' @('plan', '--plan', 'minimum') 'PLANNED_NOT_AUTHORIZED'
-Invoke-M6Stage 'prepare' @('prepare', '--plan', 'minimum', '--output', (Join-Path $Bundle 'preflight')) 'PREPARED_ONLY'
+Invoke-M6Stage 'prepare' @('prepare', '--plan', 'minimum', '--persistence-profile', 'synthetic-windows-file-sync-v1', '--output', (Join-Path $Bundle 'preflight')) 'PREPARED_ONLY'
 Invoke-M6Stage 'check' @('check', '--profile', (Join-Path $Bundle 'm6-minimum-authorized.json'), '--astrbot-config', $AstrBotConfig) 'CONFIGURATION_CHECKED_NOT_TESTED'
 Invoke-M6Stage 'startup-check' @('startup-check', '--profile', (Join-Path $Bundle 'm6-minimum-authorized.json'), '--astrbot-config', $AstrBotConfig) 'NATIVE_BINDING_CHECKED_NO_REQUEST'
 ```
 
-四项均不得发真实模型请求。`plan`未读取Profile，所以状态仍为历史命名 `PLANNED_NOT_AUTHORIZED`，不是撤销当前授权。原生绑定检查不证明余额/模型可达性，不追加探针。原生API地址须为 `https://api.deepseek.com`、单凭据、正确启用ID/model；不改模型别名、body、headers或代理试错。随包Profile为UTF-8无BOM，保持原字节。
+逐条执行；任一步失败、状态不符或结果未知就停止后续命令。`plan` 不读取授权 Profile，其历史状态名称不是撤销授权。`prepare` 明确选择合成策略，初始化真实 journal/数据库生命周期，只捕获两条序列首轮输入，助手回复为空，后续为 `NOT_EXECUTED_AWAITING_PRIOR_REAL_REPLY`。普通命令仍默认 strict；不省略策略参数后临时放宽失败断言。
 
-**已知Windows门槛**：独立privacy_journal仍使用目录open/fsync，原生Windows兼容没有实机通过证明。`prepare`不为PREPARED_ONLY时必须停止，保留manifest/退出码/现存文件；不跳过fsync、不修改生产代码、不用WSL结果替代、不发付费探针。本次发布没有修复或放宽该门槛。
+原生绑定检查不发送请求，也不证明账户余额或模型可达性。现有配置须启用准确 Provider / model、官方根地址 `https://api.deepseek.com` 和单凭据；不改模型别名、额外 body/headers 或代理试错，不追加探针。
 
-## 5. 仅运行一次
+预检完成后读取 `preflight/manifest.json`、`summary.json` 及 `prepared/sequence-*.json`：须为 `PREPARED_ONLY`、0 模型请求，两个初始化均完成，Schema 9、WAL、journal 绑定及所选策略检查分别通过。保存 `persistence_reports` 的能力声明和每项 attempted/succeeded。Windows 的 `directory_sync=false` / `directory_durability=unavailable` 是明确边界，不能改成“目录完全持久化”。有 `primary_failure` 时先保留其 stage/reason，不把 Schema 0 或缺文件单独解释成迁移故障。**到此停止，不启动真实对话。**
 
-预检全部通过，且DSH确认本授权此前没有真实执行后，在同一终端执行：
+## 保存完整记录并直接反馈
 
-```powershell
-& $Py -m experiments.memory_m6.dsh_once --workspace $Bundle --astrbot-config $AstrBotConfig --confirm-isolated-windows
-$RunExit = $LASTEXITCODE
-[IO.File]::WriteAllText((Join-Path $Stage 'real-run.exit.txt'), [string]$RunExit, $Utf8)
-```
+保留整个私有现场，通过已有项目直接通道向 Codex 反馈；用户不需要搬运文件。未配置接收通道时，报告待接收并保留目录，不提交运行材料到公开仓库。至少提供：
 
-固定输出 `results/m6-minimum-20261203/`；请求前永久独占记录在 `control/m6-minimum-20261203.started.json`，退出另记finished。不能删除标记、复制包、换目录或直接调用底层run来重用授权。这个本地协作标记不是跨设备防回滚服务；37次总上限依然覆盖所有执行。
+- `delivery-receipt.json`、交付/源码 SHA、文件摘要、Windows/Python/AstrBot/SQLite 版本、本地文件系统类别、开始/结束时间。
+- `staging/` 全部 JSON 和退出码，`preflight/` 全部现存材料，包括 manifest、summary、planning-analysis、逐序列记录、两个合成数据库及各自 privacy journal。
+- 简短报告：执行过哪些步骤、首个失败 stage/reason、能力声明与操作计数、缺失项，确认真实请求数 0；未执行项如实标明。
 
-每序列从新的隔离Schema9库开始，六轮历史窗口；每轮真实回复和抽取使用同一指定Provider。后续轮次沿用前面真实、已提交且通过D2安全门的回复；不得用准备参考/fixture补答案。计划内重启打开同一隔离库，不启用恢复。任何超时、无效抽取、来源/版本/权限/提交失败或结果未知均停止，不补跑，不为凑齐37次重试。无QQ真实发送。
+初始化失败时不做完整封存或补造摘要；保留临时文件及现存 WAL/SHM，不删除孤立 journal、手工重绑、跳过 fsync、修改生产代码或用 WSL 结果替代原生 Windows。成功封存也只排除清单明确列出的已 checkpoint 临时 sidecar；主库与 journal 仍校验。不得仅返回截图或结论，遗漏原始记录应标明原因。
 
-完整执行通常为 `manifest.status=RECORDED_UNREVIEWED`，launcher为 `EXITED_UNREVIEWED`，仅表示记录完成。保留每轮真实输入/模型参数、记忆来源和精确版本、上游回执、原始可见回复、最终输出、实际写入/更正和Provider真实usage；缺usage保持未测，不推算账单。
+不回传 AstrBot 原始配置、Key、headers、环境变量全集、真实角色库、私人聊天或隐藏推理。若旧目录存在模型执行，另保留原 `control/`、`results/`、wire 记录和逐轮材料并先对账；不删除一次性标记或借新包补跑。后续模型质量仍按事实与记忆、人格连续性、自然度、记忆更新四维人工审阅，当前均未评；结构化事件图缺口与短期污染也须单列，不能以预检或 `COMPLETED` 代替。
 
-## 6. DSH 保存与直接反馈
-
-运行退出后填写 `$Bundle/execution-report.txt`，如实记录Windows/Python/AstrBot、交付与源码SHA、时间、退出码、预留/响应/聊天/抽取计数、未知和失败。事实与记忆、人格连续性、自然度、记忆更新分别NOT_REVIEWED或人工评价，不能用COMPLETED替代。
-
-保留整个私有目录；至少保留交付回执、staging、preflight、control及results全部文件、各合成库/journal、manifest/hash、逐轮JSON和报告。正常封存仅排除明确列出的已checkpoint临时sidecar；异常退出保留现存WAL/SHM，不伪造完整状态。
-
-**DSH通过已有项目直接通道返回记录给Codex审查，不让用户下载或转交。** 未配置直接接收通道时，DSH保留私有目录并报告待接收；不自动把运行ZIP、配置、Key、真实人物库或私人路径提交公开仓库。本次下载器不会上传任何结果。
-
-长期回忆须区分真正长期版本入模、六轮短期历史和近期答案污染；事件图未自动形成就记录缺口；本轮不能证明人格多年成长、Windows/SSD断电、跨设备恢复或真实QQ投递。收到实际记录后再形成四维报告和下一阶段建议，当前 `PENDING_DSH_RESULT`。
-
-## 7. 验证范围
-
-原源码Commit本地完整回归3061通过、0失败/0跳过，Actions #71已通过；不是本次真实M6或Windows验收。当前公开容器、下载脚本和专项验证结果见仓库 `docs/memory-v2/M6-public-handoff.md`，未有实机验证的项目如实保持未验证。
+原生 CI [run 47102810847](https://github.com/shfjq/NianQing/actions/runs/47102810847) 已 `SUCCESS`：Windows Python 3.12.10（检查 `144240675600`）与 Linux Python 3.12.16（检查 `144240675362`）各 **35 passed、0 failed、0 skipped**。早次 Windows 5 项失败已证实为测试审计 hook 在 Proactor 自管道创建前启用；修复仅提前创建原生 loop，hook 后连接与 DNS 仍明确拒绝，生产网络权限未改。完整本地回归仍在运行，继续保留 `PENDING`；详见 [TEST-REPORT.md](TEST-REPORT.md)。这些结果不宣称 DSH Windows 实机、生产 Windows、ACL 或 SSD 断电资格通过。

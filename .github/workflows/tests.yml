@@ -29,6 +29,43 @@ jobs:
         run: |
           mkdir -p test-results
           uv run --frozen --extra integration pytest -q -p tests.m5_runtime_diagnostics --m5-runtime-diagnostics=test-results/recovery-seed-diagnostics.json --junitxml=test-results/full.xml
+      - name: Publish full-suite JUnit counts and bounded failures
+        if: always()
+        shell: python
+        run: |
+          import platform, xml.etree.ElementTree as ET
+          from pathlib import Path
+          path = Path('test-results/full.xml')
+          try:
+              report = ET.parse(path).getroot()
+          except (OSError, ET.ParseError) as exc:
+              print('::warning title=Plugin check evidence::JUnit unavailable: ' + type(exc).__name__)
+          else:
+              suites = list(report.iter('testsuite'))
+              counts = {key: sum(int(suite.get(key, '0')) for suite in suites)
+                        for key in ('tests', 'failures', 'errors', 'skipped')}
+              print(f'::notice title=Plugin check evidence::{platform.system()} '
+                    f'Python {platform.python_version()}; ' +
+                    ', '.join(f'{key}={value}' for key, value in counts.items()))
+              def escape(value):
+                  return value.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              emitted = 0
+              for case in report.iter('testcase'):
+                  for tag in ('failure', 'error'):
+                      problem = case.find(tag)
+                      if problem is None:
+                          continue
+                      emitted += 1
+                      node = case.get('classname', '') + '.' + case.get('name', '')
+                      prefix = node.encode('utf-8')[:400].decode('utf-8', errors='ignore') + '\n'
+                      body = problem.text or problem.get('message', '')
+                      remaining = 3000 - len(prefix.encode('utf-8'))
+                      tail = body.encode('utf-8')[-remaining:].decode('utf-8', errors='ignore')
+                      print('::error title=Plugin failure ' + str(emitted) + '::' + escape(prefix + tail))
+                      if emitted == 10:
+                          break
+                  if emitted == 10:
+                      break
       - name: Capture history rejection diagnostics after failure
         if: failure()
         continue-on-error: true

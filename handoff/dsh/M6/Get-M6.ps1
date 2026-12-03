@@ -27,9 +27,11 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Commit = $Commit.ToLowerInvariant()
 $ExpectedSumsSha256 = $ExpectedSumsSha256.ToLowerInvariant()
-$sourceCommit = 'a17df3eedabaf4130f8bd4c2000b11137729f05f'
+$sourceCommit = '64e8cf41a62b9e7d15931202a3f9f8830fe9365d'
 $packageRoot = 'nianqing-m6-minimum-dsh-20261203'
-$expectedFiles = @('README.md', 'manifest.json', 'Get-M6.ps1', 'package.zip')
+$expectedFiles = @(
+    'README.md', 'manifest.json', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md',
+    'Get-M6.ps1', 'package.zip')
 $maxEntries = 5000
 $maxExpandedBytes = [long](150 * 1024 * 1024)
 $startedUtc = [DateTime]::UtcNow.ToString('o')
@@ -187,7 +189,7 @@ function Assert-DeliveryManifest {
     Assert-ObjectShape $manifest @(
         'task', 'sourceCommit', 'packageSha256', 'packageRoot', 'model',
         'requestLimit', 'maxOutputTokens', 'format', 'files', 'requirements',
-        'budget', 'security', 'status')
+        'budget', 'security', 'status', 'persistence')
     Assert-StringValue $manifest.task 'M6'
     Assert-StringValue $manifest.sourceCommit $sourceCommit
     if (-not ($manifest.packageSha256 -is [string]) -or
@@ -199,9 +201,11 @@ function Assert-DeliveryManifest {
     Assert-StringValue $manifest.model 'deepseek-flash'
     Assert-IntegerValue $manifest.requestLimit 37
     Assert-IntegerValue $manifest.maxOutputTokens 400
-    Assert-StringValue $manifest.format 'nianqing-dsh-handoff/1'
+    Assert-StringValue $manifest.format 'nianqing-dsh-handoff/2'
     Assert-StringValue $manifest.status 'AUTHORIZED_FOR_DSH_AWAITING_EXECUTION'
-    $manifestFiles = @('README.md', 'manifest.json', 'SHA256SUMS', 'Get-M6.ps1', 'package.zip')
+    $manifestFiles = @(
+        'README.md', 'manifest.json', 'SHA256SUMS', 'WINDOWS-LIMITATIONS.md',
+        'TEST-REPORT.md', 'Get-M6.ps1', 'package.zip')
     if (-not ($manifest.files -is [array]) -or
         $manifest.files.Count -ne $manifestFiles.Count) { throw 'MANIFEST_FILES_REFUSED' }
     for ($i = 0; $i -lt $manifestFiles.Count; $i++) {
@@ -230,6 +234,15 @@ function Assert-DeliveryManifest {
     Assert-BooleanValue $manifest.budget.automaticRetry $false
     Assert-IntegerValue $manifest.budget.probeRequests 0
     Assert-BooleanValue $manifest.budget.recommendedAuthorized $false
+    Assert-ObjectShape $manifest.persistence @(
+        'profile', 'productionProfile', 'scope', 'windowsDirectorySync',
+        'productionWindowsWritesAllowed', 'hardwarePowerLossVerified')
+    Assert-StringValue $manifest.persistence.profile 'synthetic-windows-file-sync-v1'
+    Assert-StringValue $manifest.persistence.productionProfile 'production-strict-v1'
+    Assert-StringValue $manifest.persistence.scope 'fresh-isolated-M6-databases-only'
+    Assert-BooleanValue $manifest.persistence.windowsDirectorySync $false
+    Assert-BooleanValue $manifest.persistence.productionWindowsWritesAllowed $false
+    Assert-BooleanValue $manifest.persistence.hardwarePowerLossVerified $false
     Assert-ObjectShape $manifest.security @(
         'noSecrets', 'noPrivateUserData', 'noProductionDatabase', 'noProductionChanges', 'noRealQQ')
     foreach ($name in @('noSecrets', 'noPrivateUserData', 'noProductionDatabase',
@@ -303,6 +316,7 @@ function Expand-ValidatedPackage {
             if ($files.Contains($directory)) { throw 'ZIP_FILE_DIRECTORY_CONFLICT' }
         }
         foreach ($required in @('source/README.md', 'source/docs/memory-v2/M6-DSH-handoff.md',
+                'source/nianqing/persistence.py', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md',
                 'authorization.json', 'm6-minimum-authorized.json', 'package-manifest.json')) {
             if (-not $files.Contains($packageRoot + '/' + $required)) {
                 throw 'ZIP_REQUIRED_FILE_MISSING'
@@ -389,7 +403,7 @@ try {
         [System.StringComparer]::Ordinal)
     foreach ($line in $lines) {
         # GNU text/binary marker; only exact, flat allowlisted names are accepted.
-        $match = [regex]::Match($line, '\A(?<hash>[0-9a-fA-F]{64}) [ *](?<name>README\.md|manifest\.json|Get-M6\.ps1|package\.zip)\r?\z')
+        $match = [regex]::Match($line, '\A(?<hash>[0-9a-fA-F]{64}) [ *](?<name>README\.md|manifest\.json|WINDOWS-LIMITATIONS\.md|TEST-REPORT\.md|Get-M6\.ps1|package\.zip)\r?\z')
         if (-not $match.Success) { throw 'SUMS_LINE_REFUSED' }
         $name = $match.Groups['name'].Value
         if ($sums.ContainsKey($name)) { throw 'SUMS_DUPLICATE_NAME' }

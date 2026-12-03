@@ -1,16 +1,18 @@
 {
   "task": "M6",
-  "sourceCommit": "a17df3eedabaf4130f8bd4c2000b11137729f05f",
-  "packageSha256": "0d6bbf1293ea6d4986847851407b209034081918c097e2aa44f77745c251e08d",
+  "sourceCommit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+  "packageSha256": "4f968378f678792959125042ed55074a84f6f72ff6e38f8d0d23f723715fa424",
   "packageRoot": "nianqing-m6-minimum-dsh-20261203",
   "model": "deepseek-flash",
   "requestLimit": 37,
   "maxOutputTokens": 400,
-  "format": "nianqing-dsh-handoff/1",
+  "format": "nianqing-dsh-handoff/2",
   "files": [
     "README.md",
     "manifest.json",
     "SHA256SUMS",
+    "WINDOWS-LIMITATIONS.md",
+    "TEST-REPORT.md",
     "Get-M6.ps1",
     "package.zip"
   ],
@@ -42,5 +44,13 @@
     "noProductionChanges": true,
     "noRealQQ": true
   },
-  "status": "AUTHORIZED_FOR_DSH_AWAITING_EXECUTION"
+  "status": "AUTHORIZED_FOR_DSH_AWAITING_EXECUTION",
+  "persistence": {
+    "profile": "synthetic-windows-file-sync-v1",
+    "productionProfile": "production-strict-v1",
+    "scope": "fresh-isolated-M6-databases-only",
+    "windowsDirectorySync": false,
+    "productionWindowsWritesAllowed": false,
+    "hardwarePowerLossVerified": false
+  }
 }

@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 DELIVERY = ROOT / "handoff/dsh/M6"
-SOURCE_COMMIT = "a17df3eedabaf4130f8bd4c2000b11137729f05f"
+SOURCE_COMMIT = "64e8cf41a62b9e7d15931202a3f9f8830fe9365d"
 PACKAGE_ROOT = "nianqing-m6-minimum-dsh-20261203"
 
 
@@ -23,7 +23,15 @@ def manifest():
 
 def test_delivery_inventory_and_every_non_recursive_checksum():
     names = {p.name for p in DELIVERY.iterdir() if p.is_file()}
-    assert names == {"README.md", "manifest.json", "SHA256SUMS", "Get-M6.ps1", "package.zip"}
+    assert names == {
+        "README.md",
+        "manifest.json",
+        "SHA256SUMS",
+        "Get-M6.ps1",
+        "package.zip",
+        "WINDOWS-LIMITATIONS.md",
+        "TEST-REPORT.md",
+    }
     seen = set()
     for line in (DELIVERY / "SHA256SUMS").read_text(encoding="ascii").splitlines():
         match = re.fullmatch(r"([a-f0-9]{64})  ([A-Za-z0-9_.-]+)", line)
@@ -40,6 +48,15 @@ def test_source_commit_and_budget_do_not_create_new_authority():
     record = manifest()
     assert record["task"] == "M6"
     assert record["sourceCommit"] == SOURCE_COMMIT
+    assert record["format"] == "nianqing-dsh-handoff/2"
+    assert record["persistence"] == {
+        "profile": "synthetic-windows-file-sync-v1",
+        "productionProfile": "production-strict-v1",
+        "scope": "fresh-isolated-M6-databases-only",
+        "windowsDirectorySync": False,
+        "productionWindowsWritesAllowed": False,
+        "hardwarePowerLossVerified": False,
+    }
     assert record["model"] == "deepseek-flash"
     assert record["requestLimit"] == 37 and record["maxOutputTokens"] == 400
     assert record["status"] == "AUTHORIZED_FOR_DSH_AWAITING_EXECUTION"
@@ -97,6 +114,7 @@ def test_source_subset_is_precise_without_unrelated_blind_review_materials():
         assert {
             "main.py",
             "nianqing/memory.py",
+            "nianqing/persistence.py",
             "experiments/memory_m6/__main__.py",
             "experiments/memory_m6/dsh_once.py",
             "experiments/memory_m6/harness.py",
@@ -131,6 +149,7 @@ def test_authorized_profile_remains_exact_and_examples_remain_disabled():
         assert grant["max_output_tokens"] == 400 and grant["model"] == "deepseek-flash"
         assert grant["allow_calls"] is True and grant["allow_cloud"] is True
         assert grant["approval_reference"] == "USER-M6-MINIMUM-DSH-20261203"
+        assert grant["persistence_profile"] == "synthetic-windows-file-sync-v1"
         assert grant["corpus_sha256"] == (
             "2c337ffa829594798b54d2c7b7fd9f8b65e2f48ac79531b9e3bf08a8b1cb1b8a"
         )
@@ -142,6 +161,9 @@ def test_authorized_profile_remains_exact_and_examples_remain_disabled():
                 )
             )
             assert example["allow_calls"] is False and example["allow_cloud"] is False
+            assert example.get("persistence_profile", "production-strict-v1") == (
+                "production-strict-v1"
+            )
 
 
 def test_new_delivery_rule_is_persisted_for_future_agents():

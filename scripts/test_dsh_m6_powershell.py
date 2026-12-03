@@ -22,7 +22,15 @@ from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 DELIVERY = REPOSITORY / "handoff" / "dsh" / "M6"
-FILES = ("README.md", "manifest.json", "Get-M6.ps1", "package.zip")
+FILES = (
+    "README.md",
+    "manifest.json",
+    "WINDOWS-LIMITATIONS.md",
+    "TEST-REPORT.md",
+    "Get-M6.ps1",
+    "package.zip",
+)
+SOURCE_COMMIT = "64e8cf41a62b9e7d15931202a3f9f8830fe9365d"
 PACKAGE_ROOT = "nianqing-m6-minimum-dsh-20261203"
 FIXTURE_COMMIT = "0123456789abcdef0123456789abcdef01234567"
 SENSITIVE_MARKER = "SYNTHETIC_SENSITIVE_ERROR_DO_NOT_SERIALIZE"
@@ -56,7 +64,7 @@ $suffix = $source.Substring($extent.EndOffset)
 $mock = @'
 function Receive-FixedFile {
     param([string]$Name, [long]$MaximumBytes)
-    if (@('SHA256SUMS', 'README.md', 'manifest.json', 'Get-M6.ps1', 'package.zip') -cnotcontains $Name) {
+    if (@('SHA256SUMS', 'README.md', 'manifest.json', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'Get-M6.ps1', 'package.zip') -cnotcontains $Name) {
         throw 'MOCK_UNEXPECTED_DOWNLOAD_NAME'
     }
     [System.IO.File]::AppendAllText($DownloadAudit, $Name + "`n", $utf8)
@@ -215,10 +223,17 @@ def validate_success(destination: Path) -> dict:
         if actual != expected:
             raise AssertionError("Extracted files differ from independently read ZIP payload")
         manifest = read_manifest(destination)
-        if manifest["sourceCommit"] != "a17df3eedabaf4130f8bd4c2000b11137729f05f":
+        if manifest["sourceCommit"] != SOURCE_COMMIT:
             raise AssertionError("Success fixture changed the frozen source commit")
         if not (bundle / "source" / "docs" / "memory-v2" / "M6-DSH-handoff.md").is_file():
             raise AssertionError("Expected source handoff is missing")
+        for required in (
+            "WINDOWS-LIMITATIONS.md",
+            "TEST-REPORT.md",
+            "source/nianqing/persistence.py",
+        ):
+            if not (bundle / required).is_file():
+                raise AssertionError("Expected Windows persistence delivery file is missing")
         return {
             "zipEntries": len(entries),
             "zipUncompressedBytes": sum(entry.file_size for entry in entries),
@@ -227,14 +242,14 @@ def validate_success(destination: Path) -> dict:
 
 
 def exercise_case(
-    name: str, output: Path, pwsh: Path, environment: dict[str, str], driver: Path
+    name: str, output: Path, pwsh: Path, environment: dict[str, str], driver: Path, delivery: Path
 ) -> dict:
     case = output / name
     case.mkdir()
     fixture = case / "fixture"
     fixture.mkdir()
     for filename in (*FILES, "SHA256SUMS"):
-        shutil.copyfile(DELIVERY / filename, fixture / filename)
+        shutil.copyfile(delivery / filename, fixture / filename)
     destination = case / "destination"
     expected_stage = "COMPLETE"
     expected_status = "VERIFIED_EXTRACTED_NOT_RUN"
@@ -255,6 +270,21 @@ def exercise_case(
     elif name == "manifest_budget_mismatch":
         manifest = read_manifest(fixture)
         manifest["budget"]["totalRequests"] = 38
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_persistence_profile_mismatch":
+        manifest = read_manifest(fixture)
+        manifest["persistence"]["profile"] = "production-strict-v1"
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_persistence_production_scope_mismatch":
+        manifest = read_manifest(fixture)
+        manifest["persistence"]["productionWindowsWritesAllowed"] = True
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_persistence_power_loss_claim":
+        manifest = read_manifest(fixture)
+        manifest["persistence"]["hardwarePowerLossVerified"] = True
         replace_manifest(fixture, manifest)
         expected_stage = "VALIDATE_MANIFEST"
     elif name in {"duplicate_sums", "missing_sums"}:
@@ -297,7 +327,7 @@ def exercise_case(
     elif name == "duplicate_sums":
         lines = (fixture / "SHA256SUMS").read_text(encoding="ascii").splitlines()
         (fixture / "SHA256SUMS").write_text(
-            "\n".join([*lines[:3], lines[0]]) + "\n", encoding="ascii"
+            "\n".join([*lines[:-1], lines[0]]) + "\n", encoding="ascii"
         )
         expected_sums = sha256(fixture / "SHA256SUMS")
     elif name == "missing_sums":
@@ -318,7 +348,7 @@ def exercise_case(
         "-File",
         str(driver),
         "-SourceScript",
-        str(DELIVERY / "Get-M6.ps1"),
+        str(delivery / "Get-M6.ps1"),
         "-FixtureDirectory",
         str(fixture),
         "-Destination",
@@ -363,7 +393,7 @@ def exercise_case(
         ast = json.loads(ast_evidence.read_text(encoding="utf-8"))
         if not ast["unchangedPrefix"] or not ast["unchangedSuffix"]:
             raise AssertionError("Non-download source was changed")
-        if ast["sourceSha256"] != sha256(DELIVERY / "Get-M6.ps1"):
+        if ast["sourceSha256"] != sha256(delivery / "Get-M6.ps1"):
             raise AssertionError("Wrong original script was executed")
         attempts = audit.read_text(encoding="utf-8").splitlines() if audit.exists() else []
         result["downloadAttempts"] = attempts
@@ -382,6 +412,8 @@ def exercise_case(
                 raise AssertionError("Receipt does not record the independent sums pin")
             if receipt["deliveryCommit"] != FIXTURE_COMMIT or receipt["realModelCalls"] != 0:
                 raise AssertionError("Receipt misrecords delivery commit or zero calls")
+            if receipt["sourceCommit"] != SOURCE_COMMIT:
+                raise AssertionError("Receipt records the wrong frozen source commit")
             if receipt["executionStatus"] != "PENDING_DSH_RESULT":
                 raise AssertionError("Receipt suggests real DSH execution")
             if SENSITIVE_MARKER in receipt_path.read_text(encoding="utf-8"):
@@ -437,15 +469,17 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pwsh", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--delivery-dir", type=Path, default=DELIVERY)
     arguments = parser.parse_args()
     pwsh = arguments.pwsh.resolve(strict=True)
+    delivery = arguments.delivery_dir.resolve(strict=True)
     output = arguments.output
     if not output.is_absolute():
         parser.error("--output must be an absolute fresh directory")
     if output.exists() or output.is_symlink():
         parser.error("--output already exists; preserve it and choose a fresh directory")
     for name in (*FILES, "SHA256SUMS"):
-        if not (DELIVERY / name).is_file():
+        if not (delivery / name).is_file():
             parser.error(f"Missing public delivery file: {name}")
     output.mkdir()
     driver = output / "offline-driver.ps1"
@@ -508,6 +542,9 @@ def main() -> int:
         "file_hash_tamper",
         "manifest_source_mismatch",
         "manifest_budget_mismatch",
+        "manifest_persistence_profile_mismatch",
+        "manifest_persistence_production_scope_mismatch",
+        "manifest_persistence_power_loss_claim",
         "duplicate_sums",
         "missing_sums",
         "zip_traversal",
@@ -520,7 +557,7 @@ def main() -> int:
     )
     results = []
     for name in cases:
-        result = exercise_case(name, output, pwsh, environment, driver)
+        result = exercise_case(name, output, pwsh, environment, driver, delivery)
         results.append(result)
         print(f"{result['status']}: {name}", flush=True)
     failures = [result["case"] for result in results if result["status"] != "PASSED"]
@@ -531,8 +568,9 @@ def main() -> int:
         "qualification": "PowerShell runtime shown above only; not Windows PowerShell 5.1 qualification",
         "scope": "Original checksum/manifest/.NET ZIP/extraction/receipt code; local download fixtures only",
         "networkGuard": "Rejecting HTTP/HTTPS WebRequest creators; denied loopback proxy; no external downloads",
-        "sourceScriptSha256": sha256(DELIVERY / "Get-M6.ps1"),
-        "publicDeliveryHashes": snapshot(DELIVERY),
+        "sourceScriptSha256": sha256(delivery / "Get-M6.ps1"),
+        "publicDeliveryHashes": snapshot(delivery),
+        "expectedSourceCommit": SOURCE_COMMIT,
         "realModelCalls": 0,
         "dshExecutionStatus": "PENDING_DSH_RESULT",
         "cases": len(results),
