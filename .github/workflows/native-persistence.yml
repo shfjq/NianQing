@@ -26,9 +26,6 @@ jobs:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
       ASTRBOT_DISABLE_METRICS: '1'
-      TEMP: ${{ runner.temp }}
-      TMP: ${{ runner.temp }}
-      TMPDIR: ${{ runner.temp }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,6 +73,10 @@ jobs:
             hardware_power_loss_verified = $false
           } | ConvertTo-Json | Set-Content -Encoding utf8 test-results/windows-temp-volume.json
       - name: Native persistence and zero-call M6 preparation
+        env:
+          TEMP: ${{ runner.temp }}
+          TMP: ${{ runner.temp }}
+          TMPDIR: ${{ runner.temp }}
         run: >-
           uv run --frozen --extra integration pytest -q
           tests/test_native_persistence.py tests/test_m6_persistence.py
