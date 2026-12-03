@@ -1,0 +1,25 @@
+{
+  "status": "DOWNLOAD_BLOCKED",
+  "observations_current": true,
+  "policy_mode": "restricted",
+  "policy_state": "enforced",
+  "metadata_accessible": true,
+  "logs_downloaded": false,
+  "artifact_downloaded": false,
+  "error": "Forbidden",
+  "denied_hosts": [
+    "results-receiver.actions.githubusercontent.com",
+    "productionresultssa11.blob.core.windows.net"
+  ],
+  "credentials_saved": false,
+  "alternative_route_attempted": false,
+  "new_ci_manually_rerun": false,
+  "unknown": [
+    "failed test nodeid",
+    "CI failed/error/skipped counts",
+    "actual rejection reason"
+  ],
+  "required_next_evidence": "DSH downloads python31216-test-evidence from run 47056612555 and provides the original ZIP without secrets.",
+  "signed_urls_saved_in_repository": false,
+  "download_errors_redacted_for_commit": true
+}

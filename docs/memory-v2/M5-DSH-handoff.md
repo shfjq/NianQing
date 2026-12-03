@@ -2,6 +2,10 @@
 
 本轮只准备；真实请求数 **0**。模型限定 `deepseek-flash`，Provider 限定 `nianqing-deepseek-flash`。保留生产 v0.6.0a41 / Schema 9、人格与所有既定关闭开关。API Key 只留 DSH 实机 AstrBot 配置或受保护环境变量，不复制到 Profile、Git、日志或聊天。
 
+## 0. 先保留并核对本轮CI失败
+
+[GitHub Actions #67](https://github.com/shfjq/NianQing/actions/runs/47056612555)在`10040c5`完整测试失败；本地终验2939通过不能代替远端通过。该次诊断及artifact上传成功，但本环境下载主机被网络策略拒绝，尚无具体失败节点。请从该运行下载`python31216-test-evidence`原ZIP（full.xml、history-recheck.xml、history-diagnostics.json等，以实际包为准），交回定位，不需要密钥或角色数据库。不要先重跑覆盖原证据；先完成这一差异验收，再考虑真实模型授权。旧14条Windows nodeid与摘要已收到，不是再次索取它们。后续追加提交仅记录CI状态，Python源码和本地冻结集合不变；由普通push自动触发的检查另看，不被解释为根因已修。
+
 ## 1. 使用完整、独立的评估源码
 
 保留正在运行的念晴、原 evalhost、角色数据、原 M4 结果及失败记录。在新目录获取本轮交付的完整 Git 提交，保留 `docs/`、`tests/fixtures/`、实验包和封存输入；不把新文件覆盖到生产目录，不从今天最新 revision 补签旧证据。

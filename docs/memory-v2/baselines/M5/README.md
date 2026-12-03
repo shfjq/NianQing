@@ -49,3 +49,10 @@ planning-analysis 是未验证字符启发式，不使用或下载 DeepSeek toke
 | [environment.json](environment.json) | Python3.12.16、AstrBot4.29.4、SQLite3.46.1及实际命令 |
 
 最新完整准备ZIP为`nianqing-m5-preparation-final-20261203.zip`，SHA-256为`2256c27696ddd022822a433d30f423d55e6488625939b88e8fd0d9439a4ca2c8`；仓库中的prepared-bundle逐字节对应ZIP。旧ZIP/旧prepared包均保留。新提交的Actions须在推送后读取真实状态，不由本地通过推定；原#66失败日志的限制仍保留。
+
+## 推送后的实际CI：未通过
+
+`10040c5`的[Actions #67](https://github.com/shfjq/NianQing/actions/runs/47056612555)完整测试失败，不能报告全绿；lint/format、诊断步骤和artifact上传成功。仅有通用退出码1，失败节点和远端测试计数未知。本环境直接日志和标准artifact下载均被受限网络以Forbidden拒绝，无绕过、无手动重跑。需要DSH取得该次原artifact继续定位，不以旧14条Windows清单代替新CI日志。
+
+- [结果](ci67-result.json)、[步骤](ci67-jobs.json)、[检查](ci67-check.json)、[注释](ci67-annotations.json)、[artifact摘要](ci67-artifacts.json)、[下载限制](ci67-download-limitation.json)。
+- 这次追加仅保全CI失败，未修改任何Python、测试答案或安全门。新文档push若自动触发另一检查，亦不抹去#67。
