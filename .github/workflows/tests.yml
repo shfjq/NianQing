@@ -24,7 +24,10 @@ jobs:
           uv run --frozen --extra integration ruff check .
           uv run --frozen --extra integration ruff format --check .
       - name: Unit and real AstrBot integration tests
-        run: uv run --frozen --extra integration pytest -q --junitxml=test-results/full.xml
+        env:
+          PYTHONPATH: .
+        run: |
+          uv run --frozen --extra integration pytest -q -p tests.m5_runtime_diagnostics --m5-runtime-diagnostics=test-results/recovery-seed-diagnostics.json --junitxml=test-results/full.xml
       - name: Capture history rejection diagnostics after failure
         if: failure()
         continue-on-error: true

@@ -730,9 +730,16 @@ async def failed_activity_with_extra_goal_basis(runtime, monkeypatch):
         source_a,
     )
     basis_b = []
-    for index in range(16):
-        source_b, memories_b = await runtime.seed(f"我喜欢天文学合成素材{index}")
-        basis_b.append(next(m["id"] for m in memories_b if "preference:" in m["key"]))
+    # Independent raw goal inputs, not a seventeen-turn conversation. Keep the
+    # real ChatService/version/ACL/auxiliary writers, but do not manufacture an
+    # irrelevant recursive history proof for every material. This test-only
+    # window also uses the existing synthetic dialogue retention policy.
+    # Restore even on failure/cancellation before planner/execution/recovery.
+    with monkeypatch.context() as raw_inputs:
+        raw_inputs.setattr(runtime.chat.settings, "context_turns", 0)
+        for index in range(16):
+            source_b, memories_b = await runtime.seed(f"我喜欢天文学合成素材{index}")
+            basis_b.append(next(m["id"] for m in memories_b if "preference:" in m["key"]))
     independent = await runtime.chat.goals.create(
         OWNER,
         PRIVATE,
