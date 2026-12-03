@@ -46,7 +46,9 @@ class HistoryValidator:
         if (
             self.nodes > MAX_NODES
             or self.reads > MAX_READS
-            or monotonic() - self.started > MAX_SECONDS
+            # A zero budget is exhausted even when a coarse clock has not
+            # advanced. Reaching the deadline must not grant an extra tick.
+            or monotonic() - self.started >= MAX_SECONDS
         ):
             raise RejectedHistory
 

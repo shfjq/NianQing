@@ -140,7 +140,7 @@ class HistoryDiagnostics:
                         reason = "node_budget"
                     elif reader.reads > history.MAX_READS:
                         reason = "read_budget"
-                    elif elapsed > history.MAX_SECONDS * 1000:
+                    elif elapsed >= history.MAX_SECONDS * 1000:
                         reason = "time_budget"
                 diagnostic.record(
                     "history_rejection",

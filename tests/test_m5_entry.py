@@ -218,3 +218,60 @@ def test_cli_compare_preserves_read_evidence_and_exports_only_prepared_inputs(tm
     plan = json.loads((output / "planning-analysis.json").read_text())
     assert plan["actual_cost"] is None
     assert not (output / "native-wire-requests.json").exists()
+
+
+def test_optional_refusal_observer_keeps_limits_and_restores_originals():
+    from types import SimpleNamespace
+
+    from nianqing import history_validation as history
+    from nianqing import memory
+    from tests.m5_runtime_diagnostics import observe
+
+    original_error, original_reject = history.RejectedHistory, memory._context_rejected
+    limits = (history.MAX_SECONDS, history.MAX_NODES, history.MAX_READS, history.MAX_DEPTH)
+    with observe() as report:
+        reader = history.HistoryValidator(
+            SimpleNamespace(conn=None, owner="synthetic", scope="synthetic")
+        )
+        reader.nodes = history.MAX_NODES + 1
+        with pytest.raises(original_error):
+            reader.budget()
+        assert memory._context_rejected("history_dependency") is False
+        assert report["rejections"][0]["reason"] == "node_budget"
+        assert report["context_rejections"] == ["history_dependency"]
+    assert (history.MAX_SECONDS, history.MAX_NODES, history.MAX_READS, history.MAX_DEPTH) == limits
+    assert history.RejectedHistory is original_error and memory._context_rejected is original_reject
+
+
+def test_optional_refusal_observer_never_exports_unknown_reason_or_input_text():
+    from nianqing import memory
+    from tests.m5_runtime_diagnostics import observe
+
+    with observe() as report:
+        assert memory._context_rejected("synthetic-private-text-not-a-code") is False
+    assert report["context_rejections"] == ["other"]
+    assert "synthetic-private-text-not-a-code" not in json.dumps(report)
+
+
+@pytest.mark.parametrize("observer", ["m5", "existing"])
+def test_observer_classifies_reaching_exact_deadline_as_time_budget(monkeypatch, observer):
+    from types import SimpleNamespace
+
+    from nianqing import history_validation as history
+    from tests.integration.history_diagnostics import HistoryDiagnostics
+    from tests.m5_runtime_diagnostics import observe
+
+    original_error = history.RejectedHistory
+    monkeypatch.setattr(history, "monotonic", lambda: 0.0)
+    context = observe() if observer == "m5" else HistoryDiagnostics("nianqing.memory")
+    with context as value:
+        reader = history.HistoryValidator(
+            SimpleNamespace(conn=None, owner="synthetic", scope="synthetic")
+        )
+        monkeypatch.setattr(history, "monotonic", lambda: history.MAX_SECONDS)
+        with pytest.raises(original_error):
+            reader.budget()
+        if observer == "m5":
+            assert value["rejections"][0]["reason"] == "time_budget"
+        else:
+            assert value.report()["records"][0]["reason"] == "time_budget"
