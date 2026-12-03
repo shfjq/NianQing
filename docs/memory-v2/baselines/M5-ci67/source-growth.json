@@ -1,0 +1,398 @@
+{
+  "test": "tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup",
+  "limits_changed": false,
+  "seed_observer_only": true,
+  "rows": [
+    {
+      "seed_ordinal": 1,
+      "status": "RETURNED",
+      "milliseconds": 769.3389799997021,
+      "receipt_count": 1,
+      "memory_edge_count": 0,
+      "largest_receipt_edges": 0,
+      "per_event_edge_counts": [
+        0
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 2,
+      "status": "RETURNED",
+      "milliseconds": 37.22663900043699,
+      "receipt_count": 2,
+      "memory_edge_count": 2,
+      "largest_receipt_edges": 2,
+      "per_event_edge_counts": [
+        0,
+        2
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 3,
+      "status": "RETURNED",
+      "milliseconds": 45.292075000361365,
+      "receipt_count": 3,
+      "memory_edge_count": 7,
+      "largest_receipt_edges": 5,
+      "per_event_edge_counts": [
+        0,
+        2,
+        5
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 4,
+      "status": "RETURNED",
+      "milliseconds": 55.89029000020673,
+      "receipt_count": 4,
+      "memory_edge_count": 16,
+      "largest_receipt_edges": 9,
+      "per_event_edge_counts": [
+        0,
+        2,
+        5,
+        9
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 5,
+      "status": "RETURNED",
+      "milliseconds": 74.56963999993604,
+      "receipt_count": 5,
+      "memory_edge_count": 30,
+      "largest_receipt_edges": 14,
+      "per_event_edge_counts": [
+        0,
+        2,
+        5,
+        9,
+        14
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 6,
+      "status": "RETURNED",
+      "milliseconds": 87.91279299930466,
+      "receipt_count": 6,
+      "memory_edge_count": 50,
+      "largest_receipt_edges": 20,
+      "per_event_edge_counts": [
+        0,
+        2,
+        5,
+        9,
+        14,
+        20
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 7,
+      "status": "RETURNED",
+      "milliseconds": 98.33644500031369,
+      "receipt_count": 7,
+      "memory_edge_count": 77,
+      "largest_receipt_edges": 27,
+      "per_event_edge_counts": [
+        0,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 8,
+      "status": "RETURNED",
+      "milliseconds": 120.61352100045042,
+      "receipt_count": 8,
+      "memory_edge_count": 110,
+      "largest_receipt_edges": 33,
+      "per_event_edge_counts": [
+        0,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 9,
+      "status": "RETURNED",
+      "milliseconds": 164.41763599959813,
+      "receipt_count": 9,
+      "memory_edge_count": 149,
+      "largest_receipt_edges": 39,
+      "per_event_edge_counts": [
+        0,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 10,
+      "status": "RETURNED",
+      "milliseconds": 167.22340199976315,
+      "receipt_count": 10,
+      "memory_edge_count": 194,
+      "largest_receipt_edges": 45,
+      "per_event_edge_counts": [
+        0,
+        45,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 11,
+      "status": "RETURNED",
+      "milliseconds": 203.31620300021314,
+      "receipt_count": 11,
+      "memory_edge_count": 245,
+      "largest_receipt_edges": 51,
+      "per_event_edge_counts": [
+        0,
+        45,
+        51,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 12,
+      "status": "RETURNED",
+      "milliseconds": 228.01580799932708,
+      "receipt_count": 12,
+      "memory_edge_count": 302,
+      "largest_receipt_edges": 57,
+      "per_event_edge_counts": [
+        0,
+        45,
+        51,
+        57,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 13,
+      "status": "RETURNED",
+      "milliseconds": 260.8334329997888,
+      "receipt_count": 13,
+      "memory_edge_count": 365,
+      "largest_receipt_edges": 63,
+      "per_event_edge_counts": [
+        0,
+        45,
+        51,
+        57,
+        63,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 14,
+      "status": "RETURNED",
+      "milliseconds": 301.1511390004671,
+      "receipt_count": 14,
+      "memory_edge_count": 434,
+      "largest_receipt_edges": 69,
+      "per_event_edge_counts": [
+        0,
+        45,
+        51,
+        57,
+        63,
+        69,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 15,
+      "status": "RETURNED",
+      "milliseconds": 336.7113790000076,
+      "receipt_count": 15,
+      "memory_edge_count": 509,
+      "largest_receipt_edges": 75,
+      "per_event_edge_counts": [
+        0,
+        45,
+        51,
+        57,
+        63,
+        69,
+        75,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 16,
+      "status": "RETURNED",
+      "milliseconds": 376.8028200001936,
+      "receipt_count": 16,
+      "memory_edge_count": 590,
+      "largest_receipt_edges": 81,
+      "per_event_edge_counts": [
+        0,
+        45,
+        51,
+        57,
+        63,
+        69,
+        75,
+        81,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    },
+    {
+      "seed_ordinal": 17,
+      "status": "RETURNED",
+      "milliseconds": 420.4773089995797,
+      "receipt_count": 17,
+      "memory_edge_count": 677,
+      "largest_receipt_edges": 87,
+      "per_event_edge_counts": [
+        0,
+        45,
+        51,
+        57,
+        63,
+        69,
+        75,
+        81,
+        87,
+        2,
+        5,
+        9,
+        14,
+        20,
+        27,
+        33,
+        39
+      ],
+      "event_result": [
+        "generated",
+        "text_generated_delivery_unconfirmed"
+      ]
+    }
+  ]
+}

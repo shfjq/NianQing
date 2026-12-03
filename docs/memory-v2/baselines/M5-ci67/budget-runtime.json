@@ -1,0 +1,40 @@
+{
+  "test": "tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup",
+  "test_only": true,
+  "rejections": [
+    {
+      "method": "budget",
+      "line": 53,
+      "reason": "time_budget",
+      "elapsed_ms": 260.2360820001195,
+      "nodes": 1,
+      "reads": 0
+    }
+  ],
+  "context_rejections": [
+    "history_dependency"
+  ],
+  "gc": [
+    {
+      "generation": 0,
+      "elapsed_ms": 0.1968750002561137
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.0989580003079027
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.08732100013730815
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.10068099982163403
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.05458200030261651
+    }
+  ],
+  "limits_changed": false
+}

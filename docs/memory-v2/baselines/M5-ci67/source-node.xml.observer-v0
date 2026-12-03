@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.183" timestamp="2026-12-03T07:43:41.546170+00:00" hostname="7d4573ea2da1"><testcase classname="tests.test_m4b6_recovery" name="test_failed_accepted_effect_is_erased_from_old_quarantined_backup" time="0.835"><failure message="sqlite3.OperationalError: no such column: outcome">runtime = &lt;test_activity.Runtime object at 0x7f1983ecb8f0&gt;
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-668/test_failed_accepted_effect_is0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f1983ecb6e0&gt;
+
+    async def test_failed_accepted_effect_is_erased_from_old_quarantined_backup(
+        runtime, tmp_path, monkeypatch
+    ):
+        from test_activity import OWNER as ACTOR
+        from test_activity import PRIVATE as SCENE
+    
+        from tests.test_m4b6_planning import failed_activity_with_extra_goal_basis
+    
+&gt;       a, _task, effect, independent = await failed_activity_with_extra_goal_basis(
+            runtime, monkeypatch
+        )
+
+tests/test_m4b6_recovery.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m4b6_planning.py:717: in failed_activity_with_extra_goal_basis
+    source_a, memories_a = await runtime.seed("我喜欢青檀")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;test_activity.Runtime object at 0x7f1983ecb8f0&gt;, args = ('我喜欢青檀',)
+kwargs = {}
+
+    async def observed(self,*args,**kwargs):
+        begin=time.monotonic()
+        status='RAISED'
+        try:
+            value=await original(self,*args,**kwargs)
+            status='RETURNED'
+            return value
+        finally:
+            with self.chat.store._connect() as conn:
+                receipts=[dict(r) for r in conn.execute('SELECT d.event_id,d.status,COUNT(m.memory_id) AS memory_edges FROM dialogue_read_receipts d LEFT JOIN dialogue_memory_reads m ON m.event_id=d.event_id GROUP BY d.event_id ORDER BY d.event_id')]
+&gt;               event=conn.execute('SELECT status,outcome FROM events WHERE id=?',(f'real-chat-{self.counter}',)).fetchone()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               sqlite3.OperationalError: no such column: outcome
+
+/tmp/nq_ci67_growth_observer.py:22: OperationalError</failure></testcase></testsuite></testsuites>

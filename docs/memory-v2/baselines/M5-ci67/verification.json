@@ -1,0 +1,103 @@
+{
+  "status": "LOCAL_FIXTURE_FIX_VERIFIED_REMOTE_CI_TO_BE_OBSERVED",
+  "base_commit": "e971d35a04ef4f0392c3bc63bce75e9399e83d55",
+  "fixture_checkpoint": "c2b209f",
+  "business_version": "v0.6.0a41",
+  "schema": 9,
+  "original_ci": {
+    "run_id": 47056612555,
+    "commit": "10040c5e4115c0b2a98e5789424551e79ea7207b",
+    "passed": 2937,
+    "failed": 1,
+    "skipped": 1,
+    "stage": "synthetic_material_seed_14_index_12_before_any_recovery_call",
+    "exact_rejection_branch": "NOT_RECORDED"
+  },
+  "same_python_ci68": "SUCCESS_CONTROL_NOT_FIX_PROOF",
+  "minimal_fix": "Only independent test B-input batch has explicit zero-history window, restores prior settings on normal/error/cancellation; production/history safety unchanged.",
+  "production_sources_changed": false,
+  "production_config_or_migration_changed": false,
+  "m5_corpus_or_authorization_changed": false,
+  "real_m5_model_calls": 0,
+  "original_failed_test_assertions_changed": false,
+  "budget_limits_changed": false,
+  "before_contract": {
+    "failed": 1,
+    "passed": 0,
+    "seconds": 1.05,
+    "result": "NEW_CONTRACT_FAILS_OLD_FIXTURE",
+    "junit": "fixture-before.xml"
+  },
+  "targeted_after": {
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "new_tests_included": 7,
+    "seconds": 30.83,
+    "original_recovery_node_retested_and_passed": true,
+    "junit": "fix-special.xml"
+  },
+  "diagnostic_probe_v0": {
+    "result": "INSTRUMENTATION_COLUMN_ERROR_NOT_BUSINESS_FAILURE",
+    "preserved": true
+  },
+  "sandbox_probe": {
+    "result": "INTERRUPTED_THREAD_INITIALIZATION_NOT_COUNTED_AS_TEST",
+    "same_authorized_command_completed": true
+  },
+  "files": {
+    "README.md": "885eb66648540af5184d9842c0322b70bae76b686c21a6fe12d584c9873c2cdc",
+    "evidence-verification.json": "0ade5e5212382087884ed8c25d5c378234aaf57af142ef3cbc3569b4132d7371",
+    "growth-observer.py.txt": "0ba375480b712ce5352a234151a4d2e915e3b971983d086deb4823dcb108cf02",
+    "source-runtime.json": "20e81bcebce55f6c083eaa76146acc5a8b2ce3cc3c9f58c1713884b1ae7ef17b",
+    "ci68-control.json": "3c7fa27e50b344d11cec934148625e07d8780274c1adf3f49c418f7351e0ca04",
+    "source-growth.json": "e2a9a89aadc226a974b93faef63ffbc058819a4dd961aa9079854e50afcd73e9",
+    "fix-special-diagnostics.json": "b8d7dddb9b5773312bb47769a9cdc532cc82d9746672fb6ad1d4a062a53d5044",
+    "fixture-before.txt": "ee4b4cca3836b5892edd6cf5a458e57fac820a6aa20bb55a1750baa562d294ff",
+    "budget-counterexample.py.txt": "fdddb79fafb2b6348be21b0124596c871ecbdff6bb7230e8339d25dfa7b48df8",
+    "production-unchanged.json": "89f505d15f0e5f4958dc825fa80f4e85cf58a571c8716a9ebba6df12e37c1f98",
+    "source-node.txt.observer-v0": "c51f329f79587c4c4c0ed35e486d44f605dce070ad8ad6fb48147c913a1d57ef",
+    "source-growth.json.observer-v0": "25f9b7953bebd7ae97bb01a5e1239c0e9d2d4ae991f7f5dd645c2583ffeac4a6",
+    "source-runtime.json.observer-v0": "f6c88e79063661ee144b87e6d44b7d1da8119b29f3a01f65e5bf7ec3077a444b",
+    "budget-counterexample.json": "53ac5c8c28644cb28118581ce66f9f6db1dcea64d1a618b7916662d723b04865",
+    "tested-code.json": "08a6f12c5e5c9ff1bb6b522095c6dfc2a46cf1671a0fce5219943e01b2a72454",
+    "budget-runtime.json": "f273d6232e7d9f2dc4d3bb79480147c9a11fadb0068d27569b0d9697442db5a1",
+    "budget-node.xml": "ae3ce39e0831299e3bdb56cbef02b63e3dde321d33ded20f46951fc916cddd61",
+    "full-final.xml": "8e1987eecf979110827d637cce55f596162f68488ec4a89138ce4fc5c0d0540d",
+    "m5-provider-and-corpus-unchanged.json": "7f12214947c89b9431307c9e4c1afa61832bc8c6e505133f199046836d7e230b",
+    "fix-special.xml": "418ccd7c0901e7d82f6bb0c7d2399fedfb21b3646ef06645f99506f18b995c94",
+    "fix-special.txt": "edb1338a839211e3a57bebf2a5c6926ed966dda606a170446f35b639b5c81c77",
+    "source-comparison.json": "f7513dda3120e8204580ef9cc69f1ad64fb8fa715a7ab5a7c0a8b863be6e5070",
+    "fixture-before.xml": "855d9d1a83847f0473ee060c3a77ef5c0eed1827b16dfde82bb90954a277a9d4",
+    "full-final.txt": "d5e81b7dbbd082bc1ead139fd77f007f7fb657f83d9314d9634b2e2d72dc54ae",
+    "source-node.txt": "d2b0b1cb427c160e3bf5066edfdf222428e2d9ff6df23ff9279f108533ad4006",
+    "full-final-diagnostics.json": "bcae7cbba71e109a0aa5d619cd146a3a6d1ead32c8eefcb7da0247c0edd1695e",
+    "source-node.xml": "66db1096fd4a216133b9865f22f8142535043e71f077827c1463b0965358ceb0",
+    "source-node.xml.observer-v0": "bcd99b970d4cfb898c92e6fed45d65ecbb9f311a5c84d6d3665085f27967f3e7",
+    "budget-node.txt": "bada11148547b68468e0ff55cb02ac7034f3dc806c7bd11ad7c2c8bbff0e9a41",
+    "original/history-recheck.xml": "4bd54947651d368d3e47cb26e94c304b76362223c856690abc971d5e47eaab0b",
+    "original/python31216-test-evidence.zip": "9bc5a7aaa5a68532ffa5754bdddf22e2dd771a1b2f831844041c9dc1d0e8cae7",
+    "original/full.xml": "316deaffec58025c772dd894afdb8a3602bb051405f90d55cd7c9bd3d34aeaae",
+    "original/history-diagnostics.json": "588243bc6e04ac35b0bd4e52a951502ca73229289f506e67b85dd3f8ffe87de1"
+  },
+  "full_after": {
+    "passed": 2946,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 608.5,
+    "junit_seconds": 608.431,
+    "framework_integration_directory_cases": 352,
+    "new_cases_included": 7,
+    "junit": "full-final.xml",
+    "first_run_target_diagnostics": "full-final-diagnostics.json",
+    "original_exact_ci67_trigger_still_unknown": true
+  },
+  "ruff": {
+    "check": "PASS",
+    "format_files": 292
+  },
+  "production_inputs_unchanged": 78,
+  "m5_provider_and_corpus_inputs_unchanged": 20,
+  "github_after_push": "TO_BE_OBSERVED_NO_MANUAL_RERUN"
+}

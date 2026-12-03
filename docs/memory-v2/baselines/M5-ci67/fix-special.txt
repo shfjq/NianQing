@@ -1,0 +1,8 @@
+.................................................................        [100%]
+=============================== warnings summary ===============================
+tests/integration/test_history_validation_astrbot.py::test_b1_source_failure_blocks_reference_only_reply_without_erasing_history[False]
+  /workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/utils/tencent_record_helper.py:4: DeprecationWarning: 'audioop' is deprecated and slated for removal in Python 3.13
+    import audioop
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+65 passed, 1 warning in 30.83s

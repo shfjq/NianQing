@@ -1,0 +1,44 @@
+import json,time,threading
+from pathlib import Path
+import pytest
+TARGET='test_failed_accepted_effect_is_erased_from_old_quarantined_backup'
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_call(item):
+    if TARGET not in item.nodeid:
+        return (yield)
+    from test_activity import Runtime
+    from nianqing import history_validation as history
+    from nianqing.memory import MemoryStore
+    original_seed=Runtime.seed
+    original_context=MemoryStore._context_valid
+    original_budget=history.HistoryValidator.budget
+    state=threading.local()
+    report={'synthetic_scheduler_pause_seconds':0.26,'pause_count':0,'limits_unchanged':True,'notes':'one injected real scheduling pause inside a seed history proof; not a reconstruction of CI timing'}
+    # seed's to_thread context checks run on worker threads; this test has no background loop.
+    seed_active=[False]
+    async def seed(self,*args,**kwargs):
+        seed_active[0]=True
+        report['seed_ordinal']=self.counter+1
+        try:return await original_seed(self,*args,**kwargs)
+        finally:seed_active[0]=False
+    def checked(self,*args,**kwargs):
+        state.context=True
+        try:return original_context(self,*args,**kwargs)
+        finally:state.context=False
+    def budget(self,*args,**kwargs):
+        if seed_active[0] and getattr(state,'context',False) and self.nodes>0 and not report['pause_count']:
+            report['pause_count']=1
+            before=time.monotonic()
+            time.sleep(0.26)
+            report.update(actual_pause_ms=(time.monotonic()-before)*1000,nodes=self.nodes,reads=self.reads,validation_elapsed_ms=(history.monotonic()-self.started)*1000)
+        return original_budget(self,*args,**kwargs)
+    Runtime.seed=seed
+    MemoryStore._context_valid=checked
+    history.HistoryValidator.budget=budget
+    try:return (yield)
+    finally:
+        Runtime.seed=original_seed
+        MemoryStore._context_valid=original_context
+        history.HistoryValidator.budget=original_budget
+        report['final_limits']=[history.MAX_SECONDS,history.MAX_NODES,history.MAX_READS,history.MAX_DEPTH]
+        Path('/tmp/nianqing-ci67-budget-counterexample.json').write_text(json.dumps(report,indent=2)+'\n')

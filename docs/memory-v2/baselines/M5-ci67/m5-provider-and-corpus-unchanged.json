@@ -1,0 +1,27 @@
+{
+  "base_commit": "e971d35",
+  "all_identical": true,
+  "real_model_calls": 0,
+  "files": {
+    "experiments/daily_provider_eval/README.md": "8d37060745e7b1fd6d75e02660ea400c98ba7b6e5d9f10998f9697eb0deea281",
+    "experiments/daily_provider_eval/__init__.py": "e782a5e057c28166f71ffcc1d00503503f0aa6552d84ffde1299a313456ea42a",
+    "experiments/daily_provider_eval/__main__.py": "e7a7eaf1973d1ef9b27b4ea21d6e3e577c714d09c1814ac3589cb17dba1ee316",
+    "experiments/daily_provider_eval/backend.py": "a548512030b530da190ad8ae8c4a722f532122fb047644408753fe30969c22e9",
+    "experiments/daily_provider_eval/cases.py": "c4fc3f099cc6f974b10bf451ee20cd292394c175e0c8365b4467801e1105b0a6",
+    "experiments/daily_provider_eval/config.py": "ea3f15a084fe46ea9a1a4849209bdbf4a3cfe3e6e06d926070e17b15c7686a1c",
+    "experiments/daily_provider_eval/harness.py": "0ab0eb0aa0bc8cc4a60abf06a00cfbae73feb1edb5767f433415ee6ceb0c227b",
+    "experiments/daily_provider_eval/profile.deepseek-pro.example.json": "8be76ae031e0ef64c16a278c537023861c739ad7200fe75c51a203ec439e82e4",
+    "experiments/daily_provider_eval/profile.deepseek-probe.example.json": "9f5fafe2cf7882966be84768e77d3b869660bc83348dde505a816693d31ab9ff",
+    "experiments/daily_provider_eval/profile.deepseek.example.json": "b4cb45d3033fe7e575df4b79e8028a7bae19e4cc145069fc2804d8725344bc38",
+    "experiments/daily_provider_eval/profile.local.example.json": "2fa9d3f2d0badf4015dc4993a1a5acc42117e733fcad04921092e9c019e0291b",
+    "experiments/memory_m5/README.md": "1ff07f43e7d4b560dea6faaea46e02cb1c85c8c91fdbc7fb291e74cc80caebe8",
+    "experiments/memory_m5/__init__.py": "9ed4597780e97eb1fbdb003c00364ff804a0d92167069292e00381b87aa9e28a",
+    "experiments/memory_m5/__main__.py": "3e6967954185cb2ee63d0b1e63f15d13eae3bbeb997c90d7c410668fa50c8c04",
+    "experiments/memory_m5/analysis.py": "c6bbf6fdfdb3aa5582c5596fedb4f1ec4ee9df5f0b7e37421f7d414ebcbd59a5",
+    "experiments/memory_m5/config.py": "612c8d4aa7ac8e8f6df6b28e79247057320c220ba3e9241e2b00610c8f0da8ea",
+    "experiments/memory_m5/harness.py": "0d6f26a0d974c506a0f2feea97a795f2c7c907de44ece31679385378aa840078",
+    "experiments/memory_m5/profile.example.json": "da8356e87ad5b4dfecef0976fa4b016a47d47bd88aae7330a7813ebf658c0f23",
+    "experiments/memory_m5/prompts.py": "3be2d0feae15448ee20c802fc88ab07d8c56d6ac62c3e5089a8f7b16b33865c3",
+    "experiments/memory_m5/scenarios.py": "4945c2ba09b58af10b9cbe16a41eff779d3ec084e4a313248bcc13c0f77a86b5"
+  }
+}

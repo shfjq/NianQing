@@ -2,9 +2,11 @@
 
 本轮只准备；真实请求数 **0**。模型限定 `deepseek-flash`，Provider 限定 `nianqing-deepseek-flash`。保留生产 v0.6.0a41 / Schema 9、人格与所有既定关闭开关。API Key 只留 DSH 实机 AstrBot 配置或受保护环境变量，不复制到 Profile、Git、日志或聊天。
 
-## 0. 先保留并核对本轮CI失败
+## 0. 原CI证据已收到，本轮先完成夹具修复验收
 
-[GitHub Actions #67](https://github.com/shfjq/NianQing/actions/runs/47056612555)在`10040c5`完整测试失败；本地终验2939通过不能代替远端通过。该次诊断及artifact上传成功，但本环境下载主机被网络策略拒绝，尚无具体失败节点。请从该运行下载`python31216-test-evidence`原ZIP（full.xml、history-recheck.xml、history-diagnostics.json等，以实际包为准），交回定位，不需要密钥或角色数据库。不要先重跑覆盖原证据；先完成这一差异验收，再考虑真实模型授权。旧14条Windows nodeid与摘要已收到，不是再次索取它们。后续追加提交仅记录CI状态，Python源码和本地冻结集合不变；由普通push自动触发的检查另看，不被解释为根因已修。
+#67的原artifact已由用户提供，SHA-256与GitHub摘要一致，**无需再次提供**。唯一失败在恢复测试的素材准备阶段；9项事后历史诊断不包含该失败节点，不能当作已修复证明。#68在相同Python代码下通过，同样不消除#67的失败记录。
+
+本轮仅隔离独立合成素材的历史窗口、补首次运行的只读拒绝诊断，生产默认六轮和全部安全门保留。原包、最小修复、测试范围及未确定的原现场触发条件见[CI67调查](M5-CI67-investigation.md)。使用本轮最终提交，核对其实际完整回归与CI；不要把准备通过当作模型事实/自然度通过。M5真实请求仍需另行授权，当前不要运行真实run。
 
 ## 1. 使用完整、独立的评估源码
 

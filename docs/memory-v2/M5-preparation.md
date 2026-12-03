@@ -81,6 +81,6 @@ baseline 完全沿用 main 原参数。candidate 只追加通用日常表达指�
 
 最终完整回归 **2939 passed、0 failed、0 skipped（621.73秒）**，新增118项已包含；原首次2928过/1失败与中间2931全过均保留，首次偶发拒绝原因仍未定。291份Python、1249份原文件校验及Ruff/格式通过。[进度](../../PROGRESS.md)与[机器记录](baselines/M5/verification.json)保存实际范围，重复运行不累计。原 M4 真实报告不等于本轮 M5 模型已测试；M4-C 生产资格、M3-B 排序和 M3-C 真实压缩理解没有因本轮准备获得新资格。
 
-远端`10040c5`的[Actions #67](https://github.com/shfjq/NianQing/actions/runs/47056612555)完整测试失败，诊断及证据上传成功。可读注释仅退出码1；原日志和artifact下载均被当前enforced受限网络以Forbidden拒绝，不能确定具体失败节点或计数。已保存[结构化结果](baselines/M5/ci67-result.json)及[下载限制](baselines/M5/ci67-download-limitation.json)，没有手动重跑或把本地通过当成CI通过。先由DSH提供该次`python31216-test-evidence`原包，定位并验收差异，再考虑真实模型调用；这与已收到的14条Windows旧清单不同，不重复索取同一清单。
+远端`10040c5`的[Actions #67](https://github.com/shfjq/NianQing/actions/runs/47056612555)完整测试失败，诊断及证据上传成功。可读注释仅退出码1；原日志和artifact下载均被当前enforced受限网络以Forbidden拒绝，不能确定具体失败节点或计数。已保存[结构化结果](baselines/M5/ci67-result.json)及[下载限制](baselines/M5/ci67-download-limitation.json)，没有手动重跑或把本地通过当成CI通过。该原包随后已由用户提供并完成哈希核对，无需再次提供。唯一失败在独立素材构造期间，恢复API尚未执行；本轮最小夹具隔离与首次现场诊断详见[CI67调查](M5-CI67-investigation.md)。原现场唯一拒绝分支未记录，不能把预算反例或#68同代码通过当作原因已确定。先验收本轮修复，再考虑真实模型调用。
 
 交付 [DSH 清单](M5-DSH-handoff.md)后停止。后续先选择一个提示词变体、核对指纹/输入估算/当时价格，并明确授权请求数与 Token 预算；不自动启用真实评估、生产优化、M4-C、M4-B7、云服务或其它阶段。

@@ -1,0 +1,29 @@
+import json,time
+from pathlib import Path
+import pytest
+TARGET='test_failed_accepted_effect_is_erased_from_old_quarantined_backup'
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_call(item):
+    if TARGET not in item.nodeid:
+        return (yield)
+    from test_activity import Runtime
+    original=Runtime.seed
+    rows=[]
+    async def observed(self,*args,**kwargs):
+        begin=time.monotonic()
+        status='RAISED'
+        try:
+            value=await original(self,*args,**kwargs)
+            status='RETURNED'
+            return value
+        finally:
+            with self.chat.store._connect() as conn:
+                receipts=[dict(r) for r in conn.execute('SELECT d.event_id,d.status,COUNT(m.memory_id) AS memory_edges FROM dialogue_read_receipts d LEFT JOIN dialogue_memory_reads m ON m.event_id=d.event_id GROUP BY d.event_id ORDER BY d.event_id')]
+                event=conn.execute('SELECT e.status,(SELECT a.outcome FROM audit a WHERE a.event_id=e.id ORDER BY a.id DESC LIMIT 1) AS outcome FROM events e WHERE id=?',(f'real-chat-{self.counter}',)).fetchone()
+                rows.append({'seed_ordinal':self.counter,'status':status,'milliseconds':(time.monotonic()-begin)*1000,'receipt_count':len(receipts),'memory_edge_count':sum(r['memory_edges'] for r in receipts),'largest_receipt_edges':max([r['memory_edges'] for r in receipts],default=0),'per_event_edge_counts':[r['memory_edges'] for r in receipts],'event_result':list(event) if event else None})
+    Runtime.seed=observed
+    try:
+        return (yield)
+    finally:
+        Runtime.seed=original
+        Path('/tmp/nianqing-ci67-source-growth.json').write_text(json.dumps({'test':item.nodeid,'limits_changed':False,'seed_observer_only':True,'rows':rows},indent=2)+'\n')

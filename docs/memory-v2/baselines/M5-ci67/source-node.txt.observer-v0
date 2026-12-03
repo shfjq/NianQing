@@ -1,0 +1,48 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_failed_accepted_effect_is_erased_from_old_quarantined_backup _______
+
+runtime = <test_activity.Runtime object at 0x7f1983ecb8f0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-668/test_failed_accepted_effect_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1983ecb6e0>
+
+    async def test_failed_accepted_effect_is_erased_from_old_quarantined_backup(
+        runtime, tmp_path, monkeypatch
+    ):
+        from test_activity import OWNER as ACTOR
+        from test_activity import PRIVATE as SCENE
+    
+        from tests.test_m4b6_planning import failed_activity_with_extra_goal_basis
+    
+>       a, _task, effect, independent = await failed_activity_with_extra_goal_basis(
+            runtime, monkeypatch
+        )
+
+tests/test_m4b6_recovery.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m4b6_planning.py:717: in failed_activity_with_extra_goal_basis
+    source_a, memories_a = await runtime.seed("我喜欢青檀")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_activity.Runtime object at 0x7f1983ecb8f0>, args = ('我喜欢青檀',)
+kwargs = {}
+
+    async def observed(self,*args,**kwargs):
+        begin=time.monotonic()
+        status='RAISED'
+        try:
+            value=await original(self,*args,**kwargs)
+            status='RETURNED'
+            return value
+        finally:
+            with self.chat.store._connect() as conn:
+                receipts=[dict(r) for r in conn.execute('SELECT d.event_id,d.status,COUNT(m.memory_id) AS memory_edges FROM dialogue_read_receipts d LEFT JOIN dialogue_memory_reads m ON m.event_id=d.event_id GROUP BY d.event_id ORDER BY d.event_id')]
+>               event=conn.execute('SELECT status,outcome FROM events WHERE id=?',(f'real-chat-{self.counter}',)).fetchone()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               sqlite3.OperationalError: no such column: outcome
+
+/tmp/nq_ci67_growth_observer.py:22: OperationalError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup
+1 failed in 1.20s

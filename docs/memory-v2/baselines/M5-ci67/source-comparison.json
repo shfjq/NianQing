@@ -1,0 +1,45 @@
+{
+  "compared_commits": [
+    "10040c5",
+    "e971d35"
+  ],
+  "same_python_source_and_dependency_configuration": true,
+  "files": {
+    "pyproject.toml": {
+      "identical": true,
+      "sha256": "935594a22b324edc1553d6203bf75c1f941ce7a6da2411d952b291322a4fbc30"
+    },
+    "uv.lock": {
+      "identical": true,
+      "sha256": "0ccc12245793979b25f7c36613a93a198efb653c43af57378669bf5eb57afd34"
+    },
+    "nianqing/history_validation.py": {
+      "identical": true,
+      "sha256": "5b21a576e0f7233ebc5ba0074ed6a0c2f7fc07c08b8135606c83556e3208017d"
+    },
+    "nianqing/recovery.py": {
+      "identical": true,
+      "sha256": "34406a146557883efc619742f82661417c0ddd7f60f314b62e681c6ad208a9fb"
+    },
+    "tests/test_activity.py": {
+      "identical": true,
+      "sha256": "f52d4e2cdbd7f03524d705ebdb4b36ef2d15c7b2e9e75812167e43fca1d0e63f"
+    },
+    "tests/test_m4b6_planning.py": {
+      "identical": true,
+      "sha256": "74e28dbb98124fb37506ced91b73a0109a30bf2f137044483266df65a3538202"
+    },
+    "tests/test_m4b6_recovery.py": {
+      "identical": true,
+      "sha256": "a22bfbd44a999caf8aad4cef2142b6ec20b4877998ed01d84b971926149d81d7"
+    },
+    "tests/integration/history_diagnostics.py": {
+      "identical": true,
+      "sha256": "13f1adc1e217c80d24aee8f4bfeb04857ea277eced34f8e490c200f19daed87b"
+    },
+    ".github/workflows/tests.yml": {
+      "identical": true,
+      "sha256": "5f898ab21c30a7a6e425f2308a296879b3002beb08ba691d63d7ac2391b33b82"
+    }
+  }
+}

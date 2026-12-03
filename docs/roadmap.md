@@ -1,5 +1,7 @@
 # 需求追踪与阶段路线图
 
+2026-12-03：先完成[M5 CI67素材准备隔离与现场诊断](memory-v2/M5-CI67-investigation.md)；原artifact已收到，不再重复索取。实际恢复断言保留，原CI现场分支不补造；M5八次真实末轮仍未授权执行。
+
 ## 2026-12-03 · M5：先准备，等待真实调用授权
 
 [8场景与证据方案](memory-v2/M5-preparation.md)、[DSH交接](memory-v2/M5-DSH-handoff.md)、[独立自然度准则](memory-v2/M5-naturalness.md)与[Windows/夹具审计](memory-v2/M5-Windows-audit.md)交付独立准备工具。context_turns=6，记录每轮实际输入、准确版本与上游来源；8次预算仅覆盖8个合成历史的末轮真实请求，前置fixture不冒充真实模型。baseline/candidate授权指纹分开，默认禁调用，400输出×8、无probe/自动重试/pro。

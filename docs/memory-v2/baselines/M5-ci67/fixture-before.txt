@@ -1,0 +1,43 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_independent_batch_preserves_actual_sources_versions_and_writer_receipts _
+
+runtime = <test_activity.Runtime object at 0x7f891ca93170>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f891ca938c0>
+
+    async def test_independent_batch_preserves_actual_sources_versions_and_writer_receipts(
+        runtime, monkeypatch
+    ):
+        original_seed = runtime.seed
+        observed = []
+    
+        async def observed_seed(text=INTEREST, **kwargs):
+            turns = runtime.chat.settings.context_turns
+            assert turns == (0 if text.startswith("我喜欢天文学合成素材") else 6)
+            event, memories = await original_seed(text, **kwargs)
+            observed.append((event, memories, turns))
+            return event, memories
+    
+        monkeypatch.setattr(runtime, "seed", observed_seed)
+>       a, task_id, effect, independent = await failed_activity_with_extra_goal_basis(
+            runtime, monkeypatch
+        )
+
+tests/test_ci67_fixture_isolation.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m4b6_planning.py:734: in failed_activity_with_extra_goal_basis
+    source_b, memories_b = await runtime.seed(f"我喜欢天文学合成素材{index}")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+text = '我喜欢天文学合成素材0', kwargs = {}
+
+    async def observed_seed(text=INTEREST, **kwargs):
+        turns = runtime.chat.settings.context_turns
+>       assert turns == (0 if text.startswith("我喜欢天文学合成素材") else 6)
+E       assert 6 == 0
+
+tests/test_ci67_fixture_isolation.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ci67_fixture_isolation.py::test_independent_batch_preserves_actual_sources_versions_and_writer_receipts
+1 failed in 1.05s

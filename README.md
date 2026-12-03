@@ -2,6 +2,8 @@
 
 当前 **M5 准备交付**：[8个六轮合成场景、预算及覆盖限制](docs/memory-v2/M5-preparation.md)、[DSH实机清单](docs/memory-v2/M5-DSH-handoff.md)、[隔离工具](experiments/memory_m5/README.md)。M5真实请求0，默认禁调用；M4外部12场景报告另行核对，不混为本轮结果。业务仍v0.6.0a41/Schema9，生产人格/记忆/QQ/四个开关不变。Windows恢复仍缺合格原语，安全拒绝不是平台验收通过。以下保留此前各时点的状态。
 
+[CI #67 原始证据调查与最小夹具修复](docs/memory-v2/M5-CI67-investigation.md)：原失败在合成素材准备、尚未调用恢复；独立素材改用测试局部历史窗口并保留全部恢复断言，生产安全门不变。原现场具体拒绝条件未记录，不能凭受控超时或后续通过倒推定因。M5真实请求继续关闭。
+
 DeepSeek首选接入准备：[Provider方案与配置清单](docs/memory-v2/Daily-provider-entry.md)、[DSH实机部署交接](docs/memory-v2/DeepSeek-DSH-handoff.md)、[独立测试入口](experiments/daily_provider_eval/README.md)。plan/prepare/check/startup-check不发模型请求，probe/run须分别授权；真实模型明确NOT_RUN。业务仍v0.6.0a41/Schema9，生产行为和开关不变。
 
 当前业务交付 **v0.6.0a41 / Schema9**：[默认聊天的历史变化与未确认说法](docs/memory-v2/Daily-chat-history-conflict-phase2.md)仅处理明确本人饮品、颜色或居住地问题，同场景、精确版本、当前事实与历史分开。沿用D2读取、队列及隐私机制；没有数据库迁移。fusion/rank/compact/正式恢复保持关闭，真实模型与QQ验收仍待进行。[最新进度](PROGRESS.md)记录实际测试及剩余限制；下列旧交付保留各自历史含义。

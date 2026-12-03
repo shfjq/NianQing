@@ -1,0 +1,6 @@
+{
+  "test": "tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup",
+  "limits_changed": false,
+  "seed_observer_only": true,
+  "rows": []
+}

@@ -1,0 +1,55 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_failed_accepted_effect_is_erased_from_old_quarantined_backup _______
+
+runtime = <test_activity.Runtime object at 0x7f9fe1576660>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-670/test_failed_accepted_effect_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9fe122f7d0>
+
+    async def test_failed_accepted_effect_is_erased_from_old_quarantined_backup(
+        runtime, tmp_path, monkeypatch
+    ):
+        from test_activity import OWNER as ACTOR
+        from test_activity import PRIVATE as SCENE
+    
+        from tests.test_m4b6_planning import failed_activity_with_extra_goal_basis
+    
+>       a, _task, effect, independent = await failed_activity_with_extra_goal_basis(
+            runtime, monkeypatch
+        )
+
+tests/test_m4b6_recovery.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m4b6_planning.py:734: in failed_activity_with_extra_goal_basis
+    source_b, memories_b = await runtime.seed(f"我喜欢天文学合成素材{index}")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/nq_ci67_budget_counterexample.py:22: in seed
+    try:return await original_seed(self,*args,**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_activity.Runtime object at 0x7f9fe1576660>, text = '我喜欢天文学合成素材0'
+owner = 'qq:123', scope = 'private:123'
+
+    async def seed(self, text=INTEREST, *, owner=OWNER, scope=PRIVATE):
+        self.counter += 1
+        identifier = f"real-chat-{self.counter}"
+>       assert (
+            await self.chat.respond(
+                event_id=identifier,
+                scope=scope,
+                actor=owner,
+                prompt=text,
+                generate_contextual=AsyncMock(return_value="我会认真对待这次交流。"),
+            )
+            == "我会认真对待这次交流。"
+        )
+E       AssertionError: assert '记忆权限或内容已变化，本次结果已撤回，请重新发送。' == '我会认真对待这次交流。'
+E         
+E         - 我会认真对待这次交流。
+E         + 记忆权限或内容已变化，本次结果已撤回，请重新发送。
+
+tests/test_activity.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup
+1 failed in 1.91s

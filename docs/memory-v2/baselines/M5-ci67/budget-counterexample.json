@@ -1,0 +1,17 @@
+{
+  "synthetic_scheduler_pause_seconds": 0.26,
+  "pause_count": 1,
+  "limits_unchanged": true,
+  "notes": "one injected real scheduling pause inside a seed history proof; not a reconstruction of CI timing",
+  "seed_ordinal": 2,
+  "actual_pause_ms": 260.1748699999007,
+  "nodes": 1,
+  "reads": 0,
+  "validation_elapsed_ms": 260.1937179997549,
+  "final_limits": [
+    0.25,
+    64,
+    1024,
+    16
+  ]
+}
