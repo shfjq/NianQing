@@ -83,6 +83,7 @@ jobs:
           tests/test_chat_diagnostics.py tests/test_m61_parent_snapshot.py
           tests/test_m61_continuation.py tests/test_m61_offline_replay.py
           tests/integration/test_m61_diagnostics_astrbot.py
+          tests/test_m61_audit_proof.py
           --junitxml=test-results/native-persistence.xml
       - name: Publish actual native test counts and scope
         if: always()

@@ -327,13 +327,19 @@ class Storage:
                         "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                         (
                             now,
-                            "chat_failure_diagnostics",
+                            "model",
                             event_id,
-                            json.dumps(safe, sort_keys=True, separators=(",", ":")),
+                            json.dumps(
+                                {"chat_failure_diagnostics_v1": safe},
+                                sort_keys=True,
+                                separators=(",", ":"),
+                            ),
                         ),
                     )
-                # Keep the original terminal audit outcome for existing readers.
-                # Metadata and the event status share the same transaction.
+                # Both rows are non-authoritative model observations. Do not
+                # create a new authority-watermark category for diagnostics.
+                # Keep the original terminal outcome last for existing readers;
+                # metadata and event state commit or roll back together.
                 conn.execute(
                     "INSERT INTO audit(at,category,event_id,outcome) VALUES(?,?,?,?)",
                     (now, "model", event_id, outcome),

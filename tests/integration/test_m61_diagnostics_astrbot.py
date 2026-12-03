@@ -171,8 +171,9 @@ database = output / record['dataset_path']
 with sqlite3.connect(database) as conn:
     conn.row_factory = sqlite3.Row
     audits = [
-        {'event_id': row['event_id'], 'metadata': json.loads(row['outcome'])}
-        for row in conn.execute("SELECT event_id,outcome FROM audit WHERE category='chat_failure_diagnostics'")
+        {'event_id': row['event_id'], 'metadata': json.loads(row['outcome'])['chat_failure_diagnostics_v1']}
+        for row in conn.execute("SELECT event_id,outcome FROM audit WHERE category='model'")
+        if row['outcome'].startswith('{"chat_failure_diagnostics_v1":')
     ]
     rows = {table: [dict(row) for row in conn.execute('SELECT * FROM ' + table)]
             for table in ('dialogue', 'dialogue_read_receipts', 'social_events', 'goal_history', 'persona_history')}
