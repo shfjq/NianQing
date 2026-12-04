@@ -1,5 +1,6 @@
 """Immutable-source/public-payload tests, never actual DSH data or a model run."""
 
+import ast
 import hashlib
 import json
 import subprocess
@@ -188,6 +189,38 @@ def test_changed_budget_or_boolean_counter_cannot_create_a_paid_package():
         )
         with pytest.raises(builder.BuildRefused, match="^M62_PACKAGE_PLAN_BUDGET_REFUSED$"):
             builder.contract_from_source(changed.encode())
+
+
+def changed_contract_field(name, replacement, *, remove=False):
+    tree = ast.parse((ROOT / "experiments/memory_m6/transport_diagnosis.py").read_text())
+    function = next(
+        node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "contract"
+    )
+    values = function.body[0].value
+    index = next(i for i, key in enumerate(values.keys) if key.value == name)
+    if remove:
+        del values.keys[index]
+        del values.values[index]
+    else:
+        values.values[index] = ast.parse(repr(replacement), mode="eval").body
+    return ast.unparse(tree).encode()
+
+
+@pytest.mark.parametrize("remove", [False, True])
+def test_original_runtime_cannot_be_replaced_by_current_environment_or_omitted(remove):
+    different = {"system": "Linux", "python": "3.12.16", "astrbot": "4.29.4", "sqlite": "3.49.1"}
+    source = changed_contract_field("original_runtime", different, remove=remove)
+    with pytest.raises(builder.BuildRefused, match="^M62_PACKAGE_PLAN_BUDGET_REFUSED$"):
+        builder.contract_from_source(source)
+
+
+@pytest.mark.parametrize("remove", [False, True])
+def test_historical_sdk_identity_cannot_be_backfilled_or_omitted(remove):
+    source = changed_contract_field(
+        "historical_openai_httpx_identity", "VERIFIED_FROM_TODAYS_INSTALLED_SDK", remove=remove
+    )
+    with pytest.raises(builder.BuildRefused, match="^M62_PACKAGE_PLAN_BUDGET_REFUSED$"):
+        builder.contract_from_source(source)
 
 
 def test_full_build_is_deterministic_exact_git_bytes_and_all_checksums(source_repo, tmp_path):

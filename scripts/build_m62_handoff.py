@@ -316,6 +316,13 @@ def contract_from_source(blob):
         "legacy_source_commit": LEGACY,
         "candidate_source_commit": CANDIDATE,
         "astrbot_version": "4.29.4",
+        "original_runtime": {
+            "system": "Windows",
+            "python": "3.12.10",
+            "astrbot": "4.29.4",
+            "sqlite": "3.49.1",
+        },
+        "historical_openai_httpx_identity": "NOT_RECORDED_NOT_BACKFILLED",
         "model": "deepseek-flash",
         "provider_id": "nianqing-deepseek-flash",
         "maximum_real_requests": 0,
