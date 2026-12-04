@@ -1,0 +1,48 @@
+{
+  "format": "nianqing-m62-real-chain-software-tests/1",
+  "scope": "ACTUAL_ASTRBOT_CONTEXT_PROVIDER_SDK_OVER_EXPLICIT_SYNTHETIC_TEST_DOUBLE_PARENT_NOT_DSH_ACCEPTANCE",
+  "counts": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seconds": 108.72,
+  "frozen_files": {
+    "tests/test_m62_real_chain.py": "a9ec103a4f5cde68049e03938fd004c0bfc4b64c92280aa0e5e7779ba67da205",
+    "experiments/memory_m6/real_chain.py": "016550439adfb99424e44bfcba7fc586d38d4720c4faaa299a4288367f5be68e",
+    "experiments/memory_m6/native_route.py": "a159fd48e0fa27db1fc7215afd4d0a1fb38fc5e102fba98bc4ec318613dc80e8",
+    "experiments/memory_m6/network_barrier.py": "2d82146a802e72166e7b4e379db11012a42df7409922ed9ecb7fc2649c8f5f7c",
+    "experiments/memory_m6/offline_replay.py": "09a54fe8a27b48a4b0454db40ace35b4f1a74d9dfaed734b692bdcf8a859de3d",
+    "experiments/memory_m6/candidate-source2d.zip": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef",
+    "experiments/memory_m6/candidate-source-map.json": "6280c1a374c0a7306bfd3295353d58d1dd5964958b1b3385b0e6ccf9d83a0f3f",
+    "experiments/memory_m6/legacy-source64.zip": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+    "experiments/memory_m6/legacy-source-map.json": "9d1a84e5d0f490396338c2c44750653da70a4ca7a6b035320bc8089983958b77"
+  },
+  "hashes_unchanged": true,
+  "credential_environment_enumeration": false,
+  "whitelist_environment_mapping_trap_verified": true,
+  "no_previous_results_overwritten": true,
+  "previous_pre_hardening_18_result": "/tmp/m62-chain-final-verification.json",
+  "original_parent_test_data_kind": "test_double_parent",
+  "parent_promoted_to_real": false,
+  "real_model_calls": 0,
+  "new_qq_operations": 0,
+  "original_m6_root_cause_confirmed": false,
+  "paid_continuation_enabled": false,
+  "covered": [
+    "legacy64_and_candidate2d_real_native_route_to_HTTP_stop",
+    "after_capture_RuntimeError_before_dispatch",
+    "kwargs_serialization_TypeError_at_dispatch",
+    "actor_scope_history_source_version_and_memory_prompt_mismatch",
+    "cancellation_legacy_and_candidate",
+    "same_class_different_stop_identity",
+    "private_client_transport_tamper",
+    "expected_stop_with_SQL_cleanup_failure",
+    "unexpected_socket_creation_denied_before_OS",
+    "all_replay_JSON_and_audit_exception_sentinel_absence",
+    "all_nonruntime_SQL_tables_old_events_journal_and_parent_file_hash_equality",
+    "original_five_records_retained_without_replaying",
+    "environment_whitelist_only_no_items_or_values"
+  ]
+}

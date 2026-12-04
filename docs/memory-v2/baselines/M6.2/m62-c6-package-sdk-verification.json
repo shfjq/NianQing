@@ -1,0 +1,11 @@
+{
+  "tests": 346,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "ACTUAL_UNPACKED_C6_SOURCE_SUBSET",
+  "fixed_tool_source": "2e43e30458592e55880ef39363fe63f6a5726b37",
+  "source_files": 127,
+  "changed": [],
+  "real_model_calls": 0
+}

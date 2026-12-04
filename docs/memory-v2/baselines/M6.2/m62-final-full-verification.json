@@ -1,0 +1,21 @@
+{
+  "format": "nianqing-m62-frozen-full-regression/1",
+  "started_source": "bb1bcdc75afd666a06658490027e7d8bf96e21fc",
+  "fixed_tool_source": "2e43e30458592e55880ef39363fe63f6a5726b37",
+  "non_python_delta": [
+    ".gitattributes"
+  ],
+  "python_files": 330,
+  "changed": [],
+  "tests": 3562,
+  "passed": 3562,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "integration_directory_cases": 361,
+  "seconds": 1018.26,
+  "real_model_calls": 0,
+  "dsh_original_parent_available": false,
+  "original_root_cause_confirmed": false,
+  "paid_continuation_enabled": false
+}

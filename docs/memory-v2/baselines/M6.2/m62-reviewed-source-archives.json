@@ -1,0 +1,12 @@
+{
+  "legacy-source64": {
+    "files": 124,
+    "exact_git_bytes": true,
+    "sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf"
+  },
+  "candidate-source2d": {
+    "files": 99,
+    "exact_git_bytes": true,
+    "sha256": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef"
+  }
+}

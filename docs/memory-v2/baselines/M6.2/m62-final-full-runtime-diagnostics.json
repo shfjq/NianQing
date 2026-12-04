@@ -1,0 +1,133 @@
+{
+  "test": "tests/test_m4b6_recovery.py::test_failed_accepted_effect_is_erased_from_old_quarantined_backup",
+  "test_only": true,
+  "rejections": [],
+  "context_rejections": [],
+  "gc": [
+    {
+      "generation": 0,
+      "elapsed_ms": 0.18437500057189027
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.1129079992097104
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.14723000003868947
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.13033399955020286
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.13147599929652642
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.14647800071543315
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.13295799999468727
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.12363399946480058
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.08829099988361122
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.10326399933546782
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.07314899994526058
+    },
+    {
+      "generation": 1,
+      "elapsed_ms": 0.7011460002104286
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06408599983842578
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06256399956328096
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06382599985954585
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.0636750000921893
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06234299962670775
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06355500045174267
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06495700017694617
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.0661390004097484
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.05144700025994098
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06263300019782037
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.05026500002713874
+    },
+    {
+      "generation": 1,
+      "elapsed_ms": 0.08932299988373416
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06360499992297264
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.053419999858306255
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.06871299956401344
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.05950900049356278
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.04342499960330315
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.10412499977974221
+    },
+    {
+      "generation": 0,
+      "elapsed_ms": 0.049012999625119846
+    }
+  ],
+  "limits_changed": false
+}

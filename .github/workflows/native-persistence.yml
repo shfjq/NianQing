@@ -86,7 +86,7 @@ jobs:
           tests/test_m61_audit_proof.py
           tests/test_m62_network_barrier.py tests/test_m62_native_route.py
           tests/test_m62_real_chain.py tests/test_m62_transport_diagnosis.py
-          tests/test_m62_package_builder.py
+          tests/test_m62_package_builder.py tests/test_m62_source_checkout.py
           --junitxml=test-results/native-persistence.xml
       - name: Publish actual native test counts and scope
         if: always()

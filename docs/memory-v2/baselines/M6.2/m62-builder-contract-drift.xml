@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="45" time="1.578" timestamp="2026-12-04T03:03:04.886937+00:00" hostname="e1c6d6535956"><testcase classname="tests.test_m62_package_builder" name="test_only_full_nonzero_lowercase_commit_ids_are_accepted[main]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_only_full_nonzero_lowercase_commit_ids_are_accepted[HEAD]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_only_full_nonzero_lowercase_commit_ids_are_accepted[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_only_full_nonzero_lowercase_commit_ids_are_accepted[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_only_full_nonzero_lowercase_commit_ids_are_accepted[0000000000000000000000000000000000000000]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_only_full_nonzero_lowercase_commit_ids_are_accepted[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:path]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_source_selection_includes_runtime_and_helpers_but_not_grants_or_oracles" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[../escaped.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[/absolute.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing\\wrong.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/./wrong.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/C:stream.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/invalid?.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/&lt;invalid&gt;.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/CON.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/COM1.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/trailing. /x.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/__pycache__/x.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/.env-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/state.sqlite3-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/renamed.py-SQLite format 3\x00synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[nianqing/not-a-key.py------BEGIN PRIVATE KEY-----\nsynthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[source/holdout/answer.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[source/fixture_oracle.py-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_payload_rejects_private_runtime_and_unsafe_platform_paths[source/unknown.zip-synthetic]" time="0.000" /><testcase classname="tests.test_m62_package_builder" name="test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/legacy-source64.zip]" time="0.032" /><testcase classname="tests.test_m62_package_builder" name="test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/candidate-source2d.zip]" time="0.016" /><testcase classname="tests.test_m62_package_builder" name="test_source_archive_or_map_mutation_is_rejected_before_use[archive]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_source_archive_or_map_mutation_is_rejected_before_use[map]" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_plan_is_parsed_without_importing_or_executing_source" time="0.008"><failure message="scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-758/test_plan_is_parsed_without_im0')
+
+    def test_plan_is_parsed_without_importing_or_executing_source(tmp_path):
+        source = (ROOT / "experiments/memory_m6/transport_diagnosis.py").read_bytes()
+        marker = tmp_path / "must-not-exist"
+        source += (
+            "\n__import__('pathlib').Path(" + repr(str(marker)) + ").write_text('should never run')\n"
+        ).encode()
+&gt;       plan = builder.contract_from_source(source)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m62_package_builder.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/build_m62_handoff.py:338: in contract_from_source
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_PLAN_BUDGET_REFUSED'
+
+    def require(condition, code):
+        if not condition:
+&gt;           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED
+
+scripts/build_m62_handoff.py:132: BuildRefused</failure></testcase><testcase classname="tests.test_m62_package_builder" name="test_executable_plan_expression_is_rejected_without_execution" time="0.010" /><testcase classname="tests.test_m62_package_builder" name="test_changed_budget_or_boolean_counter_cannot_create_a_paid_package" time="0.014" /><testcase classname="tests.test_m62_package_builder" name="test_full_build_is_deterministic_exact_git_bytes_and_all_checksums" time="0.281"><failure message="scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED">source_repo = (PosixPath('/tmp/pytest-of-agent/pytest-758/test_full_build_is_determinist0/repo'), '9d80bf1d9c4b8eeba1d325a85646ab55d911b7d7')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-758/test_full_build_is_determinist0')
+
+    def test_full_build_is_deterministic_exact_git_bytes_and_all_checksums(source_repo, tmp_path):
+        repo, source = source_repo
+        stage = stage_at(tmp_path / "stage", source)
+&gt;       first = builder.build(source, stage, outer=True, repo=repo)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m62_package_builder.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/build_m62_handoff.py:524: in build
+    plan = contract_from_source(selected["experiments/memory_m6/transport_diagnosis.py"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/build_m62_handoff.py:338: in contract_from_source
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_PLAN_BUDGET_REFUSED'
+
+    def require(condition, code):
+        if not condition:
+&gt;           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED
+
+scripts/build_m62_handoff.py:132: BuildRefused</failure></testcase><testcase classname="tests.test_m62_package_builder" name="test_later_worktree_changes_do_not_override_immutable_source" time="0.119" /><testcase classname="tests.test_m62_package_builder" name="test_committed_source_symlink_is_refused" time="0.108" /><testcase classname="tests.test_m62_package_builder" name="test_runtime_database_header_cannot_hide_inside_selected_source" time="0.153" /><testcase classname="tests.test_m62_package_builder" name="test_wrong_downloader_pin_refuses_before_overwriting_previous_stage_packet" time="0.116" /><testcase classname="tests.test_m62_package_builder" name="test_missing_commit_document_and_non_build_stage_are_conservatively_refused" time="0.116" /><testcase classname="tests.test_m62_package_builder" name="test_repository_checkout_is_not_a_permitted_build_destination" time="0.036" /><testcase classname="tests.test_m62_package_builder" name="test_replacement_refs_cannot_substitute_a_pinned_commit" time="0.141" /><testcase classname="tests.test_m62_package_builder" name="test_git_reader_disables_lazy_network_and_credential_environment" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_git_reader_never_reads_or_enumerates_unselected_environment_values" time="0.001" /><testcase classname="tests.test_m62_package_builder" name="test_incomplete_build_file_is_preserved_and_stage_is_not_silently_reset" time="0.083" /><testcase classname="tests.test_m62_package_builder" name="test_known_powershell_review_scratch_is_ignored_not_published" time="0.203"><failure message="scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED">source_repo = (PosixPath('/tmp/pytest-of-agent/pytest-758/test_known_powershell_review_s0/repo'), '9d80bf1d9c4b8eeba1d325a85646ab55d911b7d7')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-758/test_known_powershell_review_s0')
+
+    def test_known_powershell_review_scratch_is_ignored_not_published(source_repo, tmp_path):
+        repo, source = source_repo
+        stage = stage_at(tmp_path / "stage", source)
+        (stage / "driver-preview.ps1").write_text("# synthetic review tooling, never a delivered file")
+&gt;       builder.build(source, stage, repo=repo)
+
+tests/test_m62_package_builder.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/build_m62_handoff.py:524: in build
+    plan = contract_from_source(selected["experiments/memory_m6/transport_diagnosis.py"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/build_m62_handoff.py:338: in contract_from_source
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_PLAN_BUDGET_REFUSED'
+
+    def require(condition, code):
+        if not condition:
+&gt;           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED
+
+scripts/build_m62_handoff.py:132: BuildRefused</failure></testcase><testcase classname="tests.test_m62_package_builder" name="test_argparse_and_ast_errors_do_not_echo_private_text" time="0.001" /></testsuite></testsuites>

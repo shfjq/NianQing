@@ -1,5 +1,9 @@
 # 需求追踪与阶段路线图
 
+2026-12-04 M6.2 当前停止点：**诊断工具交付，原故障仍UNKNOWN，等待DSH原现场零网络结果**。[实际调用链方案](memory-v2/M6.2-native-zero-diagnosis.md)、[固定交付目录](../handoff/dsh/M6/README.md)与[证据](memory-v2/baselines/M6.2/README.md)分别保存方案、身份和验证边界。工具源2e43e30458592e55880ef39363fe63f6a5726b37，旧64/C2业务源不改。实际Context/Manager/Provider/OpenAI/HTTPX走到非转发传输，DNS/socket拒绝、仅虚假凭据；原观察包装器、增加的Context路由和未验付费预留层分别说明。正式分类核对原parent及已知Windows运行时，缺口为C，不由B、CI绿或退出码解锁。
+
+冻结330Python完整回归3562通过，解包346通过，工具源Hosted双平台原生各489通过，分别报告，不累计或冒充DSH实测。初始合同/Windows检出失败保留，精确attributes修复不改变原字节、权限或Schema。最终交付测试、公开获取及交付CI另行核验。原37已9余28有效，本阶段预算0，不重跑五轮或启动付费continuation；只等待DSH新私有证据，再决定最小修复。M6.1未复现不标成功，M6质量未完成；四个生产开关关闭，M3/M4、D1—D5、P6—P8、T1-C/D/E、Trusted Checkpoint及Windows/Portable任务全部保留，不自动开展。以下各条保留历史时点含义。
+
 2026-12-03 M6.1 当前停止点：**原故障根因未知，恢复未完成**。[脱敏诊断与只读双源码重放](memory-v2/M6.1-fault-diagnosis.md)及[固定DSH目录](../handoff/dsh/M6/README.md)只允许原现场零调用取证；源码2d4bd579491f1cea2e05b1236fbc06c501d44d40。首次全量诊断审计兼容失败及修复证据保留，隐私证明/对账安全规则不改。Hosted Windows/Linux专项各249通过，不能代替DSH原数据；全量及交付实际结果见[本次证据](memory-v2/baselines/M6.1/README.md)。原37已用9、余28有效但技术硬门关闭，不重跑原五轮，不把报告节选或替身当原真实对话。等待DSH原现场的安全类型/阶段/输入对照，再决定对应最小修复与继承预算的续跑包，不直接执行真实模型。生产开关、Schema9和所有后续计划不变。以下旧条目保留其历史时点含义。
 
 

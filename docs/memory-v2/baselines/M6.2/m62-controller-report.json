@@ -1,0 +1,26 @@
+{
+  "scope": "M6.2 CLI/source-copy/classification and actual native-route controller on explicit synthetic test-double parent; not original DSH execution",
+  "tests": {
+    "tests": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "wall_seconds": 17.89,
+  "owned_file": "tests/test_m62_transport_diagnosis.py",
+  "owned_file_sha256": "64a3ff79541aac7cab8aaa2538525f590f0ff52062b0f8fdd7d2b9f8c32a34cc",
+  "tested_controller_sha256": "2a180f396fffab3b2b4dcac9483a35fc17e6962d78002357c46fc956b625bc7b",
+  "actual_model_calls": 0,
+  "production_keys_read": false,
+  "original_parent_used": false,
+  "original_root_cause_confirmed": false,
+  "paid_continuation_enabled": false,
+  "first_23_tests_result": "22 passed 1 failed: old map raw SHA vs canonical dict digest mismatch; source pin fixed without rule relaxation",
+  "red_5_contradiction_result": "5 failed before cross-field validation; missing envelope/no dispatch/wrong stage/overflow/not closed; actual B donor came from blocked native SDK test parent",
+  "all_failures_preserved": [
+    "/tmp/m62-controller-initial.xml",
+    "/tmp/m62-controller-expanded.xml",
+    "/tmp/m62-controller-before-cross-fields.xml",
+    "/tmp/m62-controller-final.xml"
+  ]
+}

@@ -1,0 +1,263 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+__ test_formal_finished_marker_is_c_when_only_software_parent_evidence_exists __
+
+native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-749/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+
+    def test_formal_finished_marker_is_c_when_only_software_parent_evidence_exists(native_campaign):
+        _, output, summary = native_campaign
+        finished = json.loads(
+            (output / "control" / "diagnostic.finished.json").read_text(encoding="utf-8")
+        )
+>       assert finished["classification"] == cli.C
+E       AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'
+E         
+E         - C_EXACT_RECONSTRUCTION_UNVERIFIED
+E         + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION
+
+tests/test_m62_transport_diagnosis.py:599: AssertionError
+_ test_formal_outcome_checks_each_parent_and_original_runtime_condition[False-gaps0-Windows-PARENT_NOT_VERIFIED] _
+
+native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-749/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-749/test_formal_outcome_checks_eac0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f23550d3050>
+verified = False, gaps = (), system = 'Windows'
+required_gap = 'PARENT_NOT_VERIFIED'
+
+    @pytest.mark.parametrize(
+        "verified,gaps,system,required_gap",
+        [
+            (False, (), "Windows", "PARENT_NOT_VERIFIED"),
+            (True, ("SYNTHETIC_METADATA_GAP",), "Windows", "PARENT_EVIDENCE_GAPS"),
+            (True, (), "Linux", "RUNTIME_NOT_ORIGINAL_WINDOWS"),
+        ],
+    )
+    def test_formal_outcome_checks_each_parent_and_original_runtime_condition(
+        native_campaign, tmp_path, monkeypatch, verified, gaps, system, required_gap
+    ):
+        """Control-field projections are unit data, never verified real parents."""
+        parent, _, existing = native_campaign
+        snapshot = cli._load_tool("parent_snapshot")
+        original = snapshot.inspect_parent(parent)
+        projected = SimpleNamespace(
+            campaign_id=original.campaign_id,
+            anchor_sha256=original.anchor_sha256,
+            verified=verified,
+            gaps=gaps,
+            verification={
+                "kind": "UNIT_CONTROL_FIELDS_ONLY_NOT_DSH_PARENT_VERIFICATION",
+                "verified": verified,
+                "gaps": list(gaps),
+            },
+        )
+        load = cli._load_tool
+    
+        def tool(name):
+            if name == "parent_snapshot":
+                return SimpleNamespace(inspect_parent=lambda _path: projected)
+            return load(name)
+    
+        runtime = copy.deepcopy(existing["runtime"])
+        runtime.update(system=system, qualified_software_runtime=True)
+        monkeypatch.setattr(cli, "_runtime", lambda: runtime)
+        monkeypatch.setattr(cli, "_load_tool", tool)
+        monkeypatch.setattr(
+            cli,
+            "_run_child",
+            lambda source, *_args: copy.deepcopy(existing["results"][source.name]),
+        )
+        output = tmp_path / "unit-control-projection"
+        result = cli.diagnose(parent, output)
+        summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+>       assert result["classification"] == cli.C
+E       AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'
+E         
+E         - C_EXACT_RECONSTRUCTION_UNVERIFIED
+E         + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION
+
+tests/test_m62_transport_diagnosis.py:654: AssertionError
+_ test_formal_outcome_checks_each_parent_and_original_runtime_condition[True-gaps1-Windows-PARENT_EVIDENCE_GAPS] _
+
+native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-749/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-749/test_formal_outcome_checks_eac1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2354f28fb0>
+verified = True, gaps = ('SYNTHETIC_METADATA_GAP',), system = 'Windows'
+required_gap = 'PARENT_EVIDENCE_GAPS'
+
+    @pytest.mark.parametrize(
+        "verified,gaps,system,required_gap",
+        [
+            (False, (), "Windows", "PARENT_NOT_VERIFIED"),
+            (True, ("SYNTHETIC_METADATA_GAP",), "Windows", "PARENT_EVIDENCE_GAPS"),
+            (True, (), "Linux", "RUNTIME_NOT_ORIGINAL_WINDOWS"),
+        ],
+    )
+    def test_formal_outcome_checks_each_parent_and_original_runtime_condition(
+        native_campaign, tmp_path, monkeypatch, verified, gaps, system, required_gap
+    ):
+        """Control-field projections are unit data, never verified real parents."""
+        parent, _, existing = native_campaign
+        snapshot = cli._load_tool("parent_snapshot")
+        original = snapshot.inspect_parent(parent)
+        projected = SimpleNamespace(
+            campaign_id=original.campaign_id,
+            anchor_sha256=original.anchor_sha256,
+            verified=verified,
+            gaps=gaps,
+            verification={
+                "kind": "UNIT_CONTROL_FIELDS_ONLY_NOT_DSH_PARENT_VERIFICATION",
+                "verified": verified,
+                "gaps": list(gaps),
+            },
+        )
+        load = cli._load_tool
+    
+        def tool(name):
+            if name == "parent_snapshot":
+                return SimpleNamespace(inspect_parent=lambda _path: projected)
+            return load(name)
+    
+        runtime = copy.deepcopy(existing["runtime"])
+        runtime.update(system=system, qualified_software_runtime=True)
+        monkeypatch.setattr(cli, "_runtime", lambda: runtime)
+        monkeypatch.setattr(cli, "_load_tool", tool)
+        monkeypatch.setattr(
+            cli,
+            "_run_child",
+            lambda source, *_args: copy.deepcopy(existing["results"][source.name]),
+        )
+        output = tmp_path / "unit-control-projection"
+        result = cli.diagnose(parent, output)
+        summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+>       assert result["classification"] == cli.C
+E       AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'
+E         
+E         - C_EXACT_RECONSTRUCTION_UNVERIFIED
+E         + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION
+
+tests/test_m62_transport_diagnosis.py:654: AssertionError
+_ test_formal_outcome_checks_each_parent_and_original_runtime_condition[True-gaps2-Linux-RUNTIME_NOT_ORIGINAL_WINDOWS] _
+
+native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-749/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-749/test_formal_outcome_checks_eac2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f23550d29c0>
+verified = True, gaps = (), system = 'Linux'
+required_gap = 'RUNTIME_NOT_ORIGINAL_WINDOWS'
+
+    @pytest.mark.parametrize(
+        "verified,gaps,system,required_gap",
+        [
+            (False, (), "Windows", "PARENT_NOT_VERIFIED"),
+            (True, ("SYNTHETIC_METADATA_GAP",), "Windows", "PARENT_EVIDENCE_GAPS"),
+            (True, (), "Linux", "RUNTIME_NOT_ORIGINAL_WINDOWS"),
+        ],
+    )
+    def test_formal_outcome_checks_each_parent_and_original_runtime_condition(
+        native_campaign, tmp_path, monkeypatch, verified, gaps, system, required_gap
+    ):
+        """Control-field projections are unit data, never verified real parents."""
+        parent, _, existing = native_campaign
+        snapshot = cli._load_tool("parent_snapshot")
+        original = snapshot.inspect_parent(parent)
+        projected = SimpleNamespace(
+            campaign_id=original.campaign_id,
+            anchor_sha256=original.anchor_sha256,
+            verified=verified,
+            gaps=gaps,
+            verification={
+                "kind": "UNIT_CONTROL_FIELDS_ONLY_NOT_DSH_PARENT_VERIFICATION",
+                "verified": verified,
+                "gaps": list(gaps),
+            },
+        )
+        load = cli._load_tool
+    
+        def tool(name):
+            if name == "parent_snapshot":
+                return SimpleNamespace(inspect_parent=lambda _path: projected)
+            return load(name)
+    
+        runtime = copy.deepcopy(existing["runtime"])
+        runtime.update(system=system, qualified_software_runtime=True)
+        monkeypatch.setattr(cli, "_runtime", lambda: runtime)
+        monkeypatch.setattr(cli, "_load_tool", tool)
+        monkeypatch.setattr(
+            cli,
+            "_run_child",
+            lambda source, *_args: copy.deepcopy(existing["results"][source.name]),
+        )
+        output = tmp_path / "unit-control-projection"
+        result = cli.diagnose(parent, output)
+        summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+>       assert result["classification"] == cli.C
+E       AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'
+E         
+E         - C_EXACT_RECONSTRUCTION_UNVERIFIED
+E         + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION
+
+tests/test_m62_transport_diagnosis.py:654: AssertionError
+_ test_child_environment_mapping_never_enumerates_or_reads_other_credential_values _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-749/test_child_environment_mapping0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2354f290a0>
+
+    def test_child_environment_mapping_never_enumerates_or_reads_other_credential_values(
+        tmp_path, monkeypatch
+    ):
+        """items()/values() would read secrets even when their output is discarded."""
+        value = cli._empty_case()
+        cli._validate_case(value)  # Preload safe labels before replacing process env.
+        allowed = {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        import os
+    
+        known = {name: os.environ[name] for name in allowed if name in os.environ}
+    
+        class EnvironmentTrap(dict):
+            def items(self):
+                raise AssertionError("Environment items would read " + SECRET)
+    
+            def values(self):
+                raise AssertionError("Environment values would read " + SECRET)
+    
+            def __getitem__(self, name):
+                if name not in allowed:
+                    raise AssertionError("Unselected credential access " + SECRET)
+                return super().__getitem__(name)
+    
+            def get(self, name, default=None):
+                if name not in allowed:
+                    raise AssertionError("Unselected credential access " + SECRET)
+                return super().get(name, default)
+    
+        trap = EnvironmentTrap(known)
+        dict.__setitem__(trap, "DEEPSEEK_API_KEY", SECRET)
+        calls = mock_child(
+            monkeypatch,
+            SimpleNamespace(returncode=0, stdout=json.dumps(value), stderr=""),
+        )
+        with monkeypatch.context() as env_patch:
+            env_patch.setattr(cli.os, "environ", trap)
+>           result = cli._run_child(tmp_path, tmp_path / "parent", tmp_path / "output", "test-attempt")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m62_transport_diagnosis.py:698: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+experiments/memory_m6/transport_diagnosis.py:743: in _run_child
+    for key, value in os.environ.items()
+                      ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'LD_LIBRARY_PATH': '/workspace/.nianqing-python/3.12.16-actions/lib', 'PATH': '/home/agent/.local/bin:/opt/codex/runt...mes/codex-primary-runtime/dependencies/bin/fallback', 'DEEPSEEK_API_KEY': 'M62_SYNTHETIC_SENSITIVE_DATA_DO_NOT_EXPORT'}
+
+    def items(self):
+>       raise AssertionError("Environment items would read " + SECRET)
+E       AssertionError: Environment items would read M62_SYNTHETIC_SENSITIVE_DATA_DO_NOT_EXPORT
+
+tests/test_m62_transport_diagnosis.py:675: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m62_transport_diagnosis.py::test_formal_finished_marker_is_c_when_only_software_parent_evidence_exists
+FAILED tests/test_m62_transport_diagnosis.py::test_formal_outcome_checks_each_parent_and_original_runtime_condition[False-gaps0-Windows-PARENT_NOT_VERIFIED]
+FAILED tests/test_m62_transport_diagnosis.py::test_formal_outcome_checks_each_parent_and_original_runtime_condition[True-gaps1-Windows-PARENT_EVIDENCE_GAPS]
+FAILED tests/test_m62_transport_diagnosis.py::test_formal_outcome_checks_each_parent_and_original_runtime_condition[True-gaps2-Linux-RUNTIME_NOT_ORIGINAL_WINDOWS]
+FAILED tests/test_m62_transport_diagnosis.py::test_child_environment_mapping_never_enumerates_or_reads_other_credential_values
+5 failed, 79 deselected in 18.13s

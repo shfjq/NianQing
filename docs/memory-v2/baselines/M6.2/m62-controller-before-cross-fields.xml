@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="17.316" timestamp="2026-12-04T02:33:55.713181+00:00" hostname="e1c6d6535956"><testcase classname="tests.test_m62_transport_diagnosis" name="test_contradictory_b_receipt_cannot_claim_normal_http_arrival[missing_envelope]" time="17.142"><failure message="Failed: DID NOT RAISE ValueError">native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-744/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+contradiction = 'missing_envelope'
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-744/test_contradictory_b_receipt_c0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ff1249420c0&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x7ff124941e20&gt;
+
+    @pytest.mark.parametrize(
+        "contradiction",
+        ["missing_envelope", "dispatch_not_started", "wrong_stage", "overflow", "not_closed"],
+    )
+    def test_contradictory_b_receipt_cannot_claim_normal_http_arrival(
+        native_campaign, contradiction, tmp_path, monkeypatch, capsys
+    ):
+        _, _, summary = native_campaign
+        value = copy.deepcopy(summary["results"]["candidate"])
+        if contradiction == "missing_envelope":
+            value["transport"]["http_envelope"] = None
+        elif contradiction == "dispatch_not_started":
+            value["diagnostics"]["dispatch_started"] = False
+        elif contradiction == "wrong_stage":
+            value["last_observed_stage"] = "retrieval"
+        elif contradiction == "overflow":
+            value["transport"]["counter_overflow"] = True
+        else:
+            value["route"]["closed"] = False
+        calls = mock_child(
+            monkeypatch,
+            SimpleNamespace(returncode=0, stdout=json.dumps(value), stderr=SECRET),
+        )
+        output = tmp_path / "no-inconsistent-child-record"
+&gt;       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_m62_transport_diagnosis.py:457: Failed</failure></testcase><testcase classname="tests.test_m62_transport_diagnosis" name="test_contradictory_b_receipt_cannot_claim_normal_http_arrival[dispatch_not_started]" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-744/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+contradiction = 'dispatch_not_started'
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-744/test_contradictory_b_receipt_c1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ff124940cb0&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x7ff124943b60&gt;
+
+    @pytest.mark.parametrize(
+        "contradiction",
+        ["missing_envelope", "dispatch_not_started", "wrong_stage", "overflow", "not_closed"],
+    )
+    def test_contradictory_b_receipt_cannot_claim_normal_http_arrival(
+        native_campaign, contradiction, tmp_path, monkeypatch, capsys
+    ):
+        _, _, summary = native_campaign
+        value = copy.deepcopy(summary["results"]["candidate"])
+        if contradiction == "missing_envelope":
+            value["transport"]["http_envelope"] = None
+        elif contradiction == "dispatch_not_started":
+            value["diagnostics"]["dispatch_started"] = False
+        elif contradiction == "wrong_stage":
+            value["last_observed_stage"] = "retrieval"
+        elif contradiction == "overflow":
+            value["transport"]["counter_overflow"] = True
+        else:
+            value["route"]["closed"] = False
+        calls = mock_child(
+            monkeypatch,
+            SimpleNamespace(returncode=0, stdout=json.dumps(value), stderr=SECRET),
+        )
+        output = tmp_path / "no-inconsistent-child-record"
+&gt;       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_m62_transport_diagnosis.py:457: Failed</failure></testcase><testcase classname="tests.test_m62_transport_diagnosis" name="test_contradictory_b_receipt_cannot_claim_normal_http_arrival[wrong_stage]" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-744/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+contradiction = 'wrong_stage'
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-744/test_contradictory_b_receipt_c2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ff1249424b0&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x7ff124941ca0&gt;
+
+    @pytest.mark.parametrize(
+        "contradiction",
+        ["missing_envelope", "dispatch_not_started", "wrong_stage", "overflow", "not_closed"],
+    )
+    def test_contradictory_b_receipt_cannot_claim_normal_http_arrival(
+        native_campaign, contradiction, tmp_path, monkeypatch, capsys
+    ):
+        _, _, summary = native_campaign
+        value = copy.deepcopy(summary["results"]["candidate"])
+        if contradiction == "missing_envelope":
+            value["transport"]["http_envelope"] = None
+        elif contradiction == "dispatch_not_started":
+            value["diagnostics"]["dispatch_started"] = False
+        elif contradiction == "wrong_stage":
+            value["last_observed_stage"] = "retrieval"
+        elif contradiction == "overflow":
+            value["transport"]["counter_overflow"] = True
+        else:
+            value["route"]["closed"] = False
+        calls = mock_child(
+            monkeypatch,
+            SimpleNamespace(returncode=0, stdout=json.dumps(value), stderr=SECRET),
+        )
+        output = tmp_path / "no-inconsistent-child-record"
+&gt;       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_m62_transport_diagnosis.py:457: Failed</failure></testcase><testcase classname="tests.test_m62_transport_diagnosis" name="test_contradictory_b_receipt_cannot_claim_normal_http_arrival[overflow]" time="0.001"><failure message="Failed: DID NOT RAISE ValueError">native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-744/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+contradiction = 'overflow'
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-744/test_contradictory_b_receipt_c3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ff124943530&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x7ff1249435c0&gt;
+
+    @pytest.mark.parametrize(
+        "contradiction",
+        ["missing_envelope", "dispatch_not_started", "wrong_stage", "overflow", "not_closed"],
+    )
+    def test_contradictory_b_receipt_cannot_claim_normal_http_arrival(
+        native_campaign, contradiction, tmp_path, monkeypatch, capsys
+    ):
+        _, _, summary = native_campaign
+        value = copy.deepcopy(summary["results"]["candidate"])
+        if contradiction == "missing_envelope":
+            value["transport"]["http_envelope"] = None
+        elif contradiction == "dispatch_not_started":
+            value["diagnostics"]["dispatch_started"] = False
+        elif contradiction == "wrong_stage":
+            value["last_observed_stage"] = "retrieval"
+        elif contradiction == "overflow":
+            value["transport"]["counter_overflow"] = True
+        else:
+            value["route"]["closed"] = False
+        calls = mock_child(
+            monkeypatch,
+            SimpleNamespace(returncode=0, stdout=json.dumps(value), stderr=SECRET),
+        )
+        output = tmp_path / "no-inconsistent-child-record"
+&gt;       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_m62_transport_diagnosis.py:457: Failed</failure></testcase><testcase classname="tests.test_m62_transport_diagnosis" name="test_contradictory_b_receipt_cannot_claim_normal_http_arrival[not_closed]" time="0.002"><failure message="Failed: DID NOT RAISE ValueError">native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-744/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...'nianqing-m62-zero-network-investigation/1', 'next_action': 'RETURN_PRIVATE_EVIDENCE_AND_STOP_NO_MODEL_REQUESTS', ...})
+contradiction = 'not_closed'
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-744/test_contradictory_b_receipt_c4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7ff124795610&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x7ff124797830&gt;
+
+    @pytest.mark.parametrize(
+        "contradiction",
+        ["missing_envelope", "dispatch_not_started", "wrong_stage", "overflow", "not_closed"],
+    )
+    def test_contradictory_b_receipt_cannot_claim_normal_http_arrival(
+        native_campaign, contradiction, tmp_path, monkeypatch, capsys
+    ):
+        _, _, summary = native_campaign
+        value = copy.deepcopy(summary["results"]["candidate"])
+        if contradiction == "missing_envelope":
+            value["transport"]["http_envelope"] = None
+        elif contradiction == "dispatch_not_started":
+            value["diagnostics"]["dispatch_started"] = False
+        elif contradiction == "wrong_stage":
+            value["last_observed_stage"] = "retrieval"
+        elif contradiction == "overflow":
+            value["transport"]["counter_overflow"] = True
+        else:
+            value["route"]["closed"] = False
+        calls = mock_child(
+            monkeypatch,
+            SimpleNamespace(returncode=0, stdout=json.dumps(value), stderr=SECRET),
+        )
+        output = tmp_path / "no-inconsistent-child-record"
+&gt;       with pytest.raises(ValueError) as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_m62_transport_diagnosis.py:457: Failed</failure></testcase></testsuite></testsuites>

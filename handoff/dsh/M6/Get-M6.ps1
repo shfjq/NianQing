@@ -1,7 +1,7 @@
 #requires -Version 5.1
 <#
 .SYNOPSIS
-Downloads and independently extracts the fixed M6.1 diagnostic delivery. Makes no model calls.
+Downloads and independently extracts the fixed M6.2 zero-network native-route diagnostic delivery. Makes no model calls.
 .DESCRIPTION
 ExpectedSumsSha256 must come from the final trusted handoff instruction, independently
 of the downloaded SHA256SUMS. A checksum file from the same server alone is not a
@@ -27,9 +27,12 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $Commit = $Commit.ToLowerInvariant()
 $ExpectedSumsSha256 = $ExpectedSumsSha256.ToLowerInvariant()
-$sourceCommit = '2d4bd579491f1cea2e05b1236fbc06c501d44d40'
+$sourceCommit = '2e43e30458592e55880ef39363fe63f6a5726b37'
 $parentDeliveryCommit = '227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc'
-$packageRoot = 'nianqing-m61-diagnostic-dsh-20261203'
+$previousDiagnosticDeliveryCommit = 'c8701e30e900bea7dd5d1fd01c98135f5bc675ee'
+$legacySourceCommit = '64e8cf41a62b9e7d15931202a3f9f8830fe9365d'
+$candidateSourceCommit = '2d4bd579491f1cea2e05b1236fbc06c501d44d40'
+$packageRoot = 'nianqing-m62-native-zero-dsh-20261204'
 $expectedFiles = @(
     'README.md', 'manifest.json', 'package.zip', 'Get-M6.ps1',
     'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'INVESTIGATION.md',
@@ -91,7 +94,7 @@ function Receive-FixedFile {
     $request.PreAuthenticate = $false
     $request.KeepAlive = $false
     $request.AutomaticDecompression = [System.Net.DecompressionMethods]::None
-    $request.UserAgent = 'NianQing-M61-DSH-Diagnostic-Delivery/1'
+    $request.UserAgent = 'NianQing-M62-DSH-Native-Zero-Delivery/1'
     $response = $null
     $inputStream = $null
     $outputStream = $null
@@ -191,10 +194,24 @@ function Assert-DeliveryManifest {
     Assert-ObjectShape $manifest @(
         'task', 'sourceCommit', 'packageSha256', 'packageRoot', 'model',
         'requestLimit', 'maxOutputTokens', 'format', 'files', 'requirements',
-        'budget', 'security', 'status', 'persistence', 'parentDeliveryCommit', 'continuation')
-    Assert-StringValue $manifest.task 'M6.1'
+        'budget', 'security', 'status', 'persistence', 'parentDeliveryCommit', 'continuation',
+        'previousDiagnosticDeliveryCommit', 'diagnostic')
+    Assert-StringValue $manifest.task 'M6.2'
     Assert-StringValue $manifest.sourceCommit $sourceCommit
     Assert-StringValue $manifest.parentDeliveryCommit $parentDeliveryCommit
+    Assert-StringValue $manifest.previousDiagnosticDeliveryCommit $previousDiagnosticDeliveryCommit
+    Assert-ObjectShape $manifest.diagnostic @(
+        'legacySourceCommit', 'candidateSourceCommit', 'astrbotVersion', 'realContext',
+        'nativeProvider', 'fakeCredentialOnly', 'httpTransportHardStop',
+        'noProductionConfigRead', 'dnsAndSocketBlocked', 'currentRequestLimit')
+    Assert-StringValue $manifest.diagnostic.legacySourceCommit $legacySourceCommit
+    Assert-StringValue $manifest.diagnostic.candidateSourceCommit $candidateSourceCommit
+    Assert-StringValue $manifest.diagnostic.astrbotVersion '4.29.4'
+    foreach ($name in @('realContext', 'nativeProvider', 'fakeCredentialOnly',
+            'httpTransportHardStop', 'noProductionConfigRead', 'dnsAndSocketBlocked')) {
+        Assert-BooleanValue $manifest.diagnostic.$name $true
+    }
+    Assert-IntegerValue $manifest.diagnostic.currentRequestLimit 0
     if (-not ($manifest.packageSha256 -is [string]) -or
         $manifest.packageSha256 -cnotmatch '\A[0-9a-f]{64}\z') {
         throw 'MANIFEST_PACKAGE_HASH_REFUSED'
@@ -204,8 +221,8 @@ function Assert-DeliveryManifest {
     Assert-StringValue $manifest.model 'deepseek-flash'
     Assert-IntegerValue $manifest.requestLimit 0
     Assert-IntegerValue $manifest.maxOutputTokens 400
-    Assert-StringValue $manifest.format 'nianqing-dsh-handoff/3'
-    Assert-StringValue $manifest.status 'DIAGNOSTIC_ONLY_ORIGINAL_EXCEPTION_UNRESOLVED'
+    Assert-StringValue $manifest.format 'nianqing-dsh-handoff/4'
+    Assert-StringValue $manifest.status 'ZERO_NETWORK_NATIVE_ROUTE_DIAGNOSTIC_ONLY'
     $manifestFiles = @(
         'README.md', 'manifest.json', 'SHA256SUMS', 'package.zip', 'Get-M6.ps1',
         'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'INVESTIGATION.md',
@@ -331,6 +348,12 @@ function Expand-ValidatedPackage {
                 throw 'ZIP_OLD_ROOT_GRANT_REFUSED'
             }
         }
+        foreach ($launcher in @('dsh_once.py', 'source/experiments/memory_m6/dsh_once.py')) {
+            if ($files.Contains($packageRoot + '/' + $launcher) -or
+                $directories.Contains($packageRoot + '/' + $launcher)) {
+                throw 'ZIP_OLD_CURRENT_LAUNCHER_REFUSED'
+            }
+        }
         foreach ($required in @(
                 'README.md', 'WINDOWS-LIMITATIONS.md', 'TEST-REPORT.md', 'INVESTIGATION.md',
                 'OFFLINE-REPORT.md', 'CONTINUATION.md', 'plan.json', 'source/main.py',
@@ -338,6 +361,12 @@ function Expand-ValidatedPackage {
                 'source/experiments/memory_m6/continuation.py',
                 'source/experiments/memory_m6/parent_snapshot.py',
                 'source/experiments/memory_m6/offline_replay.py',
+                'source/experiments/memory_m6/transport_diagnosis.py',
+                'source/experiments/memory_m6/real_chain.py',
+                'source/experiments/memory_m6/network_barrier.py',
+                'source/experiments/memory_m6/native_route.py',
+                'source/experiments/memory_m6/candidate-source2d.zip',
+                'source/experiments/memory_m6/candidate-source-map.json',
                 'source/experiments/memory_m6/legacy-source64.zip',
                 'source/experiments/memory_m6/legacy-source-map.json')) {
             if (-not $files.Contains($packageRoot + '/' + $required)) {
@@ -458,13 +487,17 @@ catch {
 finally {
     if ($createdDestination) {
         $receipt = [ordered]@{
-            format = 'nianqing-m61-delivery-receipt/1'
+            format = 'nianqing-m62-delivery-receipt/1'
             status = $status
             stage = $stage
             errorCode = $errorCode
             deliveryCommit = $Commit
             sourceCommit = $sourceCommit
             parentDeliveryCommit = $parentDeliveryCommit
+            previousDiagnosticDeliveryCommit = $previousDiagnosticDeliveryCommit
+            legacySourceCommit = $legacySourceCommit
+            candidateSourceCommit = $candidateSourceCommit
+            diagnosticContractValidated = ($stage -ceq 'COMPLETE')
             requestLimit = 0
             expectedSumsSha256 = $ExpectedSumsSha256
             fileHashes = $fileHashes
@@ -474,7 +507,7 @@ finally {
             startedUtc = $startedUtc
             finishedUtc = [DateTime]::UtcNow.ToString('o')
             realModelCalls = 0
-            executionStatus = 'PENDING_DSH_ZERO_CALL_DIAGNOSTIC'
+            executionStatus = 'PENDING_DSH_ZERO_NETWORK_NATIVE_DIAGNOSTIC'
         }
         $receiptStream = $null
         try {
@@ -503,4 +536,4 @@ if ($null -ne $errorCode) {
 $bundle = Join-Path (Join-Path $fullDestination 'extracted') $packageRoot
 Write-Output ('Source: ' + (Join-Path $bundle 'source'))
 Write-Output ('README: ' + (Join-Path $fullDestination 'README.md'))
-Write-Output ('Next: Read README.md and OFFLINE-REPORT.md. DSH runs only the documented zero-call diagnostics and then stops; paid continuation remains disabled.')
+Write-Output ('Next: Read README.md and OFFLINE-REPORT.md. DSH runs only the documented zero-network native-route diagnosis and then stops; paid continuation remains disabled.')

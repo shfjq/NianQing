@@ -1,58 +1,86 @@
-# M6.1 软件测试报告
+# M6.2 测试报告
 
-**最终源码 Commit：`2d4bd579491f1cea2e05b1236fbc06c501d44d40`（C2），已冻结并推送。C2 本地全量、原生 Windows/Linux CI 及 Plugin #82 已通过；DSH 原现场诊断仍待实际返回。** 20e3 首次全量的 1 项真实失败及兼容修复记录保留。本报告区分软件协议、明确替身与真实运行；Codex 本轮真实模型请求 0，剩余 28 请求未消耗，M6.1 未完成、恢复执行未验收。
+**工具源码：`2e43e30458592e55880ef39363fe63f6a5726b37`。源码已固定；以下局部结果已实际取得，冻结330份Python的本地完整回归已实际完成：3562 passed、0 failed/errors/skipped，1018.26秒，含361项真实AstrBot框架配替身测试，只有原audioop弃用警告；330份Python前后哈希一致。最终源Native14两平台各489项已实际通过；Plugin86及后续交付核验仍待结果，不预填通过。** 业务保持 v0.6.0a41 / Schema9；原故障类型仍 UNKNOWN，paid 门关闭。本次真实请求上限 0，原剩余28授权未消耗。
 
-## 已核验的局部结果
+## 测试范围与真实结果
 
-| 范围 | 实际结果 | 原始记录 |
+| 范围 | 实际结果 | 证据/限制 |
 | --- | --- | --- |
-| 安全五字段元数据模块 | 93 passed、0 failed、0 skipped，0.188 秒 | `m61-chat-diagnostics.xml`；最新记录比早先 92 项摘要增加 1 项 |
-| 安全模块＋离线 replay engine 联合最终专项 | 125 passed、0 failed、0 skipped，38.49 秒 | 93 项安全＋32 项 engine；与上行有重叠，不重复计数 |
-| 真实 AstrBot 框架配明确替身 | 8 passed、0 failed、0 skipped，39.811 秒 | `m61-framework-diagnostics-initial.xml` |
-| Parent 只读验证、快照及完整 CLI 端到端 | 39 passed、0 failed、0 skipped，17.16 秒 | 新增完整 CLI；原 38 项 validated、6.658 秒记录保留 |
-| Continuation CLI 边界 | 41 passed、0 failed、0 skipped，0.202 秒 | `m61-continuation-unit-final.xml` |
-| 新框架 proof 回归＋原两项隐私对账回归 | 3 passed，8.17 秒 | 观测兼容修复后实际联合检查 |
-| 跨平台 synthetic 核心 proof 回归 | 1 passed，1.11 秒 | 元数据前后 proof 完全相同；其他状态 audit 仍改变 proof |
-| C2 最新联合专项 | 12 passed、0 failed、0 errors、0 skipped，45.53 秒 | `m61-corrected-targets.xml` / 控制台；原两项隐私对账未改、8 项框架诊断及两项新 proof 测试 |
-| 实际解包的 C2 独立源码子集 | 302 passed、0 failed、0 skipped，170.31 秒 | 125 份 Git 原字节源码，302 项独立检查；未包含框架 fixtures，不代表全量或实机 |
+| HTTPX 非转发传输与 DNS/socket 审计门 | 63 passed，0 failed/errors/skipped，9.05秒 | 仅合成输入，预期停止与安全违规分开；不应发生实际 HTTP |
+| 实际 Context/ProviderManager/Provider/SDK 路由 | 22 passed，0 failed/errors/skipped，46.26秒 | 使用专用虚假凭据，不加载生产配置 |
+| 双业务源的原第六轮软件链路与 A/B/C/D | 19 passed，0 failed/errors/skipped，108.72秒 | 单元素材明确是合成替身 parent，不冒充 DSH 原五轮 |
+| CLI、源码归档与异常输出安全 | 87 passed，0 failed/errors/skipped，17.99秒 | 缺失、篡改、预算、环境、取消及收尾均需断言 |
+| 固定源码归档/打包器 | 49 passed，0 failed/errors/skipped，1.97秒 | 本地合成Git/staging，不是最终发布包或实机验收 |
+| 专项合计 | 未另作无重复合计 | 上述专项互有重叠，与完整回归重叠，不能相加 |
+| 完整业务回归（冻结330Python） | 3562 passed、0 failed/errors/skipped，1018.26秒 | 361框架集成，330Python前后哈希一致；后续出版测试/脚本及新增检出测试另行验证 |
+| Hosted Windows / Linux 原生 CI | 最终2e43 [Native #14](https://github.com/shfjq/NianQing/actions/runs/47258385110) SUCCESS；Windows3.12.10、Linux3.12.16各489 passed、0 failed/errors/skipped | job144791406367 / job144791406812；合成运行，不是DSH现场/SSD/掉电/ACL |
+| 实际解包源码子集 | 7份测试文件346 passed、0 failed/errors/skipped，201.02秒 | C6的127源文件测试前后SHA不变，测试不读docs；不是整仓库/DSH原现场 |
+| 下载器/ZIP拒绝测试 | 最终C6 Get在PowerShell7.7/Linux离线27/27 PASSED；0真实模型、0外部下载 | 独立摘要、路径、旧格式/旧授权与反例拒绝；出版static检查在最终封存后另记基线，不预填数量 |
+| 固定公开Commit实际HTTPS获取 | 发布后按固定交付SHA核验，实际结果见最终交接与公开基线 | 封存时尚未执行，不预填通过；只下载/核验/提取，不执行模型 |
+| DSH 原M6 parent的本次原生链路 | PENDING_DSH_NATIVE_CHAIN_DIAGNOSTIC | 尚无本次私有原始资料，不预填 A/B/C/D |
 
-文件名是非秘密证据标识，由仓库证据资产图固定其位置、SHA-256 及对应源码。专项已包含在完整回归中，不能重复相加。包内只提供依赖完整的独立测试，缺少 helper/fixtures 的集成测试不打包；上述框架集成与完整业务测试在完整仓库/CI 运行，不能由运行包的文件子集冒充完整测试环境。
+最终封存时只用实际 XML、退出码、源码摘要和 GitHub run 结果替换对应格。未执行应明确标为未执行；不得将 M6.1 的 3318/302/249/20 等历史数字搬作 M6.2 结果。软件测试的模拟/合成范围、Hosted 原生、DSH 实机和真实模型必须分开。
 
-独立离线服务链审查中，固定合成语料前六轮经真实插件/存储/回执链及替身全部完成，第六轮为六消息、三组问答、三条历史读取回执；1..6 消息窗口的原生构造/JSON 格式探针均通过。另两种已知受控异常都能产出 `calls=0` 的相同失败外观。手动完整 CLI 在明确 `test_double` parent 上，以实际冻结旧源码 64e8 和新源码双子进程重放，均为 `NO_REPRODUCTION`；五维预期输入匹配，parent 文件哈希完全未变，真实模型 0。这些验证观测/继承机制，不是 DSH 原数据或唯一根因验收；详见 [OFFLINE-REPORT](OFFLINE-REPORT.md)。
+## 不可改写的既有事实
 
-## 保留的中间失败
+M6.1 DSH 报告原 parent verified=true、gaps=[]，原五回复四抽取和失败6th保留；10个原文件前后哈希不变。旧源与 C2 的派发前输入匹配，均 NO_REPRODUCTION、dispatch=true、真实请求数0，原异常仍 UNKNOWN。它没有证明真实 Provider 路由已执行或原问题已修复。
 
-源码 `20e3e9c19b5fb178c9945b8cf94dd1c0cee6b770` 首次完整本地回归：**3315 passed、1 failed、0 skipped，914.99 秒**。唯一失败为原 `test_privacy_reconciliation_astrbot[False]`，拒绝码 `online_uncommitted_state_unverified`。新 `chat_failure_diagnostics` audit 类别推进了 `privacy_proof` 的 `audit_watermark`，这是本轮观测补强引入的兼容 bug，不是原 M6 故障根因。
+原 M6 总37、已9、剩28的授权和既有源/交付身份保留。新工具、下载、测试和 CI 不能增加或重置额度。本次到达 HTTP 传输只记录拦截，不保存真实响应或假装 Token usage/费用可测。
 
-同一 C1 源码的 [Plugin CI #81 / run 47123297446](https://github.com/shfjq/NianQing/actions/runs/47123297446) 实际失败：共 3316 项，**3314 passed、1 failed、0 errors、1 skipped**，仍是未改动的原隐私对账测试。它与本地 3315 passed、1 failed、0 skipped 的运行记录分别保存，不混写通过/跳过数；原始 annotations 为 `m61-source-c1-plugin-*-annotations.json`。
+## 重点安全断言
 
-最小修复仅在 Storage 采用既有 category `model`，outcome 使用固定单键 `chat_failure_diagnostics_v1` 封装 validated 五字段；原 terminal 字符串仍在同一事务最后写入。privacy_proof、reconciliation、journal 校验全部字节未改，不新增类别豁免、不删旧日志。SQL 独立实证与原两项对账回归通过，新框架 proof 与原两项联合 3 passed；另显式 synthetic 跨平台 proof 1 passed。新增两份测试后 Python 源码数为 320，最终完整回归前后全部源码摘要一致。
+- 拦截在客户端构造时已安装，网络审计不可撤销，自检与运行期违规分别计数。
+- 专用无效凭据、固定 Provider/模型，不从环境或真实配置取得 Key；不保存 headers、异常消息、堆栈或任意类型名。
+- 预期唯一 BaseException 停止不会被普通 SDK 重试转换成原故障，也不生成伪造模型响应。
+- A/B/C/D 前必须核对实际人物/场景、MemoryStore 来源和精确版本、历史与实际输入；缺口拒绝，不以当前最新 revision 补签过去。
+- 每源独立快照和新 attempt；原parent/失败6th/五轮不改，前五轮不调用模型。
+- 源码与 SDK 摘要、克隆的记忆/关系/情绪/人格/目标等状态前后核验；不重复累计历史影响。
+- 无 Schema 迁移、生产行为/人格/QQ/Trusted Checkpoint 修改，fusion/rank/compact/正式恢复不启用。
 
-正式包不采用 20e3。若该中间源曾运行写下独立类别日志，不回写、不删除、不豁免；已形成的 uncommitted / pending 仍保守拒绝并单独人工复核。首次全量失败原样保留，不以无源码变化的反复重跑制造通过。
+## 旧工具检查点的真实拒绝与中断
 
-首次诊断/快照/CLI 测试中的失败原样保留，不删除或改成原 M6 故障。Parent 早次 25 项中 9 失败、29 项中 12 失败；随后 35 和 37 项通过，38 项冻结尝试有 1 失败，最新 validated 38 项通过。这些是检查器合同及测试素材在本轮发现的问题，不是原 DSH 异常的根因。
+前期工具检查点 `ccf3686d3ab739895500d521007d35077b75acfc` 的 plan 新增 `original_runtime` 和 `historical_openai_httpx_identity` 后，打包器精确预期尚未同步。专项 `/tmp/m62-builder-contract-drift.xml` / `.txt` 实际 **42 passed、3 failed，1.62秒**；三项均为严格合同的安全拒绝 `M62_PACKAGE_PLAN_BUDGET_REFUSED`，没有正式包产生、没有真实请求。该标签不能解释为用户28额度失效，也不是原M6或C2业务插件根因。
 
-离线 replay 中间记录包括 14 项中 5 失败、14 项中 4 失败、25 项中 4 失败，全部保留；随后 engine 最终 32 项与安全模块联合 125 项实际通过。已知注入与真实故障分开，任何修复后结论绑定实际源码，不把中间失败抹除。
+ccf→bb1这一步只修改 `scripts/build_m62_handoff.py` 的精确两字段合同和 `tests/test_m62_package_builder.py` 的四个负例；最终2e43再仅新增两map的attributes规则。没有放宽预算、来源或权限。`m62-builder-contract-final.xml` / `.txt` 实际 **49 passed、0 failed/errors/skipped，1.97秒**。四个运行模块及77份生产文件在两个工具检查点间逐字节不变，旧45项结果仍保留为早期局部记录，不能冒充本次最终49项。
 
-## 最终软件验证与交付记录
+旧ccf本地全量状态为 **MANUALLY_INTERRUPTED_NOT_COMPLETED，exit143**：为修正已证实的打包合同缺口主动中断，SIGINT造成async夹具收尾E，随后只停止本轮pytest进程。`m62-full-interrupted.txt`、其源码冻结和`m62-full-interruption.json`保留；没有完整JUnit，**不推算全量通过/失败/跳过数，不将该收尾E认作产品缺陷**。新bb1工具源码已独立完成冻结330Python完整回归，3562项通过、0失败/错误/跳过；结束时2e43仅新增attributes、330Python未变，不补签后续新增测试/出版代码。
 
-| 检查 | 状态 |
-| --- | --- |
-| 最终源码 Commit / 回归前后校验 | C2 `2d4bd579491f1cea2e05b1236fbc06c501d44d40`；320 份 Python 源码前后精确摘要全部匹配，见 `m61-final-full-verification.json`；20e3 不作正式包源码 |
-| 最终离线 replay 套件 | engine 32 项＋安全模块 93 项联合 125 passed，38.49 秒 |
-| 完整本地回归 | 3318 passed、0 failed、0 errors、0 skipped，844.19 秒；含 361 项真实框架集成测试；模型 0 |
-| C2 原生 Windows CI | [run 47128886263（#10）](https://github.com/shfjq/NianQing/actions/runs/47128886263) SUCCESS；Python 3.12.10；249 tests、0 failed、0 errors、0 skipped；模型 0 |
-| C2 Linux CI | 同一原生 run SUCCESS；Python 3.12.16；249 tests、0 failed、0 errors、0 skipped；模型 0 |
-| C2 Plugin CI | [run 47128885963（#82）](https://github.com/shfjq/NianQing/actions/runs/47128885963) SUCCESS；总 3318 项，3317 passed、0 failed、0 errors、1 skipped，不能与本地无跳过结果混写 |
-| format 3 下载器、10 文件清单、ZIP、独立摘要 | 草案在 Linux PowerShell 7.7 离线夹具 20/20 passed；不是 Windows PowerShell 5.1 资格。最终包 checksum、封存后脚本复核与包内源码子集测试在仓库 baselines 独立记录 |
-| DSH exact-parent legacy / candidate 离线记录 | PENDING_DSH_EXACT_PARENT_RECORD |
-| 原异常唯一复现、对应源码修复及技术验收 | ROOT_NOT_QUALIFIED |
-| 剩余 28 请求的实际执行 | NOT_EXECUTED_TECHNICAL_GATE_CLOSED |
+旧ccf的 [Plugin CI #84](https://github.com/shfjq/NianQing/actions/runs/47255798542) 已实际失败：3558 tests、3554 passed、3 failed、0 errors、1 skipped；三项失败同打包器精确合同缺口，原annotations检查144782656729保留。bb1的 [Plugin CI #85](https://github.com/shfjq/NianQing/actions/runs/47256782456) 已实际SUCCESS：共3562项，3561 passed、0 failed/errors、1 skipped，job144785933263；与本地3562全通过分开记录，不补签最终2e43的Plugin86。[Native CI #12](https://github.com/shfjq/NianQing/actions/runs/47255798544) / [#13](https://github.com/shfjq/NianQing/actions/runs/47256782461) 的平台失败计数及Git检出实验另列，原始结果不补签最终源。最终2e43的 [Native #14](https://github.com/shfjq/NianQing/actions/runs/47258385110) 已实际SUCCESS（两平台各489项）；[Plugin #86](https://github.com/shfjq/NianQing/actions/runs/47258385048) 仍在执行，不预填通过；最终外发交付Commit的CI在发布后另按固定SHA核验，实际结果见最终交接/基线，不在本文件自引用。
 
-最终发布者依据实际 XML / 退出码 / run 和 artifact 保留旧失败，记录源码 SHA、时间、通过/失败/跳过及文件摘要。实际 C2 解压源码为 125 文件子集，包内测试范围与其独立结果不等同于上述整仓库全量。最终交付摘要另行封存，不在此报告写入自身递归哈希；旧 M6 的 Windows 或完整回归不能补签为 M6.1 通过。
+## 失败记录必须保留
 
-20e3 原生 CI [run 47123297392（#9）](https://github.com/shfjq/NianQing/actions/runs/47123297392) 曾 SUCCESS：Windows Python 3.12.10 与 Linux Python 3.12.16 各 248 tests、0 failed、0 errors、0 skipped，模型 0。原始证据保留为 `m61-native-windows-annotations.json`、`m61-native-linux-annotations.json` 及 jobs/artifacts；它们不能覆盖全量失败或证明 C2 已通过。两平台完整 CLI parent 是明确替身素材，不是 DSH 原 parent。README 的 runtime 版本门是执行手册前置条件，CLI 版本强制尚未内置，不将不匹配环境的异常归为原 M6。
+首次测试失败、夹具错误、构造/序列化错误、超时和 CI 失败均单独保存，修复后新运行另记。本轮已保留冷SDK导入11失败、错误原始来源映射1失败、跨字段证据不一致/总体分类和已知运行时不匹配的红测试，以及环境值遍历拒绝等原始记录；修正后结果绑定各自实际源码，不抹去初版失败。不能删除失败检查、修改原黄金答案、跳过安全测试或反复无改动重跑来制造全绿。
 
-C2 新原生 CI 独立原始记录为 `m61-source-c2-native-jobs.json`、Windows 检查 `144332789267` / Linux 检查 `144332789958` 的 annotations 及相应 artifacts；Plugin #82 的原始检查为 `m61-source-c2-plugin-144332789376-annotations.json`，并保留 jobs/run/artifacts。两平台原生各 249 项、本地全量 3318 项及 Plugin 3317 passed＋1 skipped 均只证明对应软件/合成范围，不是 DSH 原场景验收。
+受控 RuntimeError/TypeError 注入只证明观察器能识别已知软件异常，并不证明原 M6 原因。合成 pytest 堆栈是测试失败证据，与真实诊断严禁记录异常消息/堆栈的约束分开；公开证据不包含 DSH 私有 DB、原完整回复或上下文。
 
-真实 M6 原报告仅支持“已完成五轮、9 请求、后续中断”的运行事实及其局部评价；不代表 20 轮验收。四维质量、长期脱窗召回、事件图与完整连续性需实际证据，不能用软件测试、替身结果或 `COMPLETED` 代替。
+## 当前未完成结论
+
+原始异常唯一根因、修复资格及 M6 连续20轮质量均未验收。本次工程和 CI 即使通过，也只能交付合格诊断工具；须 DSH 返回完整私有证据再决定最小修复。B、C 或退出码0不得标为原故障修复成功。
+
+传输后没有响应，因此本轮不验收模型事实遵循/自然度、回复后处理、记忆提取提交和真实 QQ 投递；也不将 HTTPX 请求正文存在当作正文已经发送给模型。
+
+## 总体范围和缺口回归
+
+软件测试明确验证：逐源两侧B并不自动给总体B；parent未核验、gaps、非原Windows或已知Python/SQLite不匹配时必须总体C。summary/finished/CLI统一scope，不得由顶层摘要绕过。原历史OpenAI/HTTPX未记录，不能补签；本次七项源码摘要仅作当前两源严格比较。
+
+实际付费NativeBackend授权/预留钩子没有在此虚假凭据路由运行，本轮不验收该层；原技术门不变。真实模型请求/回复、post-reply提取及正式发送仍未测试。
+
+## 网络保证不能越界
+
+63项网络门测试与真实SDK链路检查针对固定合作Python进程及目标异步HTTPX客户端，不认证Windows内核、其他进程、恶意native DLL/ctypes直接调用或预存外部网络句柄的全系统隔离。不能把“软件测试覆盖”写成“完整阻断所有原生网络”。当前受控链路仍以0真实请求为硬要求，非自检网络尝试、篡改或证据不全即拒绝，不会据边界说明自动降级。
+
+## Windows精确来源字节的检出修正
+
+此前bb1源码的Hosted Native13 Linux实际489项全通过，Windows实际445通过、4失败、40错误、0跳过（共489）；旧ccf Native12 Linux为482通过、3失败、0错误/跳过（共485），Windows为438通过、7失败、40错误、0跳过（共485）。原run/job/annotations保留；Windows已取得的错误显示 M62_FROZEN_SOURCE_CHANGED；Linux真实Git检出模拟精确复现四个原断言：两个controller归档提取、两个builder叶节点核验。它不冒充取得远端完整JUnit。
+
+在Linux上用真实Git clone、core.autocrlf=true/core.eol=crlf模拟Windows检出，确认ZIP二进制字节不变，但两份source-map JSON仅因LF→CRLF转换而改变摘要；原始四个精确字节检查实际4失败。加入仅针对两份map的 `.gitattributes -text` 后，map检出字节与Git blob精确一致，124/99叶节点全部核验，3项修复合同检查通过（0.45秒）。这是Git检出实验，不是原生Windows或DSH实机通过。没有改map内容、ZIP、固定SHA或降低hash核验。
+
+最终工具源码改为 `2e43e30458592e55880ef39363fe63f6a5726b37`，相对bb1仅新增该attributes规则，330份Python逐字节不变。完整回归已由bb1启动、至2e43结束，330Python前后不变，实际3562通过/0失败错误跳过（1018.26秒）；只报冻结源码兼容，不补签后续出版代码和新增检出测试。最终源Native14已实际通过，不能沿用前两次失败替代本次结果。该Windows工具检出问题不是原M6第六轮根因，不解锁28请求。
+
+## 最终封存前已取得的独立结果
+
+实际解包后的C6源码127份前后哈希一致，7份独立测试文件共346 passed、0 failed/errors/skipped，201.02秒；测试不读取文档，因此最终仅文档重封不能冒充新源码测试。最终下载器在PowerShell7.7/Linux离线夹具27/27通过，0真实模型请求、0外部下载；不等于Windows PowerShell5.1实机。 `m62-c6-package-sdk.{xml,txt}`、其verification及`m62-powershell-c6-27/summary.json`保留实际结果。新的仓库Windows检出回归3 passed（1.00秒）独立记录，不纳入冻结330源码的3562全量；早期Linux Git语义暂存3 passed（0.45秒）也保留，两个运行不混写或累加。
+
+最终只读复核`m62-final-readonly-review.{json,md}`针对当前controller与C6工具源，77生产文件及3份依赖/许可文件未变，未发现本声明的零请求诊断范围内新阻断项；旧审查报告单独保留，不用旧controller摘要补签。它不是DSH执行、模型或硬件验收。
+
+出版static检查在最终封存后另记基线；公开下载和最终交付CI在封存前尚未执行，发布后按固定交付SHA核验，实际结果见最终交接/公开基线。不要把这些未来结果或文件自身摘要填回文档造成递归重封，也不要预填未执行数量。

@@ -1,0 +1,6 @@
+{
+  "stage": "LOCAL_LAUNCH",
+  "reason": "WORKDIR_NOT_YET_CREATED",
+  "test_process_started": false,
+  "real_model_calls": 0
+}

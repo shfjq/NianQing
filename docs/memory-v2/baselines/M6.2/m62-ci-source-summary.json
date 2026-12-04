@@ -1,0 +1,250 @@
+[
+  {
+    "sourceCommit": "ccf3686d3ab739895500d521007d35077b75acfc",
+    "label": "initial",
+    "id": 47255798544,
+    "number": 12,
+    "name": "Native synthetic persistence",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/shfjq/NianQing/actions/runs/47255798544",
+    "artifact_body_downloaded": false,
+    "jobs": [
+      {
+        "id": 144782657026,
+        "name": "persistence (ubuntu-latest, 3.12.16)",
+        "status": "completed",
+        "conclusion": "failure",
+        "evidence": [
+          {
+            "title": "Native persistence evidence",
+            "message": "Linux Python 3.12.16; tests=485, failures=3, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+          }
+        ]
+      },
+      {
+        "id": 144782657340,
+        "name": "persistence (windows-latest, 3.12.10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "evidence": [
+          {
+            "title": "Native persistence evidence",
+            "message": "Windows Python 3.12.10; tests=485, failures=7, errors=40, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15805535112,
+        "name": "native-persistence-ubuntu-latest",
+        "size_in_bytes": 10458,
+        "digest": "sha256:27ef854443711dc1d3b931747d3c352430b33c67d932de5b84a07a779846bd83",
+        "expired": false
+      },
+      {
+        "id": 15804980944,
+        "name": "native-persistence-windows-latest",
+        "size_in_bytes": 13098,
+        "digest": "sha256:af625f75f4d177e3540fc185139676bd870fe07fefac7e7ee8f9aca9f90a39f1",
+        "expired": false
+      }
+    ]
+  },
+  {
+    "sourceCommit": "ccf3686d3ab739895500d521007d35077b75acfc",
+    "label": "initial",
+    "id": 47255798542,
+    "number": 84,
+    "name": "Plugin checks",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/shfjq/NianQing/actions/runs/47255798542",
+    "artifact_body_downloaded": false,
+    "jobs": [
+      {
+        "id": 144782656729,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "failure",
+        "evidence": [
+          {
+            "title": "Plugin check evidence",
+            "message": "Linux Python 3.12.16; tests=3558, failures=3, errors=0, skipped=1"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15804837422,
+        "name": "python31216-test-evidence",
+        "size_in_bytes": 86643,
+        "digest": "sha256:afbcffe124400b1091f7435ad0f519ede8872ad4c1dd2f5e8fff65bd160a8355",
+        "expired": false
+      }
+    ]
+  },
+  {
+    "sourceCommit": "bb1bcdc75afd666a06658490027e7d8bf96e21fc",
+    "label": "contract_fixed",
+    "id": 47256782461,
+    "number": 13,
+    "name": "Native synthetic persistence",
+    "status": "completed",
+    "conclusion": "failure",
+    "url": "https://github.com/shfjq/NianQing/actions/runs/47256782461",
+    "artifact_body_downloaded": false,
+    "jobs": [
+      {
+        "id": 144785933413,
+        "name": "persistence (windows-latest, 3.12.10)",
+        "status": "completed",
+        "conclusion": "failure",
+        "evidence": [
+          {
+            "title": "Native persistence evidence",
+            "message": "Windows Python 3.12.10; tests=489, failures=4, errors=40, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+          }
+        ]
+      },
+      {
+        "id": 144785933841,
+        "name": "persistence (ubuntu-latest, 3.12.16)",
+        "status": "completed",
+        "conclusion": "success",
+        "evidence": [
+          {
+            "title": "Native persistence evidence",
+            "message": "Linux Python 3.12.16; tests=489, failures=0, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15804996489,
+        "name": "native-persistence-ubuntu-latest",
+        "size_in_bytes": 9862,
+        "digest": "sha256:17f6e3a8cb30f261ab10f0406c79c47ba0a5ce91f5bfded758d767aac60da476",
+        "expired": false
+      },
+      {
+        "id": 15804462415,
+        "name": "native-persistence-windows-latest",
+        "size_in_bytes": 12679,
+        "digest": "sha256:36cb156564ec4ef8edf42c854fde4bb75fa92b08aa88913b89e1e5f0f25a33a6",
+        "expired": false
+      }
+    ]
+  },
+  {
+    "sourceCommit": "bb1bcdc75afd666a06658490027e7d8bf96e21fc",
+    "label": "contract_fixed",
+    "id": 47256782456,
+    "number": 85,
+    "name": "Plugin checks",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/shfjq/NianQing/actions/runs/47256782456",
+    "artifact_body_downloaded": false,
+    "jobs": [
+      {
+        "id": 144785933263,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "evidence": [
+          {
+            "title": "Plugin check evidence",
+            "message": "Linux Python 3.12.16; tests=3562, failures=0, errors=0, skipped=1"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15804608970,
+        "name": "python31216-test-evidence",
+        "size_in_bytes": 84327,
+        "digest": "sha256:1cb6ab5b4e8ef581c0c614d792c91930d3af7b08d0a3f1812a3b82579940d0ba",
+        "expired": false
+      }
+    ]
+  },
+  {
+    "sourceCommit": "2e43e30458592e55880ef39363fe63f6a5726b37",
+    "label": "tool_fixed",
+    "id": 47258385048,
+    "number": 86,
+    "name": "Plugin checks",
+    "status": "in_progress",
+    "conclusion": null,
+    "url": "https://github.com/shfjq/NianQing/actions/runs/47258385048",
+    "artifact_body_downloaded": false,
+    "jobs": [
+      {
+        "id": 144791406406,
+        "name": "test",
+        "status": "in_progress",
+        "conclusion": null,
+        "evidence": []
+      }
+    ],
+    "artifacts": []
+  },
+  {
+    "sourceCommit": "2e43e30458592e55880ef39363fe63f6a5726b37",
+    "label": "tool_fixed",
+    "id": 47258385110,
+    "number": 14,
+    "name": "Native synthetic persistence",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/shfjq/NianQing/actions/runs/47258385110",
+    "artifact_body_downloaded": false,
+    "jobs": [
+      {
+        "id": 144791406367,
+        "name": "persistence (windows-latest, 3.12.10)",
+        "status": "completed",
+        "conclusion": "success",
+        "evidence": [
+          {
+            "title": "Native persistence evidence",
+            "message": "Windows Python 3.12.10; tests=489, failures=0, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+          }
+        ]
+      },
+      {
+        "id": 144791406812,
+        "name": "persistence (ubuntu-latest, 3.12.16)",
+        "status": "completed",
+        "conclusion": "success",
+        "evidence": [
+          {
+            "title": "Native persistence evidence",
+            "message": "Linux Python 3.12.16; tests=489, failures=0, errors=0, skipped=0; synthetic hosted CI; model calls=0; DSH/SSD/power-loss unverified"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "id": 15805188406,
+        "name": "native-persistence-windows-latest",
+        "size_in_bytes": 10300,
+        "digest": "sha256:7813ee1b92776411a71ec701cc477126f7f4fec4fa8b12a29b59b7713772aada",
+        "expired": false
+      },
+      {
+        "id": 15804693687,
+        "name": "native-persistence-ubuntu-latest",
+        "size_in_bytes": 9902,
+        "digest": "sha256:7f995dc4234766967bf66ec73090ace9257dbad1b63aa414fc13f75a6c799c84",
+        "expired": false
+      }
+    ]
+  }
+]

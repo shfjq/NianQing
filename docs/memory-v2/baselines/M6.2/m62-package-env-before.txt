@@ -1,0 +1,55 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_git_reader_never_reads_or_enumerates_unselected_environment_values ____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f041d1f4dd0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-748/test_git_reader_never_reads_or0')
+
+    def test_git_reader_never_reads_or_enumerates_unselected_environment_values(monkeypatch, tmp_path):
+        accessed = []
+    
+        class ValueReadGuard(dict):
+            def __getitem__(self, name):
+                accessed.append(name)
+                if name == "DEEPSEEK_API_KEY":
+                    raise AssertionError("An unselected credential value must never be read")
+                return super().__getitem__(name)
+    
+            def __iter__(self):
+                raise AssertionError("Whole environment iteration is forbidden")
+    
+            def items(self):
+                raise AssertionError("Whole environment items would read unselected values")
+    
+            def values(self):
+                raise AssertionError("Whole environment values would read unselected values")
+    
+        environment = ValueReadGuard(PATH="synthetic-path", DEEPSEEK_API_KEY=object())
+        calls = []
+    
+        def capture(arguments, **options):
+            calls.append((arguments, options))
+            return b"synthetic local object"
+    
+        monkeypatch.setattr(builder.os, "environ", environment)
+        monkeypatch.setattr(builder.subprocess, "check_output", capture)
+>       assert builder._git(tmp_path, "cat-file", "-t", "a" * 40) == b"synthetic local object"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m62_package_builder.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/build_m62_handoff.py:423: in _git
+    for key, value in os.environ.items()
+                      ^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = {'PATH': 'synthetic-path', 'DEEPSEEK_API_KEY': <object object at 0x7f041f039ed0>}
+
+    def items(self):
+>       raise AssertionError("Whole environment items would read unselected values")
+E       AssertionError: Whole environment items would read unselected values
+
+tests/test_m62_package_builder.py:357: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m62_package_builder.py::test_git_reader_never_reads_or_enumerates_unselected_environment_values
+1 failed in 0.12s

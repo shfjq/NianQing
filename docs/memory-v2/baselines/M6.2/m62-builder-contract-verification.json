@@ -1,0 +1,33 @@
+{
+  "format": "nianqing-m62-builder-contract-compatibility/1",
+  "contract_source_commit": "ccf3686d3ab739895500d521007d35077b75acfc",
+  "strict_complete_plan_equality_retained": true,
+  "production_or_runtime_modules_changed": false,
+  "files": {
+    "scripts/build_m62_handoff.py": "12a4c9978b7e4def1f406551644e284e7392ffffc45d3adf4d0f4f4a00946b0c",
+    "tests/test_m62_package_builder.py": "08b28ffec39278cb5a17346b51316898296e6f576ce187dbab2726a00d821d33"
+  },
+  "tests": {
+    "passed": 49,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.97,
+    "junit": "/tmp/m62-builder-contract-final.xml",
+    "console": "/tmp/m62-builder-contract-final.txt"
+  },
+  "new_negative_cases": {
+    "original_runtime_missing_or_replaced": 2,
+    "historical_sdk_identity_missing_or_backfilled": 2
+  },
+  "preserved_red": {
+    "tests": 45,
+    "passed": 42,
+    "failed": 3,
+    "junit": "/tmp/m62-builder-contract-drift.xml",
+    "console": "/tmp/m62-builder-contract-drift.txt"
+  },
+  "actual_immutable_ccf_ast_parsed": true,
+  "model_requests": 0,
+  "real_package_built": false
+}

@@ -1,0 +1,21 @@
+{
+  "task": "M6.2 barrier test-launcher privacy correction",
+  "scope": "Only explicitly named safe environment values are read; all original barrier checks plus one mapping trap test",
+  "files": {
+    "experiments/memory_m6/network_barrier.py": "2d82146a802e72166e7b4e379db11012a42df7409922ed9ecb7fc2649c8f5f7c",
+    "tests/test_m62_network_barrier.py": "0b034d87ec2ffe88d88b4af1caee6655bdcce0f5527a6d916a3a26ba17429ff9"
+  },
+  "counts": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "seconds": 9.05,
+  "original_barrier_module_changed": false,
+  "production_files_changed": false,
+  "real_model_requests": 0,
+  "remote_http_requests": 0,
+  "prior_result_preserved": "/tmp/m62-network-expanded.xml 62 passed in 8.94s",
+  "launcher_no_environment_enumeration_test": "test_launcher_reads_only_named_safe_values_without_enumerating_environment"
+}

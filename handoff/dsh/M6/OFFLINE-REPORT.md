@@ -1,58 +1,82 @@
-# M6.1 离线检查报告
+# M6.2 网络拦截与离线诊断验证
 
-**这是零真实模型请求的软件诊断，不是 DSH 原故障已经复现。** 最终源码为 `2d4bd579491f1cea2e05b1236fbc06c501d44d40`（C2），已冻结并推送；本地全量、原生 Windows/Linux CI 与 Plugin #82 已通过，20e3 中间源不进入正式包。原现场完整字节尚未由本轮检查取得；DSH exact-parent 结果为 `PENDING_DSH_EXACT_PARENT_RECORD`，M6.1 未完成。
+工具源码：`2e43e30458592e55880ef39363fe63f6a5726b37`。本文件区分计划、软件测试和 DSH 原现场；尚未取得的结果不能标为通过。实际计数与原始失败记录见 [测试报告](TEST-REPORT.md)。
 
-## 已完成的结构检查
+## 两层网络隔离
 
-使用原 minimum 第一组前六条固定用户语料，通过真实 AstrBot 4.29.4 插件、MemoryStore、来源/版本/读取回执检查；助手输出是明确编写的替身，不能冒充原五轮模型回复。
+**第一层：HTTPX 非转发传输。** 在 SDK 创建任何用于诊断的异步客户端之前安装诊断构造边界，本诊断构造的HTTPX异步客户端持有同一非转发传输，trust_env=false，不允许自定义代理、mount 或备用传输。真正的 Context → Provider → SDK 仍准备请求；到达 handle_async_request 时检查固定目标、POST、模型、max_tokens≤400、禁用 tools/stream 及有界正文。只用专用虚假凭据，不把其内容或 Authorization/header 写入证据。
 
-| 轮次 | 历史消息数 | 保留问答组数 | 替身回调数 |
-| --- | --- | --- | --- |
-| 1 | 0 | 0 | 2 |
-| 2 | 2 | 1 | 2 |
-| 3 | 0 | 0 | 2 |
-| 4 | 2 | 1 | 1 |
-| 5 | 4 | 2 | 2 |
-| 6 | 6 | 3 | 2 |
+合格请求被拦截后记录一次安全、无正文传输摘要，并以唯一 ExpectedHTTPStop 对象停止。传输不调用下游，不创建 HTTP 响应，不建立连接；第二次尝试、错误目标、错误凭据或畸形/过量正文属于安全拒绝，不是合格 B。实际 JSON 请求正文如需保留，仅写入新的私有诊断目录，不能进入公开 GitHub 或控制台。
 
-六轮全部完成，第六轮历史读取回执也为三组；第三轮历史被合法筛减，不能为保持窗口数量补回。前五轮 9 次替身回调仅说明请求结构相同，不是另外 9 次真实请求。
+**第二层：进程内 DNS/socket 审计。** 专用子进程先创建其原生事件循环，再安装不可撤销审计门；之后拒绝新 socket、connect/connect_ex、DNS、bind/sendto 等。Linux 和 Windows 均预先创建必要事件循环内部设施，随后验证数值 DNS 和新 socket 的拒绝。自检拒绝与运行中意外请求分别计数；不能用自检 2 次冒充 Provider 请求或计费。
 
-从该第六轮实际捕获上下文截取 1..6 条消息，使用原生 User/AssistantMessageSegment 构造及原 `_json_value` / UTF-8 JSON 序列化，六个格式探针全部通过。它们是组件格式测试，奇数消息切片没有取得正式 D2 读取资格，也未提交模型。
+诊断请求已在第一层停止，第二层用于阻止绕行、SDK 隐式连接和错误回退。SDK 导入与客户端创建期间也保持隔离。子进程不继承 Provider 凭据或代理环境变量，不加载生产宿主配置；ASTRBOT_ROOT 指向新私有测试目录。启动器只读取六个固定允许环境名称，不遍历未选变量值；原生路由仅按名字拒绝环境中的模型/面板凭据。未知、损坏或不能证明安装成功时拒绝执行。
 
-## 非唯一症状反例
+这是对已固定、合作运行的 Python/AstrBot/OpenAI/HTTPX 链路的双重证据，**不是 Windows 内核防火墙、恶意 native DLL/ctypes 沙箱或管理员对抗保证**。 不覆盖其他进程、恶意原生扩展直接系统调用或预先取得的外部网络句柄；不能据此承诺“完整阻断所有外部原生网络”。对当前受控链路，任何非自检网络尝试、安全门篡改或证据缺口仍必须拒绝，不能用这些边界说明放行真实请求。不以无效 Key 代替网络隔离；即使 Key 恰好被替换，错误凭据和网络绕行也必须拒绝。
 
-| 已知受控注入 | 观察结果 |
+## 预期拦截不等于原故障
+
+预期 HTTP 停止不是普通 Exception，不进入 SDK 的普通重试/错误重写循环。它通过唯一对象身份识别，不通过匹配异常文字。B 的失败三字段为 null，实际请求数为 0；HTTP 拦截次数另记为 1。没有模型响应、usage 或账单，不估算“实际费用”。
+
+普通插件异常应由已知实际捕获点记录安全类型和阶段；guard 安装、环境、工具观察、未知输入或收尾失败属于 C，而非自动认定 A。拦截后新快照 attempt 的取消终态是本次收尾，不是原 M6 失败的新解释。
+
+## 必须覆盖的软件反例
+
+| 检查组 | 预期断言 |
 | --- | --- |
-| 快照保存后，capture artifact 发布观察器抛 `RuntimeError` | 第六轮 failed、calls0、无实际 kwargs / chain、历史六消息三组 |
-| kwargs 序列化、append call 前抛 `TypeError` | 同样的失败外观 |
+| 正常真实 SDK 路由 | actual Context/ProviderManager/Provider 进入；一次 HTTP 硬拦截；0 网络、0 模型回复 |
+| 双层门失效/篡改 | 停止并分类 C；不允许默认真实 transport 或代理回退 |
+| DNS/socket 绕行 | 硬拒绝，不保存地址、参数或秘密 |
+| 错误 URL/方法/模型/输出上限 | 拒绝；不能算合格 B |
+| 重复调用和 SDK 重试 | 第一轮已停止；后续不允许继续，不重放新 attempt |
+| 预期停止 | 不写成原异常、取消原因或生成成功 |
+| RuntimeError / TypeError 受控前置故障 | 精确记录实际已知注入类型及阶段，不声称原 DSH 根因 |
+| 输入/人物/场景/版本不同 | Provider 之前保守停止 C；不能猜测或补签 |
+| 两源命名空间和哨兵身份 | 新工具不混进旧业务源；同一个 guard 和 stop 身份 |
+| 原 parent / 五轮 / 原失败事件 | 原哈希、ID 与内容不变；每源独立 Backup API 快照 |
+| 人格/关系/情绪/目标贡献 | 不重复累计，不生成新模型回复或派生认知 |
+| 不支持的 Python / SDK | 在合格比较前拒绝；不把环境异常当原故障 |
 
-两种注入的敏感哨兵消息均未进入保存产物或用户回复。结果只说明“相同症状可能有不同原因”，不能将任何注入认定为原 DSH 根因。
+已完成的局部软件检查：网络门63 passed（9.05秒）、原生路由22 passed（46.26秒）、双源实际插件链19 passed（108.72秒）、固定源码打包器49 passed（1.97秒）；均为0失败/错误/跳过，使用隔离合成数据，没有真实请求。controller v3专项87 passed（17.99秒），0失败/错误/跳过，绑定本次固定工具源码。不同运行有重叠，不累计为独立总数。冻结330份Python的本地完整回归已实际完成：3562 passed、0 failed/errors/skipped，1018.26秒，含361项真实AstrBot框架配替身测试，只有原audioop弃用警告；330份Python前后哈希一致。最终源Native14两平台各489通过；Plugin86、实际封装和DSH原现场仍待实际记录，不预填通过。
 
-## DSH 原现场重放的预期记录
+## 三种环境分别记录
 
-`continuation diagnose` 先只读核验 parent 的 manifest/hash、9 个 wire/响应、五轮完成记录、原失败事件、control、Schema 9/WAL、journal 和封存。只允许已 checkpoint、无非空 WAL / pending 的静态 parent；核验不足拒绝，不靠手工修复现场继续。
+1. Codex 本地固定 Python / SDK 软件测试：合成数据、合成替身 parent，仅证明工具机制；不冒充原五轮真实回复。逐源 B 只表示该软件素材到了拦截；parent 未核验、gaps 或已知原 Windows/Python/SQLite 未还原时，正式总结果仍为 C / SOFTWARE_TEST_ONLY。
+2. GitHub Hosted Windows/Linux CI：原生运行时、隔离合成数据库；不等于 DSH 设备、真实 SSD 或断电验收。
+3. DSH 原 Windows + 原 M6 parent：当前 `PENDING_DSH_NATIVE_CHAIN_DIAGNOSTIC`。只有实际执行并反馈完整私有证据后才能报告其 A/B/C/D，不预填结果。
 
-legacy 与 candidate 在独立子进程和独立新快照运行；默认旧源码来自审计冻结的 124 文件 ZIP（SHA-256 `b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf`），拒绝额外字节码/未列模块混入。该 ZIP 只是源文件参考，不含 runtime 或模型结果。先给空目标绑定 synthetic token，再以只读 immutable 源连接和 SQLite Backup API 复制数据库，核验并原样复制 journal。保留原五轮、原失败事件及版本；诊断第六轮使用有父关联的新 attempt event ID，不将旧 failed 事件重置。
+软件下载阶段可以访问固定公开 GitHub HTTPS；上述“零网络”只描述已安装隔离门的诊断子进程，不能把下载 HTTP 计成 DeepSeek 调用，也不能说整次软件获取完全没有网络活动。
 
-子进程不读 API 配置，网络连接/DNS 明确封锁，前后 parent 锚点须相同。新输出留原始检索、完整上下文及逐轮材料，均为私有证据。重点核对 `parent-verification.json`、`source-verification.json`、两套 snapshot/replay、五字段元数据、`input-evidence-comparison.json`、`history-format-probes.json` 及 summary/control。
+## 公开与私有材料
 
-诊断入口已把 parent 第六轮保存的 `expected_input` 传入 replay。输入对照只比较原先实际保存的五维稳定证据，原第六轮未保存的 dispatch kwargs 继续未知；不能用新结果补签旧输入。若对照缺字段、不同、UNKNOWN 或非预期地出现 `NOT_REQUESTED`，须保留缺口，不能声称输入等价。窗口格式探针不改变正式读取资格。
+公开包只含必要源码、固定来源映射、测试和说明，无原数据库、WAL/journal、真实五轮回复、Provider 配置、真实 Key、无关盲评答案或保留测试集。原旧包和历史代码由固定 Commit 保留。
 
-## 新的端到端软件结果
+私有输出应保留实际输入、MemoryStore 读取、精确版本/依赖、原参数序列化、传输请求正文、传输无正文摘要、各源五字段、环境/源码摘要、状态前后核验和控制标记。完整异常消息、堆栈文本、headers 和真实密钥始终不记录。传输正文是待发送请求的本地证据，不是“已披露给模型”。
 
-在明确 `test_double` parent 上，完整 CLI 已实际运行冻结旧源码 64e8 与当时新源码的双子进程，两者均 `NO_REPRODUCTION`，五维预期输入匹配、parent 文件哈希完全未变，真实模型 0。Parent/CLI 端到端专项为 39 passed；安全 93 项＋engine 32 项联合 125 passed。20e3 原生 CI [run 47123297392（#9）](https://github.com/shfjq/NianQing/actions/runs/47123297392) 在 Windows/Linux 各 248 项通过，但其后首次完整回归有 1 项真实失败。它们包含旧冻结源与新 SDK 的完整 CLI 检查，素材不是原真实五轮，既不能当 DSH 原场景复现，也不能替代 C2 验收。
+测试过程中产生的合成 pytest 失败堆栈可作为软件失败记录保留，必须与真实诊断输出分开，不把合成故障注入当真实原故障。
 
-首次本地全量 3315 passed、1 failed、0 skipped（914.99 秒），同源 CI #81 为 3314 passed、1 failed、0 errors、1 skipped（共 3316 项），各自原记录保留。发现的新观测 audit 类别改变隐私证明 watermark 不是原 M6 异常。最小修复改用既有 `model` 类别和固定单键 `chat_failure_diagnostics_v1`，保留原 terminal outcome 同事务最后写入；proof/reconciliation/journal 校验未改。框架 proof＋原两项对账联合 3 passed（8.17 秒），跨平台 synthetic 核心 proof 1 passed（1.11 秒），确认仅诊断元数据不变更 proof、其他状态 audit 仍改变 proof。C2 最新联合 12 passed（45.53 秒）覆盖原两项对账、8 项诊断及两项新 proof。
+## 实际输出结构
 
-C2 原生 CI [run 47128886263（#10）](https://github.com/shfjq/NianQing/actions/runs/47128886263) 已 SUCCESS：Windows Python 3.12.10 / Linux Python 3.12.16 各 249 tests、0 failed、0 errors、0 skipped，模型 0。C2 本地完整回归实际 3318 passed、0 failed、0 errors、0 skipped，844.19 秒，含 361 项框架集成，320 份 Python 源码前后精确摘要一致；[Plugin #82](https://github.com/shfjq/NianQing/actions/runs/47128885963) SUCCESS，总 3318 项、3317 passed、0 failed、0 errors、1 skipped。所有软件结果均不替代 DSH 真实 parent 诊断，不改写中间源旧日志或放行既有 pending。
+新输出顶层保存 `runtime.json`、`parent-verification.json`、`source-verification.json`、`verified-business-source/`、`control/diagnostic.started.json`、`control/diagnostic.finished.json`、`legacy/`、`candidate/` 和 `summary.json`。每源包含私有 `host/`、新 `state/` 数据库/journal、`snapshot-verification.json`，以及 `diagnostic/` 内以下实际文件：
 
-## 如何解释返回值
+- `attempt.private.json`：原五轮真实材料继承、新第六轮、实际参数和逐轮记录。
+- `input-evidence-comparison.json`、`state-comparison.json`：输入/身份、旧事件及持久认知状态的前后对照。
+- `transport-receipt.json`、`native-route-receipt.json`：无正文/headers 的门、路由和运行时证据。
+- `diagnosis.json`：逐源五字段、分类及来源/状态验证。
+- `blocked-http-payload.private.json`：只有确实到达拦截并取得合格正文时保存，不在缺失时补造。
 
-- `NO_REPRODUCTION`：所选源码在这份快照准备到了零提交边界；没有证明原异常不存在。
-- `REPRODUCED_EXCEPTION`：已知 handler 观察到异常；仍需确认原输入、阶段及唯一因果，不能自动获得续跑资格。
-- `UNKNOWN` 或拒绝：证据/观察/输入对照不足，保存现有材料后停止。
-- `OFFLINE_RECORDED_NOT_QUALIFIED`：两份离线结果已记录，`real_model_calls=0`；`root_cause_confirmed=false`、`source_fix_qualified=false`、`paid_continuation_enabled=false`。
+早期环境/构造失败可能只有 `setup-unverified.json` 和 `setup-safe-diagnostic.json`；后者只有固定安全异常类型与setup阶段，不含消息或栈，也不标成原插件异常。缺失文件是诊断事实，不能为使清单完整而生成假内容。
 
-summary 的 `original_exception_reproduced` 仅表示旧源码/稳定输入重放中观察到 generic 异常，与 engine 的 `REPRODUCED_EXCEPTION` 对应，不证明历史原异常或同根因。原历史类型已丢失，新 type/stage 不反签旧 trace；三个资格字段当前恒 false。
+## 工具检查点修正与结果绑定
 
-本轮 DSH 新诊断结果待返回，不把上述原生软件 CI 记为 DSH 验收，不预填根因、修复或费用。付费入口保持技术硬拒绝；余 28 请求授权不失效也未因离线检查消耗。
+旧工具ccf的打包合同对新增已知运行时/历史依赖标识缺少精确预期，42通过/3安全拒绝的原记录已保留；只补齐两字段和四项拒绝负例后，最终工具bb1的打包器49通过（1.97秒）。不是运行链路放宽或原M6根因修复。旧全量人工中断无完整JUnit，不能拿中断输出推算测试数量；新冻结330Python完整回归已取得3562通过/0失败错误跳过结果，后续出版与检出测试单列。
+
+## Windows精确来源字节的检出修正
+
+此前bb1源码的Hosted Native13 Linux实际489项全通过，Windows实际445通过、4失败、40错误、0跳过（共489）；旧ccf Native12 Linux为482通过、3失败、0错误/跳过（共485），Windows为438通过、7失败、40错误、0跳过（共485）。原run/job/annotations保留；Windows已取得的错误显示 M62_FROZEN_SOURCE_CHANGED；Linux真实Git检出模拟精确复现四个原断言：两个controller归档提取、两个builder叶节点核验。它不冒充取得远端完整JUnit。
+
+在Linux上用真实Git clone、core.autocrlf=true/core.eol=crlf模拟Windows检出，确认ZIP二进制字节不变，但两份source-map JSON仅因LF→CRLF转换而改变摘要；原始四个精确字节检查实际4失败。加入仅针对两份map的 `.gitattributes -text` 后，map检出字节与Git blob精确一致，124/99叶节点全部核验，3项修复合同检查通过（0.45秒）。这是Git检出实验，不是原生Windows或DSH实机通过。没有改map内容、ZIP、固定SHA或降低hash核验。
+
+最终工具源码改为 `2e43e30458592e55880ef39363fe63f6a5726b37`，相对bb1仅新增该attributes规则，330份Python逐字节不变。完整回归已由bb1启动、至2e43结束，330Python前后不变，实际3562通过/0失败错误跳过（1018.26秒）；只报冻结源码兼容，不补签后续出版代码和新增检出测试。最终源Native14已实际通过，不能沿用前两次失败替代本次结果。该Windows工具检出问题不是原M6第六轮根因，不解锁28请求。
+
+封装软件验证补充：实际解包后的C6源码127份前后哈希一致，7份独立测试文件共346 passed、0 failed/errors/skipped，201.02秒；测试不读取文档，因此最终仅文档重封不能冒充新源码测试。最终下载器在PowerShell7.7/Linux离线夹具27/27通过，0真实模型请求、0外部下载；不等于Windows PowerShell5.1实机。 新仓库Windows检出3项通过（1.00秒）另记、不补签3562全量；当前只读复核无新阻断，77生产+3依赖/许可字节未变。出版static、公开下载及最终交付CI在封存后按固定SHA核验，实际结果由最终交接/基线提供，不预填通过或递归写自身哈希。

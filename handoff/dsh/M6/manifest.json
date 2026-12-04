@@ -17,6 +17,18 @@
     "parentCalls": 9,
     "sourceFixQualified": false
   },
+  "diagnostic": {
+    "astrbotVersion": "4.29.4",
+    "candidateSourceCommit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+    "currentRequestLimit": 0,
+    "dnsAndSocketBlocked": true,
+    "fakeCredentialOnly": true,
+    "httpTransportHardStop": true,
+    "legacySourceCommit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+    "nativeProvider": true,
+    "noProductionConfigRead": true,
+    "realContext": true
+  },
   "files": [
     "README.md",
     "manifest.json",
@@ -29,11 +41,11 @@
     "OFFLINE-REPORT.md",
     "CONTINUATION.md"
   ],
-  "format": "nianqing-dsh-handoff/3",
+  "format": "nianqing-dsh-handoff/4",
   "maxOutputTokens": 400,
   "model": "deepseek-flash",
-  "packageRoot": "nianqing-m61-diagnostic-dsh-20261203",
-  "packageSha256": "fa5082a1ea6dde50129c0b96812509b65d84d89a6fad1e8e2a0562a611e3ffb4",
+  "packageRoot": "nianqing-m62-native-zero-dsh-20261204",
+  "packageSha256": "4fdb10cda79091c803687aef542bedd4b4dffa6b66b3edbd87241c345e1e996c",
   "parentDeliveryCommit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
   "persistence": {
     "hardwarePowerLossVerified": false,
@@ -43,6 +55,7 @@
     "scope": "fresh-isolated-M6-databases-only",
     "windowsDirectorySync": false
   },
+  "previousDiagnosticDeliveryCommit": "c8701e30e900bea7dd5d1fd01c98135f5bc675ee",
   "requestLimit": 0,
   "requirements": {
     "astrbot": "4.29.4",
@@ -61,7 +74,7 @@
     "noRealQQ": true,
     "noSecrets": true
   },
-  "sourceCommit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
-  "status": "DIAGNOSTIC_ONLY_ORIGINAL_EXCEPTION_UNRESOLVED",
-  "task": "M6.1"
+  "sourceCommit": "2e43e30458592e55880ef39363fe63f6a5726b37",
+  "status": "ZERO_NETWORK_NATIVE_ROUTE_DIAGNOSTIC_ONLY",
+  "task": "M6.2"
 }

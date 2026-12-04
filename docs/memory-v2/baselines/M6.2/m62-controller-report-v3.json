@@ -1,0 +1,79 @@
+{
+  "scope": "M6.2 CLI/controller software verification with explicit test-double parent and blocked actual SDK routes; not actual DSH parent acceptance",
+  "final_tests": {
+    "tests": 87,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_wall_seconds": 17.99,
+  "tested_source_hashes": {
+    "tests/test_m62_transport_diagnosis.py": "b4f4defcabfd57bcf6f5c5813b3144af952629bf9dcdf886448aedb1fdd5e05e",
+    "experiments/memory_m6/transport_diagnosis.py": "241a843707e4cb0a4cba1cac0d6fa7b87ff43c43d975de4c46fe503737e30fbf"
+  },
+  "source_unchanged_before_after": true,
+  "all_recorded_runs": {
+    "m62-controller-initial.xml": {
+      "tests": 23,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "m62-controller-expanded.xml": {
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "m62-controller-before-cross-fields.xml": {
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "m62-controller-final.xml": {
+      "tests": 79,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "m62-controller-before-overall-env.xml": {
+      "tests": 5,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0
+    },
+    "m62-controller-before-runtime-exact.xml": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0
+    },
+    "m62-controller-final-v2.xml": {
+      "tests": 87,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "m62-controller-final-v3.xml": {
+      "tests": 87,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "actual_remote_model_requests": 0,
+  "real_production_credentials_read": false,
+  "original_DSH_parent_used": false,
+  "original_root_cause_confirmed": false,
+  "paid_continuation_enabled": false,
+  "owned_test_file_frozen": true,
+  "review_fixes": {
+    "raw_legacy_map_hash_domain": "23caseinitial22p1f kept; fixed rawfilepin not dictionarydigest",
+    "cross_field_B_consistency": "5red tests kept; validated envelope/dispatch/stage/overflow/close",
+    "formal_overall_vs_pair": "unverified parent/gaps/nonoriginalOS cases now formalC while per-sourceB preserved",
+    "credential_environment_selection": "trap proved items enumeration; fixed explicit allowedname getters only",
+    "known_original_runtime_versions": "known Win3.12.10/SQLite3.49.1 mismatch gives formalC; unknown historical OpenAI/httpx not invented",
+    "scope_classification_consistency": "87casev2 84p3f kept; scope follows verified formal reconstruction gates"
+  }
+}

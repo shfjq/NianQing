@@ -1,0 +1,51 @@
+{
+  "format": "nianqing-m62-package-builder-verification/1",
+  "scope": "Local synthetic Git/staging tests, not actual final delivery or Windows/DSH acceptance",
+  "tests": {
+    "passed": 45,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.89,
+    "junit": "/tmp/m62-package-env-final.xml",
+    "console": "/tmp/m62-package-env-final.txt"
+  },
+  "initial_tests": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 1.44,
+    "junit": "/tmp/m62-package-builder-initial.xml"
+  },
+  "review": "All five read-only findings addressed; no remaining blockers, no independent rerun claimed",
+  "files": {
+    "scripts/build_m62_handoff.py": "4c0c857b92bb2b46dfc043982480e6daaac10b58ee8f5fb40acc8ae57a169970",
+    "tests/test_m62_package_builder.py": "7ab203ffbd160d191e9f9c26abece352d4e22aa32e93c59e8642b91cdbd58c8b"
+  },
+  "real_packet_built": false,
+  "real_model_calls": 0,
+  "remote_http_calls": 0,
+  "production_modified": false,
+  "schema_modified": false,
+  "git_network_disabled": true,
+  "replacement_refs_disabled": true,
+  "windows_symlink_privileges_required": false,
+  "earlier_final_tests": {
+    "passed": 44,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.73,
+    "junit": "/tmp/m62-package-builder-final.xml",
+    "console": "/tmp/m62-package-builder-final.txt"
+  },
+  "environment_red_regression": {
+    "passed": 0,
+    "failed": 1,
+    "seconds": 0.12,
+    "junit": "/tmp/m62-package-env-before.xml",
+    "console": "/tmp/m62-package-env-before.txt",
+    "reason": "Whole environment .items() read is forbidden; fixed to literal allowed names + membership/getitem only"
+  },
+  "unselected_environment_values_read": false
+}

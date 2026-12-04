@@ -1,0 +1,13 @@
+{
+  "format": "nianqing-m62-final-package-code-equivalence/1",
+  "sourceCommit": "2e43e30458592e55880ef39363fe63f6a5726b37",
+  "payloadFiles": 135,
+  "sourceFiles": 127,
+  "sourceBytesMatchGit": true,
+  "codeSameAsActualUnpackedTest": true,
+  "allInnerOuterDocsSame": true,
+  "real_model_calls": 0,
+  "packageSha256": "4fdb10cda79091c803687aef542bedd4b4dffa6b66b3edbd87241c345e1e996c",
+  "sumsSha256": "5e928b5a55ab3fb8f28d0119680ec02da11299214574c9a0819d57051d7f6e06",
+  "getSha256": "f33933b590a035116eda7f5308ce58e4719ce476f5eab22ac0f4261c8c370438"
+}

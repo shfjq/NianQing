@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the M6.1 diagnostic delivery offline; never run package commands.
+"""Exercise the M6.2 zero-network native-route diagnostic delivery offline; never run package commands.
 
 This is a standalone runner, not a pytest test or a Windows qualification claim.
 Only Receive-FixedFile is replaced, using its PowerShell AST extent. All checksum,
@@ -33,9 +33,12 @@ FILES = (
     "OFFLINE-REPORT.md",
     "CONTINUATION.md",
 )
-SOURCE_COMMIT = "2d4bd579491f1cea2e05b1236fbc06c501d44d40"
+SOURCE_COMMIT = "2e43e30458592e55880ef39363fe63f6a5726b37"
 PARENT_DELIVERY_COMMIT = "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc"
-PACKAGE_ROOT = "nianqing-m61-diagnostic-dsh-20261203"
+PREVIOUS_DIAGNOSTIC_DELIVERY_COMMIT = "c8701e30e900bea7dd5d1fd01c98135f5bc675ee"
+LEGACY_SOURCE_COMMIT = "64e8cf41a62b9e7d15931202a3f9f8830fe9365d"
+CANDIDATE_SOURCE_COMMIT = "2d4bd579491f1cea2e05b1236fbc06c501d44d40"
+PACKAGE_ROOT = "nianqing-m62-native-zero-dsh-20261204"
 REQUIRED_PACKAGE_FILES = (
     "README.md",
     "WINDOWS-LIMITATIONS.md",
@@ -50,10 +53,17 @@ REQUIRED_PACKAGE_FILES = (
     "source/experiments/memory_m6/continuation.py",
     "source/experiments/memory_m6/parent_snapshot.py",
     "source/experiments/memory_m6/offline_replay.py",
+    "source/experiments/memory_m6/transport_diagnosis.py",
+    "source/experiments/memory_m6/real_chain.py",
+    "source/experiments/memory_m6/network_barrier.py",
+    "source/experiments/memory_m6/native_route.py",
+    "source/experiments/memory_m6/candidate-source2d.zip",
+    "source/experiments/memory_m6/candidate-source-map.json",
     "source/experiments/memory_m6/legacy-source64.zip",
     "source/experiments/memory_m6/legacy-source-map.json",
 )
 FORBIDDEN_ROOT_FILES = ("authorization.json", "m6-minimum-authorized.json")
+FORBIDDEN_CURRENT_LAUNCHERS = ("dsh_once.py", "source/experiments/memory_m6/dsh_once.py")
 FIXTURE_COMMIT = "0123456789abcdef0123456789abcdef01234567"
 SENSITIVE_MARKER = "SYNTHETIC_SENSITIVE_ERROR_DO_NOT_SERIALIZE"
 
@@ -252,7 +262,7 @@ def validate_success(destination: Path) -> dict:
     downloader = (destination / "Get-M6.ps1").read_text(encoding="utf-8")
     if "$Commit + '/handoff/dsh/M6/' + $Name" not in downloader:
         raise AssertionError("Diagnostic task must still download from the fixed M6 directory")
-    if "/handoff/dsh/M6.1/" in downloader:
+    if "/handoff/dsh/M6.2/" in downloader:
         raise AssertionError("Task identifier was incorrectly used as the delivery directory")
     # Compare every independently extracted byte with Python's read of the ZIP.
     # This inspects the archive; Python does not extract it or run package code.
@@ -271,13 +281,28 @@ def validate_success(destination: Path) -> dict:
             raise AssertionError("Success fixture changed the frozen source commit")
         if manifest["parentDeliveryCommit"] != PARENT_DELIVERY_COMMIT:
             raise AssertionError("Success fixture changed the parent delivery association")
+        if manifest["previousDiagnosticDeliveryCommit"] != PREVIOUS_DIAGNOSTIC_DELIVERY_COMMIT:
+            raise AssertionError("Success fixture changed the prior M6.1 diagnostic delivery")
+        if manifest["diagnostic"] != {
+            "legacySourceCommit": LEGACY_SOURCE_COMMIT,
+            "candidateSourceCommit": CANDIDATE_SOURCE_COMMIT,
+            "astrbotVersion": "4.29.4",
+            "realContext": True,
+            "nativeProvider": True,
+            "fakeCredentialOnly": True,
+            "httpTransportHardStop": True,
+            "noProductionConfigRead": True,
+            "dnsAndSocketBlocked": True,
+            "currentRequestLimit": 0,
+        }:
+            raise AssertionError("Success fixture changed the native-route zero-network contract")
         if (
-            manifest["task"] != "M6.1"
-            or manifest["format"] != "nianqing-dsh-handoff/3"
+            manifest["task"] != "M6.2"
+            or manifest["format"] != "nianqing-dsh-handoff/4"
             or manifest["requestLimit"] != 0
             or manifest["maxOutputTokens"] != 400
             or manifest["model"] != "deepseek-flash"
-            or manifest["status"] != "DIAGNOSTIC_ONLY_ORIGINAL_EXCEPTION_UNRESOLVED"
+            or manifest["status"] != "ZERO_NETWORK_NATIVE_ROUTE_DIAGNOSTIC_ONLY"
         ):
             raise AssertionError(
                 "Success fixture does not describe the zero-call diagnostic package"
@@ -310,9 +335,11 @@ def validate_success(destination: Path) -> dict:
         for required in REQUIRED_PACKAGE_FILES:
             if not (bundle / required).is_file():
                 raise AssertionError(f"Expected diagnostic delivery file is missing: {required}")
-        for forbidden in FORBIDDEN_ROOT_FILES:
+        for forbidden in (*FORBIDDEN_ROOT_FILES, *FORBIDDEN_CURRENT_LAUNCHERS):
             if (bundle / forbidden).exists():
-                raise AssertionError("Diagnostic package contains a legacy authorization file")
+                raise AssertionError(
+                    "Diagnostic package contains a current-tree legacy grant or launcher"
+                )
         return {
             "zipEntries": len(entries),
             "zipUncompressedBytes": sum(entry.file_size for entry in entries),
@@ -371,6 +398,31 @@ def exercise_case(
         manifest["format"] = "nianqing-dsh-handoff/2"
         replace_manifest(fixture, manifest)
         expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_old_format_v3":
+        manifest = read_manifest(fixture)
+        manifest["format"] = "nianqing-dsh-handoff/3"
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_fake_credential_only_false":
+        manifest = read_manifest(fixture)
+        manifest["diagnostic"]["fakeCredentialOnly"] = False
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_http_hard_stop_false":
+        manifest = read_manifest(fixture)
+        manifest["diagnostic"]["httpTransportHardStop"] = False
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_previous_diagnostic_mismatch":
+        manifest = read_manifest(fixture)
+        manifest["previousDiagnosticDeliveryCommit"] = "f" * 40
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
+    elif name == "manifest_candidate_source_mismatch":
+        manifest = read_manifest(fixture)
+        manifest["diagnostic"]["candidateSourceCommit"] = "f" * 40
+        replace_manifest(fixture, manifest)
+        expected_stage = "VALIDATE_MANIFEST"
     elif name == "manifest_request_cap_37":
         manifest = read_manifest(fixture)
         manifest["requestLimit"] = 37
@@ -395,6 +447,10 @@ def exercise_case(
                     archive.writestr(f"{PACKAGE_ROOT}/synthetic-count/{index}.txt", b"")
         elif name == "zip_missing_diagnostic_document":
             remove_zip_entry(fixture, "INVESTIGATION.md")
+        elif name == "zip_root_legacy_launcher":
+            append_zip(fixture, "dsh_once.py")
+        elif name == "zip_source_legacy_launcher":
+            append_zip(fixture, "source/experiments/memory_m6/dsh_once.py")
         else:
             raise AssertionError("Unknown ZIP case")
         refresh_package_pin(fixture)
@@ -508,9 +564,20 @@ def exercise_case(
                 raise AssertionError("Receipt records the wrong frozen source commit")
             if receipt["parentDeliveryCommit"] != PARENT_DELIVERY_COMMIT:
                 raise AssertionError("Receipt records the wrong parent delivery association")
+            if receipt["previousDiagnosticDeliveryCommit"] != PREVIOUS_DIAGNOSTIC_DELIVERY_COMMIT:
+                raise AssertionError("Receipt records the wrong M6.1 diagnostic delivery")
+            if (
+                receipt["legacySourceCommit"] != LEGACY_SOURCE_COMMIT
+                or receipt["candidateSourceCommit"] != CANDIDATE_SOURCE_COMMIT
+            ):
+                raise AssertionError("Receipt confuses the business source versions")
+            if receipt["format"] != "nianqing-m62-delivery-receipt/1":
+                raise AssertionError("Receipt has the wrong diagnostic protocol")
+            if receipt["diagnosticContractValidated"] is not (expected_stage == "COMPLETE"):
+                raise AssertionError("Receipt grants validation without complete checks")
             if receipt["requestLimit"] != 0:
                 raise AssertionError("Receipt permits model requests in the diagnostic package")
-            if receipt["executionStatus"] != "PENDING_DSH_ZERO_CALL_DIAGNOSTIC":
+            if receipt["executionStatus"] != "PENDING_DSH_ZERO_NETWORK_NATIVE_DIAGNOSTIC":
                 raise AssertionError("Receipt does not preserve the zero-call diagnostic state")
             if SENSITIVE_MARKER in receipt_path.read_text(encoding="utf-8"):
                 raise AssertionError("Synthetic sensitive exception leaked to receipt")
@@ -642,6 +709,11 @@ def main() -> int:
         "manifest_remaining_mismatch",
         "manifest_parent_association_mismatch",
         "manifest_old_format_v2",
+        "manifest_old_format_v3",
+        "manifest_fake_credential_only_false",
+        "manifest_http_hard_stop_false",
+        "manifest_previous_diagnostic_mismatch",
+        "manifest_candidate_source_mismatch",
         "manifest_request_cap_37",
         "duplicate_sums",
         "missing_sums",
@@ -653,6 +725,8 @@ def main() -> int:
         "download_missing_fixture",
         "zip_excessive_entries",
         "zip_missing_diagnostic_document",
+        "zip_root_legacy_launcher",
+        "zip_source_legacy_launcher",
     )
     results = []
     for name in cases:
@@ -661,7 +735,7 @@ def main() -> int:
         print(f"{result['status']}: {name}", flush=True)
     failures = [result["case"] for result in results if result["status"] != "PASSED"]
     summary = {
-        "format": "nianqing-m61-powershell-offline/1",
+        "format": "nianqing-m62-powershell-offline/1",
         "status": "PASSED" if not failures else "FAILED",
         "runtime": runtime,
         "qualification": "PowerShell runtime shown above only; not Windows PowerShell 5.1 qualification",
@@ -671,10 +745,13 @@ def main() -> int:
         "publicDeliveryHashes": snapshot(delivery),
         "expectedSourceCommit": SOURCE_COMMIT,
         "expectedParentDeliveryCommit": PARENT_DELIVERY_COMMIT,
+        "expectedPreviousDiagnosticDeliveryCommit": PREVIOUS_DIAGNOSTIC_DELIVERY_COMMIT,
+        "expectedLegacySourceCommit": LEGACY_SOURCE_COMMIT,
+        "expectedCandidateSourceCommit": CANDIDATE_SOURCE_COMMIT,
         "originalException": "UNKNOWN",
         "requestLimit": 0,
         "realModelCalls": 0,
-        "dshExecutionStatus": "PENDING_DSH_ZERO_CALL_DIAGNOSTIC",
+        "dshExecutionStatus": "PENDING_DSH_ZERO_NETWORK_NATIVE_DIAGNOSTIC",
         "cases": len(results),
         "passed": len(results) - len(failures),
         "failedCases": failures,

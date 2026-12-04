@@ -1,0 +1,35 @@
+............F..........                                                  [100%]
+=================================== FAILURES ===================================
+________ test_business_archive_extracts_only_exact_frozen_bytes[legacy] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-741/test_business_archive_extracts0')
+kind = 'legacy'
+
+    @pytest.mark.parametrize("kind", ["legacy", "candidate"])
+    def test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, kind):
+        archive, map_name, count = SOURCES[kind]
+        index = json.loads((TOOLS / map_name).read_text(encoding="utf-8"))
+        assert sha((TOOLS / archive).read_bytes()) == index["archive_sha256"]
+        target = tmp_path / kind
+>       cli._copy_business_source(kind, target)
+
+tests/test_m62_transport_diagnosis.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'legacy'
+destination = PosixPath('/tmp/pytest-of-agent/pytest-741/test_business_archive_extracts0/legacy')
+
+    def _copy_business_source(kind, destination):
+        if kind not in _ARCHIVES:
+            raise Refused("M62_UNKNOWN_BUSINESS_SOURCE")
+        archive_name, map_name, archive_sha, map_sha, source_commit, count = _ARCHIVES[kind]
+        map_bytes = (TOOLS / map_name).read_bytes()
+        archive_bytes = (TOOLS / archive_name).read_bytes()
+        if _sha(map_bytes) != map_sha or _sha(archive_bytes) != archive_sha:
+>           raise Refused("M62_FROZEN_SOURCE_CHANGED")
+E           experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED
+
+experiments/memory_m6/transport_diagnosis.py:190: Refused
+=========================== short test summary info ============================
+FAILED tests/test_m62_transport_diagnosis.py::test_business_archive_extracts_only_exact_frozen_bytes[legacy]
+1 failed, 22 passed in 0.16s

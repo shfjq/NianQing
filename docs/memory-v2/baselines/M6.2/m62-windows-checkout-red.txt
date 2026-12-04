@@ -1,0 +1,122 @@
+/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/pytest_asyncio/plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+________ test_business_archive_extracts_only_exact_frozen_bytes[legacy] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts0')
+windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts0/checkout')
+kind = 'legacy'
+
+    @pytest.mark.parametrize("kind", ["legacy", "candidate"])
+    def test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, windows_bytes, kind):
+>       controller_tests.test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, kind)
+
+/tmp/m62-windows-checkout-red.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_transport_diagnosis.py:129: in test_business_archive_extracts_only_exact_frozen_bytes
+    cli._copy_business_source(kind, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'legacy'
+destination = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts0/legacy')
+
+    def _copy_business_source(kind, destination):
+        if kind not in _ARCHIVES:
+            raise Refused("M62_UNKNOWN_BUSINESS_SOURCE")
+        archive_name, map_name, archive_sha, map_sha, source_commit, count = _ARCHIVES[kind]
+        map_bytes = (TOOLS / map_name).read_bytes()
+        archive_bytes = (TOOLS / archive_name).read_bytes()
+        if _sha(map_bytes) != map_sha or _sha(archive_bytes) != archive_sha:
+>           raise Refused("M62_FROZEN_SOURCE_CHANGED")
+E           experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED
+
+experiments/memory_m6/transport_diagnosis.py:218: Refused
+______ test_business_archive_extracts_only_exact_frozen_bytes[candidate] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts1')
+windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts1/checkout')
+kind = 'candidate'
+
+    @pytest.mark.parametrize("kind", ["legacy", "candidate"])
+    def test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, windows_bytes, kind):
+>       controller_tests.test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, kind)
+
+/tmp/m62-windows-checkout-red.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_transport_diagnosis.py:129: in test_business_archive_extracts_only_exact_frozen_bytes
+    cli._copy_business_source(kind, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'candidate'
+destination = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts1/candidate')
+
+    def _copy_business_source(kind, destination):
+        if kind not in _ARCHIVES:
+            raise Refused("M62_UNKNOWN_BUSINESS_SOURCE")
+        archive_name, map_name, archive_sha, map_sha, source_commit, count = _ARCHIVES[kind]
+        map_bytes = (TOOLS / map_name).read_bytes()
+        archive_bytes = (TOOLS / archive_name).read_bytes()
+        if _sha(map_bytes) != map_sha or _sha(archive_bytes) != archive_sha:
+>           raise Refused("M62_FROZEN_SOURCE_CHANGED")
+E           experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED
+
+experiments/memory_m6/transport_diagnosis.py:218: Refused
+_ test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/legacy-source64.zip] _
+
+windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_exact_archives_verify_eve0/checkout')
+name = 'experiments/memory_m6/legacy-source64.zip'
+
+    @pytest.mark.parametrize("name", list(package_tests.builder.ARCHIVES))
+    def test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(windows_bytes, name):
+>       package_tests.test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(name)
+
+/tmp/m62-windows-checkout-red.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_package_builder.py:142: in test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants
+    result = builder.inspect_archive(
+scripts/build_m62_handoff.py:219: in inspect_archive
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_ARCHIVE_BYTES_CHANGED'
+
+    def require(condition, code):
+        if not condition:
+>           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_ARCHIVE_BYTES_CHANGED
+
+scripts/build_m62_handoff.py:132: BuildRefused
+_ test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/candidate-source2d.zip] _
+
+windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_exact_archives_verify_eve1/checkout')
+name = 'experiments/memory_m6/candidate-source2d.zip'
+
+    @pytest.mark.parametrize("name", list(package_tests.builder.ARCHIVES))
+    def test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(windows_bytes, name):
+>       package_tests.test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(name)
+
+/tmp/m62-windows-checkout-red.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_package_builder.py:142: in test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants
+    result = builder.inspect_archive(
+scripts/build_m62_handoff.py:219: in inspect_archive
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_ARCHIVE_BYTES_CHANGED'
+
+    def require(condition, code):
+        if not condition:
+>           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_ARCHIVE_BYTES_CHANGED
+
+scripts/build_m62_handoff.py:132: BuildRefused
+=========================== short test summary info ============================
+FAILED ../../tmp/m62-windows-checkout-red.py::test_business_archive_extracts_only_exact_frozen_bytes[legacy]
+FAILED ../../tmp/m62-windows-checkout-red.py::test_business_archive_extracts_only_exact_frozen_bytes[candidate]
+FAILED ../../tmp/m62-windows-checkout-red.py::test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/legacy-source64.zip]
+FAILED ../../tmp/m62-windows-checkout-red.py::test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/candidate-source2d.zip]
+4 failed in 0.50s

@@ -1,0 +1,86 @@
+{
+  "format": "nianqing-m62-final-independent-readonly-review/1",
+  "fixed_tool_commit": "2e43e30458592e55880ef39363fe63f6a5726b37",
+  "baseline_commit": "c8701e30e900bea7dd5d1fd01c98135f5bc675ee",
+  "review_type": "STATIC_SOURCE_AND_LOCAL_IMMUTABLE_EVIDENCE_NOT_DSH_OR_MODEL_EXECUTION",
+  "production_files_compared": 77,
+  "production_bytes_changed": [],
+  "additional_unchanged_dependency_and_license_files": 3,
+  "source_archives": [
+    {
+      "name": "legacy-source64.zip",
+      "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+      "count": 124,
+      "archive_sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+      "map_file_sha256": "9d1a84e5d0f490396338c2c44750653da70a4ca7a6b035320bc8089983958b77",
+      "canonical_files_sha256": "d6e5ae463607480406c53f425accc2d466fc1c32b437efb06f21b200ddaad7d5",
+      "every_leaf_matches_pinned_git_object": true
+    },
+    {
+      "name": "candidate-source2d.zip",
+      "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+      "count": 99,
+      "archive_sha256": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef",
+      "map_file_sha256": "6280c1a374c0a7306bfd3295353d58d1dd5964958b1b3385b0e6ccf9d83a0f3f",
+      "canonical_files_sha256": "089bc8ef845728692574305d7f30174f222f31df1e79aafad2ab4ba5e0fa21b8",
+      "every_leaf_matches_pinned_git_object": true
+    }
+  ],
+  "code_sha256": {
+    "experiments/memory_m6/transport_diagnosis.py": "241a843707e4cb0a4cba1cac0d6fa7b87ff43c43d975de4c46fe503737e30fbf",
+    "experiments/memory_m6/network_barrier.py": "2d82146a802e72166e7b4e379db11012a42df7409922ed9ecb7fc2649c8f5f7c",
+    "experiments/memory_m6/native_route.py": "a159fd48e0fa27db1fc7215afd4d0a1fb38fc5e102fba98bc4ec318613dc80e8",
+    "experiments/memory_m6/real_chain.py": "016550439adfb99424e44bfcba7fc586d38d4720c4faaa299a4288367f5be68e",
+    "experiments/memory_m6/parent_snapshot.py": "fdeafcb2a987dea939dee851d7645ae0d70e1accf5ac8390fef95dce2923171e",
+    "scripts/build_m62_handoff.py": "12a4c9978b7e4def1f406551644e284e7392ffffc45d3adf4d0f4f4a00946b0c",
+    ".gitattributes": "70c9b7957db05287786d1069a9ad4f94de99e607d6b91f67e6dc2fffb60920ff",
+    "staged/Get-M6.ps1": "f33933b590a035116eda7f5308ce58e4719ce476f5eab22ac0f4261c8c370438"
+  },
+  "checks": {
+    "zero_budget_no_paid_run_override": true,
+    "complete_static_plan_ast_only_not_executed": true,
+    "known_original_runtime_gate_forces_overall_c_on_gap": true,
+    "parent_verified_and_gaps_gate_separate_from_pair_observations": true,
+    "summary_finished_and_cli_share_overall_classification": true,
+    "abc_cross_field_consistency_and_no_b_without_transport": true,
+    "d_only_same_current_sdk_and_candidate_a_legacy_b": true,
+    "historical_openai_httpx_identity_not_backfilled": true,
+    "child_reads_only_six_named_environment_values": true,
+    "credentials_not_read_or_configured_from_real_host": true,
+    "actual_context_manager_provider_sdk_httpx_chain": true,
+    "guard_installed_before_sdk_import_and_client_construction": true,
+    "nondelegating_transport_no_proxy_mount_or_env_fallback": true,
+    "irreversible_socket_dns_hook_and_expected_baseexception_identity": true,
+    "namespace_preserves_shared_guard_identity_beside_old_business_source": true,
+    "parent_immutable_read_only_backup_api_per_source_clone": true,
+    "five_original_turns_from_parent_not_generated_or_seeded": true,
+    "new_attempt_only_original_event_rows_and_cognitive_tables_compared": true,
+    "five_fields_safe_types_no_exception_message_trace_or_headers": true,
+    "child_metadata_exact_primitive_shape_no_untrusted_stream_persistence": true,
+    "get_download_verify_extract_only_no_diagnosis_or_paid_launcher": true,
+    "attributes_only_two_exact_map_paths_no_hash_relaxation": true,
+    "controlled_native_context_and_paid_backend_differences_documented": true,
+    "b_or_c_never_claims_root_fixed_or_paid_qualification": true
+  },
+  "full_regression_xml_counts_observed": {
+    "tests": 3562,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "full_regression_scope": "Frozen330 Python bytes; started bb1/ended2e43 attributes-only; later publication tests/scripts and new checkout tests require own verification",
+  "reviewer_executed_sdk_or_diagnosis": false,
+  "real_model_calls": 0,
+  "external_network_calls": 0,
+  "repo_files_modified_by_reviewer": false,
+  "blocking_findings": [],
+  "nonblocking_limits": [
+    "No private original DSH parent available in cloud; no M6.2 original-site result validated.",
+    "Current native Context route and fail-fast are declared diagnostic differences; paid NativeBackend authorization/reservation hooks not qualified.",
+    "Original OpenAI/HTTPX historical package/source identities unknown; current hashes never retroactively prove the historical environment.",
+    "Python audit/target HTTPX barrier is for pinned cooperating processes, not hostile native code, OS firewall, or other processes.",
+    "Setup-time C may rely on dedicated process exit for resource reclamation; never treated as valid B.",
+    "Windows directory-sync/ACL/power-loss/SSD guarantees remain unverified; production strict policy unchanged."
+  ],
+  "conclusion": "NO_BLOCKING_FINDING_IN_DECLARED_ZERO_REQUEST_DIAGNOSTIC_TOOL_SCOPE; ORIGINAL_ROOT_UNKNOWN; DSH_M62_PENDING; PAID_BLOCKED"
+}

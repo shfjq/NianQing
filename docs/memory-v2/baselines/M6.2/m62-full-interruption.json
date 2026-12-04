@@ -1,0 +1,10 @@
+{
+  "source_commit": "ccf3686d3ab739895500d521007d35077b75acfc",
+  "status": "MANUALLY_INTERRUPTED_NOT_COMPLETED",
+  "exit_code": 143,
+  "reason": "M6.2 plan gained explicit original_runtime/historical dependency fields after builder expectation freeze; targeted builder regression proved 3 real contract rejections. SIGINT became an async teardown E; SIGTERM then stopped only our pytest process. No complete counts inferred.",
+  "junit_available": false,
+  "model_calls": 0,
+  "log": "m62-full-interrupted.txt",
+  "source_freeze": "m62-full-interrupted-source-freeze.json"
+}

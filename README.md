@@ -1,5 +1,7 @@
 # 念晴（NianQing）
 
+2026-12-04当前阶段为 [M6.2 原生调用链零网络诊断](docs/memory-v2/M6.2-native-zero-diagnosis.md)，[DSH固定交付](handoff/dsh/M6/README.md)只用虚假凭据走真实AstrBot/Provider/SDK至底层HTTP拦截，预算0。原M6.1两源未复现，原根因仍UNKNOWN；原37已9余28授权有效但技术门关闭，不能自动续跑。业务仍v0.6.0a41/Schema9，生产代码、人格、记忆、QQ与关闭开关不变。软件/HostedCI不代替DSH原现场或真实模型；[实际验证证据](docs/memory-v2/baselines/M6.2/README.md)保留初期失败与修正。以下旧入口和计数保留各自历史时点语义，以本段及当前交付为准。
+
 当前Windows修复：[持久化能力契约](docs/memory-v2/M6-windows-persistence.md)明确文件刷新/发布与目录持久化的区别；生产Windows缺目录屏障仍严格拒绝，**只在新建隔离M6合成库显式允许声明过的测试等级**。固定交付227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc的[DSH目录](handoff/dsh/M6/README.md)本轮只做零调用预检并停止。Hosted Windows/Linux各35项、本地全量3103项已通过；独立完整CI失败和全部未验边界见[原始证据](docs/memory-v2/baselines/M6-windows/README.md)，不等于实机/SSD掉电或生产资格。
 
 

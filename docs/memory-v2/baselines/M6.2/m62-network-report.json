@@ -1,0 +1,30 @@
+{
+  "task": "M6.2 HTTP/socket barrier",
+  "scope": "Fresh subprocess unit tests of non-delegating HTTPX transport and process-local deny hook; actual native AstrBot route tested separately",
+  "source_files": {
+    "experiments/memory_m6/network_barrier.py": "2d82146a802e72166e7b4e379db11012a42df7409922ed9ecb7fc2649c8f5f7c",
+    "tests/test_m62_network_barrier.py": "fea99ee5bc1c61eb002633f8079bed8cef3412a7215629573913c72e181c7846"
+  },
+  "counts": {
+    "tests": 62,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "elapsed_seconds": 8.94,
+  "real_model_requests": 0,
+  "remote_http_requests": 0,
+  "responses_fabricated": 0,
+  "limitations": [
+    "Python cooperating pinned process, not an operating-system firewall against malicious native code",
+    "A native asyncio loop must be created before install on all supported systems",
+    "Audit hook is irreversible and must stay in dedicated fresh subprocesses",
+    "Actual parent database and true Windows physical acceptance remain outside these unit tests"
+  ],
+  "expected_http_stop": "Unique BaseException identity, not Exception or CancelledError, not an original plugin failure",
+  "install_selfchecks": "Socket creation and numeric-host resolver probes with separate counters; no external DNS even on failure",
+  "files_modified_only": [
+    "experiments/memory_m6/network_barrier.py",
+    "tests/test_m62_network_barrier.py"
+  ]
+}

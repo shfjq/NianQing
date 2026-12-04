@@ -1,0 +1,137 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 144785933263,
+      "run_id": 47256782456,
+      "workflow_name": "Plugin checks",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/shfjq/NianQing/actions/runs/47256782456",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVisRDs8AAAAhteoDzw",
+      "head_sha": "bb1bcdc75afd666a06658490027e7d8bf96e21fc",
+      "url": "https://api.github.com/repos/shfjq/NianQing/actions/jobs/144785933263",
+      "html_url": "https://github.com/shfjq/NianQing/actions/runs/47256782456/job/144785933263",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T03:07:25Z",
+      "started_at": "2026-12-04T03:07:27Z",
+      "completed_at": "2026-12-04T03:26:45Z",
+      "name": "test",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T03:07:28Z",
+          "completed_at": "2026-12-04T03:07:28Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T03:07:28Z",
+          "completed_at": "2026-12-04T03:07:30Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T03:07:30Z",
+          "completed_at": "2026-12-04T03:07:30Z"
+        },
+        {
+          "name": "Install uv",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T03:07:30Z",
+          "completed_at": "2026-12-04T03:07:33Z"
+        },
+        {
+          "name": "Install locked dependencies including AstrBot",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T03:07:33Z",
+          "completed_at": "2026-12-04T03:07:37Z"
+        },
+        {
+          "name": "Lint and format",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T03:07:37Z",
+          "completed_at": "2026-12-04T03:07:38Z"
+        },
+        {
+          "name": "Unit and real AstrBot integration tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T03:07:38Z",
+          "completed_at": "2026-12-04T03:26:42Z"
+        },
+        {
+          "name": "Publish full-suite JUnit counts and bounded failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T03:26:42Z",
+          "completed_at": "2026-12-04T03:26:42Z"
+        },
+        {
+          "name": "Capture history rejection diagnostics after failure",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-04T03:26:42Z",
+          "completed_at": "2026-12-04T03:26:42Z"
+        },
+        {
+          "name": "Preserve test evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T03:26:42Z",
+          "completed_at": "2026-12-04T03:26:43Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T03:26:43Z",
+          "completed_at": "2026-12-04T03:26:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T03:26:44Z",
+          "completed_at": "2026-12-04T03:26:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T03:26:44Z",
+          "completed_at": "2026-12-04T03:26:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/shfjq/NianQing/check-runs/144785933263",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000104,
+      "runner_name": "GitHub Actions 1000000104",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

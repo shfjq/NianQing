@@ -1,0 +1,86 @@
+{
+  "without_attributes": [
+    {
+      "kind": "legacy",
+      "map_blob_sha256": "9d1a84e5d0f490396338c2c44750653da70a4ca7a6b035320bc8089983958b77",
+      "map_checkout_sha256": "c3a97023e58af73f4f3ecbe17308034788d432424af2f10e73c52202af00c544",
+      "map_blob_bytes": 13408,
+      "map_checkout_bytes": 13542,
+      "map_crlf_count": 134,
+      "archive_blob_sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+      "archive_checkout_sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+      "map_only_lf_to_crlf": true,
+      "exact_map_bytes": false,
+      "controller": "M62_FROZEN_SOURCE_CHANGED",
+      "builder": "M62_PACKAGE_ARCHIVE_BYTES_CHANGED"
+    },
+    {
+      "kind": "candidate",
+      "map_blob_sha256": "6280c1a374c0a7306bfd3295353d58d1dd5964958b1b3385b0e6ccf9d83a0f3f",
+      "map_checkout_sha256": "0695665c4ee722f95c79242b4dc464e5fc26131f3cc51f17c8cc6998257e36a1",
+      "map_blob_bytes": 10751,
+      "map_checkout_bytes": 10862,
+      "map_crlf_count": 111,
+      "archive_blob_sha256": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef",
+      "archive_checkout_sha256": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef",
+      "map_only_lf_to_crlf": true,
+      "exact_map_bytes": false,
+      "controller": "M62_FROZEN_SOURCE_CHANGED",
+      "builder": "M62_PACKAGE_ARCHIVE_BYTES_CHANGED"
+    }
+  ],
+  "with_attributes": [
+    {
+      "kind": "legacy",
+      "map_blob_sha256": "9d1a84e5d0f490396338c2c44750653da70a4ca7a6b035320bc8089983958b77",
+      "map_checkout_sha256": "9d1a84e5d0f490396338c2c44750653da70a4ca7a6b035320bc8089983958b77",
+      "map_blob_bytes": 13408,
+      "map_checkout_bytes": 13408,
+      "map_crlf_count": 0,
+      "archive_blob_sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+      "archive_checkout_sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+      "map_only_lf_to_crlf": false,
+      "exact_map_bytes": true,
+      "controller": "EXACT_LEAF_EXTRACTION_ACCEPTED",
+      "leaf_file_count": 124,
+      "builder": "EXACT_LEAF_AUDIT_ACCEPTED"
+    },
+    {
+      "kind": "candidate",
+      "map_blob_sha256": "6280c1a374c0a7306bfd3295353d58d1dd5964958b1b3385b0e6ccf9d83a0f3f",
+      "map_checkout_sha256": "6280c1a374c0a7306bfd3295353d58d1dd5964958b1b3385b0e6ccf9d83a0f3f",
+      "map_blob_bytes": 10751,
+      "map_checkout_bytes": 10751,
+      "map_crlf_count": 0,
+      "archive_blob_sha256": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef",
+      "archive_checkout_sha256": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef",
+      "map_only_lf_to_crlf": false,
+      "exact_map_bytes": true,
+      "controller": "EXACT_LEAF_EXTRACTION_ACCEPTED",
+      "leaf_file_count": 99,
+      "builder": "EXACT_LEAF_AUDIT_ACCEPTED"
+    }
+  ],
+  "format": "nianqing-m62-windows-byte-checkout-experiment/1",
+  "source_before_fix": "bb1bcdc75afd666a06658490027e7d8bf96e21fc",
+  "git_core_autocrlf": true,
+  "git_core_eol": "crlf",
+  "scope": "LINUX_GIT_WINDOWS_EOL_EMULATION_NOT_NATIVE_WINDOWS",
+  "production_files_changed": false,
+  "map_or_archive_bytes_modified": false,
+  "real_model_calls": 0,
+  "test_results": {
+    "pre_fix_exact_original_tests": {
+      "passed": 0,
+      "failed": 4,
+      "skipped": 0,
+      "seconds": 0.5
+    },
+    "fix_contract_tests": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 0.45
+    }
+  }
+}

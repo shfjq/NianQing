@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="17.426" timestamp="2026-12-04T02:52:07.920974+00:00" hostname="e1c6d6535956"><testcase classname="tests.test_m62_transport_diagnosis" name="test_formal_outcome_checks_each_parent_and_original_runtime_condition[True-gaps3-Windows-3.12.16-3.49.1-PYTHON_RUNTIME_DIFFERENT_FROM_PARENT]" time="17.191"><failure message="AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'&#10;  &#10;  - C_EXACT_RECONSTRUCTION_UNVERIFIED&#10;  + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION">native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-754/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...5', 'classification': 'C_EXACT_RECONSTRUCTION_UNVERIFIED', 'format': 'nianqing-m62-zero-network-investigation/1', ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-754/test_formal_outcome_checks_eac0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f988309ea20&gt;
+verified = True, gaps = (), system = 'Windows', python_version = '3.12.16'
+sqlite_version = '3.49.1', required_gap = 'PYTHON_RUNTIME_DIFFERENT_FROM_PARENT'
+
+    @pytest.mark.parametrize(
+        "verified,gaps,system,python_version,sqlite_version,required_gap",
+        [
+            (False, (), "Windows", "3.12.10", "3.49.1", "PARENT_NOT_VERIFIED"),
+            (
+                True,
+                ("SYNTHETIC_METADATA_GAP",),
+                "Windows",
+                "3.12.10",
+                "3.49.1",
+                "PARENT_EVIDENCE_GAPS",
+            ),
+            (True, (), "Linux", "3.12.10", "3.49.1", "RUNTIME_NOT_ORIGINAL_WINDOWS"),
+            (True, (), "Windows", "3.12.16", "3.49.1", "PYTHON_RUNTIME_DIFFERENT_FROM_PARENT"),
+            (True, (), "Windows", "3.12.10", "3.50.0", "SQLITE_RUNTIME_DIFFERENT_FROM_PARENT"),
+            (True, (), "Windows", "3.12.10", "3.49.1", None),
+        ],
+    )
+    def test_formal_outcome_checks_each_parent_and_original_runtime_condition(
+        native_campaign,
+        tmp_path,
+        monkeypatch,
+        verified,
+        gaps,
+        system,
+        python_version,
+        sqlite_version,
+        required_gap,
+    ):
+        """Control-field projections are unit data, never verified real parents."""
+        parent, _, existing = native_campaign
+        snapshot = cli._load_tool("parent_snapshot")
+        original = snapshot.inspect_parent(parent)
+        projected = SimpleNamespace(
+            campaign_id=original.campaign_id,
+            anchor_sha256=original.anchor_sha256,
+            verified=verified,
+            gaps=gaps,
+            verification={
+                "kind": "UNIT_CONTROL_FIELDS_ONLY_NOT_DSH_PARENT_VERIFICATION",
+                "verified": verified,
+                "gaps": list(gaps),
+            },
+        )
+        load = cli._load_tool
+    
+        def tool(name):
+            if name == "parent_snapshot":
+                return SimpleNamespace(inspect_parent=lambda _path: projected)
+            return load(name)
+    
+        runtime = copy.deepcopy(existing["runtime"])
+        runtime.update(
+            system=system,
+            python=python_version,
+            sqlite=sqlite_version,
+            qualified_software_runtime=True,
+        )
+        monkeypatch.setattr(cli, "_runtime", lambda: runtime)
+        monkeypatch.setattr(cli, "_load_tool", tool)
+        monkeypatch.setattr(
+            cli,
+            "_run_child",
+            lambda source, *_args: copy.deepcopy(existing["results"][source.name]),
+        )
+        output = tmp_path / "unit-control-projection"
+        result = cli.diagnose(parent, output)
+        summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+        expected = cli.B if required_gap is None else cli.C
+&gt;       assert result["classification"] == expected
+E       AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'
+E         
+E         - C_EXACT_RECONSTRUCTION_UNVERIFIED
+E         + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION
+
+tests/test_m62_transport_diagnosis.py:678: AssertionError</failure></testcase><testcase classname="tests.test_m62_transport_diagnosis" name="test_formal_outcome_checks_each_parent_and_original_runtime_condition[True-gaps4-Windows-3.12.10-3.50.0-SQLITE_RUNTIME_DIFFERENT_FROM_PARENT]" time="0.069"><failure message="AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'&#10;  &#10;  - C_EXACT_RECONSTRUCTION_UNVERIFIED&#10;  + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION">native_campaign = (PosixPath('/tmp/pytest-of-agent/pytest-754/m62-controller-native0/original-parent/results/m6-minimum-20261203'), Posi...5', 'classification': 'C_EXACT_RECONSTRUCTION_UNVERIFIED', 'format': 'nianqing-m62-zero-network-investigation/1', ...})
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-754/test_formal_outcome_checks_eac1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f988309e810&gt;
+verified = True, gaps = (), system = 'Windows', python_version = '3.12.10'
+sqlite_version = '3.50.0', required_gap = 'SQLITE_RUNTIME_DIFFERENT_FROM_PARENT'
+
+    @pytest.mark.parametrize(
+        "verified,gaps,system,python_version,sqlite_version,required_gap",
+        [
+            (False, (), "Windows", "3.12.10", "3.49.1", "PARENT_NOT_VERIFIED"),
+            (
+                True,
+                ("SYNTHETIC_METADATA_GAP",),
+                "Windows",
+                "3.12.10",
+                "3.49.1",
+                "PARENT_EVIDENCE_GAPS",
+            ),
+            (True, (), "Linux", "3.12.10", "3.49.1", "RUNTIME_NOT_ORIGINAL_WINDOWS"),
+            (True, (), "Windows", "3.12.16", "3.49.1", "PYTHON_RUNTIME_DIFFERENT_FROM_PARENT"),
+            (True, (), "Windows", "3.12.10", "3.50.0", "SQLITE_RUNTIME_DIFFERENT_FROM_PARENT"),
+            (True, (), "Windows", "3.12.10", "3.49.1", None),
+        ],
+    )
+    def test_formal_outcome_checks_each_parent_and_original_runtime_condition(
+        native_campaign,
+        tmp_path,
+        monkeypatch,
+        verified,
+        gaps,
+        system,
+        python_version,
+        sqlite_version,
+        required_gap,
+    ):
+        """Control-field projections are unit data, never verified real parents."""
+        parent, _, existing = native_campaign
+        snapshot = cli._load_tool("parent_snapshot")
+        original = snapshot.inspect_parent(parent)
+        projected = SimpleNamespace(
+            campaign_id=original.campaign_id,
+            anchor_sha256=original.anchor_sha256,
+            verified=verified,
+            gaps=gaps,
+            verification={
+                "kind": "UNIT_CONTROL_FIELDS_ONLY_NOT_DSH_PARENT_VERIFICATION",
+                "verified": verified,
+                "gaps": list(gaps),
+            },
+        )
+        load = cli._load_tool
+    
+        def tool(name):
+            if name == "parent_snapshot":
+                return SimpleNamespace(inspect_parent=lambda _path: projected)
+            return load(name)
+    
+        runtime = copy.deepcopy(existing["runtime"])
+        runtime.update(
+            system=system,
+            python=python_version,
+            sqlite=sqlite_version,
+            qualified_software_runtime=True,
+        )
+        monkeypatch.setattr(cli, "_runtime", lambda: runtime)
+        monkeypatch.setattr(cli, "_load_tool", tool)
+        monkeypatch.setattr(
+            cli,
+            "_run_child",
+            lambda source, *_args: copy.deepcopy(existing["results"][source.name]),
+        )
+        output = tmp_path / "unit-control-projection"
+        result = cli.diagnose(parent, output)
+        summary = json.loads((output / "summary.json").read_text(encoding="utf-8"))
+        expected = cli.B if required_gap is None else cli.C
+&gt;       assert result["classification"] == expected
+E       AssertionError: assert 'B_EXPECTED_H..._REPRODUCTION' == 'C_EXACT_RECO...ON_UNVERIFIED'
+E         
+E         - C_EXACT_RECONSTRUCTION_UNVERIFIED
+E         + B_EXPECTED_HTTP_INTERCEPT_NO_REPRODUCTION
+
+tests/test_m62_transport_diagnosis.py:678: AssertionError</failure></testcase></testsuite></testsuites>

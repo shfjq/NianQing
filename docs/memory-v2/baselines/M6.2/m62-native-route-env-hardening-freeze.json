@@ -1,0 +1,27 @@
+{
+  "scope": "PINNED_REAL_SDK_WITH_SYNTHETIC_UNIT_INPUTS_NOT_DSH_PARENT",
+  "real_model_requests": 0,
+  "real_model_responses": 0,
+  "network_connections": 0,
+  "production_configuration_read": false,
+  "sdk": "AstrBot 4.29.4",
+  "counts": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "wall_seconds": 46.26,
+  "environment_policy": "Enumerate only fixed permitted names; reject model and dashboard credential names before SDK import; __getitem__ value traps prove zero credential value reads.",
+  "prior_records_retained": [
+    "/tmp/m62-native-route-first.xml",
+    "/tmp/m62-native-route-after-bootstrap.xml",
+    "/tmp/m62-native-route-final.xml",
+    "/tmp/m62-native-route-env-hardening.xml"
+  ],
+  "final_xml": "/tmp/m62-native-route-env-trap-final.xml",
+  "files": {
+    "experiments/memory_m6/native_route.py": "a159fd48e0fa27db1fc7215afd4d0a1fb38fc5e102fba98bc4ec318613dc80e8",
+    "tests/test_m62_native_route.py": "e74b03d9330053f326479833e69dc52951dfcc9c6709084ff39056cf7be05e98"
+  }
+}

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="0.467" timestamp="2026-12-04T03:20:06.941674+00:00" hostname="e1c6d6535956"><testcase classname="m62-windows-checkout-red" name="test_business_archive_extracts_only_exact_frozen_bytes[legacy]" time="0.074"><failure message="experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts0')
+windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts0/checkout')
+kind = 'legacy'
+
+    @pytest.mark.parametrize("kind", ["legacy", "candidate"])
+    def test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, windows_bytes, kind):
+&gt;       controller_tests.test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, kind)
+
+/tmp/m62-windows-checkout-red.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_transport_diagnosis.py:129: in test_business_archive_extracts_only_exact_frozen_bytes
+    cli._copy_business_source(kind, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'legacy'
+destination = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts0/legacy')
+
+    def _copy_business_source(kind, destination):
+        if kind not in _ARCHIVES:
+            raise Refused("M62_UNKNOWN_BUSINESS_SOURCE")
+        archive_name, map_name, archive_sha, map_sha, source_commit, count = _ARCHIVES[kind]
+        map_bytes = (TOOLS / map_name).read_bytes()
+        archive_bytes = (TOOLS / archive_name).read_bytes()
+        if _sha(map_bytes) != map_sha or _sha(archive_bytes) != archive_sha:
+&gt;           raise Refused("M62_FROZEN_SOURCE_CHANGED")
+E           experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED
+
+experiments/memory_m6/transport_diagnosis.py:218: Refused</failure></testcase><testcase classname="m62-windows-checkout-red" name="test_business_archive_extracts_only_exact_frozen_bytes[candidate]" time="0.070"><failure message="experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts1')
+windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts1/checkout')
+kind = 'candidate'
+
+    @pytest.mark.parametrize("kind", ["legacy", "candidate"])
+    def test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, windows_bytes, kind):
+&gt;       controller_tests.test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, kind)
+
+/tmp/m62-windows-checkout-red.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_transport_diagnosis.py:129: in test_business_archive_extracts_only_exact_frozen_bytes
+    cli._copy_business_source(kind, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'candidate'
+destination = PosixPath('/tmp/pytest-of-agent/pytest-762/test_business_archive_extracts1/candidate')
+
+    def _copy_business_source(kind, destination):
+        if kind not in _ARCHIVES:
+            raise Refused("M62_UNKNOWN_BUSINESS_SOURCE")
+        archive_name, map_name, archive_sha, map_sha, source_commit, count = _ARCHIVES[kind]
+        map_bytes = (TOOLS / map_name).read_bytes()
+        archive_bytes = (TOOLS / archive_name).read_bytes()
+        if _sha(map_bytes) != map_sha or _sha(archive_bytes) != archive_sha:
+&gt;           raise Refused("M62_FROZEN_SOURCE_CHANGED")
+E           experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED
+
+experiments/memory_m6/transport_diagnosis.py:218: Refused</failure></testcase><testcase classname="m62-windows-checkout-red" name="test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/legacy-source64.zip]" time="0.071"><failure message="scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_ARCHIVE_BYTES_CHANGED">windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_exact_archives_verify_eve0/checkout')
+name = 'experiments/memory_m6/legacy-source64.zip'
+
+    @pytest.mark.parametrize("name", list(package_tests.builder.ARCHIVES))
+    def test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(windows_bytes, name):
+&gt;       package_tests.test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(name)
+
+/tmp/m62-windows-checkout-red.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_package_builder.py:142: in test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants
+    result = builder.inspect_archive(
+scripts/build_m62_handoff.py:219: in inspect_archive
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_ARCHIVE_BYTES_CHANGED'
+
+    def require(condition, code):
+        if not condition:
+&gt;           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_ARCHIVE_BYTES_CHANGED
+
+scripts/build_m62_handoff.py:132: BuildRefused</failure></testcase><testcase classname="m62-windows-checkout-red" name="test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants[experiments/memory_m6/candidate-source2d.zip]" time="0.070"><failure message="scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_ARCHIVE_BYTES_CHANGED">windows_bytes = PosixPath('/tmp/pytest-of-agent/pytest-762/test_exact_archives_verify_eve1/checkout')
+name = 'experiments/memory_m6/candidate-source2d.zip'
+
+    @pytest.mark.parametrize("name", list(package_tests.builder.ARCHIVES))
+    def test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(windows_bytes, name):
+&gt;       package_tests.test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants(name)
+
+/tmp/m62-windows-checkout-red.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_m62_package_builder.py:142: in test_exact_archives_verify_every_leaf_without_expanding_runtime_or_grants
+    result = builder.inspect_archive(
+scripts/build_m62_handoff.py:219: in inspect_archive
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_ARCHIVE_BYTES_CHANGED'
+
+    def require(condition, code):
+        if not condition:
+&gt;           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_ARCHIVE_BYTES_CHANGED
+
+scripts/build_m62_handoff.py:132: BuildRefused</failure></testcase></testsuite></testsuites>

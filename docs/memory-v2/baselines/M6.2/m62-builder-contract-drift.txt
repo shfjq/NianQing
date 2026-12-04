@@ -1,0 +1,90 @@
+.............................F..F..........F.                            [100%]
+=================================== FAILURES ===================================
+__________ test_plan_is_parsed_without_importing_or_executing_source ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-758/test_plan_is_parsed_without_im0')
+
+    def test_plan_is_parsed_without_importing_or_executing_source(tmp_path):
+        source = (ROOT / "experiments/memory_m6/transport_diagnosis.py").read_bytes()
+        marker = tmp_path / "must-not-exist"
+        source += (
+            "\n__import__('pathlib').Path(" + repr(str(marker)) + ").write_text('should never run')\n"
+        ).encode()
+>       plan = builder.contract_from_source(source)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m62_package_builder.py:169: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/build_m62_handoff.py:338: in contract_from_source
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_PLAN_BUDGET_REFUSED'
+
+    def require(condition, code):
+        if not condition:
+>           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED
+
+scripts/build_m62_handoff.py:132: BuildRefused
+______ test_full_build_is_deterministic_exact_git_bytes_and_all_checksums ______
+
+source_repo = (PosixPath('/tmp/pytest-of-agent/pytest-758/test_full_build_is_determinist0/repo'), '9d80bf1d9c4b8eeba1d325a85646ab55d911b7d7')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-758/test_full_build_is_determinist0')
+
+    def test_full_build_is_deterministic_exact_git_bytes_and_all_checksums(source_repo, tmp_path):
+        repo, source = source_repo
+        stage = stage_at(tmp_path / "stage", source)
+>       first = builder.build(source, stage, outer=True, repo=repo)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_m62_package_builder.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/build_m62_handoff.py:524: in build
+    plan = contract_from_source(selected["experiments/memory_m6/transport_diagnosis.py"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/build_m62_handoff.py:338: in contract_from_source
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_PLAN_BUDGET_REFUSED'
+
+    def require(condition, code):
+        if not condition:
+>           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED
+
+scripts/build_m62_handoff.py:132: BuildRefused
+________ test_known_powershell_review_scratch_is_ignored_not_published _________
+
+source_repo = (PosixPath('/tmp/pytest-of-agent/pytest-758/test_known_powershell_review_s0/repo'), '9d80bf1d9c4b8eeba1d325a85646ab55d911b7d7')
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-758/test_known_powershell_review_s0')
+
+    def test_known_powershell_review_scratch_is_ignored_not_published(source_repo, tmp_path):
+        repo, source = source_repo
+        stage = stage_at(tmp_path / "stage", source)
+        (stage / "driver-preview.ps1").write_text("# synthetic review tooling, never a delivered file")
+>       builder.build(source, stage, repo=repo)
+
+tests/test_m62_package_builder.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/build_m62_handoff.py:524: in build
+    plan = contract_from_source(selected["experiments/memory_m6/transport_diagnosis.py"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/build_m62_handoff.py:338: in contract_from_source
+    require(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+condition = False, code = 'M62_PACKAGE_PLAN_BUDGET_REFUSED'
+
+    def require(condition, code):
+        if not condition:
+>           raise BuildRefused(code)
+E           scripts.build_m62_handoff.BuildRefused: M62_PACKAGE_PLAN_BUDGET_REFUSED
+
+scripts/build_m62_handoff.py:132: BuildRefused
+=========================== short test summary info ============================
+FAILED tests/test_m62_package_builder.py::test_plan_is_parsed_without_importing_or_executing_source
+FAILED tests/test_m62_package_builder.py::test_full_build_is_deterministic_exact_git_bytes_and_all_checksums
+FAILED tests/test_m62_package_builder.py::test_known_powershell_review_scratch_is_ignored_not_published
+3 failed, 42 passed in 1.62s

@@ -1,0 +1,1179 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="11" skipped="0" tests="17" time="38.060" timestamp="2026-12-04T02:16:12.896730+00:00" hostname="e1c6d6535956"><testcase classname="tests.test_m62_native_route" name="test_actual_context_provider_sdk_reaches_only_hard_stop[False-False]" time="4.551"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 71, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s0')
+namespace = False, observer_replaces_instance_method = False
+
+    @pytest.mark.parametrize("namespace", [False, True])
+    @pytest.mark.parametrize("observer_replaces_instance_method", [False, True])
+    def test_actual_context_provider_sdk_reaches_only_hard_stop(
+        tmp_path, namespace, observer_replaces_instance_method
+    ):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    with barrier.client_construction():
+        route = await module.create_route(host, barrier)
+        from astrbot.core.star.context import Context
+        from astrbot.core.provider.manager import ProviderManager
+        from astrbot.core.provider.sources.openai_source import ProviderOpenAIOfficial
+        from astrbot.core.agent.message import UserMessageSegment, AssistantMessageSegment
+        assert type(route.context) is Context
+        assert type(route.manager) is ProviderManager
+        assert type(route.provider) is ProviderOpenAIOfficial
+        assert route.context.llm_generate.__func__ is Context.llm_generate
+        assert route.provider.client.api_key == gate_module.FAKE_API_KEY
+        native_method = Context.llm_generate
+        async def must_not_reenter_observer(**_kwargs):
+            raise AssertionError('Observer must delegate to saved actual native Context method')
+        if REPLACE_OBSERVER:
+            route.context.llm_generate = must_not_reenter_observer
+        arguments = {
+            'chat_provider_id': module.PROVIDER_ID,
+            'prompt': '台灯下面只留了正在看的书，其他东西明天再整理。',
+            'system_prompt': '这是明确标注的合成单元测试，不是原M6真实回复或诊断结论。',
+            'contexts': [
+                UserMessageSegment(content='合成问题一'), AssistantMessageSegment(content='合成回复一'),
+                UserMessageSegment(content='合成问题二'), AssistantMessageSegment(content='合成回复二'),
+                UserMessageSegment(content='合成问题三'), AssistantMessageSegment(content='合成回复三'),
+            ],
+        }
+        try:
+            await route.complete(arguments)
+        except BaseException as exc:
+            assert exc is barrier.stop
+        else:
+            raise AssertionError('A real Provider response cannot be produced')
+        before = route.receipt()
+        payload = barrier.private_payload
+        assert Context.llm_generate is native_method
+        assert payload['model'] == 'deepseek-flash'
+        assert payload['max_tokens'] == 400 and payload['stream'] is False
+        assert not payload.get('tools') and not payload.get('functions')
+        assert [x['role'] for x in payload['messages']] == [
+            'system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']
+        assert payload['messages'][-1]['content'] == arguments['prompt']
+        await route.close()
+        await route.close()
+        after = route.receipt()
+        assert route.provider.client._client.is_closed
+    return {'before': before, 'after': after, 'barrier': barrier.snapshot(),
+            'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}
+    """.replace("REPLACE_OBSERVER", repr(observer_replaces_instance_method)),
+            namespace=namespace,
+        )
+
+tests/test_m62_native_route.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s0')
+body = "\nwith barrier.client_construction():\n    route = await module.create_route(host, barrier)\n    from astrbot.core.st...ore, 'after': after, 'barrier': barrier.snapshot(),\n        'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 71, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_actual_context_provider_sdk_reaches_only_hard_stop[False-True]" time="3.165"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 71, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s1')
+namespace = True, observer_replaces_instance_method = False
+
+    @pytest.mark.parametrize("namespace", [False, True])
+    @pytest.mark.parametrize("observer_replaces_instance_method", [False, True])
+    def test_actual_context_provider_sdk_reaches_only_hard_stop(
+        tmp_path, namespace, observer_replaces_instance_method
+    ):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    with barrier.client_construction():
+        route = await module.create_route(host, barrier)
+        from astrbot.core.star.context import Context
+        from astrbot.core.provider.manager import ProviderManager
+        from astrbot.core.provider.sources.openai_source import ProviderOpenAIOfficial
+        from astrbot.core.agent.message import UserMessageSegment, AssistantMessageSegment
+        assert type(route.context) is Context
+        assert type(route.manager) is ProviderManager
+        assert type(route.provider) is ProviderOpenAIOfficial
+        assert route.context.llm_generate.__func__ is Context.llm_generate
+        assert route.provider.client.api_key == gate_module.FAKE_API_KEY
+        native_method = Context.llm_generate
+        async def must_not_reenter_observer(**_kwargs):
+            raise AssertionError('Observer must delegate to saved actual native Context method')
+        if REPLACE_OBSERVER:
+            route.context.llm_generate = must_not_reenter_observer
+        arguments = {
+            'chat_provider_id': module.PROVIDER_ID,
+            'prompt': '台灯下面只留了正在看的书，其他东西明天再整理。',
+            'system_prompt': '这是明确标注的合成单元测试，不是原M6真实回复或诊断结论。',
+            'contexts': [
+                UserMessageSegment(content='合成问题一'), AssistantMessageSegment(content='合成回复一'),
+                UserMessageSegment(content='合成问题二'), AssistantMessageSegment(content='合成回复二'),
+                UserMessageSegment(content='合成问题三'), AssistantMessageSegment(content='合成回复三'),
+            ],
+        }
+        try:
+            await route.complete(arguments)
+        except BaseException as exc:
+            assert exc is barrier.stop
+        else:
+            raise AssertionError('A real Provider response cannot be produced')
+        before = route.receipt()
+        payload = barrier.private_payload
+        assert Context.llm_generate is native_method
+        assert payload['model'] == 'deepseek-flash'
+        assert payload['max_tokens'] == 400 and payload['stream'] is False
+        assert not payload.get('tools') and not payload.get('functions')
+        assert [x['role'] for x in payload['messages']] == [
+            'system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']
+        assert payload['messages'][-1]['content'] == arguments['prompt']
+        await route.close()
+        await route.close()
+        after = route.receipt()
+        assert route.provider.client._client.is_closed
+    return {'before': before, 'after': after, 'barrier': barrier.snapshot(),
+            'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}
+    """.replace("REPLACE_OBSERVER", repr(observer_replaces_instance_method)),
+            namespace=namespace,
+        )
+
+tests/test_m62_native_route.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s1')
+body = "\nwith barrier.client_construction():\n    route = await module.create_route(host, barrier)\n    from astrbot.core.st...ore, 'after': after, 'barrier': barrier.snapshot(),\n        'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}\n"
+namespace = True
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 71, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_actual_context_provider_sdk_reaches_only_hard_stop[True-False]" time="3.195"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 71, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s2')
+namespace = False, observer_replaces_instance_method = True
+
+    @pytest.mark.parametrize("namespace", [False, True])
+    @pytest.mark.parametrize("observer_replaces_instance_method", [False, True])
+    def test_actual_context_provider_sdk_reaches_only_hard_stop(
+        tmp_path, namespace, observer_replaces_instance_method
+    ):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    with barrier.client_construction():
+        route = await module.create_route(host, barrier)
+        from astrbot.core.star.context import Context
+        from astrbot.core.provider.manager import ProviderManager
+        from astrbot.core.provider.sources.openai_source import ProviderOpenAIOfficial
+        from astrbot.core.agent.message import UserMessageSegment, AssistantMessageSegment
+        assert type(route.context) is Context
+        assert type(route.manager) is ProviderManager
+        assert type(route.provider) is ProviderOpenAIOfficial
+        assert route.context.llm_generate.__func__ is Context.llm_generate
+        assert route.provider.client.api_key == gate_module.FAKE_API_KEY
+        native_method = Context.llm_generate
+        async def must_not_reenter_observer(**_kwargs):
+            raise AssertionError('Observer must delegate to saved actual native Context method')
+        if REPLACE_OBSERVER:
+            route.context.llm_generate = must_not_reenter_observer
+        arguments = {
+            'chat_provider_id': module.PROVIDER_ID,
+            'prompt': '台灯下面只留了正在看的书，其他东西明天再整理。',
+            'system_prompt': '这是明确标注的合成单元测试，不是原M6真实回复或诊断结论。',
+            'contexts': [
+                UserMessageSegment(content='合成问题一'), AssistantMessageSegment(content='合成回复一'),
+                UserMessageSegment(content='合成问题二'), AssistantMessageSegment(content='合成回复二'),
+                UserMessageSegment(content='合成问题三'), AssistantMessageSegment(content='合成回复三'),
+            ],
+        }
+        try:
+            await route.complete(arguments)
+        except BaseException as exc:
+            assert exc is barrier.stop
+        else:
+            raise AssertionError('A real Provider response cannot be produced')
+        before = route.receipt()
+        payload = barrier.private_payload
+        assert Context.llm_generate is native_method
+        assert payload['model'] == 'deepseek-flash'
+        assert payload['max_tokens'] == 400 and payload['stream'] is False
+        assert not payload.get('tools') and not payload.get('functions')
+        assert [x['role'] for x in payload['messages']] == [
+            'system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']
+        assert payload['messages'][-1]['content'] == arguments['prompt']
+        await route.close()
+        await route.close()
+        after = route.receipt()
+        assert route.provider.client._client.is_closed
+    return {'before': before, 'after': after, 'barrier': barrier.snapshot(),
+            'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}
+    """.replace("REPLACE_OBSERVER", repr(observer_replaces_instance_method)),
+            namespace=namespace,
+        )
+
+tests/test_m62_native_route.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s2')
+body = "\nwith barrier.client_construction():\n    route = await module.create_route(host, barrier)\n    from astrbot.core.st...ore, 'after': after, 'barrier': barrier.snapshot(),\n        'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 71, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_actual_context_provider_sdk_reaches_only_hard_stop[True-True]" time="3.193"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 71, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s3')
+namespace = True, observer_replaces_instance_method = True
+
+    @pytest.mark.parametrize("namespace", [False, True])
+    @pytest.mark.parametrize("observer_replaces_instance_method", [False, True])
+    def test_actual_context_provider_sdk_reaches_only_hard_stop(
+        tmp_path, namespace, observer_replaces_instance_method
+    ):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    with barrier.client_construction():
+        route = await module.create_route(host, barrier)
+        from astrbot.core.star.context import Context
+        from astrbot.core.provider.manager import ProviderManager
+        from astrbot.core.provider.sources.openai_source import ProviderOpenAIOfficial
+        from astrbot.core.agent.message import UserMessageSegment, AssistantMessageSegment
+        assert type(route.context) is Context
+        assert type(route.manager) is ProviderManager
+        assert type(route.provider) is ProviderOpenAIOfficial
+        assert route.context.llm_generate.__func__ is Context.llm_generate
+        assert route.provider.client.api_key == gate_module.FAKE_API_KEY
+        native_method = Context.llm_generate
+        async def must_not_reenter_observer(**_kwargs):
+            raise AssertionError('Observer must delegate to saved actual native Context method')
+        if REPLACE_OBSERVER:
+            route.context.llm_generate = must_not_reenter_observer
+        arguments = {
+            'chat_provider_id': module.PROVIDER_ID,
+            'prompt': '台灯下面只留了正在看的书，其他东西明天再整理。',
+            'system_prompt': '这是明确标注的合成单元测试，不是原M6真实回复或诊断结论。',
+            'contexts': [
+                UserMessageSegment(content='合成问题一'), AssistantMessageSegment(content='合成回复一'),
+                UserMessageSegment(content='合成问题二'), AssistantMessageSegment(content='合成回复二'),
+                UserMessageSegment(content='合成问题三'), AssistantMessageSegment(content='合成回复三'),
+            ],
+        }
+        try:
+            await route.complete(arguments)
+        except BaseException as exc:
+            assert exc is barrier.stop
+        else:
+            raise AssertionError('A real Provider response cannot be produced')
+        before = route.receipt()
+        payload = barrier.private_payload
+        assert Context.llm_generate is native_method
+        assert payload['model'] == 'deepseek-flash'
+        assert payload['max_tokens'] == 400 and payload['stream'] is False
+        assert not payload.get('tools') and not payload.get('functions')
+        assert [x['role'] for x in payload['messages']] == [
+            'system', 'user', 'assistant', 'user', 'assistant', 'user', 'assistant', 'user']
+        assert payload['messages'][-1]['content'] == arguments['prompt']
+        await route.close()
+        await route.close()
+        after = route.receipt()
+        assert route.provider.client._client.is_closed
+    return {'before': before, 'after': after, 'barrier': barrier.snapshot(),
+            'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}
+    """.replace("REPLACE_OBSERVER", repr(observer_replaces_instance_method)),
+            namespace=namespace,
+        )
+
+tests/test_m62_native_route.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_actual_context_provider_s3')
+body = "\nwith barrier.client_construction():\n    route = await module.create_route(host, barrier)\n    from astrbot.core.st...ore, 'after': after, 'barrier': barrier.snapshot(),\n        'kind': 'EXPLICIT_SYNTHETIC_UNIT_INPUT_NOT_DSH_PARENT'}\n"
+namespace = True
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 71, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_invalid_route_input_is_refused_before_native_dispatch[None]" time="3.222"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 36, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re0')
+expression = 'None'
+
+    @pytest.mark.parametrize(
+        "expression",
+        [
+            "None",
+            "[]",
+            "{'chat_provider_id': 'different-provider'}",
+            "{'chat_provider_id': module.PROVIDER_ID, 'tools': ['not-authorized']}",
+            "{'chat_provider_id': module.PROVIDER_ID, 1: 'not-a-string-key'}",
+        ],
+    )
+    def test_invalid_route_input_is_refused_before_native_dispatch(tmp_path, expression):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    route = await module.create_route(host, barrier)
+    try:
+        try:
+            await route.complete(EXPRESSION)
+        except module.RouteRefused as exc:
+            code = exc.code
+        else:
+            raise AssertionError('Invalid route input accepted')
+        receipt = route.receipt()
+    finally:
+        await route.close()
+    return {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}
+    """.replace("EXPRESSION", expression),
+        )
+
+tests/test_m62_native_route.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re0')
+body = "\nroute = await module.create_route(host, barrier)\ntry:\n    try:\n        await route.complete(None)\n    except mo....receipt()\nfinally:\n    await route.close()\nreturn {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 36, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_invalid_route_input_is_refused_before_native_dispatch[[]]" time="3.156"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 36, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re1')
+expression = '[]'
+
+    @pytest.mark.parametrize(
+        "expression",
+        [
+            "None",
+            "[]",
+            "{'chat_provider_id': 'different-provider'}",
+            "{'chat_provider_id': module.PROVIDER_ID, 'tools': ['not-authorized']}",
+            "{'chat_provider_id': module.PROVIDER_ID, 1: 'not-a-string-key'}",
+        ],
+    )
+    def test_invalid_route_input_is_refused_before_native_dispatch(tmp_path, expression):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    route = await module.create_route(host, barrier)
+    try:
+        try:
+            await route.complete(EXPRESSION)
+        except module.RouteRefused as exc:
+            code = exc.code
+        else:
+            raise AssertionError('Invalid route input accepted')
+        receipt = route.receipt()
+    finally:
+        await route.close()
+    return {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}
+    """.replace("EXPRESSION", expression),
+        )
+
+tests/test_m62_native_route.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re1')
+body = "\nroute = await module.create_route(host, barrier)\ntry:\n    try:\n        await route.complete([])\n    except modu....receipt()\nfinally:\n    await route.close()\nreturn {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 36, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_invalid_route_input_is_refused_before_native_dispatch[{'chat_provider_id': 'different-provider'}]" time="3.232"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 36, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re2')
+expression = "{'chat_provider_id': 'different-provider'}"
+
+    @pytest.mark.parametrize(
+        "expression",
+        [
+            "None",
+            "[]",
+            "{'chat_provider_id': 'different-provider'}",
+            "{'chat_provider_id': module.PROVIDER_ID, 'tools': ['not-authorized']}",
+            "{'chat_provider_id': module.PROVIDER_ID, 1: 'not-a-string-key'}",
+        ],
+    )
+    def test_invalid_route_input_is_refused_before_native_dispatch(tmp_path, expression):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    route = await module.create_route(host, barrier)
+    try:
+        try:
+            await route.complete(EXPRESSION)
+        except module.RouteRefused as exc:
+            code = exc.code
+        else:
+            raise AssertionError('Invalid route input accepted')
+        receipt = route.receipt()
+    finally:
+        await route.close()
+    return {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}
+    """.replace("EXPRESSION", expression),
+        )
+
+tests/test_m62_native_route.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re2')
+body = "\nroute = await module.create_route(host, barrier)\ntry:\n    try:\n        await route.complete({'chat_provider_id':....receipt()\nfinally:\n    await route.close()\nreturn {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 36, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_invalid_route_input_is_refused_before_native_dispatch[{'chat_provider_id': module.PROVIDER_ID, 'tools': ['not-authorized']}]" time="3.376"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 36, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re3')
+expression = "{'chat_provider_id': module.PROVIDER_ID, 'tools': ['not-authorized']}"
+
+    @pytest.mark.parametrize(
+        "expression",
+        [
+            "None",
+            "[]",
+            "{'chat_provider_id': 'different-provider'}",
+            "{'chat_provider_id': module.PROVIDER_ID, 'tools': ['not-authorized']}",
+            "{'chat_provider_id': module.PROVIDER_ID, 1: 'not-a-string-key'}",
+        ],
+    )
+    def test_invalid_route_input_is_refused_before_native_dispatch(tmp_path, expression):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    route = await module.create_route(host, barrier)
+    try:
+        try:
+            await route.complete(EXPRESSION)
+        except module.RouteRefused as exc:
+            code = exc.code
+        else:
+            raise AssertionError('Invalid route input accepted')
+        receipt = route.receipt()
+    finally:
+        await route.close()
+    return {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}
+    """.replace("EXPRESSION", expression),
+        )
+
+tests/test_m62_native_route.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re3')
+body = "\nroute = await module.create_route(host, barrier)\ntry:\n    try:\n        await route.complete({'chat_provider_id':....receipt()\nfinally:\n    await route.close()\nreturn {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 36, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_invalid_route_input_is_refused_before_native_dispatch[{'chat_provider_id': module.PROVIDER_ID, 1: 'not-a-string-key'}]" time="3.186"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 36, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re4')
+expression = "{'chat_provider_id': module.PROVIDER_ID, 1: 'not-a-string-key'}"
+
+    @pytest.mark.parametrize(
+        "expression",
+        [
+            "None",
+            "[]",
+            "{'chat_provider_id': 'different-provider'}",
+            "{'chat_provider_id': module.PROVIDER_ID, 'tools': ['not-authorized']}",
+            "{'chat_provider_id': module.PROVIDER_ID, 1: 'not-a-string-key'}",
+        ],
+    )
+    def test_invalid_route_input_is_refused_before_native_dispatch(tmp_path, expression):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    route = await module.create_route(host, barrier)
+    try:
+        try:
+            await route.complete(EXPRESSION)
+        except module.RouteRefused as exc:
+            code = exc.code
+        else:
+            raise AssertionError('Invalid route input accepted')
+        receipt = route.receipt()
+    finally:
+        await route.close()
+    return {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}
+    """.replace("EXPRESSION", expression),
+        )
+
+tests/test_m62_native_route.py:157: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_invalid_route_input_is_re4')
+body = "\nroute = await module.create_route(host, barrier)\ntry:\n    try:\n        await route.complete({'chat_provider_id':....receipt()\nfinally:\n    await route.close()\nreturn {'code':code, 'receipt':receipt, 'barrier':barrier.snapshot()}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 36, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_pre_http_sdk_exception_keeps_identity_and_never_retries" time="3.284"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 45, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_pre_http_sdk_exception_ke0')
+
+    def test_pre_http_sdk_exception_keeps_identity_and_never_retries(tmp_path):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    route = await module.create_route(host, barrier)
+    query_calls = 0
+    sentinel = ValueError('M62_SYNTHETIC_PRIVATE_EXCEPTION_DO_NOT_EXPORT')
+    async def injected_query(*_args, **_kwargs):
+        nonlocal query_calls
+        query_calls += 1
+        raise sentinel
+    route.provider._query = injected_query
+    try:
+        try:
+            await route.complete({'chat_provider_id': module.PROVIDER_ID,
+                                  'prompt': '合成输入', 'contexts': []})
+        except ValueError as exc:
+            same = exc is sentinel
+        else:
+            raise AssertionError('The pre-HTTP failure was replaced by success')
+        receipt = route.receipt()
+    finally:
+        await route.close()
+    return {'same_exception_instance': same, 'query_calls': query_calls,
+            'receipt': receipt, 'barrier': barrier.snapshot()}
+    """,
+        )
+
+tests/test_m62_native_route.py:181: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_pre_http_sdk_exception_ke0')
+body = "\nroute = await module.create_route(host, barrier)\nquery_calls = 0\nsentinel = ValueError('M62_SYNTHETIC_PRIVATE_EXC...e_exception_instance': same, 'query_calls': query_calls,\n        'receipt': receipt, 'barrier': barrier.snapshot()}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 45, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_second_attempt_and_closed_route_are_refused" time="3.410"><failure message="AssertionError: (1, '', 'Traceback (most recent call last):&#10;    File &quot;&lt;string&gt;&quot;, line 40, in &lt;module&gt;&#10;    File &quot;/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)&#10;  ')&#10;assert 1 == 0&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_second_attempt_and_closed0')
+
+    def test_second_attempt_and_closed_route_are_refused(tmp_path):
+&gt;       result = isolated(
+            tmp_path,
+            r"""
+    route = await module.create_route(host, barrier)
+    arguments = {'chat_provider_id': module.PROVIDER_ID, 'prompt': '合成输入', 'contexts': []}
+    try:
+        await route.complete(arguments)
+    except BaseException as exc:
+        assert exc is barrier.stop
+    try:
+        await route.complete(arguments)
+    except module.RouteRefused as exc:
+        repeated = exc.code
+    await route.close()
+    try:
+        await route.complete(arguments)
+    except module.RouteRefused as exc:
+        closed = exc.code
+    return {'repeated': repeated, 'closed': closed, 'barrier': barrier.snapshot()}
+    """,
+        )
+
+tests/test_m62_native_route.py:216: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-736/test_second_attempt_and_closed0')
+body = "\nroute = await module.create_route(host, barrier)\narguments = {'chat_provider_id': module.PROVIDER_ID, 'prompt': '合...fused as exc:\n    closed = exc.code\nreturn {'repeated': repeated, 'closed': closed, 'barrier': barrier.snapshot()}\n"
+namespace = False
+
+    def isolated(tmp_path, body, *, namespace=False):
+        script = r"""
+    import asyncio, contextlib, importlib, json, logging, os, sys, types
+    from pathlib import Path
+    work = Path(sys.argv[1]); work.mkdir()
+    host = work/'host'; host.mkdir()
+    os.environ['ASTRBOT_ROOT'] = str(host)
+    os.environ['ASTRBOT_DISABLE_METRICS'] = '1'
+    logging.disable(10000)
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    if sys.argv[2] == 'namespace':
+        package = types.ModuleType('_nianqing_m62_tools')
+        package.__path__ = [str(Path.cwd()/'experiments/memory_m6')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module(package.__name__ + '.native_route')
+        gate_module = importlib.import_module(package.__name__ + '.network_barrier')
+    else:
+        module = importlib.import_module('experiments.memory_m6.native_route')
+        gate_module = importlib.import_module('experiments.memory_m6.network_barrier')
+    barrier = gate_module.NetworkBarrier(synthetic_only=True).install()
+    async def execute():
+    BODY
+    with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink), contextlib.redirect_stderr(sink):
+        result = asyncio.run(execute(), loop_factory=lambda: loop)
+    print(json.dumps(result, sort_keys=True))
+    """.replace("BODY", "\n".join("    " + line if line else "" for line in body.splitlines()))
+        environment = {
+            key: value
+            for key, value in os.environ.items()
+            if key in {"PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "LD_LIBRARY_PATH"}
+        }
+        environment.update(PYTHONUTF8="1", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                script,
+                str(tmp_path / "isolated"),
+                "namespace" if namespace else "normal",
+            ],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=80,
+            check=False,
+        )
+        assert SENSITIVE not in result.stdout + result.stderr
+&gt;       assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+E       AssertionError: (1, '', 'Traceback (most recent call last):
+E           File "&lt;string&gt;", line 40, in &lt;module&gt;
+E           File "/workspace/.nianqing-pyt...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)
+E         ')
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/.nianqing-m4b3-31216/bin/python', '-c', "\nimport asyncio, contextlib, importlib, j...ue to a circular import) (/workspace/.nianqing-m4b3-31216/lib/python3.12/site-packages/astrbot/core/persona_mgr.py)\n').returncode
+
+tests/test_m62_native_route.py:65: AssertionError</failure></testcase><testcase classname="tests.test_m62_native_route" name="test_ambient_credential_names_refuse_before_sdk_import[OPENAI_API_KEY]" time="0.148" /><testcase classname="tests.test_m62_native_route" name="test_ambient_credential_names_refuse_before_sdk_import[DEEPSEEK_API_KEY]" time="0.199" /><testcase classname="tests.test_m62_native_route" name="test_ambient_credential_names_refuse_before_sdk_import[OPENAI_PROJECT_ID]" time="0.163" /><testcase classname="tests.test_m62_native_route" name="test_unqualified_runtime_refuses_before_sdk_import[wrong_root]" time="0.166" /><testcase classname="tests.test_m62_native_route" name="test_unqualified_runtime_refuses_before_sdk_import[metrics_not_disabled]" time="0.147" /><testcase classname="tests.test_m62_native_route" name="test_unqualified_runtime_refuses_before_sdk_import[wrong_sdk_version]" time="0.153" /></testsuite></testsuites>

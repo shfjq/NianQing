@@ -1,5 +1,19 @@
 # 念晴开发进度
 
+## 2026-12-04 · M6.2 原生调用链零网络诊断交付，等待 DSH 原现场结果
+
+补充M6.1报告确认两源均NO_REPRODUCTION，原parent已核验、gaps为空、五次真实回复及四次真实抽取、旧失败第六轮和十份原文件均保留。**原异常仍UNKNOWN，M6.1不能标为原故障修复成功。** 本次停止扩大普通窗口重放，新增[实际Context/Provider/SDK链路诊断](docs/memory-v2/M6.2-native-zero-diagnosis.md)，工具源码固定 **2e43e30458592e55880ef39363fe63f6a5726b37**；旧64业务源124文件、C2业务源99文件独立冻结，不用fixture补写原五轮。
+
+专用子进程先安装DNS/socket审计门，在HTTPX构造时绑定非转发传输；保留原M6消息、MemoryStore、ChatService和观察包装器，再进入实际AstrBot4.29.4 Context、ProviderManager、Provider及OpenAI SDK。只用虚假凭据及私有宿主根，不读生产Key/配置、不自动重试或生成伪响应。新增原生Context路由、未运行付费NativeBackend授权预留钩子和实例级fail-fast均是明确记录的受控差异，不认证完整生产宿主/付费层或Windows内核沙箱。
+
+每源独立Backup API快照、新attempt，原parent只读、旧失败不重置；认知表及原事件前后核验。五字段诊断不含异常消息、堆栈、凭据或私人正文。A/B/C/D按证据区分，预期HTTP停止不是原异常。parent缺口或原Windows/Python3.12.10/SQLite3.49.1不匹配时，总分类必须C，不能由某一侧B绕过；历史未记录的SDK版本保持未知，不补签。
+
+本地冻结330份Python完整回归实际 **3562 passed、0 failed/errors/skipped，1018.26秒**，其中361项在真实AstrBot集成目录；开始bb1、结束2e43仅新增attributes，330源码摘要不变。实际解包子集 **346 passed、0 failed/errors/skipped，201.02秒**，127源文件前后不变；计数不相加。最终工具源Hosted Windows3.12.10/Linux3.12.16原生各 **489 passed、0 failed/errors/skipped**。初期plan/打包合同漂移及Windows Git换行失败均保留；仅同步严格合同并对两份map加`-text`，不降低hash或权限。后续交付测试/脚本及新增检出测试另行验证，最终交付CI按实际SHA核验，不补签到先前全量。
+
+[handoff/dsh/M6](handoff/dsh/M6/README.md)升级为format4，十份材料、双历史源码参考、独立下载器均按完整交付SHA获取/核验/新目录解压，用户不搬运文件。PowerShell7.7/Linux最终下载器离线 **27/27**，不是Windows5.1实机。原始红绿、CI、冻结和审查见[本轮证据](docs/memory-v2/baselines/M6.2/README.md)；公开获取和最终交付CI在提交后核验，不制造自引用。
+
+当前 **PENDING_DSH_NATIVE_CHAIN_DIAGNOSTIC / ROOT_NOT_QUALIFIED**。本阶段预算和真实模型调用均 **0**；原37已9余28（15聊天＋13抽取）授权有效，技术门保持关闭。DSH仅plan/diagnose并直接返回私有证据后停止，不重跑五轮或自动续跑。业务v0.6.0a41/Schema9，77份生产文件及额外3份依赖/许可与基线同字节；人格/关系/情绪、QQ边界、fusion/rank/compact/正式恢复及Trusted Checkpoint不变。原根因、实机/ACL/物理掉电/SSD与所有后续计划保留，本轮完成后停止。
+
 ## 2026-12-03 · M6.1 原现场诊断检查点，恢复尚未完成
 
 原 M6 第六轮的异常类型仍无法由两份 Markdown 唯一确定。已审查固定旧源码、实际服务链路及六消息/三问答结构，增加五字段脱敏诊断、首要失败保留、真实请求计数与逻辑回调分离；只读原 parent 核验、SQLite Backup API 双快照及固定旧/新源码零网络重放均已实现。不会用替身回复或报告节选补成原五轮真实历史。原失败事件、标记及已有版本不重置。完整[调查与边界](docs/memory-v2/M6.1-fault-diagnosis.md)和[DSH交接](handoff/dsh/M6/README.md)提供进一步取证路径。

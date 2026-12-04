@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="23" time="0.157" timestamp="2026-12-04T02:28:38.744622+00:00" hostname="e1c6d6535956"><testcase classname="tests.test_m62_transport_diagnosis" name="test_plan_never_reads_host_configuration_or_runtime_files" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_real_run_is_refused_before_files_provider_or_sdk" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments0]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments1]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments2]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments3]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments4]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments5]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments6]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments7]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_bad_arguments_never_echo_secret_or_open_a_bypass[arguments8]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_untrusted_setup_exception_type_message_and_trace_stay_private" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_business_archive_extracts_only_exact_frozen_bytes[legacy]" time="0.005"><failure message="experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED">tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-741/test_business_archive_extracts0')
+kind = 'legacy'
+
+    @pytest.mark.parametrize("kind", ["legacy", "candidate"])
+    def test_business_archive_extracts_only_exact_frozen_bytes(tmp_path, kind):
+        archive, map_name, count = SOURCES[kind]
+        index = json.loads((TOOLS / map_name).read_text(encoding="utf-8"))
+        assert sha((TOOLS / archive).read_bytes()) == index["archive_sha256"]
+        target = tmp_path / kind
+&gt;       cli._copy_business_source(kind, target)
+
+tests/test_m62_transport_diagnosis.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'legacy'
+destination = PosixPath('/tmp/pytest-of-agent/pytest-741/test_business_archive_extracts0/legacy')
+
+    def _copy_business_source(kind, destination):
+        if kind not in _ARCHIVES:
+            raise Refused("M62_UNKNOWN_BUSINESS_SOURCE")
+        archive_name, map_name, archive_sha, map_sha, source_commit, count = _ARCHIVES[kind]
+        map_bytes = (TOOLS / map_name).read_bytes()
+        archive_bytes = (TOOLS / archive_name).read_bytes()
+        if _sha(map_bytes) != map_sha or _sha(archive_bytes) != archive_sha:
+&gt;           raise Refused("M62_FROZEN_SOURCE_CHANGED")
+E           experiments.memory_m6.transport_diagnosis.Refused: M62_FROZEN_SOURCE_CHANGED
+
+experiments/memory_m6/transport_diagnosis.py:190: Refused</failure></testcase><testcase classname="tests.test_m62_transport_diagnosis" name="test_business_archive_extracts_only_exact_frozen_bytes[candidate]" time="0.027" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_archive_extraction_preserves_existing_destination[legacy]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_archive_extraction_preserves_existing_destination[candidate]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_changed_pinned_archive_or_map_is_refused_before_extraction[archive-legacy]" time="0.005" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_changed_pinned_archive_or_map_is_refused_before_extraction[archive-candidate]" time="0.002" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_changed_pinned_archive_or_map_is_refused_before_extraction[map-legacy]" time="0.002" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_changed_pinned_archive_or_map_is_refused_before_extraction[map-candidate]" time="0.002" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_no_arbitrary_business_source_kind_can_be_selected" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_child_failure_keeps_no_untrusted_stream_and_never_retries[exit]" time="0.001" /><testcase classname="tests.test_m62_transport_diagnosis" name="test_child_failure_keeps_no_untrusted_stream_and_never_retries[timeout]" time="0.001" /></testsuite></testsuites>

@@ -1,0 +1,40 @@
+{
+  "format": "nianqing-m62-package-build/1",
+  "source_commit": "2e43e30458592e55880ef39363fe63f6a5726b37",
+  "package_sha256": "4fdb10cda79091c803687aef542bedd4b4dffa6b66b3edbd87241c345e1e996c",
+  "zip_bytes": 2037377,
+  "source_file_count": 127,
+  "payload_file_count": 135,
+  "uncompressed_bytes": 3984661,
+  "source_archives": {
+    "experiments/memory_m6/legacy-source64.zip": {
+      "source_commit": "64e8cf41a62b9e7d15931202a3f9f8830fe9365d",
+      "delivery_commit": "227cb949574ab5aa7a3f93f4b5d6ef96b0a05cdc",
+      "archive_sha256": "b555954f674aa303a928223a1c92b269c90b8107c32604063c75a4129ab734cf",
+      "map_file_sha256": "9d1a84e5d0f490396338c2c44750653da70a4ca7a6b035320bc8089983958b77",
+      "source_map_sha256": "d6e5ae463607480406c53f425accc2d466fc1c32b437efb06f21b200ddaad7d5",
+      "file_count": 124,
+      "every_file_hash_verified": true,
+      "runtime_database_or_model_results_included": false,
+      "scope": "Immutable source reference only; never an executable paid-call grant"
+    },
+    "experiments/memory_m6/candidate-source2d.zip": {
+      "source_commit": "2d4bd579491f1cea2e05b1236fbc06c501d44d40",
+      "delivery_commit": "c8701e30e900bea7dd5d1fd01c98135f5bc675ee",
+      "archive_sha256": "a437c9ae0ccffa776fca1e17047d82001be466d0992ba91585877ded409affef",
+      "map_file_sha256": "6280c1a374c0a7306bfd3295353d58d1dd5964958b1b3385b0e6ccf9d83a0f3f",
+      "source_map_sha256": "089bc8ef845728692574305d7f30174f222f31df1e79aafad2ab4ba5e0fa21b8",
+      "file_count": 99,
+      "every_file_hash_verified": true,
+      "runtime_database_or_model_results_included": false,
+      "scope": "Immutable source reference only; never an executable paid-call grant"
+    }
+  },
+  "outer_manifest_written": true,
+  "outer_file_count": 10,
+  "checksum_count": 9,
+  "real_model_calls": 0,
+  "production_data_read": false,
+  "dsh_diagnostic_executed": false,
+  "verification_scope": "Exact Git bytes, source archive maps, path/magic checks; not universal secret detection, Windows or model acceptance."
+}

@@ -1,0 +1,24 @@
+{
+  "format": "nianqing-m62-parent-report-metadata/1",
+  "bytes": 9057,
+  "sha256": "1d6fd39d6575542c18063c8ac94845a952290904f8b97d4850227a9017d749d9",
+  "full_private_report_published": false,
+  "source": "USER_SUPPLIED_DSH_M61_REPORT",
+  "parent_verified": true,
+  "gaps": [],
+  "reply_requests": 5,
+  "extraction_requests": 4,
+  "original_files_unchanged": 10,
+  "both_source_observations": "NO_REPRODUCTION",
+  "original_exception_type": "UNKNOWN",
+  "original_cause_not_uniquely_proven": true,
+  "runtime": {
+    "system": "Windows",
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "astrbot": "4.29.4"
+  },
+  "historical_sdk_identity": "NOT_RECORDED_NOT_BACKFILLED",
+  "remaining_28_authorization_still_valid": true,
+  "m62_real_request_budget": 0
+}
