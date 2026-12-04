@@ -1,0 +1,4 @@
+# These signed/pinned source manifests are byte artifacts, not editable text.
+# Preserve their exact Git blob bytes even on Windows core.autocrlf checkouts.
+/experiments/memory_m6/legacy-source-map.json -text
+/experiments/memory_m6/candidate-source-map.json -text
